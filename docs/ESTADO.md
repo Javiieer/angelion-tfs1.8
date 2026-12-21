@@ -1,5 +1,7 @@
 # Estado de la base original
 
+Este documento describe la base inicial. Para la migración posterior de Lua, consulta [el checklist de TFS 1.8](CHECKLIST-1.8.md) y [la evidencia de QA](PRUEBAS-1.8.md).
+
 | Comprobación | Resultado |
 | --- | --- |
 | Referencias de ítems | 12,011,203; 10,821,592 convertidas; cero sin equivalencia |

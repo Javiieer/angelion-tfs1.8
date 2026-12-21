@@ -1,0 +1,635 @@
+# NPC de Angelion
+
+La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el cargador XML. No acredita el diálogo ni cada compra o venta.
+
+- [x] A Dead Bureaucrat 1 · data/npc/scripts/A Dead Bureaucrat 1.lua
+- [x] A Dead Bureaucrat 2 · data/npc/scripts/A Dead Bureaucrat 2.lua
+- [x] A Dead Bureaucrat 3 · data/npc/scripts/A Dead Bureaucrat 3.lua
+- [x] A Dead Bureaucrat 4 · data/npc/scripts/A Dead Bureaucrat 4.lua
+- [x] A Fluffy Squirrel · data/npc/scripts/a fluffy squirrel.lua
+- [x] A Ghostly Guardian · data/npc/scripts/A Ghostly Guardian.lua
+- [x] A Ghostly Knight · data/npc/scripts/A Ghostly Knight.lua
+- [x] A Grumpy Cyclops · data/npc/scripts/A Grumpy Cyclops.lua
+- [x] A Majestic Warwolf · data/npc/scripts/A Majestic Warwolf.lua
+- [x] A Prisoner · data/npc/scripts/A Prisoner.lua
+- [x] A Restless Soul · data/npc/scripts/A Restless Soul.lua
+- [x] A Starving Dog · data/npc/scripts/A Starving Dog.lua
+- [x] A Strange Fellow · data/npc/scripts/A Strange Fellow.lua
+- [x] A Sweaty Cyclops · data/npc/scripts/A Sweaty Cyclops.lua
+- [x] A Wrinkled Beholder · data/npc/scripts/A Wrinkled Beholder.lua
+- [x] Abran Ironeye · data/npc/scripts/Abran Ironeye.lua
+- [x] Admiral Wyrmslicer · data/npc/scripts/Admiral Wyrmslicer.lua
+- [x] Adrenius · data/npc/scripts/Adrenius.lua
+- [x] Ahmet · data/npc/scripts/Ahmet.lua
+- [x] Ajax · data/npc/scripts/Ajax.lua
+- [x] Al Dee · data/npc/scripts/Al Dee.lua
+- [x] Albert · data/npc/scripts/Albert.lua
+- [x] Aldo · data/npc/scripts/Aldo.lua
+- [x] Alesar · data/npc/scripts/default.lua
+- [x] Alexander · data/npc/scripts/Alexander.lua
+- [x] Alia · data/npc/scripts/Alia.lua
+- [x] Alice · data/npc/scripts/bless.lua
+- [x] Allen · data/npc/scripts/Allen.lua
+- [x] Alwin · data/npc/scripts/Alwin.lua
+- [x] Amanda · data/npc/scripts/Amanda.lua
+- [x] Amber · data/npc/scripts/Amber.lua
+- [x] An Old Dragonlord · data/npc/scripts/An Old Dragonlord.lua
+- [x] Anderson · data/npc/scripts/Anderson.lua
+- [x] Anerui · data/npc/scripts/Anerui.lua
+- [x] Aneus · data/npc/scripts/Aneus.lua
+- [x] Angelina · data/npc/scripts/Angelina.lua
+- [x] Angus · data/npc/scripts/Angus.lua
+- [x] Ariella · data/npc/scripts/Ariella.lua
+- [x] Arito · data/npc/scripts/Arito.lua
+- [x] Arkothep · data/npc/scripts/Arkothep.lua
+- [x] Arkulius · data/npc/scripts/Arkulius.lua
+- [x] Armenius · data/npc/scripts/Armenius.lua
+- [x] Arnold · data/npc/scripts/Arnold.lua
+- [x] Aruda · data/npc/scripts/Aruda.lua
+- [x] Ashtamor · data/npc/scripts/Ashtamor.lua
+- [x] Asima · data/npc/scripts/Asima.lua
+- [x] Asrak · data/npc/scripts/Asrak.lua
+- [x] Atrad · data/npc/scripts/Atrad.lua
+- [x] Avar Tar · data/npc/scripts/Avar Tar.lua
+- [ ] Azerus · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Azil · data/npc/scripts/Azil.lua
+- [x] Baa'Leal · data/npc/scripts/Baa'Leal.lua
+- [x] Baltim · data/npc/scripts/Baltim.lua
+- [x] Bambi Bonecrusher · data/npc/scripts/Bambi Bonecrusher.lua
+- [x] Banshee Queen · data/npc/scripts/Banshee Queen.lua
+- [x] Barbara · data/npc/scripts/Barbara.lua
+- [x] Barney · data/npc/scripts/Barney.lua
+- [x] Barry · data/npc/scripts/Barry.lua
+- [x] Bashira · data/npc/scripts/Bashira.lua
+- [x] Basilisk · data/npc/scripts/Basilisk.lua
+- [x] Baxter · data/npc/scripts/Baxter.lua
+- [x] Beatrice · data/npc/scripts/Beatrice.lua
+- [x] Benjamin · data/npc/scripts/Benjamin.lua
+- [x] Berenice · data/npc/scripts/Berenice.lua
+- [x] Bertha · data/npc/scripts/Bertha.lua
+- [x] Bertram · data/npc/scripts/Bertram.lua
+- [x] Bezil · data/npc/scripts/Bezil.lua
+- [x] Billy · data/npc/scripts/Billy.lua
+- [x] Black Bert · data/npc/scripts/Black Bert.lua
+- [x] Blind Orc · data/npc/scripts/blindorc.lua
+- [x] Blossom Bonecrusher · data/npc/scripts/Blossom Bonecrusher.lua
+- [x] Bo'ques · data/npc/scripts/Bo'Ques.lua
+- [x] Bonifacius · data/npc/scripts/Bonifacius.lua
+- [x] Boozer · data/npc/scripts/Boozer.lua
+- [x] Borkas · data/npc/scripts/Borkas.lua
+- [x] Bozo · data/npc/scripts/Bozo.lua
+- [x] Braden · data/npc/scripts/Braden.lua
+- [x] Bradford · data/npc/scripts/Bradford.lua
+- [x] Brasith · data/npc/scripts/Brasith.lua
+- [x] Brengus · data/npc/scripts/Brengus.lua
+- [x] Brewster · data/npc/scripts/Brewster.lua
+- [x] Briasol · data/npc/scripts/default.lua
+- [x] Brodrosch · data/npc/scripts/Brodrosch.lua
+- [x] Bron · data/npc/scripts/Bron.lua
+- [x] Bruce · data/npc/scripts/Bruce.lua
+- [x] Bruno · data/npc/scripts/Bruno.lua
+- [x] Buddel · data/npc/scripts/Buddel.lua
+- [x] Buddel Helheim · data/npc/scripts/Buddel Helheim.lua
+- [x] Buddel Okolnir · data/npc/scripts/Buddel Okolnir.lua
+- [x] Buddel Raider Camp · data/npc/scripts/Buddel Raider Camp.lua
+- [x] Buddel Tyrsung · data/npc/scripts/Buddel Tyrsung.lua
+- [x] Budrik · data/npc/scripts/budrik.lua
+- [x] Bunny Bonecrusher · data/npc/scripts/Bunny Bonecrusher.lua
+- [x] Busty Bonecrusher · data/npc/scripts/Busty Bonecrusher.lua
+- [x] Cael · data/npc/scripts/Cael.lua
+- [x] Cameron · data/npc/scripts/Cameron.lua
+- [x] Captain Bluebear · data/npc/scripts/Captain Bluebear.lua
+- [x] Captain Breezelda · data/npc/scripts/Captain Breezelda.lua
+- [x] Captain Cookie · data/npc/scripts/Captain Cookie.lua
+- [x] Captain Fearless · data/npc/scripts/Captain Fearless.lua
+- [x] Captain Greyhound · data/npc/scripts/Captain Greyhound.lua
+- [x] Captain Haba · data/npc/scripts/Captain Haba.lua
+- [x] Captain Haba Ship · data/npc/scripts/Captain Haba Ship.lua
+- [x] Captain Jack · data/npc/scripts/Captain Jack.lua
+- [x] Captain Kurt · data/npc/scripts/iodship.lua
+- [x] Captain Max · data/npc/scripts/Captain Max.lua
+- [x] Captain Max Calassa · data/npc/scripts/Captain Max Calassa.lua
+- [x] Captain Seagull · data/npc/scripts/Captain Seagull.lua
+- [x] Captain Seahorse · data/npc/scripts/Captain Seahorse.lua
+- [x] Captain Sinbeard · data/npc/scripts/Captain Sinbeard.lua
+- [x] Captain Waverider · data/npc/scripts/Captain Waverider.lua
+- [x] Caramellia · data/npc/scripts/Caramellia.lua
+- [x] Carina · data/npc/scripts/Carina.lua
+- [x] Carlos · data/npc/scripts/Carlos.lua
+- [x] Carlson · data/npc/scripts/Carlson.lua
+- [x] Cedrik · data/npc/scripts/Cedrik.lua
+- [x] Ceiron · data/npc/scripts/Ceiron.lua
+- [x] Chantalle · data/npc/scripts/default.lua
+- [x] Charles · data/npc/scripts/Charles.lua
+- [x] Charlotta · data/npc/scripts/Charlotta.lua
+- [x] Chartan · data/npc/scripts/Chartan.lua
+- [x] Chatterbone · data/npc/scripts/Chatterbone.lua
+- [x] Chemar · data/npc/scripts/Chemar.lua
+- [x] Chephan · data/npc/scripts/Chephan.lua
+- [x] Chester Kahs · data/npc/scripts/Chester Kahs.lua
+- [x] Chief Grarkharok · data/npc/scripts/Chief Grarkharok.lua
+- [x] Chondur · data/npc/scripts/Chondur.lua
+- [x] Chrak · data/npc/scripts/zaoarena.lua
+- [x] Christoph · data/npc/scripts/Christoph.lua
+- [x] Chrystal · data/npc/scripts/Chrystal.lua
+- [x] Chuckles · data/npc/scripts/Chuckles.lua
+- [x] Cipfried · data/npc/scripts/healer.lua
+- [x] Clark · data/npc/scripts/Clark.lua
+- [x] Clyde · data/npc/scripts/Clyde.lua
+- [x] Cobra · data/npc/scripts/Cobra.lua
+- [x] Cornelia · data/npc/scripts/Cornelia.lua
+- [x] Costello · data/npc/scripts/Costello.lua
+- [x] Cranky Lizard Crone · data/npc/scripts/Cranky Lizard Crone.lua
+- [x] Dabui · data/npc/scripts/Dabui.lua
+- [x] Dagomir · data/npc/scripts/Dagomir.lua
+- [x] Dalbrect · data/npc/scripts/Dalbrect.lua
+- [x] Dalbrect2 · data/npc/scripts/Dalbrect2.lua
+- [x] Dallheim · data/npc/scripts/default.lua
+- [x] Dane · data/npc/scripts/Dane.lua
+- [x] Daniel Steelsoul · data/npc/scripts/Daniel Steelsoul.lua
+- [x] Dankwart · data/npc/scripts/Dankwart.lua
+- [x] Danlon · data/npc/scripts/Danlon.lua
+- [x] Dario · data/npc/scripts/Dario.lua
+- [x] Demon Skeleton · data/npc/scripts/Demon Skeleton.lua
+- [x] Demon Skeleton npc · data/npc/scripts/Demon Skeleton.lua
+- [x] Demonguard · data/npc/scripts/Demonguard.lua
+- [x] Dermot · data/npc/scripts/Dermot.lua
+- [x] Deruno · data/npc/scripts/default.lua
+- [x] Digger · data/npc/scripts/Digger.lua
+- [x] Dimral · data/npc/scripts/default.lua
+- [x] Dixi · data/npc/scripts/default.lua
+- [x] Djema · data/npc/scripts/Djema.lua
+- [x] Donald · data/npc/scripts/default.lua
+- [x] Donald McRonald · data/npc/scripts/Donald McRonald.lua
+- [x] Dorbin · data/npc/scripts/Dorbin.lua
+- [x] Dorian · data/npc/scripts/Dorian.lua
+- [x] Doug · data/npc/scripts/Doug.lua
+- [x] Dove · data/npc/scripts/Dove.lua
+- [x] Druid Yandur · data/npc/scripts/ioddruid.lua
+- [x] Duncan · data/npc/scripts/Duncan.lua
+- [x] Duria · data/npc/scripts/Duria.lua
+- [x] Dustrunner · data/npc/scripts/Dustrunner.lua
+- [x] Ebenizer · data/npc/scripts/bank.lua
+- [x] Edala · data/npc/scripts/Edala.lua
+- [x] Eddy · data/npc/scripts/Eddy.lua
+- [x] Edoch · data/npc/scripts/Edoch.lua
+- [x] Edowir · data/npc/scripts/Edowir.lua
+- [x] Edron Guardsman · data/npc/scripts/Edron Guardsman.lua
+- [x] Edvard · data/npc/scripts/Edvard.lua
+- [x] Eirik · data/npc/scripts/Eirik.lua
+- [x] Elane · data/npc/scripts/Elane.lua
+- [x] Elathriel · data/npc/scripts/Elathriel.lua
+- [x] Eleonore · data/npc/scripts/Eleonore.lua
+- [x] Elf Guard · data/npc/scripts/Elf Guard.lua
+- [x] Elvith · data/npc/scripts/Elvith.lua
+- [x] Emma · data/npc/scripts/Emma.lua
+- [x] Emperor Kruzak · data/npc/scripts/Emperor Kruzak.lua
+- [x] Eranth · data/npc/scripts/Eranth.lua
+- [x] Erayo · data/npc/scripts/Erayo.lua
+- [x] Eremo · data/npc/scripts/Eremo.lua
+- [x] Eroth · data/npc/scripts/Eroth.lua
+- [x] Eryn · data/npc/scripts/runes.lua
+- [x] Esrik · data/npc/scripts/Esrik.lua
+- [x] Ethan · data/npc/scripts/Ethan.lua
+- [x] Etzel · data/npc/scripts/Etzel.lua
+- [x] Eva · data/npc/scripts/bank.lua
+- [x] Evan · data/npc/scripts/Evan.lua
+- [x] Exchanger · data/npc/scripts/Exchanger.lua
+- [x] Fa'Hradin · data/npc/scripts/Fa'Hradin.lua
+- [x] Falk · data/npc/scripts/Falk.lua
+- [x] Faluae · data/npc/scripts/Faluae.lua
+- [x] Feizuhl · data/npc/scripts/Feizuhl.lua
+- [x] Fenbala · data/npc/scripts/Fenbala.lua
+- [x] Fenech · data/npc/scripts/Fenech.lua
+- [x] Fergus · data/npc/scripts/Fergus.lua
+- [x] Ferks · data/npc/scripts/bank.lua
+- [x] Ferryman Kamil · data/npc/scripts/Ferryman Kamil.lua
+- [x] Ferryman Kamil Meluna · data/npc/scripts/Ferryman Kamil Meluna.lua
+- [x] Finarfin · data/npc/scripts/bank.lua
+- [x] Fiona · data/npc/scripts/Fiona.lua
+- [x] Florentine · data/npc/scripts/Florentine.lua
+- [x] Frans · data/npc/scripts/Frans.lua
+- [x] Frederik · data/npc/scripts/Frederik.lua
+- [x] Freezhild · data/npc/scripts/Freezhild.lua
+- [x] Frodo · data/npc/scripts/Frodo.lua
+- [x] Fynn · data/npc/scripts/Fynn.lua
+- [x] Gabel · data/npc/scripts/Gabel.lua
+- [x] Gail · data/npc/scripts/default.lua
+- [x] Galuna · data/npc/scripts/Galuna.lua
+- [x] Gamel · data/npc/scripts/Gamel.lua
+- [x] Gamon · data/npc/scripts/Gamon.lua
+- [x] Gate Guardian · data/npc/scripts/Gate Guardian.lua
+- [x] Gelagos · data/npc/scripts/Gelagos.lua
+- [x] Golem Guardian · data/npc/scripts/Golem Guardian.lua
+- [x] Gordon · data/npc/scripts/Gordon.lua
+- [x] Gorn · data/npc/scripts/Gorn.lua
+- [x] Graubart · data/npc/scripts/Graubart.lua
+- [x] Gree Dee · data/npc/scripts/Gree Dee.lua
+- [x] Gregor · data/npc/scripts/Gregor.lua
+- [x] Grizzly Adams · data/npc/scripts/killinginthenameof.lua
+- [x] Grof, The Guard · data/npc/scripts/Grof, the guard.lua
+- [x] Guide Alexena · data/npc/scripts/Guide Alexena.lua
+- [x] Guide Behil · data/npc/scripts/Guide Behil.lua
+- [x] Guide Davina · data/npc/scripts/Guide Davina.lua
+- [x] Guide Edna · data/npc/scripts/Guide Edna.lua
+- [x] Guide Elena · data/npc/scripts/Guide Elena.lua
+- [x] Guide Jonathan · data/npc/scripts/Guide Jonathan.lua
+- [x] Guide Luke · data/npc/scripts/Guide Luke.lua
+- [x] Guide Rahlkora · data/npc/scripts/Guide Rahlkora.lua
+- [x] Guide Thelandil · data/npc/scripts/Guide Thelandil.lua
+- [x] Guide Tiko · data/npc/scripts/Guide Tiko.lua
+- [x] Gundralph · data/npc/scripts/Gundralph.lua
+- [x] Gurbasch · data/npc/scripts/Gurbasch.lua
+- [x] H.L. · data/npc/scripts/H.L..lua
+- [x] Habdel · data/npc/scripts/Habdel.lua
+- [x] Hagor · data/npc/scripts/Hagor.lua
+- [x] Hairycles · data/npc/scripts/Hairycles.lua
+- [x] Hal · data/npc/scripts/Hal.lua
+- [x] Halif · data/npc/scripts/Halif.lua
+- [x] Halvar · data/npc/scripts/Halvar.lua
+- [x] Hamilton · data/npc/scripts/Hamilton.lua
+- [x] Hanna · data/npc/scripts/Hanna.lua
+- [x] Hardek · data/npc/scripts/Hardek.lua
+- [x] Harkath Bloodblade · data/npc/scripts/Harkath Bloodblade.lua
+- [x] Harlow · data/npc/scripts/Harlow.lua
+- [x] Harlow Vengoth · data/npc/scripts/Harlow Vengoth.lua
+- [x] Haroun · data/npc/scripts/Haroun.lua
+- [x] Harsky · data/npc/scripts/Harsky.lua
+- [x] Hawkyr · data/npc/scripts/Hawkyr.lua
+- [x] Helor · data/npc/scripts/Helor.lua
+- [x] Hemor, the guard · data/npc/scripts/Hemor, the guard.lua
+- [x] Henricus · data/npc/scripts/Henricus.lua
+- [x] Herbert · data/npc/scripts/Herbert.lua
+- [x] Hjaern · data/npc/scripts/Hjaern.lua
+- [x] Hofech · data/npc/scripts/Hofech.lua
+- [x] Hoggle · data/npc/scripts/Hoggle.lua
+- [x] Hugo · data/npc/scripts/Hugo.lua
+- [x] Humgolf · data/npc/scripts/Humgolf.lua
+- [x] Humnog, the guard · data/npc/scripts/Humnog, the guard.lua
+- [x] Humphrey · data/npc/scripts/Humphrey.lua
+- [x] Hyacinth · data/npc/scripts/default.lua
+- [x] Imalas · data/npc/scripts/Imalas.lua
+- [x] Imbul · data/npc/scripts/Imbul.lua
+- [x] Irea · data/npc/scripts/Irea.lua
+- [x] Iriana · data/npc/scripts/Iriana.lua
+- [x] Irmana · data/npc/scripts/Irmana.lua
+- [x] Irvin · data/npc/scripts/Irvin.lua
+- [x] Ishebad · data/npc/scripts/Ishebad.lua
+- [x] Ishina · data/npc/scripts/Ishina.lua
+- [x] Isimov · data/npc/scripts/Isimov.lua
+- [x] Iskan · data/npc/scripts/Iskan.lua
+- [x] Isolde · data/npc/scripts/Isolde.lua
+- [x] Iwan · data/npc/scripts/default.lua
+- [x] Iwar · data/npc/scripts/Iwar.lua
+- [x] Iyad · data/npc/scripts/Iyad.lua
+- [x] Izsh · data/npc/scripts/Izsh.lua
+- [x] Jack Fate · data/npc/scripts/Jack Fate.lua
+- [x] Jack Fate Goroma · data/npc/scripts/Jack Fate Goroma.lua
+- [x] Jakahr · data/npc/scripts/Jakahr.lua
+- [x] James · data/npc/scripts/James.lua
+- [x] Janz · data/npc/scripts/Janz.lua
+- [x] Jason · data/npc/scripts/Jason.lua
+- [x] Jean Claude · data/npc/scripts/Jean Claude.lua
+- [x] Jean cloth van damme · data/npc/scripts/addoner.lua
+- [x] Jefrey · data/npc/scripts/bank.lua
+- [x] Jerom · data/npc/scripts/Jerom.lua
+- [x] Jessica · data/npc/scripts/bank.lua
+- [x] Jezzara · data/npc/scripts/Jezzara.lua
+- [x] Jimbin · data/npc/scripts/Jimbin.lua
+- [x] John · data/npc/scripts/John.lua
+- [x] Julian · data/npc/scripts/Julian.lua
+- [x] Julius · data/npc/scripts/Julius.lua
+- [x] Kalvin · data/npc/scripts/Kalvin.lua
+- [x] Karith · data/npc/scripts/Karith.lua
+- [x] Karl · data/npc/scripts/Karl.lua
+- [x] Kasmir · data/npc/scripts/Kasmir.lua
+- [x] Kawill · data/npc/scripts/Kawill.lua
+- [x] Kazzan · data/npc/scripts/Kazzan.lua
+- [x] Kevin · data/npc/scripts/Kevin.lua
+- [x] King Tibianus · data/npc/scripts/King Tibianus.lua
+- [x] Kjesse · data/npc/scripts/Kjesse.lua
+- [x] Klaus · data/npc/scripts/Klaus.lua
+- [x] Knight Hykrion · data/npc/scripts/iodknight.lua
+- [x] Kroox · data/npc/scripts/Kroox.lua
+- [x] Kulag, The Guard · data/npc/scripts/kulag.lua
+- [x] Lailene · data/npc/scripts/Lailene.lua
+- [x] Lea · data/npc/scripts/Lea.lua
+- [x] Lector · data/npc/scripts/Lector.lua
+- [x] Lee'Delle · data/npc/scripts/Lee'Delle.lua
+- [x] Leeland · data/npc/scripts/Leeland.lua
+- [x] Legola · data/npc/scripts/Legola.lua
+- [x] Liane · data/npc/scripts/Liane.lua
+- [x] Lightfoot · data/npc/scripts/Lightfoot.lua
+- [x] Lily · data/npc/scripts/default.lua
+- [x] Lisander · data/npc/scripts/Lisander.lua
+- [x] Livielle · data/npc/scripts/Livielle.lua
+- [x] Lizard Tunnel Guard · data/npc/scripts/Lizard Tunnel Guard.lua
+- [x] Lokur · data/npc/scripts/bank.lua
+- [x] Lola · data/npc/scripts/furniture.lua
+- [x] Loot Buyer · data/npc/scripts/default.lua
+- [x] Lorbas · data/npc/scripts/Lorbas.lua
+- [x] Lorek · data/npc/scripts/Lorek.lua
+- [x] Loria · data/npc/scripts/Loria.lua
+- [x] Lorietta · data/npc/scripts/Lorietta.lua
+- [x] Loui · data/npc/scripts/default.lua
+- [ ] Lua82Example · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Lubo · data/npc/scripts/Lubo.lua
+- [x] Lugri · data/npc/scripts/lugri.lua
+- [x] Luna · data/npc/scripts/Luna.lua
+- [x] Lungelen · data/npc/scripts/Lungelen.lua
+- [x] Lurik · data/npc/scripts/Lurik.lua
+- [x] Lynda · data/npc/scripts/Lynda.lua
+- [x] Lyonel · data/npc/scripts/Lyonel.lua
+- [x] Maealil · data/npc/scripts/Maealil.lua
+- [x] Malor · data/npc/scripts/Malor.lua
+- [x] Malunga · data/npc/scripts/Malunga.lua
+- [x] Marcus · data/npc/scripts/Marcus.lua
+- [x] Maria · data/npc/scripts/Maria.lua
+- [x] Marina · data/npc/scripts/Marina.lua
+- [x] Maris · data/npc/scripts/Maris.lua
+- [x] Maris Fenrock · data/npc/scripts/Maris Fenrock.lua
+- [x] Markwin · data/npc/scripts/Markwin.lua
+- [x] Marlene · data/npc/scripts/Marlene.lua
+- [x] Marvik · data/npc/scripts/Marvik.lua
+- [x] Maryza · data/npc/scripts/Maryza.lua
+- [x] Mehkesh · data/npc/scripts/Mehkesh.lua
+- [x] Melchior · data/npc/scripts/Melchior.lua
+- [x] Memech · data/npc/scripts/Memech.lua
+- [x] Menacing Mummy · data/npc/scripts/Menacing Mummy.lua
+- [x] Meraya · data/npc/scripts/Meraya.lua
+- [x] Miles The Guard · data/npc/scripts/miles.lua
+- [x] Miles, The Guard · data/npc/scripts/miles.lua
+- [x] Mirabell · data/npc/scripts/Mirabell.lua
+- [x] Miraia · data/npc/scripts/Miraia.lua
+- [x] Morgan · data/npc/scripts/Morgan.lua
+- [x] Morpel · data/npc/scripts/Morpel.lua
+- [x] Mortimer · data/npc/scripts/Mortimer.lua
+- [x] Morun · data/npc/scripts/Morun.lua
+- [x] Mr. West · data/npc/scripts/Mr. West.lua
+- [x] Mugluf · data/npc/scripts/Mugluf.lua
+- [x] Muhad · data/npc/scripts/Muhad.lua
+- [x] Muriel · data/npc/scripts/Muriel.lua
+- [x] Murim · data/npc/scripts/bank.lua
+- [x] Muzir · data/npc/scripts/bank.lua
+- [x] Myra · data/npc/scripts/Myra.lua
+- [x] Nah'Bob · data/npc/scripts/default.lua
+- [x] Naji · data/npc/scripts/bank.lua
+- [x] Nelliem · data/npc/scripts/Nelliem.lua
+- [x] Nelly · data/npc/scripts/Nelly.lua
+- [x] Nemal · data/npc/scripts/Nemal.lua
+- [x] Nezil · data/npc/scripts/Nezil.lua
+- [x] Nielson · data/npc/scripts/Nielson.lua
+- [x] Nilsor · data/npc/scripts/Nilsor.lua
+- [x] Nimral · data/npc/scripts/default.lua
+- [x] Noodles · data/npc/scripts/Noodles.lua
+- [x] Nor · data/npc/scripts/Nor.lua
+- [x] Norbert · data/npc/scripts/Norbert.lua
+- [x] Norf · data/npc/scripts/Norf.lua
+- [x] Norma · data/npc/scripts/Norma.lua
+- [x] Norris · data/npc/scripts/Norris.lua
+- [x] Nydala · data/npc/scripts/Nydala.lua
+- [x] Obi · data/npc/scripts/default.lua
+- [x] Ocelus · data/npc/scripts/Ocelus.lua
+- [x] Odemara · data/npc/scripts/Odemara.lua
+- [x] Oiriz · data/npc/scripts/default.lua
+- [x] Old Adall · data/npc/scripts/Old Adall.lua
+- [x] Oldrak · data/npc/scripts/Oldrak.lua
+- [x] Oliver · data/npc/scripts/Oliver.lua
+- [x] Olrik · data/npc/scripts/Olrik.lua
+- [x] Omur · data/npc/scripts/Omur.lua
+- [x] Ongulf · data/npc/scripts/default.lua
+- [x] Orc Berserker · data/npc/scripts/Orc Berserker.lua
+- [x] Ormuhn · data/npc/scripts/Ormuhn.lua
+- [x] Oswald · data/npc/scripts/Oswald.lua
+- [x] Padreia · data/npc/scripts/Padreia.lua
+- [x] Paladin Narai · data/npc/scripts/iodpaladin.lua
+- [ ] Palimuth · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Paolo · data/npc/scripts/Paolo.lua
+- [x] Parlan · data/npc/scripts/Parlan.lua
+- [x] Partos · data/npc/scripts/Partos.lua
+- [x] Paulie · data/npc/scripts/bank.lua
+- [x] Peggy · data/npc/scripts/Peggy.lua
+- [x] Pemaret · data/npc/scripts/Pemaret.lua
+- [x] Perac · data/npc/scripts/Perac.lua
+- [x] Percy Silverhand · data/npc/scripts/Percy Silverhand.lua
+- [x] Percybald · data/npc/scripts/Percybald.lua
+- [x] Perod · data/npc/scripts/default.lua
+- [x] Peter · data/npc/scripts/Peter.lua
+- [x] Petros · data/npc/scripts/Petros.lua
+- [x] Phillip · data/npc/scripts/Phillip.lua
+- [x] Pig · data/npc/scripts/Pig.lua
+- [x] Pig Npc · data/npc/scripts/Pig.lua
+- [x] Pino · data/npc/scripts/Pino.lua
+- [x] Pompan · data/npc/scripts/Pompan.lua
+- [x] Prezil · data/npc/scripts/default.lua
+- [x] Puffels · data/npc/scripts/Puffels.lua
+- [x] Pugwah · data/npc/scripts/Pugwah.lua
+- [x] Pydar · data/npc/scripts/Pydar.lua
+- [x] Pythius · data/npc/scripts/Pythius The Rotten.lua
+- [x] Queen Eloise · data/npc/scripts/Queen Eloise.lua
+- [x] Quentin · data/npc/scripts/Quentin.lua
+- [x] Quero · data/npc/scripts/Quero.lua
+- [x] RH Buyer · data/npc/scripts/default.lua
+- [x] Rabaz · data/npc/scripts/Rabaz.lua
+- [x] Rachel · data/npc/scripts/Rachel.lua
+- [x] Raffael · data/npc/scripts/default.lua
+- [x] Rahkem · data/npc/scripts/Rahkem.lua
+- [x] Rashid · data/npc/scripts/Rashid.lua
+- [x] Rata'Mari · data/npc/scripts/Rata'Mari.lua
+- [x] Ray · data/npc/scripts/Ray.lua
+- [x] Raymond Striker · data/npc/scripts/raymondstriker.lua
+- [x] Razan · data/npc/scripts/Razan.lua
+- [x] Rebel · data/npc/scripts/default.lua
+- [x] Red Lilly · data/npc/scripts/Red Lilly.lua
+- [x] Redward · data/npc/scripts/Redward.lua
+- [x] Reed · data/npc/scripts/Reed.lua
+- [x] Riddler · data/npc/scripts/Riddler.lua
+- [x] Riona · data/npc/scripts/default.lua
+- [x] Robert · data/npc/scripts/Robert.lua
+- [x] Robin · data/npc/scripts/Robin.lua
+- [x] Roderick · data/npc/scripts/Roderick.lua
+- [x] Rodney · data/npc/scripts/Rodney.lua
+- [x] Rokyn · data/npc/scripts/bank.lua
+- [x] Romella · data/npc/scripts/Romella.lua
+- [x] Romir · data/npc/scripts/Romir.lua
+- [x] Rose · data/npc/scripts/default.lua
+- [x] Ross · data/npc/scripts/Ross.lua
+- [x] Rowenna · data/npc/scripts/Rowenna.lua
+- [x] Rudolph · data/npc/scripts/Rudolph.lua
+- [x] Ruprecht · data/npc/scripts/Ruprecht.lua
+- [x] Sam · data/npc/scripts/default.lua
+- [x] Samir · data/npc/scripts/Samir.lua
+- [x] Sandra · data/npc/scripts/Sandra.lua
+- [x] Santiago · data/npc/scripts/npc/cockroachlegs.lua
+- [x] Sarina · data/npc/scripts/Sarina.lua
+- [x] Scott · data/npc/scripts/Scott.lua
+- [x] Sebastian · data/npc/scripts/Sebastian.lua
+- [x] Sebastian Nargor · data/npc/scripts/Sebastian Nargor.lua
+- [x] Serafin · data/npc/scripts/Serafin.lua
+- [x] Seymour · data/npc/scripts/Seymour.lua
+- [x] Shalmar · data/npc/scripts/Shalmar.lua
+- [x] Shanar · data/npc/scripts/Shanar.lua
+- [x] Shauna · data/npc/scripts/Shauna.lua
+- [x] Sherry McRonald · data/npc/scripts/Sherry McRonald.lua
+- [x] Shiantis · data/npc/scripts/Shiantis.lua
+- [x] Shiriel · data/npc/scripts/Shiriel.lua
+- [x] Shirith · data/npc/scripts/Shirith.lua
+- [x] Siflind · data/npc/scripts/Siflind.lua
+- [x] Sigurd · data/npc/scripts/Sigurd.lua
+- [x] Simon the Beggar · data/npc/scripts/Simon the Beggar.lua
+- [x] Sinatuki · data/npc/scripts/Sinatuki.lua
+- [x] Sirik · data/npc/scripts/Sirik.lua
+- [x] Skjaar · data/npc/scripts/Skjaar.lua
+- [x] Smiley · data/npc/scripts/Smiley.lua
+- [x] Snake Eye · data/npc/scripts/Snake Eye.lua
+- [x] Soilance · data/npc/scripts/Soilance.lua
+- [x] Sorcerer Estrella · data/npc/scripts/iodsorcerer.lua
+- [x] Soya · data/npc/scripts/loot.lua
+- [x] Storkus · data/npc/scripts/Storkus.lua
+- [x] Stutch · data/npc/scripts/Harsky.lua
+- [x] Suzy · data/npc/scripts/bank.lua
+- [x] Sven · data/npc/scripts/Sven.lua
+- [x] Svenson · data/npc/scripts/Svenson.lua
+- [x] Swolt · data/npc/scripts/Swolt.lua
+- [x] Sylvester · data/npc/scripts/Sylvester.lua
+- [x] Talesia · data/npc/scripts/Talesia.lua
+- [x] Talphion · data/npc/scripts/Talphion.lua
+- [x] Tamara · data/npc/scripts/Tamara.lua
+- [x] Tamoril · data/npc/scripts/Tamoril.lua
+- [x] Tandros · data/npc/scripts/Tandros.lua
+- [x] Tarak · data/npc/scripts/Tarak.lua
+- [x] Tarak Sunken · data/npc/scripts/Tarak Sunken.lua
+- [x] Telas · data/npc/scripts/Telas.lua
+- [x] Tesha · data/npc/scripts/bank.lua
+- [x] Tezila · data/npc/scripts/Tezila.lua
+- [x] Thanita · data/npc/scripts/Thanita.lua
+- [x] The Blind Prophet · data/npc/scripts/The Blind Prophet.lua
+- [x] The Bone Master · data/npc/scripts/bone.lua
+- [x] The Crone · data/npc/scripts/The Crone.lua
+- [x] The Dream Master · data/npc/scripts/dream.lua
+- [x] The Forgotten King · data/npc/scripts/promotion.lua
+- [x] The Oracle · data/npc/scripts/The Oracle.lua
+- [x] The Orc King · data/npc/scripts/The Orc King.lua
+- [x] The Queen Of The Banshees · data/npc/scripts/The Queen Of The Banshees.lua
+- [x] Theodore Loveless · data/npc/scripts/Theodore Loveless.lua
+- [x] Thomas · data/npc/scripts/Thomas.lua
+- [x] Thorgrinfarmine · data/npc/scripts/Thorgrinfarmine.lua
+- [x] Thorwulf · data/npc/scripts/Thorwulf.lua
+- [x] Tibra · data/npc/scripts/Tibra.lua
+- [x] Tim, The Guard · data/npc/scripts/tim.lua
+- [x] Timothy · data/npc/scripts/Timothy.lua
+- [x] Timral · data/npc/scripts/default.lua
+- [x] Timur · data/npc/scripts/Timur.lua
+- [x] Todd · data/npc/scripts/Todd.lua
+- [x] Tokel · data/npc/scripts/Tokel.lua
+- [x] Tom · data/npc/scripts/Tom.lua
+- [x] Tony · data/npc/scripts/Tony.lua
+- [x] Toothless Tim · data/npc/scripts/Toothless Tim.lua
+- [x] Topsy · data/npc/scripts/Topsy.lua
+- [x] Torence · data/npc/scripts/Torence.lua
+- [x] Tothdral · data/npc/scripts/Tothdral.lua
+- [x] Towncryer · data/npc/scripts/Towncryer.lua
+- [x] Trimegis · data/npc/scripts/Trimegis.lua
+- [x] Trisha · data/npc/scripts/Trisha.lua
+- [x] Tristan · data/npc/scripts/Tristan.lua
+- [x] Tulf · data/npc/scripts/Tulf.lua
+- [x] Turvy · data/npc/scripts/Turvy.lua
+- [x] Tyoric · data/npc/scripts/default.lua
+- [x] Tyrias · data/npc/scripts/Tyrias.lua
+- [x] Ubaid · data/npc/scripts/Ubaid.lua
+- [x] Ukea · data/npc/scripts/Ukea.lua
+- [x] Ulrik · data/npc/scripts/Ulrik.lua
+- [x] Umar · data/npc/scripts/Umar.lua
+- [x] Uncle · data/npc/scripts/Uncle.lua
+- [x] Urkalio · data/npc/scripts/Urkalio.lua
+- [x] Ursula · data/npc/scripts/Ursula.lua
+- [x] Uso · data/npc/scripts/Uso.lua
+- [x] Ustan · data/npc/scripts/Ustan.lua
+- [x] Uzgod · data/npc/scripts/Uzgod.lua
+- [x] Uzon · data/npc/scripts/Uzon.lua
+- [ ] Varkhal · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Velvet · data/npc/scripts/Velvet.lua
+- [x] Vera · data/npc/scripts/Vera.lua
+- [x] Vescu · data/npc/scripts/Vescu.lua
+- [x] Vincent · data/npc/scripts/Vincent.lua
+- [x] Vladruc · data/npc/scripts/Vladruc.lua
+- [x] Vulturenose · data/npc/scripts/Vulturenose.lua
+- [x] Wally · data/npc/scripts/Wally.lua
+- [x] Walter, The Guard · data/npc/scripts/walter.lua
+- [x] Warbert · data/npc/scripts/Warbert.lua
+- [x] Willard · data/npc/scripts/Willard.lua
+- [x] William · data/npc/scripts/William.lua
+- [x] Willie · data/npc/scripts/Willie.lua
+- [x] Wyat · data/npc/scripts/Wyat.lua
+- [x] Wyda · data/npc/scripts/Wyda.lua
+- [x] Wyrdin · data/npc/scripts/Wyrdin.lua
+- [x] XML82Example · data/npc/scripts/default.lua
+- [x] Xed · data/npc/scripts/Xed.lua
+- [x] Xodet · data/npc/scripts/Xodet.lua
+- [x] Yalahari · data/npc/scripts/Yalahari.lua
+- [x] Yaman · data/npc/scripts/Haroun.lua
+- [x] Yanni · data/npc/scripts/Yanni.lua
+- [x] Yberius · data/npc/scripts/Yberius.lua
+- [x] Yoem · data/npc/scripts/Yoem.lua
+- [x] Yulas · data/npc/scripts/Yulas.lua
+- [x] Zaidal · data/npc/scripts/Zaidal.lua
+- [x] Zalamon · data/npc/scripts/Zalamon.lua
+- [x] Zarak · data/npc/scripts/Zarak.lua
+- [x] Zebron · data/npc/scripts/Zebron.lua
+- [x] Zerbrus · data/npc/scripts/default.lua
+- [x] Zirella · data/npc/scripts/Zirella.lua
+- [x] Zlak · data/npc/scripts/default.lua
+- [x] Znozel · data/npc/scripts/bank.lua
+- [x] Zoltan · data/npc/scripts/Zoltan.lua
+- [x] Zora · data/npc/scripts/Zora.lua
+- [x] Zumtah · data/npc/scripts/Zumtah.lua
+- [x] a ghostly sage · data/npc/scripts/A Ghostly Sage.lua
+- [ ] bankman billy · Pendiente Sin script
+- [ ] cityguard · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] ghost of a priest · data/npc/scripts/Ghost Of A Priest.lua
+- [ ] helmut · Pendiente Sin script
+- [x] lazaran · data/npc/scripts/unna.lua
+- [ ] mailman maily · Pendiente Sin script
+- [ ] merchant glut · Pendiente Sin script
+- [ ] oracle · Pendiente Sin script
+- [ ] oracle the second · Pendiente Sin script
+- [ ] ruby · Pendiente Revisar protocolo NPC personalizado
+- [x] ulala · data/npc/scripts/ulala.lua
+- [x] zurak · data/npc/scripts/default.lua
+- [x] zurakarena · data/npc/scripts/default.lua
+
+## Ofertas no activadas
+
+Se conserva la primera oferta válida por producto, dirección y subtipo. Se excluyen las recompras por encima del precio del mismo vendedor y los ítems fuera del catálogo.
+
+- [ ] Pompan · dinámica · sin ClientID · 18304
+- [ ] Pompan · dinámica · sin ClientID · 18436
+- [ ] Pompan · dinámica · sin ClientID · 18437
+- [ ] Pompan · dinámica · sin ClientID · 18435
+- [ ] Pompan · dinámica · sin ClientID · 15648
+- [ ] Pompan · dinámica · sin ClientID · 15649
+- [ ] Azil · shop_sellable · duplicada o sin precio · axe, 3274, 20
+- [ ] Brasith · shop_buyable · duplicada o sin precio · carrot, 3593, 8
+- [ ] Chephan · shop_buyable · duplicada o sin precio · pot, 3465, 0, 30
+- [ ] Dorbin · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Eddy · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Edvard · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Feizuhl · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Gamon · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Irmana · shop_sellable · duplicada o sin precio · i, 9045, 1000
+- [ ] Iwar · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Janz · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Jezzara · shop_buyable · duplicada o sin precio · pumpkin, 3594, 6
+- [ ] Lola · shop_buyable · duplicada o sin precio · heart pillow, 2393, 500
+- [ ] Memech · shop_sellable · duplicada o sin precio · axe, 3274, 20
+- [ ] Miraia · shop_buyable · duplicada o sin precio · scarab cheese, 3607, 100
+- [ ] Morpel · shop_sellable · duplicada o sin precio · axe, 3274, 20
+- [ ] Nydala · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Peggy · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25
+- [ ] Rashid · shop_sellable · duplicada o sin precio · g, 3025, 250
+- [ ] Shanar · shop_sellable · duplicada o sin precio · axe, 3274, 20
+- [ ] Turvy · shop_sellable · duplicada o sin precio · axe, 3274, 20
+- [ ] Uzgod · shop_sellable · recompra superior al precio · dagger, 3267, 2
+- [ ] Uzgod · shop_sellable · recompra superior al precio · rapier, 3272, 5
+- [ ] Uzgod · shop_sellable · recompra superior al precio · sabre, 3273, 12
+- [ ] Yoem · shop_buyable · duplicada o sin precio · purple round pillow, 2400, 25

@@ -20,3 +20,16 @@ Servidor Angelion original de Giorox, sobre el motor TFS 1.8 de Mateuz. Esta ram
 El [estado de la migración](docs/ESTADO.md) distingue mapa convertido de gameplay verificado. Los lotes de scripts se publican mediante PR y no se activan por copiar todo el XML/Lua legado.
 
 [Revisiones fijadas](upstream.json) · [Integridad entre ramas](docs/INTEGRIDAD.md) · [README original del motor](README.mateuz.md)
+
+## Migración de scripts a TFS 1.8
+
+**Solo QA:** el lote no se activa por defecto ni combina sus NPC XML con Crystal. No usar en un servidor activo; falta jugar con el mapa completo en Astra.
+
+El [checklist de migración](docs/CHECKLIST-1.8.md) distingue los registros adaptados, los que pasaron pruebas de callback y las pruebas pendientes en partida. Incluye [UID y AID](docs/CHECK-UID-AID.md), [NPC](docs/CHECK-NPC.md) y [los 1,219 archivos Lua originales](docs/CHECK-SCRIPTS.md).
+
+Para crear una instancia nueva con los scripts adaptados, instala Lupa 2.9 y ejecuta el perfil de QA. Este perfil usa NpcSystem de TFS en modo XML y reserva los registros del mapa Angelion. Consulta las [pruebas y decisiones del lote](docs/PRUEBAS-1.8.md) antes de usarlo.
+
+```sh
+python -m pip install lupa==2.9
+python migration/prepare.py --output out/qa-nueva --angelion-scripts
+```

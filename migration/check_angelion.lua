@@ -1,0 +1,289 @@
+-- Run actual generated callbacks under Lua 5.5, with doubles for the TFS API.
+local handlers, creatures, players = {}, {}, {}
+local function event(kind)
+    local e = {}
+    function e:type(value) self.kind=value end
+    function e:uid(n) self.key='uid'..n end
+    function e:aid(n) self.key='aid'..n end
+    function e:register()
+        local key = (self.kind or kind)..self.key
+        assert(not handlers[key], key)
+        handlers[key] = assert(self.onUse or self.onStepIn or self.onStepOut)
+        return true
+    end
+    return e
+end
+function Action() return event('use') end
+function MoveEvent() return event() end
+function CreatureEvent(name)
+    local e = {register=function() return true end,interval=function() end}
+    creatures[name] = e
+    return e
+end
+GlobalEvent = CreatureEvent
+function Player(id) return players[id] end
+function Position(x,y,z)
+    if type(x)=='table' then return Position(x.x,x.y,x.z) end
+    return {x=x,y=y,z=z,sendMagicEffect=function() end}
+end
+function Tile(pos) return {getCreatureCount=function() return occupied and 1 or 0 end} end
+function pushThing(item) return {itemid=item:getId(),uid=item:getUniqueId(),actionid=item:getActionId()} end
+function doTeleportThing(id,pos) return Player(id):teleportTo(pos) end
+function doPlayerSetTown(id,town) Player(id).town=town end
+function doSendMagicEffect() end
+function getCreaturePosition(id) return Player(id).pos end
+function getPlayerStorageValue(id,k) return Player(id):getStorageValue(k) end
+function setPlayerStorageValue(id,k,v) return Player(id):setStorageValue(k,v) end
+function doPlayerAddItem(id,item) return item end
+function doPlayerRemoveItem() end
+function doTransformItem() end
+function getPlayerItemCount() end
+function doCreatureSay() end
+function isPlayer(id) return Player(id) ~= nil end
+TRUE, FALSE = true,false
+ITEM_ATTRIBUTE_TEXT, RETURNVALUE_NOERROR = 1,0
+local serial = 200
+Game = {}
+function Game.createMonster(name)
+    serial=serial+1
+    local id=serial
+    return {getId=function() return id end, remove=function() end}
+end
+function Game.createItem(id)
+    local t={id=id, children={}}
+    function t:setAttribute(_,text) self.text=text end
+    function t:setActionId(aid) self.aid=aid end
+    function t:isContainer() return true end
+    function t:addItem(i,n)
+        local nested=Game.createItem(i)
+        nested.count=n
+        table.insert(self.children,nested)
+        return nested
+    end
+    function t:remove() self.removed=true end
+    return t
+end
+local function player(id)
+    local p = {s={},grants=0,pos=Position(1,2,3),money=0,exp=0}
+    players[id]=p
+    function p:getId() return id end
+    function p:getPlayer() return self end
+    function p:isPlayer() return true end
+    function p:getSex() return 1 end
+    function p:addOutfitAddon() self.outfit=true end
+    function p:getPosition() return self.pos end
+    function p:teleportTo(pos) self.pos=pos return true end
+    function p:getStorageValue(k) assert(k) return self.s[k] or -1 end
+    function p:setStorageValue(k,v) self.s[k]=v end
+    function p:addMoney(n) self.money=self.money+n return true end
+    function p:addExperience(n) self.exp=self.exp+n end
+    function p:sendCancelMessage() end
+    function p:sendTextMessage() end
+    function p:say() end
+    function p:addItemExact(item,n)
+        if self.full then return false end
+        self.grants=self.grants+1
+        self.id,self.n=item,n
+        return true
+    end
+    function p:addItemEx(item,drop)
+        assert(drop==false)
+        if self.full then return 1 end
+        self.gift=item
+        self:addItemExact(item.id,1)
+        return 0
+    end
+    return p
+end
+dofile('data/angelion/bridge.lua')
+local env = Angelion18.environment()
+assert(env.doPlayerAddItem(7,2160)==3043 and doPlayerAddItem(7,2160)==2160)
+dofile('data/scripts/angelion/events.lua')
+dofile('data/scripts/angelion/hunting.lua')
+local function invoke(row,p,wrong)
+    local a=row.anchors[1]
+    local pos=Position(table.unpack(a[1]))
+    local obj={getId=function() return a[2] end,
+        getActionId=function() return row.selector=='aid' and row.number or 0 end,
+        getUniqueId=function() return row.selector=='uid' and row.number or 0 end}
+    if wrong then pos.z=pos.z+1 end
+    local fn=assert(handlers[row.kind:lower()..row.selector..row.number])
+    return fn(p,obj,pos,p.pos,pos)
+end
+local index, groups = {}, {}
+local count = 0
+for _, row in ipairs(entries) do
+    index[row.kind..row.number]=row
+    local prize=row.reward
+    if prize then
+        local p=player(1)
+        if prize.arena then
+            invoke(row,p)
+            assert(p.grants==0)
+            p.s[42355]=prize.arena
+        end
+        assert(not invoke(row,p,true))
+        p.full=true
+        assert(invoke(row,p) and not p.s[prize.key] and p.grants==0)
+        p.full=false
+        assert(invoke(row,p) and p.s[prize.key]==1)
+        assert(p.id==prize.item and p.n==prize.count)
+        if prize.text then assert(prize.text==p.gift.text) end
+        if prize.aid then assert(prize.aid==p.gift.aid) end
+        if prize.contents then assert(#p.gift.children==#prize.contents) end
+        if prize.outfit then assert(p.outfit) end
+        assert(invoke(row,p) and p.grants==1)
+        local prior=groups[prize.key]
+        if prior then assert(invoke(row,prior) and prior.grants==1) end
+        groups[prize.key]=p
+        count=count+1
+    end
+    if row.file:find('/Hometown/') then
+        local p=player(1)
+        invoke(row,p)
+        -- Original Port Hope and Svargrond scripts land near their temple.
+        local town=assert(towns[p.town],row.file)
+        if row.number==30031 then assert(p.town==8) town={32595,32744,6} end
+        if row.number==30032 then assert(p.town==12) town={32213,31133,7} end
+        assert(town[1]==p.pos.x and town[2]==p.pos.y and town[3]==p.pos.z,row.file)
+    end
+end
+local p=player(1)
+p.s[61905]=1
+invoke(index.Use61906,p)
+assert(p.grants==0)
+local from=p.pos
+invoke(index.StepIn9900,p)
+assert(p.pos==from)
+p.s[356]=2
+invoke(index.StepIn9900,p)
+assert(p.pos.x==32786 and p.pos.z==15)
+for _,uid in ipairs({10001,10002,10003,10004,10005,10007,10008}) do
+    invoke(index['StepIn'..uid],p)
+    assert(p.s[uid]==1,uid)
+end
+for level=0,2 do
+    p.s[42351]=1
+    for room=0,9 do
+        local row=index['StepIn'..(42300+room)]
+        invoke(row,p)
+        local id=serial
+        local kill=creatures.AngelionArenaKill.onKill
+        local key=42300+10*level+room
+        kill(p,{getId=function() return id+1 end})
+        assert(not p.s[key])
+        kill(p,{getId=function() return id end})
+        assert(p.s[key]==1,key)
+    end
+    invoke(index.StepIn42310,p)
+    assert(p.s[42355]==level+1)
+end
+
+KeywordHandler,FocusModule={new=function() return {} end},{new=function() return {} end}
+NpcSystem={parseParameters=function() end}
+CALLBACK_MESSAGE_DEFAULT=9
+local handler={isFocused=function() return true end, say=function() end,addModule=function() end}
+function handler:setCallback(key,fn) if key==9 then self.talk=fn end end
+NpcHandler={new=function() return handler end}
+function msgcontains(text,word) return text==word end
+dofile('data/npc/scripts/angelion/killinginthenameof.lua')
+p=player(1)
+local function talk(msg) handler.talk(1,1,msg) end
+local function hunt(name,master)
+    creatures.AngelionHunt.onKill(p,{isMonster=function() return true end,
+        getName=function() return name end,getMaster=function() return master end})
+end
+for n,t in ipairs(Angelion18.tasks) do
+    local name=next(t.monsters)
+    talk('report')
+    assert(not p.s[t.started])
+    talk('task')
+    assert(p.s[t.started]==1 and p.s[t.total]==0)
+    hunt(name,true)
+    hunt('Unrelated monster')
+    assert(p.s[t.total]==0)
+    for monster,key in pairs(t.monsters) do
+        hunt(monster)
+        assert(p.s[key]==1,monster)
+    end
+    talk('report')
+    assert(p.s[64521]==n)
+    p.s[t.total]=t.limit-1
+    hunt(name)
+    hunt(name)
+    assert(p.s[t.total]==t.limit)
+    if t.journal then assert(p.s[t.journal]==t.limit,t.journal) end
+    local money,exp=p.money,p.exp
+    talk('report')
+    talk('report')
+    assert(p.s[t.started]==2 and p.s[64521]==n+1)
+    assert(p.money==money+(t.money or 0) and p.exp==exp+(t.experience or 0))
+    if t.boss then
+        local row=index['StepIn'..t.boss]
+        occupied=true
+        invoke(row,p)
+        assert(p.s[t.boss+100]==1)
+        occupied=false
+        invoke(row,p)
+        assert(p.s[t.boss+100]==2)
+    end
+end
+assert(p.s[65535]==1 and p.s[14503]==1 and p.s[14501]==p.s[32150])
+print('OK',count,'rewards, 30 tasks, 3 arena levels, towns, Pumin and thrones')
+
+local team, monsters, busy = {}, {}, false
+function Game.getSpectators() return busy and {p} or {} end
+function Monster(id) return monsters[id] end
+function Game.createMonster(name)
+    serial=serial+1
+    local id=serial
+    monsters[id]={getId=function() return id end, getName=function() return name end,
+        remove=function() monsters[id]=nil end}
+    return monsters[id]
+end
+function Tile(pos)
+    return {getTopCreature=function() return team[pos.x] end, getItemById=function() end}
+end
+local lever={id=2772,getId=function(self) return self.id end,transform=function(self,id) self.id=id end}
+local start=dofile('data/angelion/Use/quests/annihilator.lua')
+start(p,lever)
+assert(not next(monsters))
+for i=1,4 do
+    local member=player(i)
+    function member:getLevel() return 100 end
+    team[33226-i]=member
+end
+start(p,lever)
+local amount=0
+for _ in pairs(monsters) do amount=amount+1 end
+assert(lever.id==2773 and amount==6)
+busy=true
+start(p,lever)
+assert(lever.id==2773 and next(monsters))
+busy=false
+start(p,lever)
+assert(lever.id==2772 and not next(monsters))
+p=player(1)
+p.s[17935]=2
+p.full=true
+invoke(index.Use24150,p)
+assert(p.s[17935]==2)
+p.full=false
+invoke(index.Use24150,p)
+invoke(index.Use24150,p)
+assert(p.grants==1 and p.s[17935]==3)
+dofile('data/npc/scripts/angelion/bank.lua')
+function p:getBankBalance() return 10 end
+function p:depositMoney(n) self.bank=(self.bank or 0)+n return true end
+function p:withdrawMoney(n) self.bank=self.bank-n return true end
+talk('deposit 4')
+talk('yes')
+talk('yes')
+assert(p.bank==4)
+talk('withdraw 2')
+talk('yes')
+assert(p.bank==2)
+talk('deposit 0')
+talk('yes')
+assert(p.bank==2)
+print('OK Annihilator, Lazaran, bank confirmations')

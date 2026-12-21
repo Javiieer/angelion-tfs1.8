@@ -29,12 +29,15 @@ def get_source(folder, pin):
     return folder
 
 
-def copy_engine(engine, output):
+def copy_engine(engine, output, angelion_scripts=False):
     # Copy tracked regular files only, never upstream credentials or executables.
     for name in git(engine, "ls-files", "-z").split("\x00"):
         if not name:
             continue
         rel = Path(name)
+        # XML NPCs have lower lookup priority than the engine's example Lua NPCs.
+        if angelion_scripts and rel.parts[:3] == ('data', 'npc', 'lua'):
+            continue
         if rel.suffix.lower() in DROP_SUFFIXES or rel.name == "config.lua":
             continue
         orig = engine / rel
@@ -124,7 +127,10 @@ def main():
     ap.add_argument("--engine", type=Path, help="Checkout limpio, verificado contra upstream.json")
     ap.add_argument("--donor", type=Path, help="Checkout limpio, verificado contra upstream.json")
     ap.add_argument("--engine-only", action="store_true", help="Verifica la preparación del motor sin convertir el mapa")
+    ap.add_argument('--angelion-scripts', action='store_true', help='Activar el lote de scripts QA en el ensamblado nuevo')
     args = ap.parse_args()
+    if args.engine_only and args.angelion_scripts:
+        ap.error('--angelion-scripts requiere el mapa Angelion')
     out = args.output.resolve()
     if out.exists():
         ap.error("La carpeta de salida ya existe; no se sobrescribió.")
@@ -132,7 +138,7 @@ def main():
     if any(base == out or base in out.parents for base in (engine, donor)):
         ap.error("La salida no puede quedar dentro de ninguna fuente.")
     out.mkdir(parents=True)
-    copy_engine(engine, out)
+    copy_engine(engine, out, args.angelion_scripts)
     configure(out)
     licenses = out / "licenses"
     licenses.mkdir(exist_ok=True)
@@ -143,6 +149,22 @@ def main():
         report.mkdir()
         assemble_map(donor, out, report)
         stage_original(donor, out)
+        if args.angelion_scripts:
+            from angelion import Port
+            from check_angelion import check
+            import hashlib
+            world = out/'data/world/Angelion-ClientID.otbm'
+            expected = json.loads((ROOT/'qa/actions-movements/actions-stage2-evidence.json').read_text('utf8'))['map_sha']
+            if hashlib.sha256(world.read_bytes()).hexdigest() != expected:
+                raise ValueError('Mapa distinto al índice de Angelion')
+            overlay = report/'angelion'
+            overlay.mkdir()
+            Port(overlay, engine/'data').build()
+            check(overlay)
+            (out/'data/npc/lua').mkdir(exist_ok=True)
+            shutil.copytree(overlay/'data', out/'data', dirs_exist_ok=True)
+            config = out/'config.angelion-qa.lua.dist'
+            config.write_text(replace_value(config.read_text('utf8'), 'npcSystem', '"tfs"'), 'utf8')
     print(f"{'Base TFS' if args.engine_only else 'Candidato de migración'} preparado: {out}")
     if not args.engine_only:
         print("El datapack original está en original-giorox; no se activa Lua legacy automáticamente.")
