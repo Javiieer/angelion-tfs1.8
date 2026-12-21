@@ -1,0 +1,63 @@
+# Angelion Global · Revisión R2 para TFS 1.8 y 8.60
+
+La revisión incorpora 122 Lua originales más al grupo adaptado. Pasó de 782 a 904. El recuento sigue los archivos de origen. Varias funciones se agrupan en un solo archivo de destino y algunas conservan la capa de compatibilidad del motor.
+
+| Estado | Lua originales | Alcance |
+|---|---:|---|
+| Adaptados | 904 | Incluye 43 de paquetes anteriores, 537 scripts de NPC y las ampliaciones de esta revisión. |
+| Cubiertos por el motor | 154 | 147 con selector equivalente, 4 implementaciones C++, 2 tareas del motor y 1 hechizo con palabras distintas. Falta confirmar paridad en partida. |
+| Reserva | 124 | 47 NPC sin XML activo, 46 scripts sin registro y 31 sin anclaje válido. Compilados fuera de la carga de data. |
+| Otros | 37 | 24 bibliotecas antiguas, 6 vacías, 5 adaptaciones parciales y 2 dependencias obsoletas. |
+| Total | 1219 | Cada Lua de origen cuenta una sola vez. Los mods XML y las seis definiciones de criaturas convertidas desde XML se contabilizan aparte. |
+
+[Checklist](CHECKLIST-1.8.md) · [Detalle por archivo](CHECK-SCRIPTS.md) · [UID y AID](CHECK-UID-AID.md) · [Excepciones](EXCEPCIONES-R2.md) · [Coordenadas](RUTA-DOT.md) · [CSV para el dueño](RUTA-DOT.csv) · [Prompt de revisión de código](PROMPT-DOT.md)
+
+## Relación con los PR anteriores
+
+Este cambio parte del primer lote del PR #11 en 74cafc7. El generador actúa solo sobre una salida nueva. No hay que copiar manualmente los paquetes incluidos. Se mantienen los 496 registros de acciones y movimientos del primer lote. Los 61 adicionales se reparten entre 51 de R2 y 10 de Trainers. De los 122 archivos que pasan a adaptados, 120 tienen adaptación propia y dos corresponden a movimientos del PR #9.
+
+| PR | Decisión |
+|---|---|
+| #1 y #2 | Se conservan las 22 recompensas, dos movimientos y la estructura del servidor. |
+| #3, #4 y #12 | Los paquetes Crystal quedan separados del perfil XML. No se cambian el alta, el tutorial de Santiago ni los spawns. |
+| #5 | Se aplica el parche existente de seis duraciones al único registro de comida del motor en la salida. |
+| #6 y #8 | Beholder y el catálogo se mantienen independientes. |
+| #7 | Se reutilizan el portal de Pumin y los 14 UID de tronos y salidas. El progreso de los siete tronos usa KV en angelion-poi/thrones y evita colisiones con Forge y Paradox. |
+| #9 | Las puertas y las 60 baldosas usan el paquete de Alvo. Dos objetivos por cabina, incluidas las dos salas 9004. |
+| #10 | Se reutilizan las siete palancas, la flor, las puertas de vocación y el puente Premium. Honey Flower conserva el objeto 2984 y pasa a KV angelion-rook/honey-flower. |
+
+El perfil es para una instancia nueva. No importa valores de progreso numéricos de la versión anterior. El mapa, la configuración y los datos activos del checkout quedan intactos. En el AID 11004 el uso corresponde a la palanca 2772 y los eventos de objetos corresponden a la placa 431. También se corrige en la copia el registro de /condition que usaba una variable de otro comando.
+
+El archivo generado `out/r2/report.json` indica qué registros pertenecen a los paquetes previos. El inventario nativo está en docs/registry-1.8.json y corresponde al motor fijado. Al cambiar de versión hay que volver a cotejarlo. La carpeta reserve queda fuera de data.
+
+## Mecanismos y misiones
+
+- Se verifican UID, AID, posición, piso y tipo de objeto antes de transformar o retirar piezas. Hay controles de ocupación y repetición para paredes, palancas, puentes, portales y cambios de suelo. Los identificadores de objetos de 0.4 se traducen a ClientID.
+- En Pythius se adaptaron el pico, la entrada, el control de duplicados y la restauración del piso. La salida UID 60127 sigue en reserva porque 922,1258,15 corresponde a otro mapa.
+- AID 6462 en 32857,32225,11 conserva el anillo si faltan los tres árboles en 32857,32231–32233,11. El caso D001 queda bloqueado con el mapa base.
+- UID 64111 está duplicado en 32130,32066,12 y 32174,32149,11. Faltan los UID 10300–10303 y 64115. El XML de POI menciona 10560 y su Lua carece de la rama correspondiente. No se inventaron premios ni ubicaciones.
+- AID 18899 requiere usar desde inventario el vial 2874 con ese AID y storage 1889 en 26. La referencia física en 32256,32790,7 es 1910. Queda por confirmar dónde se obtiene el vial.
+- Se adaptaron el espejo de Bazir, la piedra de POI, los portales de DCQ y las oleadas. Children of the Revolution cuenta a quienes pisan el AID.
+- Los plazos elegidos son 600 segundos para el portal de las seis palancas 6551–6556 y 1800 segundos de espera global para 60994. Los intervalos heredados de incursiones se interpretaron en segundos, 1200 para jefes aleatorios y 28800 para Zzaion.
+- Se generaron seis tipos desde sus XML originales con conversión de velocidad, cadáver, botín, ataques, defensas e invocaciones. Son Lizard Gate Guardian, Hatebreeder, Flamecaller Zazrak, The Old Whopper, Azerus1 y Azerus3. Se conservan Azerus y Azerus2 del motor. Las variantes 1 y 3 usan 7500 de vida y cadáver 8823. La transición al pisar el cadáver requiere verificación manual. No se registró el evento de muerte antiguo sin definición. En Hatebreeder se corrigió el cierre XML de defensas y se limitó la probabilidad superior al máximo a 100000.
+
+## Registros y pendientes técnicos
+
+Los 557 registros únicos por evento, UID o AID incluyen 493 generados, 40 reutilizados de los PR #7, #9 y #10 y 24 del PR #1. De los 52 selectores sin anclaje o rama, 51 tienen módulo en reserva. Un mismo archivo puede tener varios selectores. Para ítems se consolidaron 328 registros en 269 manejadores y se ampliaron 14 registros nativos. Se identificaron 1084 coincidencias nativas de acciones y movimientos. Quedan 278 registros de equipo y 68 de campos para cotejar con el comportamiento del motor.
+
+Los 15 selectores conflictivos se detallan en [Excepciones](EXCEPCIONES-R2.md). Comida, máquina, puertas, ventanas y gamemaster quedaron parciales. El motor carece de la función antigua para /squelch. /notations comprueba si existe la estructura histórica de bans antes de leer notas. El archivo original `data/globalevents/scripts/start.lua` contiene SQL obsoleto y carece de registro XML. Se dejó fuera de la carga. Sharpshooter conserva las palabras nativas `utori con` en lugar de `utito tempo san`.
+
+Los comandos de administración requieren cuenta de tipo 6 y acceso de grupo. /reports consulta reportes nuevos guardados en KV desde el callback del motor. !aol cuesta 50000 de oro, !changender consume tres días premium y !addon usa la muñeca de addon. Falta validar el balance y la paridad de permisos en partida.
+
+## Comprobaciones locales
+
+Se compiló el Lua activo y de reserva con Lua 5.5. Las pruebas usan dobles de la API y el registrador Lua del motor para las seis criaturas. Cubren, entre otros casos, 97 recompensas más Honey Flower del PR #10, 30 tareas, tres niveles de arena, Annihilator, Lazaran, nueve mecanismos temporizados, 18 controles de barreras y seis palancas de muros de Rookgaard, cinco cambios de suelo, Pythius y 269 manejadores de ítem. Se comprobaron referencias de las 589 plantillas XML de NPC. Otras seis definiciones sin script quedan fuera y ninguna colocación del mapa queda sin NPC.
+
+Las marcas de código no certifican una partida. No se probó el arranque final de R2, la persistencia ni la interacción con el cliente. La evidencia histórica de una versión anterior se documenta [por separado](PRUEBAS-1.8.md). El dueño realizará las 175 verificaciones, incluidas 71 palancas. La hoja inicial tiene 174 casos sin probar y uno bloqueado por el mapa.
+
+Con Python y Lupa 2.9 instalados, ejecutar desde la raíz del repositorio con una ruta de salida nueva. El segundo comando ejecuta las verificaciones locales y regenera los listados. Si la hoja CSV ya contiene resultados, el generador se detiene para conservarlos.
+
+```powershell
+python migration/angelion.py --target data --output out/r2
+python migration/checklist.py out/r2
+```

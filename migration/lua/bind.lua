@@ -3,11 +3,19 @@ return function(kind, selector, number, anchors, callback)
     local action = kind == 'Use'
     local event = action and Action() or MoveEvent()
     if not action then event:type(kind:lower()) end
+    local object = kind=='AddItem' or kind=='RemoveItem'
+    if object then event:tileItem(true) end
     local function dispatch(creature, item, position, ...)
-        if not creature:isPlayer() or not item then return not action end
+        if (not object and not creature:isPlayer()) or not item then return not action end
         local actual = selector == 'uid' and item:getUniqueId() or item:getActionId()
         if actual ~= number then return not action end
         local id = item:getId()
+        if action and number==24151 and position.x==CONTAINER_POSITION and id==Angelion18.client(11073) then
+            return callback(creature,item,position,...)
+        end
+        if action and number==18899 and position.x==CONTAINER_POSITION and id==Angelion18.client(2006) then
+            return callback(creature,item,position,...)
+        end
         for _, anchor in ipairs(anchors) do
             local p = anchor[1]
             if p[1] == position.x and p[2] == position.y and p[3] == position.z

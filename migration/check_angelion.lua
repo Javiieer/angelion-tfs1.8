@@ -2,13 +2,14 @@
 local handlers, creatures, players = {}, {}, {}
 local function event(kind)
     local e = {}
+    function e:tileItem(value) self.tile=value end
     function e:type(value) self.kind=value end
     function e:uid(n) self.key='uid'..n end
     function e:aid(n) self.key='aid'..n end
     function e:register()
         local key = (self.kind or kind)..self.key
         assert(not handlers[key], key)
-        handlers[key] = assert(self.onUse or self.onStepIn or self.onStepOut)
+        handlers[key] = assert(self.onUse or self.onStepIn or self.onStepOut or self.onAddItem or self.onRemoveItem)
         return true
     end
     return e
@@ -152,16 +153,6 @@ local p=player(1)
 p.s[61905]=1
 invoke(index.Use61906,p)
 assert(p.grants==0)
-local from=p.pos
-invoke(index.StepIn9900,p)
-assert(p.pos==from)
-p.s[356]=2
-invoke(index.StepIn9900,p)
-assert(p.pos.x==32786 and p.pos.z==15)
-for _,uid in ipairs({10001,10002,10003,10004,10005,10007,10008}) do
-    invoke(index['StepIn'..uid],p)
-    assert(p.s[uid]==1,uid)
-end
 for level=0,2 do
     p.s[42351]=1
     for room=0,9 do
@@ -229,7 +220,7 @@ for n,t in ipairs(Angelion18.tasks) do
     end
 end
 assert(p.s[65535]==1 and p.s[14503]==1 and p.s[14501]==p.s[32150])
-print('OK',count,'rewards, 30 tasks, 3 arena levels, towns, Pumin and thrones')
+print('OK',count,'rewards, 30 tasks, 3 arena levels, towns')
 
 local team, monsters, busy = {}, {}, false
 function Game.getSpectators() return busy and {p} or {} end
@@ -287,3 +278,4 @@ talk('deposit 0')
 talk('yes')
 assert(p.bank==2)
 print('OK Annihilator, Lazaran, bank confirmations')
+assert(load(load_source('check_mechanisms.lua')))({handlers,index,player,testTiles,testWalls,testPuzzles,testPortals})

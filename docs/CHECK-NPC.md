@@ -51,7 +51,7 @@ La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el carga
 - [x] Asrak · data/npc/scripts/Asrak.lua
 - [x] Atrad · data/npc/scripts/Atrad.lua
 - [x] Avar Tar · data/npc/scripts/Avar Tar.lua
-- [ ] Azerus · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Azerus · data/npc/scripts/Azerus.lua
 - [x] Azil · data/npc/scripts/Azil.lua
 - [x] Baa'Leal · data/npc/scripts/Baa'Leal.lua
 - [x] Baltim · data/npc/scripts/Baltim.lua
@@ -332,7 +332,7 @@ La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el carga
 - [x] Loria · data/npc/scripts/Loria.lua
 - [x] Lorietta · data/npc/scripts/Lorietta.lua
 - [x] Loui · data/npc/scripts/default.lua
-- [ ] Lua82Example · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Lua82Example · data/npc/scripts/example82.lua
 - [x] Lubo · data/npc/scripts/Lubo.lua
 - [x] Lugri · data/npc/scripts/lugri.lua
 - [x] Luna · data/npc/scripts/Luna.lua
@@ -403,7 +403,7 @@ La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el carga
 - [x] Oswald · data/npc/scripts/Oswald.lua
 - [x] Padreia · data/npc/scripts/Padreia.lua
 - [x] Paladin Narai · data/npc/scripts/iodpaladin.lua
-- [ ] Palimuth · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Palimuth · data/npc/scripts/Palimuth.lua
 - [x] Paolo · data/npc/scripts/Paolo.lua
 - [x] Parlan · data/npc/scripts/Parlan.lua
 - [x] Partos · data/npc/scripts/Partos.lua
@@ -547,7 +547,7 @@ La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el carga
 - [x] Ustan · data/npc/scripts/Ustan.lua
 - [x] Uzgod · data/npc/scripts/Uzgod.lua
 - [x] Uzon · data/npc/scripts/Uzon.lua
-- [ ] Varkhal · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] Varkhal · data/npc/scripts/addons.lua
 - [x] Velvet · data/npc/scripts/Velvet.lua
 - [x] Vera · data/npc/scripts/Vera.lua
 - [x] Vescu · data/npc/scripts/Vescu.lua
@@ -585,7 +585,7 @@ La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el carga
 - [x] Zumtah · data/npc/scripts/Zumtah.lua
 - [x] a ghostly sage · data/npc/scripts/A Ghostly Sage.lua
 - [ ] bankman billy · Pendiente Sin script
-- [ ] cityguard · Pendiente Revisar API especial, SQL o tienda personalizada
+- [x] cityguard · data/npc/scripts/cityguard.lua
 - [x] ghost of a priest · data/npc/scripts/Ghost Of A Priest.lua
 - [ ] helmut · Pendiente Sin script
 - [x] lazaran · data/npc/scripts/unna.lua
@@ -593,7 +593,7 @@ La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el carga
 - [ ] merchant glut · Pendiente Sin script
 - [ ] oracle · Pendiente Sin script
 - [ ] oracle the second · Pendiente Sin script
-- [ ] ruby · Pendiente Revisar protocolo NPC personalizado
+- [x] ruby · data/npc/scripts/ruby.lua
 - [x] ulala · data/npc/scripts/ulala.lua
 - [x] zurak · data/npc/scripts/default.lua
 - [x] zurakarena · data/npc/scripts/default.lua

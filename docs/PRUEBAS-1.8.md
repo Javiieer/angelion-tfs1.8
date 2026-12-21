@@ -2,6 +2,8 @@
 
 [Checklist general](CHECKLIST-1.8.md) · [UID y AID](CHECK-UID-AID.md) · [NPC](CHECK-NPC.md) · [Archivos](CHECK-SCRIPTS.md)
 
+Estas cifras corresponden al PR #11. Los listados enlazados se regeneran con la [revisión R2](CAMBIOS-R2.md).
+
 ## Qué se pudo comprobar
 
 El lote cubre 782 de los 1,219 archivos Lua de la fuente empaquetada (64.2 %). Integra 28 adaptaciones previas de acciones, movimientos, anuncios y comandos. La cobertura mide fuentes representadas por código adaptado. No mide el porcentaje jugable del servidor. El generador consolida scripts repetidos en tablas y deja en revisión las dependencias que no reconoce.
