@@ -58,11 +58,32 @@ def install(port):
     port.files['data/creaturescripts/scripts/reportbug.lua']='Evento'
     port.files['data/talkactions/scripts/notations.lua']='Requiere tabla bans de 0.4'
     port.files['data/raids/scripts/raidevent.lua']='Sin registro XML'
-    fire=emit('firewalker')
+    # The item catalogue already registers these fields in C++, before RevScriptSys.
+    # Registering them again neither replaces StepInField nor preserves its semantics.
+    fire_fields = {2118, 2119, 2123, 2124}
+    catalog = ET.parse(port.target / 'items/items.xml')
+    for cid in fire_fields:
+        handlers = catalog.findall(
+            f"./item[@id='{cid}']/attribute[@key='script'][@value='moveevent']/"
+            "attribute[@key='eventType'][@value='stepin']"
+        )
+        if len(handlers) != 1:
+            raise ValueError(f'Firewalker: falta registro StepIn nativo único para ClientID {cid}')
+    active_boots, inactive_boots = port.ids[9932], port.ids[9933]
+    for cid, key, value in (
+        (active_boots, 'fieldabsorbpercentfire', '90'),
+        (active_boots, 'transformdeequipto', str(inactive_boots)),
+        (inactive_boots, 'transformequipto', str(active_boots)),
+    ):
+        if catalog.find(f"./item[@id='{cid}']/attribute[@key='{key}'][@value='{value}']") is None:
+            raise ValueError(f'Firewalker: configuración nativa inesperada de {key} en ClientID {cid}')
+    fire_rows = [row for row in port.events if row['file']=='data/movements/scripts/firewalker.lua']
+    if {row.get('client') for row in fire_rows} != fire_fields:
+        raise ValueError('Firewalker: el registro heredado no coincide con el catálogo nativo')
     for row in port.events:
         if row['file']=='data/movements/scripts/firewalker.lua':
-            row.update(installed=fire,status='RevScript por ítem')
-            port.files[row['file']]='Registrado por ítem'
+            row.update(native='items/items.xml', status='Motor C++')
+            port.files[row['file']]='Motor C++'
         elif row['status'].startswith('Cotejar'):
             row['status']={
                 'machine.lua':'Componente lateral sin operación definida',

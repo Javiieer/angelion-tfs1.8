@@ -1,11 +1,11 @@
 # Angelion Global · Revisión R2 para TFS 1.8 y 8.60
 
-La revisión incorpora 122 Lua originales más al grupo adaptado. Pasó de 782 a 904. El recuento sigue los archivos de origen. Varias funciones se agrupan en un solo archivo de destino y algunas conservan la capa de compatibilidad del motor.
+La revisión incorpora 121 Lua originales más al grupo adaptado. Pasó de 782 a 903. El recuento sigue los archivos de origen. Varias funciones se agrupan en un solo archivo de destino y algunas conservan la capa de compatibilidad del motor.
 
 | Estado | Lua originales | Alcance |
 |---|---:|---|
-| Adaptados | 904 | Incluye 43 de paquetes anteriores, 537 scripts de NPC y las ampliaciones de esta revisión. |
-| Cubiertos por el motor | 154 | 147 con selector equivalente, 4 implementaciones C++, 2 tareas del motor y 1 hechizo con palabras distintas. Falta confirmar paridad en partida. |
+| Adaptados | 903 | Incluye 43 de paquetes anteriores, 537 scripts de NPC y las ampliaciones de esta revisión. |
+| Cubiertos por el motor | 155 | 147 con selector equivalente, 5 implementaciones C++, 2 tareas del motor y 1 hechizo con palabras distintas. Falta confirmar paridad en partida. |
 | Reserva | 124 | 47 NPC sin XML activo, 46 scripts sin registro y 31 sin anclaje válido. Compilados fuera de la carga de data. |
 | Otros | 37 | 24 bibliotecas antiguas, 6 vacías, 5 adaptaciones parciales y 2 dependencias obsoletas. |
 | Total | 1219 | Cada Lua de origen cuenta una sola vez. Los mods XML y las seis definiciones de criaturas convertidas desde XML se contabilizan aparte. |
@@ -53,7 +53,14 @@ Los comandos de administración requieren cuenta de tipo 6 y acceso de grupo. /r
 
 Se compiló el Lua activo y de reserva con Lua 5.5. Las pruebas usan dobles de la API y el registrador Lua del motor para las seis criaturas. Cubren, entre otros casos, 97 recompensas más Honey Flower del PR #10, 30 tareas, tres niveles de arena, Annihilator, Lazaran, nueve mecanismos temporizados, 18 controles de barreras y seis palancas de muros de Rookgaard, cinco cambios de suelo, Pythius y 269 manejadores de ítem. Se comprobaron referencias de las 589 plantillas XML de NPC. Otras seis definiciones sin script quedan fuera y ninguna colocación del mapa queda sin NPC.
 
-Las marcas de código no certifican una partida. No se probó el arranque final de R2, la persistencia ni la interacción con el cliente. La evidencia histórica de una versión anterior se documenta [por separado](PRUEBAS-1.8.md). El dueño realizará las 175 verificaciones, incluidas 71 palancas. La hoja inicial tiene 174 casos sin probar y uno bloqueado por el mapa.
+Las marcas de código no certifican una partida. La hoja [RUTA-DOT.csv](RUTA-DOT.csv) es la plantilla inicial de 175 casos, incluidas 71 palancas. La evidencia histórica de una versión anterior se documenta [por separado](PRUEBAS-1.8.md).
+
+### Correcciones verificadas en QA
+
+- **Katana (D102, UID 60048):** adaptación nativa del enlace entre palanca y puerta, sin convertir un objetivo que no usa el script. En TFS 1.8 local con el mapa Global y un Scout normal nivel 300, la palanca abrió, el Scout cruzó sin teletransportarse a través de la puerta y la segunda activación restauró ambos objetos. Conserva el par 5107/5108 y no cierra el paso si hay una criatura en el marco.
+- **Firewalker:** los ClientID 2118, 2119, 2123 y 2124 quedaron con un solo registro StepIn por campo, el nativo del catálogo. El arranque combinado ya no reporta esos duplicados. En prueba nativa con movimiento real del motor, el daño inicial con botas equipadas pasó de 20 a 2 en 2118 y de 10 a 1 en los otros tres campos. El calendario y el número de pulsos siguen siendo los de TFS 1.8; no certifica paridad con 0.4. Regenera en una carpeta de salida nueva para no arrastrar el Lua de Firewalker de una salida anterior.
+
+No se desplegó al VPS. Esta prueba no certifica los demás mecanismos, temporizadores ni la persistencia global.
 
 Con Python y Lupa 2.9 instalados, ejecutar desde la raíz del repositorio con una ruta de salida nueva. El segundo comando ejecuta las verificaciones locales y regenera los listados. Si la hoja CSV ya contiene resultados, el generador se detiene para conservarlos.
 

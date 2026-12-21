@@ -402,6 +402,8 @@ npcHandler:addModule(FocusModule:new())"""
     def adapted(self, rel, kind, code):
         if rel=='pythiustherotten/pythiustherotten_enterance.lua':
             return 'return Angelion18.pythius.'+('enter' if kind=='StepIn' else 'drop')
+        if rel == 'katanaquestdoor.lua' and kind == 'Use':
+            return (LUA / 'katanaquestdoor.lua').read_text('utf8').rstrip()
         special = mech.special(rel,kind,code)
         if special:
             return special
