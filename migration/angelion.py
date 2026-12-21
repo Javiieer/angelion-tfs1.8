@@ -129,6 +129,8 @@ class Port:
         code = code.replace('npcHandler:resetNpc()', 'npcHandler:resetNpc(cid)')
         if name.endswith('/bank.lua'):
             return HEADER + (LUA/'bank.lua').read_text('utf8')
+        if Path(name).stem.casefold() == 'seymour':
+            return HEADER + (LUA/'seymour.lua').read_text('utf8')
         if name.endswith('/raymondstriker.lua'):
             code = code.replace('tasks["pirate ghost"]', '{storage = 14005, amount = 3000}')
             code = code.replace('elseif (getPlayerStorageValue(cid, pirate.storage) == pirate.amount) then',
