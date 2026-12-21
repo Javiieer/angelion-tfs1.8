@@ -1,6 +1,6 @@
 # UID y AID de Angelion
 
-La marca indica un registro adaptado. «Simulado» señala una prueba de callback concreta. Los puntos indican x/y/z y ClientID del objeto. Los portales temporales aparecen solo al matar al jefe. El índice de mapa se conserva en [angelion-map.json](angelion-map.json).
+La marca indica un registro adaptado. «Simulado» señala una prueba de callback concreta. Los puntos indican x/y/z y ClientID del objeto. Los portales dinámicos dependen de un jefe, una secuencia o un objeto. El índice de mapa se conserva en [angelion-map.json](angelion-map.json).
 
 ## UID
 
@@ -36,33 +36,33 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **3991** · Use · `other/iron_helmet.lua` · RevScript · 32778/32232/8 (2772)
 - [x] **4005** · Use · `other/KosheiSunWatch.lua` · RevScript · 33281/32447/8 (7534)
 - [x] **4008** · StepIn · `Kosheis secret reset.lua` · RevScript · 33273/32457/9 (7351)
-- [ ] **4010** · Use · `other/KosheiParchment.lua` · Revisar dependencia doAddContainerItem, doPlayerAddItem, doSetItemText · 33219/32401/5 (2438)
+- [x] **4010** · Use · `other/KosheiParchment.lua` · RevScript · 33219/32401/5 (2438)
 - [x] **4444** · Use · `other/darkshield.lua` · RevScript · 32227/32278/8 (2772)
-- [x] **4501** · Use · `tarena/bug.lua` · RevScript · 32088/32148/9 (2772)
-- [x] **4502** · Use · `tarena/wolf.lua` · RevScript · 32090/32148/9 (2772)
-- [x] **4503** · Use · `tarena/troll.lua` · RevScript · 32092/32148/9 (2772)
-- [x] **4504** · Use · `tarena/spider.lua` · RevScript · 32094/32148/9 (2772)
-- [x] **4505** · Use · `trainwall.lua` · RevScript · 32093/32174/8 (2772)
+- [x] **4501** · Use · `tarena/bug.lua` · Paquete QA · PR #10 · 32088/32148/9 (2772)
+- [x] **4502** · Use · `tarena/wolf.lua` · Paquete QA · PR #10 · 32090/32148/9 (2772)
+- [x] **4503** · Use · `tarena/troll.lua` · Paquete QA · PR #10 · 32092/32148/9 (2772)
+- [x] **4504** · Use · `tarena/spider.lua` · Paquete QA · PR #10 · 32094/32148/9 (2772)
+- [x] **4505** · Use · `trainwall.lua` · Paquete QA · PR #10 · 32093/32174/8 (2772)
 - [x] **4506** · Use · `quests/doublet.lua` · Lote previo · simulado · storage 2001 · premio 3379 × 1 · 32084/32181/8 (467)
-- [x] **4507** · Use · `bearroom.lua` · RevScript · 32148/32105/11 (2772)
-- [ ] **4767** · Use · `addon.lua` · Revisar dependencia doPlayerAddOutfit · 33053/31020/7 (5862)
+- [x] **4507** · Use · `bearroom.lua` · Paquete QA · PR #10 · 32148/32105/11 (2772)
+- [x] **4767** · Use · `addon.lua` · RevScript · 33053/31020/7 (5862)
 - [x] **5000** · Use · `quests/annihilator.lua` · RevScript · 33226/31671/13 (2772)
 - [x] **5511** · Use · `other/orcedron.lua` · RevScript · 33172/31896/8 (2772)
 - [x] **6003** · StepIn · `tomb.lua` · RevScript · 33073/32590/13 (1959)
 - [x] **6076** · Use · `quests/inqlever.lua` · RevScript · 33104/31724/11 (2772)
-- [ ] **6232** · Use · `script.lua` · Revisar dependencia Wave1, Wave2, Wave3, Wave4, Wave5, Wave6, Wave7, addEvent, doCreateMonster, doPlayerSendDefaultCancel, getCreatureMaster, getCreaturesInRange · 33079/31014/2 (2773)
-- [ ] **6551** · Use · `other/catedra_switches.lua` · Revisar dependencia addEvent, autoRemoveTeleport, getBooleanFromString · 33055/32487/13 (2772)
-- [ ] **6552** · Use · `other/catedra_switches.lua` · Revisar dependencia addEvent, autoRemoveTeleport, getBooleanFromString · 33036/32507/13 (2772)
-- [ ] **6553** · Use · `other/catedra_switches.lua` · Revisar dependencia addEvent, autoRemoveTeleport, getBooleanFromString · 33077/32507/13 (2772)
-- [ ] **6554** · Use · `other/catedra_switches.lua` · Revisar dependencia addEvent, autoRemoveTeleport, getBooleanFromString · 33089/32514/13 (2772)
-- [ ] **6555** · Use · `other/catedra_switches.lua` · Revisar dependencia addEvent, autoRemoveTeleport, getBooleanFromString · 33104/32514/13 (2772)
-- [ ] **6556** · Use · `other/catedra_switches.lua` · Revisar dependencia addEvent, autoRemoveTeleport, getBooleanFromString · 33130/32489/13 (2772)
+- [x] **6232** · Use · `script.lua` · RevScript · 33079/31014/2 (2773)
+- [x] **6551** · Use · `other/catedra_switches.lua` · RevScript · 33055/32487/13 (2772)
+- [x] **6552** · Use · `other/catedra_switches.lua` · RevScript · 33036/32507/13 (2772)
+- [x] **6553** · Use · `other/catedra_switches.lua` · RevScript · 33077/32507/13 (2772)
+- [x] **6554** · Use · `other/catedra_switches.lua` · RevScript · 33089/32514/13 (2772)
+- [x] **6555** · Use · `other/catedra_switches.lua` · RevScript · 33104/32514/13 (2772)
+- [x] **6556** · Use · `other/catedra_switches.lua` · RevScript · 33130/32489/13 (2772)
 - [x] **6662** · Use · `quests/darkarmor.lua` · RevScript · simulado · storage 6662 · premio 3383 × 1 · 33182/31869/12 (4240)
 - [x] **6665** · Use · `other/darkshield_teleport.lua` · RevScript · 32225/32285/10 (2772)
-- [ ] **6708** · StepIn · `ManInTheCaveMovement.lua` · Revisar dependencia checkArea, getSpectators, isMonster · 32130/31146/3 (6584)
+- [x] **6708** · StepIn · `ManInTheCaveMovement.lua` · RevScript · 32130/31146/3 (6584)
 - [x] **6778** · Use · `other/triangle_tower.lua` · RevScript · 32573/32121/7 (2772)
 - [x] **7163** · Use · `quests/desert2.lua` · RevScript · simulado · storage 7163 · premio 2857 × 1 · 32675/32069/8 (2472)
-- [ ] **7232** · StepIn · `holyicon.lua` · Sin anclaje
+- [ ] **7232** · StepIn · `holyicon.lua` · Sin anclaje · módulo en reserva
 - [x] **7442** · Use · `quests/orctreasure.lua` · RevScript · simulado · storage 7442 · premio 2854 × 1 · 33199/31923/11 (2469)
 - [x] **7451** · Use · `quests/orcshaman.lua` · RevScript · simulado · storage 39784 · premio 2853 × 1 · 33089/32030/9 (2469)
 - [x] **7511** · Use · `other/poba1.lua` · RevScript · simulado · storage 7611 · premio 7528 × 1 · 33194/32458/7 (408)
@@ -73,31 +73,31 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **7672** · StepIn · `script.lua` · RevScript · 33115/31703/12 (1949)
 - [x] **7777** · Use · `quests/battleaxe.lua` · RevScript · simulado · storage 5673 · premio 3266 × 1 · 32305/32254/9 (4285)
 - [x] **8441** · Use · `quests/fanfare.lua` · RevScript · simulado · storage 30584 · premio 2955 × 1 · 32390/31769/9 (2472)
-- [x] **8800** · StepIn · `premium.lua` · RevScript · 32057/32192/7 (452)
-- [x] **8801** · StepIn · `premium.lua` · RevScript · 32057/32193/7 (452)
-- [ ] **8889** · Use · `quests/bsword.lua` · Revisar dependencia addEvent, stopEvent · 32594/32212/9 (2772)
+- [x] **8800** · StepIn · `premium.lua` · Paquete QA · PR #10 · 32057/32192/7 (452)
+- [x] **8801** · StepIn · `premium.lua` · Paquete QA · PR #10 · 32057/32193/7 (452)
+- [x] **8889** · Use · `quests/bsword.lua` · RevScript · 32594/32212/9 (2772)
 - [x] **8900** · Use · `quests/explorer.lua` · RevScript · simulado · storage 8900 · premio 3005 × 1 · 32636/31873/10 (4240)
 - [x] **8933** · Use · `other/Oillever.lua` · RevScript · 32800/32339/11 (2772)
 - [x] **9500** · StepIn · `SorcererGuildThaisTile.lua` · RevScript · 32300/32267/7 (452)
 - [x] **9501** · StepIn · `SorcererGuildThaisTile.lua` · RevScript · 32300/32268/7 (452)
-- [x] **9900** · StepIn · `pitsofinferno/PuminThronePortal.lua` · RevScript · 32732/32264/15 (1949)
+- [x] **9900** · StepIn · `pitsofinferno/PuminThronePortal.lua` · Paquete QA · PR #7 · 32732/32264/15 (1949)
 - [x] **9991** · Use · `quests/ancienttemple.lua` · RevScript · simulado · storage 9991 · premio 2969 × 1 · llave AID 3600 · 32509/32181/13 (4285)
-- [x] **10001** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32840/32324/15 (5915)
-- [x] **10002** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32909/32207/15 (5915)
-- [x] **10003** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32757/32243/15 (5916)
-- [x] **10004** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32875/32264/15 (5915)
-- [x] **10005** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32785/32275/15 (5915)
-- [x] **10007** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32839/32305/15 (5915)
-- [x] **10008** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32717/32381/13 (5915)
+- [x] **10001** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32840/32324/15 (5915)
+- [x] **10002** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32909/32207/15 (5915)
+- [x] **10003** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32757/32243/15 (5916)
+- [x] **10004** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32875/32264/15 (5915)
+- [x] **10005** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32785/32275/15 (5915)
+- [x] **10007** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32839/32305/15 (5915)
+- [x] **10008** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32717/32381/13 (5915)
 - [x] **10055** · StepIn · `dark_shield.lua` · RevScript · 32225/32268/9 (431)
 - [x] **10055** · StepOut · `dark_shield.lua` · RevScript · 32225/32268/9 (431)
 - [x] **10251** · StepIn · `pitsofinferno/tpmiddle1.lua` · RevScript · 32842/32274/9 (431)
 - [x] **10252** · StepIn · `pitsofinferno/tpmiddle2.lua` · RevScript · 32842/32275/9 (431)
 - [x] **10253** · StepIn · `pitsofinferno/tpmiddle3.lua` · RevScript · 32842/32276/9 (431)
-- [ ] **10300** · StepIn · `rokbridge.lua` · Sin anclaje
-- [ ] **10301** · StepIn · `rokbridge.lua` · Sin anclaje
-- [ ] **10302** · StepIn · `rokbridge.lua` · Sin anclaje
-- [ ] **10303** · StepIn · `rokbridge.lua` · Sin anclaje
+- [ ] **10300** · StepIn · `rokbridge.lua` · Sin anclaje · módulo en reserva
+- [ ] **10301** · StepIn · `rokbridge.lua` · Sin anclaje · módulo en reserva
+- [ ] **10302** · StepIn · `rokbridge.lua` · Sin anclaje · módulo en reserva
+- [ ] **10303** · StepIn · `rokbridge.lua` · Sin anclaje · módulo en reserva
 - [x] **10544** · Use · `quests/poirewards.lua` · RevScript · simulado · storage 10544 · premio 3341 × 1 · 32804/32229/11 (2472)
 - [x] **10545** · Use · `quests/poirewards.lua` · RevScript · simulado · storage 10544 · premio 6527 × 1 · 32806/32229/11 (2472)
 - [x] **10546** · Use · `quests/poirewards.lua` · RevScript · simulado · storage 10544 · premio 5803 × 1 · 32808/32229/11 (2472)
@@ -107,8 +107,8 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **10550** · Use · `quests/poirewards.lua` · RevScript · simulado · storage 10550 · premio 3249 × 1 · 32819/32232/11 (2472)
 - [x] **10552** · Use · `quests/poirewards.lua` · RevScript · simulado · storage 10552 · premio 2836 × 1 · 32828/32340/7 (2472)
 - [x] **10559** · Use · `quests/poirewards.lua` · RevScript · simulado · storage 10559 · premio 3035 × 100 · 32824/32232/11 (2472)
-- [ ] **10560** · Use · `quests/poirewards.lua` · Sin anclaje
-- [ ] **11001** · Use · `paradox_actions/key.lua` · Revisar dependencia doItemSetAttribute, doPlayerAddItem · 32497/31887/7 (3634)
+- [ ] **10560** · Use · `quests/poirewards.lua` · Sin anclaje · El Lua de POI no tiene rama para 10560
+- [x] **11001** · Use · `paradox_actions/key.lua` · RevScript · 32497/31887/7 (3634)
 - [x] **11190** · Use · `quests/tower_shield.lua` · RevScript · simulado · storage 11190 · premio 3428 × 1 · 32239/32471/10 (4285)
 - [x] **11191** · Use · `quests/dwarven_ring.lua` · RevScript · simulado · storage 11191 · premio 3097 × 1 · 32233/32491/10 (4240)
 - [x] **11192** · Use · `quests/elven_amulet.lua` · RevScript · simulado · storage 11192 · premio 3082 × 1 · 32245/32492/10 (4025)
@@ -120,7 +120,7 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **13200** · Use · `quests/SmallAxe_SkeletonRook.lua` · Lote previo · simulado · storage 13200 · premio 3462 × 1 · 31984/32246/10 (2474)
 - [x] **13228** · Use · `other/smallbridge1.lua` · RevScript · 32862/32312/11 (2772)
 - [x] **13229** · Use · `other/stalagmite.lua` · RevScript · 32851/32308/11 (2772)
-- [ ] **13309** · Use · `quests/banshee.lua` · Revisar dependencia addEvent, createWall · 32315/31910/12 (2772)
+- [x] **13309** · Use · `quests/banshee.lua` · RevScript · 32315/31910/12 (2772)
 - [x] **13310** · Use · `quests/banshee1.lua` · RevScript · 32266/31861/11 (2772)
 - [x] **13444** · Use · `other/ab.lua` · RevScript · 32625/31698/11 (2772)
 - [x] **14001** · StepIn · `tasks.lua` · RevScript · 31926/31071/10 (1949)
@@ -137,40 +137,40 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **14021** · StepIn · `tasks.lua` · RevScript · 32920/32883/8 (1949)
 - [x] **14022** · StepIn · `tasks.lua` · RevScript · 33251/31719/14 (1949)
 - [x] **14260** · Use · `quests/fire_axe.lua` · Lote previo · simulado · storage 14260 · premio 3320 × 1 · 33084/31651/12 (4024)
-- [x] **14328** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32824/32224/12 (354)
-- [x] **14329** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32824/32225/12 (354)
-- [x] **14330** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32824/32226/12 (354)
+- [x] **14328** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32824/32224/12 (354)
+- [x] **14329** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32824/32225/12 (354)
+- [x] **14330** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32824/32226/12 (354)
 - [x] **14331** · Use · `quests/orctreasure2.lua` · RevScript · simulado · storage 14331 · premio 2854 × 1 · 33155/31880/11 (2473)
-- [x] **14332** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32824/32228/12 (354)
-- [x] **14333** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32824/32229/12 (354)
-- [x] **14334** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32824/32230/12 (354)
-- [x] **14339** · StepIn · `pitsofinferno/thrones.lua` · RevScript · 32824/32227/12 (354)
+- [x] **14332** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32824/32228/12 (354)
+- [x] **14333** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32824/32229/12 (354)
+- [x] **14334** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32824/32230/12 (354)
+- [x] **14339** · StepIn · `pitsofinferno/thrones.lua` · Paquete QA · PR #7 · 32824/32227/12 (354)
 - [x] **14433** · Use · `quests/spike_sword.lua` · RevScript · simulado · storage 14433 · premio 3271 × 1 · 32568/32085/12 (4285)
 - [x] **14505** · StepIn · `tasks.lua` · RevScript · 32877/32583/7 (1949)
 - [x] **14506** · StepIn · `tasks.lua` · RevScript · 32769/32290/10 (1949)
-- [ ] **14550** · StepIn · `pitsofinferno/poi_glowny.lua` · Revisar dependencia addEvent, findItem, reCreate, tileChecker · 32826/32273/11 (431)
+- [x] **14550** · StepIn · `pitsofinferno/poi_glowny.lua` · RevScript · 32826/32273/11 (431)
 - [x] **14551** · StepIn · `pitsofinferno/poi_explosion.lua` · RevScript · 32826/32273/12 (431)
-- [ ] **16000** · StepIn · `trainingmonk.lua` · Sin anclaje
+- [ ] **16000** · StepIn · `trainingmonk.lua` · Sin anclaje · módulo en reserva
 - [x] **16331** · Use · `quests/warlock.lua` · RevScript · simulado · storage 16331 · premio 2853 × 1 · 33188/31682/14 (2469)
 - [x] **16440** · Use · `quests/dcq_dead.lua` · RevScript · simulado · storage 16440 · premio 2854 × 1 · 32860/32249/9 (4240)
 - [x] **17132** · Use · `quests/goroma_dead_body.lua` · RevScript · simulado · storage 17132 · premio 3059 × 1 · 32093/32574/8 (3204)
 - [x] **20000** · Use · `quests/bk.lua` · RevScript · simulado · storage 50309 · premio 3419 × 1 · 32868/31955/11 (3634)
 - [x] **20001** · Use · `quests/bk.lua` · RevScript · simulado · storage 50308 · premio 3381 × 1 · 32880/31955/11 (3634)
 - [x] **23005** · StepIn · `TerraAmuletReset.lua` · RevScript · 33185/31864/11 (7062)
-- [ ] **23071** · Use · `quests/lever.lua` · Revisar dependencia doSummonCreature · 33269/31835/10 (2772)
+- [x] **23071** · Use · `quests/lever.lua` · RevScript · 33269/31835/10 (2772)
 - [x] **24150** · Use · `unna/bones.lua` · RevScript · 33050/31308/8 (10205)
 - [x] **24153** · Use · `unna/cryst.lua` · RevScript · 32982/31431/1 (7807)
 - [x] **30001** · Use · `other/wallknight.lua` · RevScript · 32820/32321/10 (2772)
 - [x] **30002** · Use · `other/walldruid.lua` · RevScript · 32847/32327/10 (2772)
 - [x] **30003** · Use · `other/wallpaladin.lua` · RevScript · 32847/32339/10 (2772)
 - [x] **30004** · Use · `other/wallsorcerer.lua` · RevScript · 32820/32345/10 (2772)
-- [ ] **30015** · Use · `quests/annihilator.lua` · Sin anclaje
+- [ ] **30015** · Use · `quests/annihilator.lua` · Sin anclaje · módulo en reserva
 - [x] **30228** · Use · `quests/bookpoi.lua` · RevScript · simulado · storage 30228 · premio 2816 × 1 · 32854/32325/11 (4285)
 - [x] **33210** · Use · `other/banuta.lua` · RevScript · 32862/32557/11 (2772)
-- [ ] **41191** · Use · `dcq/switch1.lua` · Revisar dependencia addEvent, createWall · 32761/32289/14 (2772)
-- [ ] **41192** · Use · `dcq/switch2.lua` · Revisar dependencia addEvent, createWall · 32761/32291/14 (2772)
-- [ ] **41193** · Use · `dcq/switch3.lua` · Revisar dependencia addEvent, createWall · 32763/32291/14 (2772)
-- [ ] **41194** · Use · `dcq/switch4.lua` · Revisar dependencia addEvent, createWall · 32763/32289/14 (2772)
+- [x] **41191** · Use · `dcq/switch1.lua` · RevScript · 32761/32289/14 (2772)
+- [x] **41192** · Use · `dcq/switch2.lua` · RevScript · 32761/32291/14 (2772)
+- [x] **41193** · Use · `dcq/switch3.lua` · RevScript · 32763/32291/14 (2772)
+- [x] **41194** · Use · `dcq/switch4.lua` · RevScript · 32763/32289/14 (2772)
 - [x] **42881** · Use · `other/poi_stone.lua` · RevScript · 32853/32318/9 (2772)
 - [x] **43430** · Use · `quests/gshole2.lua` · RevScript · simulado · storage 43430 · premio 2853 × 1 · 32816/32279/8 (4240)
 - [x] **45123** · Use · `quests/iron_helmet.lua` · RevScript · simulado · storage 45123 · premio 2854 × 1 · 32769/32225/7 (4240)
@@ -187,11 +187,11 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **51886** · StepOut · `pitsofinferno/poi_ladder.lua` · RevScript · 32906/32287/12 (431)
 - [x] **54116** · Use · `quests/crusader.lua` · RevScript · simulado · storage 5316 · premio 3391 × 1 · 32430/31929/14 (5564)
 - [x] **56221** · Use · `quests/poi_skeleton.lua` · RevScript · simulado · storage 45123 · premio 5926 × 1 · 32832/32277/10 (4285)
-- [ ] **56330** · Use · `other/LavaLever.lua` · Sin anclaje
-- [ ] **56331** · Use · `other/LavaLever.lua` · Sin anclaje
-- [ ] **57346** · Use · `quests/fanfare_quest.lua` · Sin anclaje
+- [ ] **56330** · Use · `other/LavaLever.lua` · Sin anclaje · módulo en reserva
+- [ ] **56331** · Use · `other/LavaLever.lua` · Sin anclaje · módulo en reserva
+- [ ] **57346** · Use · `quests/fanfare_quest.lua` · Sin anclaje · módulo en reserva
 - [x] **57497** · Use · `quests/bkkey.lua` · RevScript · simulado · storage 50305 · premio 2969 × 1 · llave AID 5010 · 32813/31964/7 (3634)
-- [x] **60048** · Use · `katanaquestdoor.lua` · RevScript · 32182/32145/11 (2773)
+- [x] **60048** · Use · `katanaquestdoor.lua` · Paquete QA · PR #10 · 32182/32145/11 (2773)
 - [x] **60064** · StepIn · `tomb.lua` · RevScript · 33080/32589/13 (1959)
 - [x] **60065** · StepIn · `tomb.lua` · RevScript · 33097/32816/13 (1959)
 - [x] **60066** · StepIn · `tomb.lua` · RevScript · 33093/32823/13 (1959)
@@ -207,8 +207,8 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **60076** · StepIn · `tomb.lua` · RevScript · 33272/32553/14 (1959)
 - [x] **60077** · StepIn · `tomb.lua` · RevScript · 33293/32742/13 (1959)
 - [x] **60078** · StepIn · `tomb.lua` · RevScript · 33298/32742/13 (1959)
-- [ ] **60127** · AddItem · `PythiusTheRotten/PythiusTheRotten_Exit.lua` · Sin anclaje
-- [ ] **60127** · StepIn · `PythiusTheRotten/PythiusTheRotten_Exit.lua` · Sin anclaje
+- [ ] **60127** · AddItem · `PythiusTheRotten/PythiusTheRotten_Exit.lua` · Sin anclaje · módulo en reserva · El destino 922,1258,15 pertenece a otro mapa. Requiere un destino validado.
+- [ ] **60127** · StepIn · `PythiusTheRotten/PythiusTheRotten_Exit.lua` · Sin anclaje · módulo en reserva · El destino 922,1258,15 pertenece a otro mapa. Requiere un destino validado.
 - [x] **61001** · Use · `quests/triangle_tower.lua` · RevScript · simulado · storage 61001 · premio 2853 × 1 · 32565/32119/3 (2472)
 - [x] **61900** · Use · `Island of Destiny/knight/brassarmor.lua` · Lote previo · simulado · storage 61900 · premio 3359 × 1 · 32078/31976/8 (2472)
 - [x] **61901** · Use · `Island of Destiny/knight/brasslegs.lua` · Lote previo · simulado · storage 61901 · premio 3372 × 1 · 32079/31976/8 (2472)
@@ -230,8 +230,8 @@ La marca indica un registro adaptado. «Simulado» señala una prueba de callbac
 - [x] **61917** · Use · `Island of Destiny/druid/spellbook.lua` · Lote previo · simulado · storage 61917 · premio 648 × 1 · 32119/32011/8 (2482)
 - [x] **61918** · Use · `Island of Destiny/druid/weapon.lua` · Lote previo · simulado · storage 61918 · premio 3066 × 1 · 32108/32007/8 (2472)
 - [x] **64114** · Use · `quests/BananaPalm.lua` · Lote previo · simulado · storage 61000 · premio 3587 × 1 · 32172/32169/7 (2449)
-- [ ] **64115** · Use · `quests/BananaPalm.lua` · Sin anclaje
-- [ ] **64446** · Use · `quests/thecount.lua` · Revisar dependencia doCreateMonster · 32779/31978/9 (2772)
+- [ ] **64115** · Use · `quests/BananaPalm.lua` · Sin anclaje · módulo en reserva
+- [x] **64446** · Use · `quests/thecount.lua` · RevScript · 32779/31978/9 (2772)
 - [x] **65535** · Use · `quests/blood_herb.lua` · Lote previo · simulado · storage 59659 · premio 3734 × 1 · 32769/31968/7 (3634)
 
 ### UID sin registro explícito en Actions o Movements
@@ -464,32 +464,32 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 
 ## AID
 
-- [ ] **189** · StepIn · `trollsabotage.lua` · Revisar dependencia doPlayerSay, getCreatureSpeed · 33231/31760/2 (470)
-- [ ] **190** · StepIn · `trollsabotage.lua` · Revisar dependencia doPlayerSay, getCreatureSpeed · 33231/31762/2 (470)
+- [x] **189** · StepIn · `trollsabotage.lua` · RevScript · 33231/31760/2 (470)
+- [x] **190** · StepIn · `trollsabotage.lua` · RevScript · 33231/31762/2 (470)
 - [x] **1001** · StepIn · `inq.lua` · RevScript · temporal · 33157/31725/11 (8859)
 - [x] **1002** · StepIn · `inq.lua` · RevScript · temporal · 33123/31689/11 (8859)
 - [x] **1003** · StepIn · `inq.lua` · RevScript · temporal · 33194/31768/11 (8859)
 - [x] **1004** · StepIn · `inq.lua` · RevScript · temporal · 33235/31734/11 (8859)
 - [x] **1005** · StepIn · `inq.lua` · RevScript · temporal · 33200/31704/11 (8859)
 - [x] **1006** · StepIn · `inq.lua` · RevScript · temporal · 33107/31735/11 (8859)
-- [ ] **1133** · Use · `other/rats.lua` · Sin anclaje
+- [ ] **1133** · Use · `other/rats.lua` · Sin anclaje · módulo en reserva
 - [x] **1391** · StepIn · `yalahar.lua` · RevScript · 32861/31060/9 (775)
 - [x] **1392** · StepIn · `yalahar.lua` · RevScript · 32856/31056/9 (775)
 - [x] **1393** · StepIn · `yalahar.lua` · RevScript · 32893/31046/9 (775)
 - [x] **1394** · StepIn · `yalahar.lua` · RevScript · 32889/31045/9 (775)
 - [x] **1453** · StepIn · `bk2.lua` · RevScript · 32874/31955/11 (1949)
-- [x] **1800** · Use · `quests/HoneyFlower.lua` · RevScript · simulado · storage 22001 · premio 2984 × 1 · 32005/32139/3 (9226)
-- [ ] **2000** · Use · `quests/system.lua` · Revisar dependencia doAddContainerItemEx, doCopyItem, doCreateItemEx, doPlayerAddExp, doPlayerAddItemEx, getContainerItem, getContainerSize, getItemDescriptions, getItemWeight, isContainer, isItemRune, isItemStackable, print · 32582/31405/15 (2472), 32105/31567/9 (2472), 32109/31567/9 (2472), 32424/31591/15 (2436), 32421/31594/15 (2438), 32479/31611/15 (2472), 32481/31611/15 (2472), 32498/31721/15 (4240), 32500/31721/15 (4024), 32503/31724/15 (4024), 32212/31896/15 (2472), 32226/31896/15 (2472), 32212/31910/15 (2472), 32218/31912/15 (2472), 32220/31912/15 (2472), 32226/31910/15 (2472), 32078/31976/8 (2472), 32079/31976/8 (2472), 32091/31976/8 (2472), 32092/31976/8 (2472), 32390/31769/9 (2472), 32262/31861/11 (4240), 32455/31968/14 (2472), 32495/31992/14 (2469), 32497/31992/14 (2469), 32599/31776/9 (2473), 32601/31776/9 (2473), 32649/31969/9 (2472), 32650/31969/9 (2472), 32651/31969/9 (2472), 31973/32209/12 (2472), 31977/32209/12 (2472), 32121/32061/12 (2473), 32039/32121/13 (2472), 32124/32064/12 (2473), 32130/32066/12 (2473), 32144/32096/11 (2472), 32149/32105/11 (2472), 32150/32111/12 (2472), 32092/32162/8 (2472), 32092/32181/8 (2473), 32081/32184/8 (2523), 32176/32132/9 (4240), 32175/32145/11 (4240), 32174/32149/11 (4240), 32172/32169/7 (2449), 32099/32198/9 (2473), 32102/32235/8 (2473), 32171/32197/7 (2472), 32179/32224/9 (4286), 32346/32063/12 (2472), 32451/32048/8 (2472), 32455/32048/8 (2472), 32357/32130/9 (2472), 32500/32175/14 (2472), 32500/32177/14 (2472), 32305/32254/9 (4285), 32568/32085/12 (4285), 32565/32119/3 (2472), 32668/32069/8 (2472), 32675/32069/8 (2472), 32572/32195/14 (2472), 32575/32195/14 (2472), 32578/32195/14 (2472), 32620/32198/10 (2472), 32225/32265/10 (2472), 32226/32265/10 (2472), 32239/32471/10 (4285), 32239/32478/10 (4285), 32233/32491/10 (4240), 32245/32492/10 (4025), 32316/32260/8 (2472), 32256/32500/10 (4240), 32749/32341/14 (2469), 32751/32341/14 (2469), 32753/32341/14 (2469), 32755/32341/14 (2469), 32093/32574/8 (3204), 32406/32764/1 (4285), 33057/31019/2 (2472), 33053/31029/7 (2472), 33055/31029/7 (2472), 33057/31029/7 (2472), 33264/31130/7 (2472), 33247/31161/6 (2472), 33157/31229/15 (2472), 33306/31125/9 (2472), 32953/31472/4 (4156), 32978/31427/2 (2472), 32971/31460/10 (2469), 33031/31275/7 (2472), 33162/31256/10 (2472), 33154/31297/3 (2472), 33318/31410/8 (2472), 32980/31727/9 (2469), 32981/31727/9 (2469), 32985/31727/9 (2469), 33136/31601/15 (2469), 33163/31603/15 (2469), 33166/31600/15 (2482), 33084/31651/12 (4024), 33078/31657/11 (2472), 33131/31624/15 (2469), 33134/31624/15 (2469), 33109/31679/13 (2469), 33110/31679/13 (2469), 33158/31621/15 (2469), 33158/31622/15 (2469), 33143/31719/10 (2473), 33143/31721/10 (2473), 33188/31682/14 (2469), 33189/31688/14 (2469), 33195/31688/14 (2469), 33313/31591/15 (2472), 33313/31592/15 (2472), 33313/31593/15 (2472), 33343/31610/1 (2481), 33294/31658/13 (2472), 33295/31658/13 (2472), 33297/31658/13 (2472), 33298/31658/13 (2472), 32939/31776/9 (2480), 32845/31917/6 (2469), 32847/31917/6 (2469), 32867/31909/8 (2472), 32872/31958/11 (2469), 33095/31800/10 (2469), 33095/31801/10 (2469), 33127/31887/9 (4024), 33155/31880/11 (2473), 33199/31923/11 (2469), 33184/31945/11 (2469), 33185/31945/11 (2469), 32769/32225/7 (4240), 32770/32245/8 (2434), 32774/32253/8 (2472), 32776/32253/8 (2472), 32778/32253/8 (2472), 32786/32254/8 (2523), 32842/32225/8 (2472), 32860/32249/9 (4240), 33038/32171/9 (2472), 33039/32171/9 (2472), 33040/32171/9 (2472), 33072/32169/2 (2469), 33079/32169/2 (2469), 33104/32155/8 (2523), 32778/32282/11 (4024), 32814/32281/8 (4240), 32816/32279/8 (4240), 32850/32285/14 (2472), 32854/32325/11 (4285), 33233/32279/12 (4025), 33049/32399/10 (1983), 33261/32444/12 (2472), 33273/32470/11 (2469), 32862/32518/11 (2472), 32970/32646/8 (2472), 33126/32589/15 (1994), 33145/32663/15 (1994), 33182/32712/14 (1994), 32088/32780/11 (2472), 32369/32795/10 (2472), 33041/32772/14 (1994), 33150/32862/7 (2472), 33155/32840/6 (2438), 33174/32932/15 (1994), 33186/33010/14 (1994), 33349/32825/14 (1994)
+- [x] **1800** · Use · `quests/HoneyFlower.lua` · Paquete QA · PR #10 · 32005/32139/3 (9226)
+- [x] **2000** · Use · `quests/system.lua` · RevScript · 32582/31405/15 (2472), 32105/31567/9 (2472), 32109/31567/9 (2472), 32424/31591/15 (2436), 32421/31594/15 (2438), 32479/31611/15 (2472), 32481/31611/15 (2472), 32498/31721/15 (4240), 32500/31721/15 (4024), 32503/31724/15 (4024), 32212/31896/15 (2472), 32226/31896/15 (2472), 32212/31910/15 (2472), 32218/31912/15 (2472), 32220/31912/15 (2472), 32226/31910/15 (2472), 32078/31976/8 (2472), 32079/31976/8 (2472), 32091/31976/8 (2472), 32092/31976/8 (2472), 32390/31769/9 (2472), 32262/31861/11 (4240), 32455/31968/14 (2472), 32495/31992/14 (2469), 32497/31992/14 (2469), 32599/31776/9 (2473), 32601/31776/9 (2473), 32649/31969/9 (2472), 32650/31969/9 (2472), 32651/31969/9 (2472), 31973/32209/12 (2472), 31977/32209/12 (2472), 32121/32061/12 (2473), 32039/32121/13 (2472), 32124/32064/12 (2473), 32130/32066/12 (2473), 32144/32096/11 (2472), 32149/32105/11 (2472), 32150/32111/12 (2472), 32092/32162/8 (2472), 32092/32181/8 (2473), 32081/32184/8 (2523), 32176/32132/9 (4240), 32175/32145/11 (4240), 32174/32149/11 (4240), 32172/32169/7 (2449), 32099/32198/9 (2473), 32102/32235/8 (2473), 32171/32197/7 (2472), 32179/32224/9 (4286), 32346/32063/12 (2472), 32451/32048/8 (2472), 32455/32048/8 (2472), 32357/32130/9 (2472), 32500/32175/14 (2472), 32500/32177/14 (2472), 32305/32254/9 (4285), 32568/32085/12 (4285), 32565/32119/3 (2472), 32668/32069/8 (2472), 32675/32069/8 (2472), 32572/32195/14 (2472), 32575/32195/14 (2472), 32578/32195/14 (2472), 32620/32198/10 (2472), 32225/32265/10 (2472), 32226/32265/10 (2472), 32239/32471/10 (4285), 32239/32478/10 (4285), 32233/32491/10 (4240), 32245/32492/10 (4025), 32316/32260/8 (2472), 32256/32500/10 (4240), 32749/32341/14 (2469), 32751/32341/14 (2469), 32753/32341/14 (2469), 32755/32341/14 (2469), 32093/32574/8 (3204), 32406/32764/1 (4285), 33057/31019/2 (2472), 33053/31029/7 (2472), 33055/31029/7 (2472), 33057/31029/7 (2472), 33264/31130/7 (2472), 33247/31161/6 (2472), 33157/31229/15 (2472), 33306/31125/9 (2472), 32953/31472/4 (4156), 32978/31427/2 (2472), 32971/31460/10 (2469), 33031/31275/7 (2472), 33162/31256/10 (2472), 33154/31297/3 (2472), 33318/31410/8 (2472), 32980/31727/9 (2469), 32981/31727/9 (2469), 32985/31727/9 (2469), 33136/31601/15 (2469), 33163/31603/15 (2469), 33166/31600/15 (2482), 33084/31651/12 (4024), 33078/31657/11 (2472), 33131/31624/15 (2469), 33134/31624/15 (2469), 33109/31679/13 (2469), 33110/31679/13 (2469), 33158/31621/15 (2469), 33158/31622/15 (2469), 33143/31719/10 (2473), 33143/31721/10 (2473), 33188/31682/14 (2469), 33189/31688/14 (2469), 33195/31688/14 (2469), 33313/31591/15 (2472), 33313/31592/15 (2472), 33313/31593/15 (2472), 33343/31610/1 (2481), 33294/31658/13 (2472), 33295/31658/13 (2472), 33297/31658/13 (2472), 33298/31658/13 (2472), 32939/31776/9 (2480), 32845/31917/6 (2469), 32847/31917/6 (2469), 32867/31909/8 (2472), 32872/31958/11 (2469), 33095/31800/10 (2469), 33095/31801/10 (2469), 33127/31887/9 (4024), 33155/31880/11 (2473), 33199/31923/11 (2469), 33184/31945/11 (2469), 33185/31945/11 (2469), 32769/32225/7 (4240), 32770/32245/8 (2434), 32774/32253/8 (2472), 32776/32253/8 (2472), 32778/32253/8 (2472), 32786/32254/8 (2523), 32842/32225/8 (2472), 32860/32249/9 (4240), 33038/32171/9 (2472), 33039/32171/9 (2472), 33040/32171/9 (2472), 33072/32169/2 (2469), 33079/32169/2 (2469), 33104/32155/8 (2523), 32778/32282/11 (4024), 32814/32281/8 (4240), 32816/32279/8 (4240), 32850/32285/14 (2472), 32854/32325/11 (4285), 33233/32279/12 (4025), 33049/32399/10 (1983), 33261/32444/12 (2472), 33273/32470/11 (2469), 32862/32518/11 (2472), 32970/32646/8 (2472), 33126/32589/15 (1994), 33145/32663/15 (1994), 33182/32712/14 (1994), 32088/32780/11 (2472), 32369/32795/10 (2472), 33041/32772/14 (1994), 33150/32862/7 (2472), 33155/32840/6 (2438), 33174/32932/15 (1994), 33186/33010/14 (1994), 33349/32825/14 (1994)
 - [x] **2001** · StepIn · `inq.lua` · RevScript · 33169/31705/14 (1949)
-- [ ] **2001** · Use · `quests/system.lua` · Revisar dependencia doAddContainerItemEx, doCopyItem, doCreateItemEx, doPlayerAddExp, doPlayerAddItemEx, getContainerItem, getContainerSize, getItemDescriptions, getItemWeight, isContainer, isItemRune, isItemStackable, print · 33169/31705/14 (1949)
+- [ ] **2001** · Use · `quests/system.lua` · Portal de StepIn · 33169/31705/14 (1949)
 - [x] **2002** · StepIn · `inq.lua` · RevScript · 33175/31709/14 (1949)
-- [ ] **2002** · Use · `quests/system.lua` · Revisar dependencia doAddContainerItemEx, doCopyItem, doCreateItemEx, doPlayerAddExp, doPlayerAddItemEx, getContainerItem, getContainerSize, getItemDescriptions, getItemWeight, isContainer, isItemRune, isItemStackable, print · 33175/31709/14 (1949)
+- [ ] **2002** · Use · `quests/system.lua` · Portal de StepIn · 33175/31709/14 (1949)
 - [x] **2003** · StepIn · `inq.lua` · RevScript · 33175/31713/14 (1949)
 - [x] **2004** · StepIn · `inq.lua` · RevScript · 33170/31719/14 (1949)
 - [x] **2005** · StepIn · `inq.lua` · RevScript · 33165/31719/14 (1949)
-- [ ] **2005** · Use · `quests/system.lua` · Revisar dependencia doAddContainerItemEx, doCopyItem, doCreateItemEx, doPlayerAddExp, doPlayerAddItemEx, getContainerItem, getContainerSize, getItemDescriptions, getItemWeight, isContainer, isItemRune, isItemStackable, print · 33165/31719/14 (1949)
-- [ ] **2222** · StepIn · `dcq/go1.lua` · Sin anclaje
-- [ ] **2223** · StepIn · `dcq/go2.lua` · Sin anclaje
+- [ ] **2005** · Use · `quests/system.lua` · Portal de StepIn · 33165/31719/14 (1949)
+- [x] **2222** · StepIn · `dcq/go1.lua` · RevScript · temporal · 32836/32288/14 (1949)
+- [x] **2223** · StepIn · `dcq/go2.lua` · RevScript · temporal · 32881/32270/14 (1949)
 - [x] **3000** · StepIn · `inq.lua` · RevScript · 33093/31574/11 (1949), 33249/31632/13 (1949), 33110/31681/12 (1949), 33123/31692/11 (1949), 33104/31735/11 (1949), 33199/31687/12 (1949), 33197/31704/11 (1949), 33157/31728/11 (1949), 33232/31734/11 (1949), 33355/31589/11 (1949), 33372/31614/14 (1949), 33038/31752/15 (1949), 33068/31782/13 (1949), 33168/31755/13 (1949), 33197/31768/11 (1949), 33152/31782/12 (1949)
 - [x] **3001** · StepIn · `inq.lua` · RevScript · 33230/31633/12 (1949)
 - [x] **3002** · StepIn · `inq.lua` · RevScript · 33065/31771/10 (1949)
@@ -501,7 +501,7 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **3008** · StepIn · `inq.lua` · RevScript · 33187/31759/15 (1949)
 - [x] **3009** · StepIn · `inq.lua` · RevScript · 33137/31671/11 (1949)
 - [x] **3010** · StepIn · `inq.lua` · RevScript · 33225/31607/9 (1949)
-- [ ] **3931** · StepIn · `childrenrev.lua` · Sin anclaje
+- [ ] **3931** · StepIn · `childrenrev.lua` · Sin anclaje · módulo en reserva
 - [x] **3932** · StepIn · `childrenrev.lua` · RevScript · 33261/31077/8 (1959), 33356/31124/7 (1959)
 - [x] **3950** · StepIn · `teleports.lua` · RevScript · 33174/32694/14 (1949)
 - [x] **3951** · StepIn · `teleports.lua` · RevScript · 33396/32852/14 (1949)
@@ -510,29 +510,29 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **3954** · StepIn · `teleports.lua` · RevScript · 33073/32781/14 (1949)
 - [x] **3955** · StepIn · `teleports.lua` · RevScript · 33103/32590/15 (1949)
 - [x] **3956** · StepIn · `teleports.lua` · RevScript · 33116/32656/15 (1949)
-- [ ] **4211** · Use · `training_room.lua` · Sin anclaje
-- [ ] **4212** · Use · `training_room.lua` · Sin anclaje
-- [ ] **4213** · Use · `training_room.lua` · Sin anclaje
-- [x] **4214** · Use · `training_room.lua` · RevScript · 32282/32211/9 (1646), 32282/32214/9 (1646)
+- [ ] **4211** · Use · `training_room.lua` · Sin anclaje · módulo en reserva
+- [ ] **4212** · Use · `training_room.lua` · Sin anclaje · módulo en reserva
+- [ ] **4213** · Use · `training_room.lua` · Sin anclaje · módulo en reserva
+- [x] **4214** · Use · `training_room.lua` · Paquete QA · PR #9 · 32282/32211/9 (1646), 32282/32214/9 (1646)
 - [x] **4330** · Use · `zaoquest.lua` · RevScript · 33018/31533/6 (9844)
 - [x] **4331** · Use · `zaoquest.lua` · RevScript · 33018/31533/4 (9845)
-- [x] **4531** · Use · `vocdoor.lua` · RevScript · 32085/32003/8 (1676)
-- [x] **4532** · Use · `vocdoor.lua` · RevScript · 32111/32003/8 (6203)
-- [x] **4533** · Use · `vocdoor.lua` · RevScript · 32112/31988/8 (1644)
-- [x] **4534** · Use · `vocdoor.lua` · RevScript · 32085/31988/8 (1644)
+- [x] **4531** · Use · `vocdoor.lua` · Paquete QA · PR #10 · 32085/32003/8 (1676)
+- [x] **4532** · Use · `vocdoor.lua` · Paquete QA · PR #10 · 32111/32003/8 (6203)
+- [x] **4533** · Use · `vocdoor.lua` · Paquete QA · PR #10 · 32112/31988/8 (1644)
+- [x] **4534** · Use · `vocdoor.lua` · Paquete QA · PR #10 · 32085/31988/8 (1644)
 - [x] **4830** · Use · `zaolever.lua` · RevScript · 32992/31539/1 (2772)
 - [x] **4831** · Use · `zaolever.lua` · RevScript · 32992/31539/4 (2773)
 - [x] **4832** · Use · `zaolever.lua` · RevScript · 32994/31547/4 (2773)
 - [x] **4833** · Use · `zaolever.lua` · RevScript · 33062/31527/10 (2773)
-- [ ] **5400** · StepIn · `pillow.lua` · Revisar dependencia checkPillows, comparePos, doItemSetAttribute, resetPuzzle, shuffleTable · 32816/32334/9 (431), 32816/32335/9 (431), 32816/32336/9 (431), 32816/32337/9 (431), 32816/32338/9 (431), 32816/32339/9 (431)
-- [ ] **5400** · StepOut · `pillow.lua` · Revisar dependencia checkPillows, comparePos, doItemSetAttribute, resetPuzzle, shuffleTable · 32816/32334/9 (431), 32816/32335/9 (431), 32816/32336/9 (431), 32816/32337/9 (431), 32816/32338/9 (431), 32816/32339/9 (431)
-- [ ] **5401** · StepIn · `pillow.lua` · Revisar dependencia checkPillows, comparePos, doItemSetAttribute, resetPuzzle, shuffleTable · 32818/32332/9 (431), 32819/32332/9 (431), 32820/32332/9 (431), 32821/32332/9 (431), 32822/32332/9 (431), 32823/32332/9 (431)
-- [ ] **5401** · StepOut · `pillow.lua` · Revisar dependencia checkPillows, comparePos, doItemSetAttribute, resetPuzzle, shuffleTable · 32818/32332/9 (431), 32819/32332/9 (431), 32820/32332/9 (431), 32821/32332/9 (431), 32822/32332/9 (431), 32823/32332/9 (431)
-- [ ] **5408** · StepOut · `pillow.lua` · Sin anclaje
+- [x] **5400** · StepIn · `pillow.lua` · RevScript · 32816/32334/9 (431), 32816/32335/9 (431), 32816/32336/9 (431), 32816/32337/9 (431), 32816/32338/9 (431), 32816/32339/9 (431)
+- [x] **5400** · StepOut · `pillow.lua` · RevScript · 32816/32334/9 (431), 32816/32335/9 (431), 32816/32336/9 (431), 32816/32337/9 (431), 32816/32338/9 (431), 32816/32339/9 (431)
+- [x] **5401** · StepIn · `pillow.lua` · RevScript · 32818/32332/9 (431), 32819/32332/9 (431), 32820/32332/9 (431), 32821/32332/9 (431), 32822/32332/9 (431), 32823/32332/9 (431)
+- [x] **5401** · StepOut · `pillow.lua` · RevScript · 32818/32332/9 (431), 32819/32332/9 (431), 32820/32332/9 (431), 32821/32332/9 (431), 32822/32332/9 (431), 32823/32332/9 (431)
+- [x] **5408** · StepOut · `pillow.lua` · RevScript · temporal · 32826/32347/9 (1949)
 - [x] **5630** · StepIn · `whitepearl.lua` · RevScript · 33148/32864/7 (1949)
 - [x] **5631** · StepIn · `whitepearl_back.lua` · RevScript · 33150/32864/7 (1949)
-- [ ] **6413** · AddItem · `bsword.lua` · Revisar firma de evento · 32614/32209/10 (351)
-- [ ] **6462** · AddItem · `dcq/d-ring.lua` · Revisar firma de evento · 32857/32225/11 (563)
+- [x] **6413** · AddItem · `bsword.lua` · RevScript · 32614/32209/10 (351)
+- [x] **6462** · AddItem · `dcq/d-ring.lua` · RevScript · 32857/32225/11 (563)
 - [x] **7449** · StepIn · `DruidIslandTP.lua` · RevScript · 32831/32294/7 (1949)
 - [x] **7801** · StepIn · `alters/alterstpthais.lua` · RevScript · 32358/32242/6 (6696)
 - [x] **7802** · StepIn · `alters/alterstpthais.lua` · RevScript · 32360/32239/6 (1060)
@@ -582,28 +582,28 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **7846** · StepIn · `alters/alterstpyala.lua` · RevScript · 32787/31243/5 (1060)
 - [x] **7847** · StepIn · `alters/alterstpyala.lua` · RevScript · 32790/31243/5 (5818)
 - [x] **7848** · StepIn · `alters/alterstpyala.lua` · RevScript · 32781/31243/5 (4762)
-- [ ] **8113** · StepIn · `mapmarks.lua` · Revisar dependencia f_addMark · 32369/32241/7 (410)
-- [ ] **9000** · StepIn · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32247/32211/10 (410), 32249/32209/8 (410), 32249/32211/9 (410), 32250/32211/10 (410), 32249/32210/11 (410), 32255/32209/8 (410), 32255/32211/9 (410), 32253/32211/10 (410), 32252/32210/11 (410), 32255/32210/11 (410), 32256/32211/10 (410), 32258/32210/11 (410), 32261/32209/8 (410), 32261/32211/9 (410), 32261/32210/11 (410), 32264/32210/11 (410), 32267/32210/11 (410), 32270/32210/11 (410), 32275/32211/9 (410)
-- [ ] **9000** · StepOut · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32247/32211/10 (410), 32249/32209/8 (410), 32249/32211/9 (410), 32250/32211/10 (410), 32249/32210/11 (410), 32255/32209/8 (410), 32255/32211/9 (410), 32253/32211/10 (410), 32252/32210/11 (410), 32255/32210/11 (410), 32256/32211/10 (410), 32258/32210/11 (410), 32261/32209/8 (410), 32261/32211/9 (410), 32261/32210/11 (410), 32264/32210/11 (410), 32267/32210/11 (410), 32270/32210/11 (410), 32275/32211/9 (410)
-- [ ] **9001** · StepIn · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32250/32223/9 (410), 32256/32223/9 (410), 32262/32223/9 (410), 32268/32223/9 (410), 32274/32223/9 (410)
-- [ ] **9001** · StepOut · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32250/32223/9 (410), 32256/32223/9 (410), 32262/32223/9 (410), 32268/32223/9 (410), 32274/32223/9 (410)
-- [ ] **9002** · StepIn · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32247/32209/8 (410), 32247/32211/9 (410), 32253/32209/8 (410), 32253/32211/9 (410), 32259/32209/8 (410), 32259/32211/9 (410), 32265/32209/8 (410), 32265/32211/9 (410), 32264/32211/10 (410), 32267/32211/10 (410), 32270/32211/10 (410), 32273/32211/10 (410)
-- [ ] **9002** · StepOut · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32247/32209/8 (410), 32247/32211/9 (410), 32253/32209/8 (410), 32253/32211/9 (410), 32259/32209/8 (410), 32259/32211/9 (410), 32265/32209/8 (410), 32265/32211/9 (410), 32264/32211/10 (410), 32267/32211/10 (410), 32270/32211/10 (410), 32273/32211/10 (410)
-- [ ] **9003** · StepIn · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32246/32223/9 (410), 32247/32220/10 (410), 32250/32220/10 (410), 32252/32223/9 (410), 32253/32220/10 (410), 32249/32225/11 (410), 32252/32225/11 (410), 32255/32225/11 (410), 32258/32223/9 (410), 32256/32220/10 (410), 32259/32220/10 (410), 32262/32220/10 (410), 32264/32223/9 (410), 32265/32220/10 (410), 32270/32223/9 (410), 32268/32220/10 (410), 32271/32220/10 (410), 32258/32225/11 (410), 32261/32225/11 (410), 32264/32225/11 (410), 32267/32225/11 (410), 32270/32225/11 (410)
-- [ ] **9003** · StepOut · `treiners.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32246/32223/9 (410), 32247/32220/10 (410), 32250/32220/10 (410), 32252/32223/9 (410), 32253/32220/10 (410), 32249/32225/11 (410), 32252/32225/11 (410), 32255/32225/11 (410), 32258/32223/9 (410), 32256/32220/10 (410), 32259/32220/10 (410), 32262/32220/10 (410), 32264/32223/9 (410), 32265/32220/10 (410), 32270/32223/9 (410), 32268/32220/10 (410), 32271/32220/10 (410), 32258/32225/11 (410), 32261/32225/11 (410), 32264/32225/11 (410), 32267/32225/11 (410), 32270/32225/11 (410)
-- [ ] **9004** · StepIn · `treinersxd.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32283/32211/9 (429), 32283/32214/9 (429)
-- [ ] **9004** · StepOut · `treinersxd.lua` · Revisar dependencia doRemoveCreature, doSummonCreature · 32283/32211/9 (429), 32283/32214/9 (429)
+- [x] **8113** · StepIn · `mapmarks.lua` · RevScript · 32369/32241/7 (410)
+- [x] **9000** · StepIn · `treiners.lua` · Paquete QA · PR #9 · 32247/32211/10 (410), 32249/32209/8 (410), 32249/32211/9 (410), 32250/32211/10 (410), 32249/32210/11 (410), 32255/32209/8 (410), 32255/32211/9 (410), 32253/32211/10 (410), 32252/32210/11 (410), 32255/32210/11 (410), 32256/32211/10 (410), 32258/32210/11 (410), 32261/32209/8 (410), 32261/32211/9 (410), 32261/32210/11 (410), 32264/32210/11 (410), 32267/32210/11 (410), 32270/32210/11 (410), 32275/32211/9 (410)
+- [x] **9000** · StepOut · `treiners.lua` · Paquete QA · PR #9 · 32247/32211/10 (410), 32249/32209/8 (410), 32249/32211/9 (410), 32250/32211/10 (410), 32249/32210/11 (410), 32255/32209/8 (410), 32255/32211/9 (410), 32253/32211/10 (410), 32252/32210/11 (410), 32255/32210/11 (410), 32256/32211/10 (410), 32258/32210/11 (410), 32261/32209/8 (410), 32261/32211/9 (410), 32261/32210/11 (410), 32264/32210/11 (410), 32267/32210/11 (410), 32270/32210/11 (410), 32275/32211/9 (410)
+- [x] **9001** · StepIn · `treiners.lua` · Paquete QA · PR #9 · 32250/32223/9 (410), 32256/32223/9 (410), 32262/32223/9 (410), 32268/32223/9 (410), 32274/32223/9 (410)
+- [x] **9001** · StepOut · `treiners.lua` · Paquete QA · PR #9 · 32250/32223/9 (410), 32256/32223/9 (410), 32262/32223/9 (410), 32268/32223/9 (410), 32274/32223/9 (410)
+- [x] **9002** · StepIn · `treiners.lua` · Paquete QA · PR #9 · 32247/32209/8 (410), 32247/32211/9 (410), 32253/32209/8 (410), 32253/32211/9 (410), 32259/32209/8 (410), 32259/32211/9 (410), 32265/32209/8 (410), 32265/32211/9 (410), 32264/32211/10 (410), 32267/32211/10 (410), 32270/32211/10 (410), 32273/32211/10 (410)
+- [x] **9002** · StepOut · `treiners.lua` · Paquete QA · PR #9 · 32247/32209/8 (410), 32247/32211/9 (410), 32253/32209/8 (410), 32253/32211/9 (410), 32259/32209/8 (410), 32259/32211/9 (410), 32265/32209/8 (410), 32265/32211/9 (410), 32264/32211/10 (410), 32267/32211/10 (410), 32270/32211/10 (410), 32273/32211/10 (410)
+- [x] **9003** · StepIn · `treiners.lua` · Paquete QA · PR #9 · 32246/32223/9 (410), 32247/32220/10 (410), 32250/32220/10 (410), 32252/32223/9 (410), 32253/32220/10 (410), 32249/32225/11 (410), 32252/32225/11 (410), 32255/32225/11 (410), 32258/32223/9 (410), 32256/32220/10 (410), 32259/32220/10 (410), 32262/32220/10 (410), 32264/32223/9 (410), 32265/32220/10 (410), 32270/32223/9 (410), 32268/32220/10 (410), 32271/32220/10 (410), 32258/32225/11 (410), 32261/32225/11 (410), 32264/32225/11 (410), 32267/32225/11 (410), 32270/32225/11 (410)
+- [x] **9003** · StepOut · `treiners.lua` · Paquete QA · PR #9 · 32246/32223/9 (410), 32247/32220/10 (410), 32250/32220/10 (410), 32252/32223/9 (410), 32253/32220/10 (410), 32249/32225/11 (410), 32252/32225/11 (410), 32255/32225/11 (410), 32258/32223/9 (410), 32256/32220/10 (410), 32259/32220/10 (410), 32262/32220/10 (410), 32264/32223/9 (410), 32265/32220/10 (410), 32270/32223/9 (410), 32268/32220/10 (410), 32271/32220/10 (410), 32258/32225/11 (410), 32261/32225/11 (410), 32264/32225/11 (410), 32267/32225/11 (410), 32270/32225/11 (410)
+- [x] **9004** · StepIn · `treinersxd.lua` · Paquete QA · PR #9 · 32283/32211/9 (429), 32283/32214/9 (429)
+- [x] **9004** · StepOut · `treinersxd.lua` · Paquete QA · PR #9 · 32283/32211/9 (429), 32283/32214/9 (429)
 - [x] **9105** · StepIn · `yalaharr.lua` · RevScript · 32784/31177/9 (1949)
 - [x] **9106** · StepIn · `yalaharr.lua` · RevScript · 32783/31175/10 (1949)
-- [ ] **9631** · StepIn · `dcq/teleport_tower.lua` · Sin anclaje
-- [ ] **9632** · StepIn · `dcq/teleport_tower1.lua` · Sin anclaje
-- [ ] **9633** · StepIn · `dcq/teleport_tower2.lua` · Sin anclaje
-- [ ] **9634** · StepIn · `dcq/teleport_tower3.lua` · Sin anclaje
-- [ ] **9635** · StepIn · `dcq/teleport_tower4.lua` · Sin anclaje
-- [ ] **9636** · StepIn · `dcq/teleport_tower5.lua` · Sin anclaje
-- [ ] **9637** · StepIn · `dcq/teleport_tower6.lua` · Sin anclaje
-- [ ] **9638** · StepIn · `dcq/teleport_tower7.lua` · Sin anclaje
-- [ ] **9639** · StepIn · `dcq/teleport_tower8.lua` · Sin anclaje
+- [ ] **9631** · StepIn · `dcq/teleport_tower.lua` · Sin anclaje · módulo en reserva
+- [ ] **9632** · StepIn · `dcq/teleport_tower1.lua` · Sin anclaje · módulo en reserva
+- [ ] **9633** · StepIn · `dcq/teleport_tower2.lua` · Sin anclaje · módulo en reserva
+- [ ] **9634** · StepIn · `dcq/teleport_tower3.lua` · Sin anclaje · módulo en reserva
+- [ ] **9635** · StepIn · `dcq/teleport_tower4.lua` · Sin anclaje · módulo en reserva
+- [ ] **9636** · StepIn · `dcq/teleport_tower5.lua` · Sin anclaje · módulo en reserva
+- [ ] **9637** · StepIn · `dcq/teleport_tower6.lua` · Sin anclaje · módulo en reserva
+- [ ] **9638** · StepIn · `dcq/teleport_tower7.lua` · Sin anclaje · módulo en reserva
+- [ ] **9639** · StepIn · `dcq/teleport_tower8.lua` · Sin anclaje · módulo en reserva
 - [x] **9877** · StepIn · `pitsofinferno/fireknight.lua` · RevScript · 32830/32322/11 (2137), 32830/32323/11 (2137), 32830/32324/11 (2137), 32830/32325/11 (2137), 32830/32326/11 (2137), 32830/32327/11 (2137), 32830/32328/11 (2137)
 - [x] **9878** · StepIn · `pitsofinferno/firedruid.lua` · RevScript · 32832/32329/11 (2137), 32833/32329/11 (2137), 32834/32329/11 (2137), 32835/32329/11 (2137), 32836/32329/11 (2137), 32837/32329/11 (2137), 32838/32329/11 (2137)
 - [x] **9879** · StepIn · `pitsofinferno/firepaladin.lua` · RevScript · 32832/32337/11 (2137), 32833/32337/11 (2137), 32834/32337/11 (2137), 32835/32337/11 (2137), 32836/32337/11 (2137), 32837/32337/11 (2137), 32838/32337/11 (2137)
@@ -612,10 +612,10 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **9882** · StepIn · `pitsofinferno/firedruidall.lua` · RevScript · 32838/32327/11 (2137), 32839/32327/11 (2137), 32840/32327/11 (2137), 32838/32328/11 (2137)
 - [x] **9883** · StepIn · `pitsofinferno/firepaladinall.lua` · RevScript · 32838/32338/11 (2137), 32838/32339/11 (2137), 32839/32339/11 (2137), 32840/32339/11 (2137)
 - [x] **9884** · StepIn · `pitsofinferno/firesorcererall.lua` · RevScript · 32827/32345/11 (2137), 32828/32345/11 (2137), 32829/32345/11 (2137), 32830/32345/11 (2137)
-- [ ] **9901** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje
-- [ ] **9902** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje
-- [ ] **9903** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje
-- [ ] **9904** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje
+- [ ] **9901** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
+- [ ] **9902** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
+- [ ] **9903** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
+- [ ] **9904** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
 - [x] **9933** · StepIn · `dh.lua` · RevScript · 33278/31592/11 (1949)
 - [x] **9934** · StepIn · `dhback.lua` · RevScript · 33286/31589/12 (1949)
 - [x] **10201** · StepIn · `pitsofinferno/MagicWallEntrance.lua` · RevScript · 32791/32330/10 (599)
@@ -624,10 +624,10 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **10286** · Use · `other/InfernatilLever.lua` · RevScript · 32915/32215/15 (2772)
 - [x] **11002** · Use · `paradox_actions/paradox_lvl2.lua` · RevScript · 32479/31905/6 (2772)
 - [x] **11003** · Use · `paradox_actions/paradox_box.lua` · RevScript · 32481/31904/5 (2772)
-- [ ] **11004** · AddItem · `paradox_movements/paradox_lvl3.lua` · Revisar firma de evento · 32476/31900/5 (431), 32479/31905/4 (2772)
-- [ ] **11004** · RemoveItem · `paradox_movements/paradox_lvl3.lua` · Revisar firma de evento · 32476/31900/5 (431), 32479/31905/4 (2772)
-- [x] **11004** · Use · `paradox_actions/paradox_lvl4.lua` · RevScript · 32476/31900/5 (431), 32479/31905/4 (2772)
-- [ ] **11005** · Use · `paradox_actions/paradox_lvl5.lua` · Revisar dependencia ChangeBack, addEvent · 32478/31904/3 (2772)
+- [x] **11004** · AddItem · `paradox_movements/paradox_lvl3.lua` · RevScript · 32476/31900/5 (431)
+- [x] **11004** · RemoveItem · `paradox_movements/paradox_lvl3.lua` · RevScript · 32476/31900/5 (431)
+- [x] **11004** · Use · `paradox_actions/paradox_lvl4.lua` · RevScript · 32479/31905/4 (2772)
+- [x] **11005** · Use · `paradox_actions/paradox_lvl5.lua` · RevScript · 32478/31904/3 (2772)
 - [x] **11006** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · 32476/31903/1 (431), 32477/31903/1 (431), 32478/31903/1 (431)
 - [x] **11007** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · 32476/31902/1 (431), 32479/31903/1 (431), 32481/31902/1 (431)
 - [x] **11008** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · 32478/31902/1 (431), 32479/31902/1 (431), 32480/31902/1 (431)
@@ -636,20 +636,20 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **12770** · StepIn · `banuta2.lua` · RevScript · 32839/32533/9 (1949)
 - [x] **12771** · StepIn · `banuta3.lua` · RevScript · 32749/32538/10 (1949)
 - [x] **12772** · StepIn · `banuta4.lua` · RevScript · 32854/32544/10 (1949)
-- [ ] **12901** · Use · `quests/lighthouse.lua` · Sin anclaje
-- [ ] **12902** · Use · `quests/lighthouse2.lua` · Sin anclaje
-- [ ] **12942** · Use · `dcq/tictac_switch.lua` · Revisar dependencia doItemSetAttribute · 32834/32285/14 (2772)
+- [ ] **12901** · Use · `quests/lighthouse.lua` · Sin anclaje · módulo en reserva
+- [ ] **12902** · Use · `quests/lighthouse2.lua` · Sin anclaje · módulo en reserva
+- [x] **12942** · Use · `dcq/tictac_switch.lua` · RevScript · 32834/32285/14 (2772)
 - [x] **12965** · Use · `other/inq1.lua` · RevScript · 33240/31722/11 (2772)
 - [x] **12966** · Use · `other/inq2.lua` · RevScript · 33224/31722/11 (2772)
 - [x] **12967** · Use · `other/inq3.lua` · RevScript · 33224/31734/11 (2772)
 - [x] **12968** · Use · `other/inq4.lua` · RevScript · 33240/31734/11 (2772)
 - [x] **13001** · StepIn · `paradox_movements/paradox_entrance.lua` · RevScript · 32566/31957/1 (599)
 - [x] **13002** · StepIn · `paradox_movements/paradox_deadtree.lua` · RevScript · 32497/31888/7 (353)
-- [ ] **13003** · StepIn · `paradox_movements/paradox_lvl1.lua` · Revisar dependencia ChangeBack, addEvent · 32481/31905/7 (431)
+- [x] **13003** · StepIn · `paradox_movements/paradox_lvl1.lua` · RevScript · 32481/31905/7 (431)
 - [x] **13004** · StepIn · `paradox_movements/paradox_exit.lua` · RevScript · 32486/31927/7 (599), 32487/31927/7 (599), 32486/31928/7 (599), 32487/31928/7 (599)
 - [x] **13244** · StepIn · `senja.lua` · RevScript · 32107/31566/9 (1949)
 - [x] **13246** · StepIn · `senja.lua` · RevScript · 32187/31622/8 (1949)
-- [ ] **14061** · StepIn · `pythius.lua` · Sin anclaje
+- [ ] **14061** · StepIn · `pythius.lua` · Sin anclaje · módulo en reserva
 - [x] **14116** · StepIn · `dragonlord.lua` · RevScript · 32815/31599/9 (1949)
 - [x] **14171** · StepIn · `explorer.lua` · RevScript · 32497/31622/6 (599), 32358/32807/6 (599)
 - [x] **14429** · StepIn · `calassa.lua` · RevScript · 31914/32716/6 (470), 31915/32716/6 (470)
@@ -664,16 +664,16 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **15112** · StepIn · `alters/earth.lua` · RevScript · 32971/32224/7 (775), 32971/32228/7 (775), 32977/32224/7 (775), 32977/32228/7 (775)
 - [x] **15113** · StepIn · `alters/energy.lua` · RevScript · 33059/32710/5 (775), 33063/32711/5 (775), 33059/32717/5 (775), 33063/32716/5 (775)
 - [x] **15114** · StepIn · `alters/fire.lua` · RevScript · 32907/32337/15 (775), 32907/32342/15 (775), 32914/32337/15 (775), 32914/32342/15 (775)
-- [ ] **16335** · StepIn · `task/revange.lua` · Sin anclaje
-- [ ] **16337** · StepIn · `task/fox.lua` · Sin anclaje
-- [ ] **16339** · StepIn · `task/pirate.lua` · Sin anclaje
-- [ ] **16340** · StepIn · `task/necropharus.lua` · Sin anclaje
-- [ ] **16345** · StepIn · `task/demodras.lua` · Sin anclaje
-- [ ] **16350** · StepIn · `task/nexious.lua` · Sin anclaje
+- [ ] **16335** · StepIn · `task/revange.lua` · Sin anclaje · módulo en reserva
+- [ ] **16337** · StepIn · `task/fox.lua` · Sin anclaje · módulo en reserva
+- [ ] **16339** · StepIn · `task/pirate.lua` · Sin anclaje · módulo en reserva
+- [ ] **16340** · StepIn · `task/necropharus.lua` · Sin anclaje · módulo en reserva
+- [ ] **16345** · StepIn · `task/demodras.lua` · Sin anclaje · módulo en reserva
+- [ ] **16350** · StepIn · `task/nexious.lua` · Sin anclaje · módulo en reserva
 - [x] **16772** · StepIn · `pitsofinferno/poi_teles.lua` · RevScript · 32767/32358/15 (353)
 - [x] **16773** · StepIn · `pitsofinferno/poi_teles.lua` · RevScript · 32749/32382/15 (2576)
 - [x] **16774** · StepIn · `pitsofinferno/poi_teles.lua` · RevScript · 32741/32382/15 (2576)
-- [ ] **18899** · Use · `quests/pirateghost.lua` · Revisar dependencia Eliminar, addEvent, doSummonCreature · 32256/32790/7 (1910)
+- [x] **18899** · Use · `quests/pirateghost.lua` · RevScript · 32256/32790/7 (1910)
 - [x] **19911** · StepIn · `elvanir.lua` · RevScript · 33234/31748/7 (633)
 - [x] **19914** · StepIn · `parchment.lua` · RevScript · 33070/31620/14 (1949)
 - [x] **20991** · StepIn · `venore.lua` · RevScript · 32913/32070/11 (430)
@@ -684,12 +684,12 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **20996** · StepIn · `venore.lua` · RevScript · 32918/32071/11 (430)
 - [x] **20997** · StepIn · `venore.lua` · RevScript · 32918/32072/11 (430)
 - [x] **20998** · StepIn · `venore.lua` · RevScript · 32918/32073/11 (430)
-- [ ] **21190** · StepIn · `Koshei the Deathless.lua` · Sin anclaje
-- [ ] **21191** · StepIn · `Koshei the Deathless.lua` · Sin anclaje
-- [ ] **24061** · StepIn · `yalaharr.lua` · Sin anclaje
-- [ ] **24151** · Use · `unna/skull.lua` · Sin anclaje
-- [ ] **24152** · StepIn · `unna.lua` · Revisar dependencia addEvent, doComparePositions · 32990/31496/1 (10195), 32990/31497/1 (10195), 32990/31498/1 (10195), 32991/31496/1 (10195), 32991/31497/1 (10195), 32991/31498/1 (10195), 32992/31496/1 (10195), 32992/31497/1 (10195), 32992/31498/1 (10195)
-- [ ] **25025** · StepIn · `childrenrev2.lua` · Revisar dependencia First, Fourth, Second, Teleport, Third, addEvent, doItemSetAttribute, doSummonCreature, getSpectators · 33265/31115/7 (10180)
+- [ ] **21190** · StepIn · `Koshei the Deathless.lua` · Sin anclaje · módulo en reserva
+- [ ] **21191** · StepIn · `Koshei the Deathless.lua` · Sin anclaje · módulo en reserva
+- [ ] **24061** · StepIn · `yalaharr.lua` · Sin anclaje · módulo en reserva
+- [x] **24151** · Use · `unna/skull.lua` · RevScript · temporal · Inventario del jugador (10159)
+- [x] **24152** · StepIn · `unna.lua` · RevScript · 32990/31496/1 (10195), 32990/31497/1 (10195), 32990/31498/1 (10195), 32991/31496/1 (10195), 32991/31497/1 (10195), 32991/31498/1 (10195), 32992/31496/1 (10195), 32992/31497/1 (10195), 32992/31498/1 (10195)
+- [x] **25025** · StepIn · `childrenrev2.lua` · RevScript · 33265/31115/7 (10180)
 - [x] **28810** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32850/32319/9 (353)
 - [x] **28811** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32834/32310/9 (353)
 - [x] **28812** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32832/32299/9 (353)
@@ -701,12 +701,12 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **28818** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32848/32325/9 (353)
 - [x] **28819** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32836/32288/9 (351)
 - [x] **28820** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32844/32294/9 (351)
-- [ ] **28821** · StepIn · `pitsofinferno/teleports.lua` · Sin anclaje
-- [ ] **28822** · StepIn · `pitsofinferno/teleports.lua` · Sin anclaje
+- [ ] **28821** · StepIn · `pitsofinferno/teleports.lua` · Sin anclaje · módulo en reserva
+- [ ] **28822** · StepIn · `pitsofinferno/teleports.lua` · Sin anclaje · módulo en reserva
 - [x] **28823** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32858/32289/9 (353)
 - [x] **28824** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32858/32285/9 (353)
 - [x] **28825** · StepIn · `pitsofinferno/teleports.lua` · RevScript · 32846/32294/9 (351)
-- [ ] **28826** · StepIn · `pitsofinferno/teleports.lua` · Sin anclaje
+- [ ] **28826** · StepIn · `pitsofinferno/teleports.lua` · Sin anclaje · módulo en reserva
 - [x] **30016** · StepIn · `Hometown/Farmine_Citizen.lua` · RevScript · 33008/31493/11 (1949)
 - [x] **30022** · StepIn · `Hometown/Thais_Citizen.lua` · RevScript · 32369/32246/6 (1949)
 - [x] **30023** · StepIn · `Hometown/Kazordoon_Citizen.lua` · RevScript · 32642/31925/12 (1949)
@@ -723,7 +723,7 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **30049** · StepIn · `fibula.lua` · RevScript · 32212/32433/10 (1949)
 - [x] **30081** · StepIn · `fibula_back.lua` · RevScript · 32208/32433/10 (1949), 32234/32502/10 (1949)
 - [x] **32560** · StepIn · `sunken.lua` · RevScript · 32950/31182/6 (469), 32950/31183/6 (469), 32951/31182/6 (469), 32951/31183/6 (469)
-- [ ] **32772** · StepIn · `banuta.lua` · Sin anclaje
+- [ ] **32772** · StepIn · `banuta.lua` · Sin anclaje · módulo en reserva
 - [x] **32778** · StepIn · `banuta1.lua` · RevScript · 32883/32633/11 (1949)
 - [x] **33216** · Use · `piano.lua` · RevScript · 32406/32794/9 (6123)
 - [x] **33227** · StepIn · `dcq/go.lua` · RevScript · 32849/32233/9 (3134)
@@ -733,11 +733,11 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **37604** · StepIn · `dcq/teleporciki.lua` · RevScript · 32976/32271/14 (452)
 - [x] **37605** · StepIn · `dcq/teleporciki.lua` · RevScript · 32933/32269/13 (2576), 32934/32269/13 (2576)
 - [x] **39511** · Use · `other/BazirMirror.lua` · RevScript · 32739/32392/14 (6433)
-- [ ] **39512** · Use · `other/BazirMirror1.lua` · Revisar dependencia doSetItemActionId · 32739/32392/14 (2634)
+- [x] **39512** · Use · `other/BazirMirror1.lua` · RevScript · 32739/32392/14 (2634)
 - [x] **39550** · Use · `bookcase.lua` · RevScript · 33281/31219/7 (10194)
 - [x] **39981** · StepIn · `Hometown/Isle of Solitude_Citizen.lua` · RevScript · 32305/31901/6 (1949)
 - [x] **41142** · StepIn · `exit_demona.lua` · RevScript · 32400/31656/15 (1949)
-- [ ] **42261** · Use · `other/czerwone drzwi.lua` · Sin anclaje
+- [ ] **42261** · Use · `other/czerwone drzwi.lua` · Sin anclaje · módulo en reserva
 - [x] **42300** · StepIn · `arenaroom.lua` · RevScript · 32238/31101/7 (1949), 32246/31097/7 (1949), 32241/31101/7 (1949)
 - [x] **42301** · StepIn · `arenaroom.lua` · RevScript · 32204/31098/7 (1949)
 - [x] **42302** · StepIn · `arenaroom.lua` · RevScript · 32190/31098/7 (1949)
@@ -785,7 +785,7 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **42385** · Use · `quests/arenareward.lua` · RevScript · simulado · storage 42381 · premio 7342 × 1 · 32231/31054/7 (2472)
 - [x] **42386** · Use · `quests/arenadoors.lua` · RevScript · 32227/31052/7 (5131)
 - [x] **42880** · Use · `other/poi_stone2.lua` · RevScript · 32850/32268/10 (2772)
-- [ ] **43119** · StepIn · `pitsofinferno/sqmpoi.lua` · Revisar dependencia doSetItemActionId · 32848/32277/9 (431)
+- [x] **43119** · StepIn · `pitsofinferno/sqmpoi.lua` · RevScript · 32848/32277/9 (431)
 - [x] **43200** · StepIn · `pitsofinferno/blightwalkerTile.lua` · RevScript · 32854/32326/11 (353)
 - [x] **43200** · StepOut · `pitsofinferno/blightwalkerTile.lua` · RevScript · 32854/32326/11 (353)
 - [x] **45535** · Use · `door.lua` · RevScript · 32786/32328/6 (1642)
@@ -802,7 +802,7 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **49340** · StepIn · `vengoth.lua` · RevScript · 32960/31541/4 (8193)
 - [x] **49341** · StepIn · `vengoth.lua` · RevScript · 32953/31486/6 (1959)
 - [x] **49342** · StepIn · `vengoth.lua` · RevScript · 32953/31484/6 (1959)
-- [ ] **51061** · Use · `dcq/switch5.lua` · Revisar dependencia doItemSetAttribute · 32873/32263/14 (2772)
+- [x] **51061** · Use · `dcq/switch5.lua` · RevScript · 32873/32263/14 (2772)
 - [x] **51151** · Use · `other/yalahar_brama.lua` · RevScript · 32734/31199/5 (8615)
 - [x] **51152** · Use · `other/yalahar_brama.lua` · RevScript · 32729/31199/5 (8615)
 - [x] **51153** · Use · `other/yalahar_brama.lua` · RevScript · 32743/31164/5 (8618)
@@ -825,24 +825,24 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **51196** · StepIn · `zolw1.lua` · RevScript · 32490/32978/7 (5756)
 - [x] **51197** · StepIn · `zolw1.lua` · RevScript · 32527/32950/7 (5756)
 - [x] **51198** · StepIn · `zolw1.lua` · RevScript · 32523/32922/7 (5756)
-- [ ] **56222** · Use · `other/senja.lua` · Revisar dependencia addEvent, doSetItemActionId, reCreate · 32180/31633/8 (2772)
+- [x] **56222** · Use · `other/senja.lua` · RevScript · 32180/31633/8 (2772)
 - [x] **56267** · Use · `other/behe_lever.lua` · RevScript · 33290/31715/12 (2772)
-- [ ] **58261** · Use · `quests/azerus.lua` · Revisar dependencia FifthWave, FirstWave, FourthWave, Glllobe, SecondWave, SevenWave, SixthWave, ThirdWave, ThirdWave1, addEvent, createWall, createWalll, doItemSetAttribute, doRemoveCreature, doSummonCreature, function, getMonstersfromArea, isMonster, mapArea · 32783/31166/10 (8852)
+- [x] **58261** · Use · `quests/azerus.lua` · RevScript · 32783/31166/10 (8852)
 - [x] **58262** · StepIn · `azerusarmy.lua` · Lote previo · simulado · storage 10510 · 32780/31161/14 (7739)
-- [ ] **58263** · Use · `quests/azerus.lua` · Sin anclaje
-- [ ] **58266** · Use · `other/yalahar drzwi.lua` · Sin anclaje
+- [ ] **58263** · Use · `quests/azerus.lua` · Temporizador interno
+- [ ] **58266** · Use · `other/yalahar drzwi.lua` · Sin anclaje · módulo en reserva
 - [x] **58267** · Use · `quests/azeruschest.lua` · RevScript · simulado · storage 102504 · premio 8864 × 1 · 32776/31208/7 (2472)
 - [x] **58268** · Use · `quests/azeruschest.lua` · RevScript · simulado · storage 102504 · premio 8862 × 1 · 32776/31204/7 (2472)
 - [x] **58269** · Use · `quests/azeruschest.lua` · RevScript · simulado · storage 102504 · premio 8863 × 1 · 32776/31206/7 (2472)
-- [ ] **60034** · Use · `piano.lua` · Sin anclaje
+- [ ] **60034** · Use · `piano.lua` · Sin anclaje · módulo en reserva
 - [x] **60042** · StepIn · `rook_leveltile.lua` · RevScript · 32091/32175/6 (452), 32092/32175/6 (452)
-- [ ] **60126** · AddItem · `PythiusTheRotten/PythiusTheRotten_Enterance.lua` · Sin anclaje
-- [ ] **60126** · StepIn · `PythiusTheRotten/PythiusTheRotten_Enterance.lua` · Sin anclaje
-- [ ] **60626** · AddItem · `merge.lua` · Revisar firma de evento · 33198/32876/11 (2344)
-- [ ] **60994** · Use · `quests/parch.lua` · Revisar dependencia addEvent, doAddContainerItem, doPlayerAddItem, doSummonCreature, getGlobalStorageValue, setGlobalStorageValue · 33063/31624/15 (2474)
+- [x] **60126** · AddItem · `PythiusTheRotten/PythiusTheRotten_Enterance.lua` · RevScript · temporal · 32551/31376/15 (1949)
+- [x] **60126** · StepIn · `PythiusTheRotten/PythiusTheRotten_Enterance.lua` · RevScript · temporal · 32551/31376/15 (1949)
+- [x] **60626** · AddItem · `merge.lua` · RevScript · 33198/32876/11 (2344)
+- [x] **60994** · Use · `quests/parch.lua` · RevScript · 33063/31624/15 (2474)
 - [x] **61004** · StepIn · `dcq/carrot_back.lua` · RevScript · 32861/32236/9 (353)
 - [x] **61005** · StepIn · `dcq/carrot.lua` · RevScript · 32861/32239/9 (353)
-- [ ] **61133** · Use · `other/skrot_poidrzwi.lua` · Sin anclaje
+- [ ] **61133** · Use · `other/skrot_poidrzwi.lua` · Sin anclaje · módulo en reserva
 - [x] **62325** · StepIn · `stair.lua` · Lote previo · simulado · storage 7343 · 33082/31532/7 (353), 33082/31533/7 (353)
 - [x] **62375** · StepIn · `banutashortcut.lua` · RevScript · 32890/32632/11 (1949)
 - [x] **62376** · StepIn · `banutashortcut.lua` · RevScript · 32888/32632/11 (1949)

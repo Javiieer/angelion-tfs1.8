@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 from convert_otbm_clientid import catalog
+import mechanisms as mech
 
 ROOT = Path(__file__).resolve().parents[1]
 LUA = ROOT / 'migration/lua'
@@ -86,6 +87,35 @@ class Port:
         code = code.replace('getVocationInfo(v).name', 'Vocation(v):getName()')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_DEFAULT and 0 or cid', 'cid')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_PRIVATE and 0 or cid', 'cid')
+        if name.endswith(('/Azerus.lua','/Palimuth.lua')):
+            code = re.sub(r'function doCreatureSayWithDelay.*?(?=function creatureSayCallback)', '', code,flags=re.S)
+            code = re.sub(r'doNPCTalkALot\((msgs1?),(\d+)\)',r'npcHandler:say(\1,cid,false,true,\2)',code)
+        if name.endswith('/cityguard.lua'):
+            return HEADER+(LUA/'cityguard.lua').read_text('utf8')
+        if name.endswith('/ruby.lua'):
+            return HEADER+code.replace('getNpcCid(), cid','Npc():getId(), cid')
+        if name.endswith('/example82.lua'):
+            return HEADER+"""local keywordHandler = KeywordHandler:new()
+local npcHandler = NpcHandler:new(keywordHandler)
+NpcSystem.parseParameters(npcHandler)
+function onCreatureAppear(c) npcHandler:onCreatureAppear(c) end
+function onCreatureDisappear(c) npcHandler:onCreatureDisappear(c) end
+function onCreatureSay(c,t,m) npcHandler:onCreatureSay(c,t,m) end
+function onThink() npcHandler:onThink() end
+local shop=ShopModule:new()
+npcHandler:addModule(shop)
+for i,v in ipairs({{2160,10000,10000},{2152,100,100},{2148,1,1},{2173,10000,5000}}) do
+    shop:addBuyableItem({"Test"..i},Angelion18.client(v[1]),v[2],1,"Test"..i)
+    shop:addSellableItem({"Test"..i},Angelion18.client(v[1]),v[3],"Test"..i)
+end
+npcHandler:addModule(FocusModule:new())"""
+        if name.endswith('/addons.lua'):
+            outfits=[int(node.get('looktype')) for node in ET.parse(self.target/'XML/outfits.xml').iter('outfit')
+                     if node.get('enabled')=='yes' and node.get('unlocked')=='yes']
+            code=code.replace('isPlayerPremiumCallback == nil or (isPlayerPremiumCallback(cid) and premium)',
+                              'not premium or Player(cid):isPremium()')
+            code=code.replace('doPlayerAddAddons(cid, addon)',
+                'for _,look in ipairs('+lua_table(outfits)+') do Player(cid):addOutfitAddon(look,addon) end')
         if name.endswith('/Demonguard.lua'):
             return HEADER + (LUA/'demonguard.lua').read_text('utf8')
         if name.endswith('/unna.lua'):
@@ -372,8 +402,17 @@ class Port:
 
 
     def adapted(self, rel, kind, code):
-        if rel == 'pitsofinferno/thrones.lua':
-            code = code.rstrip().removesuffix('return 1')
+        if rel=='pythiustherotten/pythiustherotten_enterance.lua':
+            return 'return Angelion18.pythius.'+('enter' if kind=='StepIn' else 'drop')
+        if rel == 'katanaquestdoor.lua' and kind == 'Use':
+            return (LUA / 'katanaquestdoor.lua').read_text('utf8').rstrip()
+        if rel == 'pitsofinferno/blightwalkertile.lua' and kind in ('StepIn', 'StepOut'):
+            return 'return Angelion18.blightwalker.'+kind.lower()
+        special = mech.special(rel,kind,code)
+        if special:
+            return special
+        if rel=='unna/skull.lua':
+            code=code.replace('isInRange(getCreaturePosition(cid), from, tooo)', 'Position(getCreaturePosition(cid)):isInRange(from, tooo)')
         if rel == 'hometown/isle of solitude_citizen.lua':
             code = code.replace('doPlayerSetTown(cid,4)', 'doPlayerSetTown(cid,21)')
         if rel == 'quests/annihilator.lua':
@@ -424,16 +463,6 @@ end'''
             return rooms + """
 local enter = dofile('data/angelion/bosses.lua')
 return function(player, item, _, from) return enter(teleports, player, item, from) end"""
-        if rel.endswith('puminthroneportal.lua'):
-            return """return function(player, item, position, from)
-    local dest = Position(32786,32308,15)
-    if player:getStorageValue(356) == 2 and Tile(dest) and player:teleportTo(dest, true) then
-        return true
-    end
-    player:teleportTo(from, true)
-    player:sendCancelMessage("You do not have access to Pumin's Throne Room.")
-    return true
-end"""
         if rel == 'rook_leveltile.lua':
             return """return function(player, item, position, from)
     if player:getLevel() < 2 and player:getGroup():getId() == 1 then
@@ -445,7 +474,7 @@ end"""
             raise ValueError('firma de evento')
         code = re.sub(r'--[^\n]*', '', code)
         functions = set(re.findall(r'(?<![.:\w])(\w+)\s*\(', code))
-        known = set("""onUse onStepIn onStepOut onAddItem onRemoveItem isPlayer if elseif and or not
+        known = set("""Position onUse onStepIn onStepOut onAddItem onRemoveItem isPlayer if elseif and or not
             getPlayerStorageValue getCreatureStorage setPlayerStorageValue doPlayerSetStorageValue
             doSendMagicEffect doCreatureSay doTeleportThing getCreaturePosition getPlayerPosition
             doPlayerSendTextMessage doPlayerSendCancel doPlayerSetTown getPlayerLevel getPlayerVocation
@@ -453,7 +482,7 @@ end"""
             getThingfromPos getThingFromPos doTransformItem doRemoveItem doCreateItem doDecayItem doCreateTeleport
             getPlayerItemCount doPlayerRemoveItem getTileItemById doCreatureAddHealth getCreatureHealth
             doSendAnimatedText isInArray getCreatureName getThingPos getThingPosition getThing
-            getTopCreature getPlayerSex getPlayerGroupId pairs ipairs tonumber tostring type""".split())
+            doSummonCreature doRelocate getTopCreature getPlayerSex getPlayerGroupId pairs ipairs tonumber tostring type""".split())
         unknown = functions - known
         if unknown:
             raise ValueError('dependencia '+', '.join(sorted(unknown)))
@@ -483,7 +512,24 @@ end"""
                     lua_table(loc)+'\n'+(LUA/'arena.lua').read_text('utf8'))
         registrations.append("Angelion18.arenaStep = dofile('data/angelion/arena.lua')")
         self.files['data/lib/arena.lua'] = self.files['data/creaturescripts/scripts/arenakill.lua'] = 'Arena'
+        for name, config in [('mechanisms',dict(bridges=mech.BRIDGES,gates=mech.GATES,walls=mech.WALLS,portals=mech.PORTALS,puzzles=mech.PUZZLES)),
+                             ('waves',dict(waves=mech.waves(self)))]:
+            source = ''.join('local '+k+' = '+lua_table(v)+'\n' for k,v in config.items())
+            self.output('angelion/'+name+'.lua', HEADER+source+(LUA/(name+'.lua')).read_text('utf8'))
+        self.output('angelion/pythius.lua',HEADER+(LUA/'pythius.lua').read_text('utf8'))
+        rel='scripts/actions/tools/tools.lua'
+        tools=(self.target/rel).read_text('utf8')
+        assert tools.count('{ ids = {3456}, callback = onUsePick }')==1
+        self.output(rel,tools.replace('{ ids = {3456}, callback = onUsePick }',
+            '{ ids = {3456}, callback = function(...) return Angelion18.pythius.pick(...) end }'))
+        registrations.append("Angelion18.pythius = dofile('data/angelion/pythius.lua')")
+        self.output('angelion/blightwalker_bridge.lua', HEADER+(LUA/'blightwalker_bridge.lua').read_text('utf8'))
+        registrations.append("Angelion18.blightwalker = dofile('data/angelion/blightwalker_bridge.lua')")
+        registrations += ["Angelion18.mech = dofile('data/angelion/mechanisms.lua')",
+                          "Angelion18.waves = dofile('data/angelion/waves.lua')","local callbacks = {}"]
         handlers = {}
+        from previous_qa import install
+        previous = install(self)
         staged = set()
         for p in STAGE.rglob('*.lua'):
             code = p.read_text('utf8')
@@ -505,6 +551,17 @@ end"""
                         portals = [(33157,31725), (33123,31689), (33194,31768),
                                    (33235,31734), (33200,31704), (33107,31735)]
                         anchors = [[[*portals[n-1001], 11], int(self.convert(9773))]]
+                    if n==60126 and selector=='aid' and rel.lower().endswith('pythiustherotten_enterance.lua'):
+                        dynamic=True
+                        anchors=[[[32551,31376,15],self.ids[1387]]]
+                    if rel=='unna/skull.lua' and n==24151:
+                        dynamic=True
+                        anchors=[[[65535,0,0],self.ids[11073]]]
+                    if selector=='aid' and ((n in mech.PORTALS and rel.startswith('dcq/go')) or (n==5408 and rel=='pillow.lua')):
+                        anchors = [[mech.PORTALS.get(n,[32826,32347,9]),self.ids[1387]]]
+                        dynamic = True
+                    if n==11004 and selector=='aid':
+                        anchors=[v for v in anchors if v[1]==(2772 if kind=='Use' else 431)]
                     row = dict(kind=kind, selector=selector, number=n, file=path or rel or node.get('value'),
                                anchors=anchors, dynamic=dynamic, status='Pendiente')
                     self.events.append(row)
@@ -515,12 +572,20 @@ end"""
                     elif selector == 'id':
                         row['status'] = 'Cotejar registro nativo por ítem'
                         row['client'] = self.ids.get(n)
+                    elif rel=='quests/system.lua' and n in (2001,2002,2005) and all(a[1]==1949 for a in anchors):
+                        row['status'] = 'Portal de StepIn'
+                    elif rel=='quests/azerus.lua' and n==58263:
+                        row['status'] = 'Temporizador interno'
                     elif not anchors:
                         row['status'] = 'Sin anclaje'
                     elif selector == 'uid' and len(anchors) != 1:
                         row['status'] = 'UID duplicado'
                     elif binding in self.claimed:
                         row['status'] = 'Conflicto XML'
+                    elif binding in previous:
+                        self.claimed.add(binding)
+                        row['pr'] = previous.pop(binding)
+                        self.files[path] = row['status'] = 'Paquete QA'
                     elif binding in staged:
                         self.claimed.add(binding)
                         self.files[path] = row['status'] = 'Lote previo'
@@ -535,11 +600,17 @@ end"""
                                 key = (path, kind)
                                 if key not in handlers:
                                     adapted = self.adapted(rel.lower(), kind, code)
+                                    if kind=='Use' and n in mech.SPECIAL:
+                                        adapted='return Angelion18.mech.'+mech.SPECIAL[n]
+                                        if n==10284:
+                                            positions=mech.coordinates(code)
+                                            assert len(positions)==17
+                                            adapted='local p='+lua_table(positions)+'\nreturn function(player,item) return Angelion18.mech.seals(player,item,p) end'
                                     sub = f'angelion/{kind}/'+path.split('/scripts/')[1]
                                     self.output(sub, HEADER+adapted)
                                     handlers[key] = sub
-                                    registrations.append(f'local h{len(handlers)} = dofile("data/{sub}")')
-                                callback = 'h'+str(list(handlers).index(key)+1)
+                                    registrations.append(f'callbacks[{len(handlers)}] = dofile("data/{sub}")')
+                                callback = 'callbacks['+str(list(handlers).index(key)+1)+']'
                             registrations.append(f'bind("{kind}", "{selector}", {n}, {lua_table(anchors)}, {callback})')
                         except (ValueError, LuaSyntaxError) as exc:
                             row['status'] = 'Revisar '+str(exc).splitlines()[0]
@@ -547,17 +618,23 @@ end"""
                         self.claimed.add(binding)
                         row['status'] = 'RevScript'
                         self.files[path] = 'RevScript'
+        if previous:
+            raise ValueError(f'QA selectors without a donor binding: {previous}')
         self.output('scripts/angelion/events.lua', HEADER+'\n'.join(registrations))
         for event in self.events:
             path = event['file']
             if path in self.files and self.files[path] == 'RevScript' and event['status'] not in (
-                    'RevScript', 'Sin anclaje'):
+                    'RevScript', 'Sin anclaje', 'Portal de StepIn', 'Temporizador interno'):
                 self.files[path] = 'Parcial'
 
     def build(self):
         self.build_hunt()
         self.build_npcs()
         self.build_events()
+        from native import compare
+        from extra import items
+        compare(self)
+        items(self)
         for name in ('bridge', 'bind', 'rewards', 'bosses'):
             self.output('angelion/'+name+'.lua', HEADER+(LUA/(name+'.lua')).read_text('utf8'))
         self.output('angelion/items.lua', HEADER+'return '+lua_table(self.ids))
@@ -602,12 +679,20 @@ end"""
                 assert code.count(register) == 1
                 code = code.replace(register, '-- '+method+' disabled on the Angelion map (Inquisition)')
             self.output(rel, code)
+        rel='scripts/talkactions/gm/condition.lua'
+        condition=(self.target/rel).read_text('utf8')
+        if 'local talk = TalkAction("/condition")' in condition and 'promote:register()' in condition:
+            self.output(rel,condition.replace('promote:','talk:'))
         for name in ('commands','announcement'):
             self.output('scripts/angelion/'+name+'.lua', (LUA/(name+'.lua')).read_text('utf8'))
         for name in ('spells', 'money', 'pvp'):
             self.files['data/talkactions/scripts/'+name+'.lua'] = 'QA previo'
         self.files['data/globalevents/scripts/autobroadcast.lua'] = 'QA previo'
-        write(self.destination/'report.json', json.dumps(dict(offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
+        from systems import install
+        install(self)
+        from reserve import reserve
+        reserve(self)
+        write(self.destination/'report.json', json.dumps(dict(native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
               missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
         print(collections.Counter(self.files.values()).most_common(14))
         print('NPC XML', sum(v.startswith('data/') for v in self.npcs.values()), 'missing', self.missing)

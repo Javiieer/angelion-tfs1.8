@@ -25,9 +25,11 @@ El [estado de la migración](docs/ESTADO.md) distingue mapa convertido de gamepl
 
 **Solo QA:** el lote no se activa por defecto ni combina sus NPC XML con Crystal. No usar en un servidor activo; falta jugar con el mapa completo en Astra.
 
+La [revisión R2](docs/CAMBIOS-R2.md) documenta los cambios desde el primer lote, los paquetes reutilizados y las [175 comprobaciones manuales](docs/RUTA-DOT.md).
+
 El [checklist de migración](docs/CHECKLIST-1.8.md) distingue los registros adaptados, los que pasaron pruebas de callback y las pruebas pendientes en partida. Incluye [UID y AID](docs/CHECK-UID-AID.md), [NPC](docs/CHECK-NPC.md) y [los 1,219 archivos Lua originales](docs/CHECK-SCRIPTS.md).
 
-Para crear una instancia nueva con los scripts adaptados, instala Lupa 2.9 y ejecuta el perfil de QA. Este perfil usa NpcSystem de TFS en modo XML y reserva los registros del mapa Angelion. Consulta las [pruebas y decisiones del lote](docs/PRUEBAS-1.8.md) antes de usarlo.
+Para crear una instancia nueva con los scripts adaptados, instala Lupa 2.9 y ejecuta el perfil de QA. Este perfil usa NpcSystem de TFS en modo XML y reserva los registros del mapa Angelion. Consulta las [pruebas y decisiones de R2](docs/CAMBIOS-R2.md) antes de usarlo.
 
 ```sh
 python -m pip install lupa==2.9
