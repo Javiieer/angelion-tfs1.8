@@ -1,0 +1,6 @@
+The migration tooling in this repository is distributed under the GNU General
+Public License, version 3. See licenses/Giorox-GPL-3.0.txt.
+Game content originates from Giorox/AngelionOT-Repo and retains its upstream
+license and copyright notices. Engine source is obtained separately from the
+pinned Mateuzkl repository and remains governed by its upstream license and
+source notices (see licenses/Mateuzkl-GPL-2.0.txt).

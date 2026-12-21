@@ -1,0 +1,12 @@
+{
+  "engine": {
+    "url": "https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60.git",
+    "commit": "f160f12ccf65532e64fd71e0972a4e4b68779db9",
+    "license_file": "LICENSE"
+  },
+  "datapack": {
+    "url": "https://github.com/Giorox/AngelionOT-Repo.git",
+    "commit": "028bc7b6e7060204075641a397456662ee898dd6",
+    "license_file": "LICENSE"
+  }
+}

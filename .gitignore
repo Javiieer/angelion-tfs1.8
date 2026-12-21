@@ -1,0 +1,11 @@
+.work/
+build/
+out/
+__pycache__/
+*.py[cod]
+*.s3db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+config.lua
