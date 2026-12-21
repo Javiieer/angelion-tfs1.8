@@ -1,20 +1,22 @@
-# Angelion OT original · TFS 1.8 / 8.60
+# Angelion Global Server · TFS 1.8 / 8.60
 
-Base de migración de [Angelion OT original de Giorox](https://github.com/Giorox/AngelionOT-Repo) al [motor de Mateuzkl](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60). Se usan las revisiones exactas de [upstream.json](upstream.json). No incluye código ni cambios de Angelion-OTZ, parches de juego nuevos, clientes, llaves o bases de jugadores.
+Servidor Angelion original de Giorox, sobre el motor TFS 1.8 de Mateuz. Esta rama reúne el código del motor y los datos necesarios para preparar el servidor desde un solo checkout. No es Angelion OTZ.
 
-## Archivos publicados
+| Ruta | Contenido |
+| --- | --- |
+| `src/`, `cmake/`, `vc18/`, `vcpkg*.json` | Fuentes de Mateuz y proyectos de compilación para Linux/WSL y Windows |
+| `data/` | Datos del motor, catálogo ClientID y diario original de Angelion |
+| `artifacts/` | Mapa ClientID comprimido, spawns, casas y datapack original sin activar |
+| `schema.sql` | Esquema MySQL/MariaDB de la revisión fijada; no contiene jugadores del servidor |
+| `migration/` | Materialización del mundo y herramientas para reproducir la migración |
+| `docs/`, `licenses/` | Guías, revisión del estado y licencias de cada origen |
 
-El [mapa ClientID, casas, spawns y datapack original](artifacts/) están en el repositorio. El motor se obtiene de la revisión fijada de Mateuzkl durante la preparación; no se empaqueta un ejecutable.
+## Preparar y arrancar localmente
 
-## Preparar
+1. Desde la raíz, ejecuta `python3 migration/install_world.py` (Windows: `py -3 migration/install_world.py`). Comprueba hashes antes de instalar y nunca sustituye mapas distintos.
+2. Sigue la [guía local de compilación y arranque](docs/ARRANQUE-LOCAL.md): compila el motor, importa el esquema en una base QA separada y usa la plantilla de configuración local.
+3. Arranca desde la raíz del servidor y conecta Astra 8.60 a `127.0.0.1:17171`. Valida el mapa cargado en consola, registra un personaje QA y prueba paso/relog antes de probar quests.
 
-Con Git y Python 3:
+El [estado de la migración](docs/ESTADO.md) distingue mapa convertido de gameplay verificado. Los lotes de scripts se publican mediante PR y no se activan por copiar todo el XML/Lua legado.
 
-```sh
-python3 migration/prepare.py --output out/angelion-tfs
-python3 -m unittest discover -s migration -p 'test_*.py' -v
-```
-
-Esto obtiene ambas revisiones, prepara el motor en una carpeta nueva, convierte el mapa a ClientID, conserva los XML de casas/spawns e instala el diario de quests original. El contenido legado de Giorox (actions, movements, NPCs, monstruos, etc.) queda intacto en `original-giorox/`, separado de los registros activos de TFS. El motor usa CMake/C++ y Lua 5.5; sigue su README incluido en la carpeta preparada. Para QA usa una base MySQL/MariaDB nueva con el esquema de TFS y la configuración de ejemplo `config.angelion-qa.lua.dist`.
-
-**Estado:** mapa completo convertido y verificado estructuralmente. Esto no significa que las quests y NPCs estén jugables en TFS: la activación de Lua legado requiere portarlo y probarlo. Consulta [los hallazgos de compatibilidad](docs/ESTADO.md) antes de usar esta base.
+[Revisiones fijadas](upstream.json) · [Integridad entre ramas](docs/INTEGRIDAD.md) · [README original del motor](README.mateuz.md)

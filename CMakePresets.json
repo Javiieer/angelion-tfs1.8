@@ -1,0 +1,510 @@
+{
+	"version": 3,
+	"configurePresets": [
+		{
+			"name": "default",
+			"description": "Generate Ninja project files",
+			"binaryDir": "${sourceDir}/build"
+		},
+		{
+			"name": "vcpkg",
+			"inherits": [
+				"default"
+			],
+			"description": "Configure with vcpkg toolchain and generate Ninja project files",
+			"toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+		},
+		{
+			"name": "asan-linux",
+			"inherits": [
+				"default"
+			],
+			"description": "Configure AddressSanitizer with system packages for Linux/WSL",
+			"binaryDir": "${sourceDir}/build-asan-linux",
+			"cacheVariables": {
+				"BUILD_TESTING": "OFF",
+				"CMAKE_BUILD_TYPE": "Debug",
+				"CMAKE_PREFIX_PATH": "/usr/local;$env{HOME}/.local",
+				"ENABLE_ASAN": "ON",
+				"LUA_INCLUDE_DIR": "/usr/local/include",
+				"LUA_LIBRARY": "/usr/local/lib/liblua.a",
+				"LUA_LIBRARIES": "/usr/local/lib/liblua.a;m;dl",
+				"LUA_VERSION_STRING": "5.5.0",
+				"USE_MIMALLOC": "OFF"
+			}
+		},
+		{
+			"name": "asan-linux-tests",
+			"inherits": [
+				"asan-linux"
+			],
+			"description": "Configure AddressSanitizer with unit tests for Linux/WSL lifetime PRs",
+			"binaryDir": "${sourceDir}/build-asan-linux-tests",
+			"cacheVariables": {
+				"BUILD_TESTING": "ON"
+			}
+		},
+		{
+			"name": "tsan-linux-tests",
+			"inherits": [
+				"default"
+			],
+			"description": "Configure ThreadSanitizer with unit tests for Linux/WSL. Run the data-race suites with: ctest -R 'configmanager_concurrency|runtime_stats_gate'",
+			"binaryDir": "${sourceDir}/build-tsan-linux-tests",
+			"cacheVariables": {
+				"BUILD_TESTING": "ON",
+				"CMAKE_BUILD_TYPE": "RelWithDebInfo",
+				"CMAKE_PREFIX_PATH": "/usr/local;$env{HOME}/.local",
+				"ENABLE_TSAN": "ON",
+				"ENABLE_LTO": "OFF",
+				"ENABLE_UNITY_BUILD": "OFF",
+				"ENABLE_NATIVE_OPTIMIZATIONS": "OFF",
+				"LUA_INCLUDE_DIR": "/usr/local/include",
+				"LUA_LIBRARY": "/usr/local/lib/liblua.a",
+				"LUA_LIBRARIES": "/usr/local/lib/liblua.a;m;dl",
+				"LUA_VERSION_STRING": "5.5.0",
+				"USE_MIMALLOC": "OFF"
+			}
+		},
+		{
+			"name": "valgrind-linux",
+			"inherits": [
+				"default"
+			],
+			"description": "Configure a Valgrind-friendly Linux/WSL build without mimalloc",
+			"binaryDir": "${sourceDir}/build-valgrind-linux",
+			"cacheVariables": {
+				"BUILD_TESTING": "OFF",
+				"CMAKE_BUILD_TYPE": "RelWithDebInfo",
+				"USE_MIMALLOC": "OFF"
+			}
+		},
+		{
+			"name": "release-portable-linux",
+			"inherits": [
+				"default"
+			],
+			"description": "Configure a portable Linux Release build without -march=native",
+			"binaryDir": "${sourceDir}/build-release-portable-linux",
+			"cacheVariables": {
+				"BUILD_TESTING": "OFF",
+				"CMAKE_BUILD_TYPE": "Release",
+				"ENABLE_NATIVE_OPTIMIZATIONS": "OFF",
+				"USE_MIMALLOC": "ON"
+			}
+		},
+		{
+			"name": "asan-vcpkg",
+			"inherits": [
+				"vcpkg"
+			],
+			"description": "Configure with vcpkg and AddressSanitizer enabled",
+			"binaryDir": "${sourceDir}/build-asan",
+			"cacheVariables": {
+				"BUILD_TESTING": "ON",
+				"CMAKE_BUILD_TYPE": "Debug",
+				"ENABLE_ASAN": "ON"
+			}
+		},
+		{
+			"name": "vcpkg-benchmarks",
+			"inherits": [
+				"vcpkg"
+			],
+			"description": "Configure with vcpkg and benchmarks enabled",
+			"binaryDir": "${sourceDir}/build-bench",
+			"cacheVariables": {
+				"BUILD_BENCHMARKING": "ON",
+				"BUILD_TESTING": "OFF",
+				"CMAKE_BUILD_TYPE": "Release"
+			}
+		},
+		{
+			"name": "release-tests",
+			"inherits": [
+				"default"
+			],
+			"description": "Release tests with fast linking; production server retains LTO",
+			"binaryDir": "${sourceDir}/build-release-tests",
+			"cacheVariables": {
+				"BUILD_TESTING": "ON",
+				"CMAKE_BUILD_TYPE": "Release",
+				"ENABLE_TEST_LTO": "OFF"
+			}
+		},
+		{
+			"name": "release-tests-lto",
+			"inherits": [
+				"release-tests"
+			],
+			"description": "Release tests linked with the production LTO library",
+			"binaryDir": "${sourceDir}/build-release-tests-lto",
+			"cacheVariables": {
+				"ENABLE_TEST_LTO": "ON"
+			}
+		},
+		{
+			"name": "release-tests-vcpkg",
+			"inherits": [
+				"release-tests",
+				"vcpkg"
+			],
+			"description": "Fast Release tests using vcpkg dependencies",
+			"binaryDir": "${sourceDir}/build-release-tests-vcpkg",
+			"cacheVariables": {}
+		},
+		{
+			"name": "release-tests-vcpkg-lto",
+			"inherits": [
+				"release-tests-vcpkg"
+			],
+			"description": "Release tests with vcpkg and the production LTO library",
+			"binaryDir": "${sourceDir}/build-release-tests-vcpkg-lto",
+			"cacheVariables": {
+				"ENABLE_TEST_LTO": "ON"
+			}
+		},
+		{
+			"name": "linux-low-memory",
+			"generator": "Ninja",
+			"description": "Low Memory profile for WSL2/Ubuntu (<=8 GB RAM): no LTO, no unity, low-memory linker, ccache, 2 compile / 1 link",
+			"binaryDir": "${sourceDir}/build-low-memory",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"CMAKE_PREFIX_PATH": "/usr/local;$env{HOME}/.local",
+				"LUA_INCLUDE_DIR": "/usr/local/include",
+				"LUA_LIBRARY": "/usr/local/lib/liblua.a",
+				"LUA_LIBRARIES": "/usr/local/lib/liblua.a;m;dl",
+				"BUILD_TESTING": "ON",
+				"ENABLE_CCACHE": "ON",
+				"ENABLE_LTO": "OFF",
+				"ENABLE_TEST_LTO": "OFF",
+				"ENABLE_UNITY_BUILD": "OFF",
+				"ENABLE_PCH": "ON",
+				"ENABLE_LOW_MEMORY_LINKER": "ON",
+				"TFS_COMPILE_JOBS": "2",
+				"TFS_LINK_JOBS": "1",
+				"USE_MIMALLOC": "ON"
+			}
+		},
+		{
+			"name": "linux-balanced",
+			"generator": "Ninja",
+			"description": "Balanced profile for WSL2/Ubuntu dev & tests: Unity Build + ccache, no LTO, reserves CPU/RAM for Windows and IDE",
+			"binaryDir": "${sourceDir}/build-balanced",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"CMAKE_PREFIX_PATH": "/usr/local;$env{HOME}/.local",
+				"LUA_INCLUDE_DIR": "/usr/local/include",
+				"LUA_LIBRARY": "/usr/local/lib/liblua.a",
+				"LUA_LIBRARIES": "/usr/local/lib/liblua.a;m;dl",
+				"BUILD_TESTING": "ON",
+				"ENABLE_CCACHE": "ON",
+				"ENABLE_LTO": "OFF",
+				"ENABLE_TEST_LTO": "OFF",
+				"ENABLE_UNITY_BUILD": "ON",
+				"UNITY_BUILD_BATCH_SIZE": "8",
+				"ENABLE_PCH": "OFF",
+				"ENABLE_LOW_MEMORY_LINKER": "ON",
+				"TFS_COMPILE_JOBS": "4",
+				"TFS_LINK_JOBS": "1",
+				"USE_MIMALLOC": "ON"
+			}
+		},
+		{
+			"name": "linux-full-performance",
+			"generator": "Ninja",
+			"description": "Full Performance production profile for binaries that run on the build host: -O3, -march=native, LTO ON (bounded workers), Unity Build, mimalloc, ccache. Set ENABLE_NATIVE_OPTIMIZATIONS=OFF (or use build.sh --portable) when the binary is deployed to a different CPU, otherwise it can crash with SIGILL",
+			"binaryDir": "${sourceDir}/build-full-performance",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"CMAKE_PREFIX_PATH": "/usr/local;$env{HOME}/.local",
+				"LUA_INCLUDE_DIR": "/usr/local/include",
+				"LUA_LIBRARY": "/usr/local/lib/liblua.a",
+				"LUA_LIBRARIES": "/usr/local/lib/liblua.a;m;dl",
+				"BUILD_TESTING": "OFF",
+				"DISABLE_STATS": "1",
+				"ENABLE_CCACHE": "ON",
+				"ENABLE_LTO": "ON",
+				"ENABLE_TEST_LTO": "OFF",
+				"ENABLE_UNITY_BUILD": "ON",
+				"UNITY_BUILD_BATCH_SIZE": "8",
+				"ENABLE_NATIVE_OPTIMIZATIONS": "ON",
+				"ENABLE_SLOW_TASK_DETECTION": "OFF",
+				"TFS_COMPILE_JOBS": "4",
+				"TFS_LINK_JOBS": "1",
+				"TFS_LTO_JOBS": "4",
+				"USE_MIMALLOC": "ON"
+			}
+		},
+		{
+			"name": "linux-asan-ubsan",
+			"generator": "Ninja",
+			"description": "AddressSanitizer + UndefinedBehaviorSanitizer profile for WSL2/Ubuntu with bounded CPU/RAM",
+			"binaryDir": "${sourceDir}/build-asan-ubsan",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"CMAKE_PREFIX_PATH": "/usr/local;$env{HOME}/.local",
+				"LUA_INCLUDE_DIR": "/usr/local/include",
+				"LUA_LIBRARY": "/usr/local/lib/liblua.a",
+				"LUA_LIBRARIES": "/usr/local/lib/liblua.a;m;dl",
+				"BUILD_TESTING": "ON",
+				"ENABLE_CCACHE": "ON",
+				"ENABLE_ASAN": "ON",
+				"ENABLE_UBSAN": "ON",
+				"ENABLE_LTO": "OFF",
+				"ENABLE_UNITY_BUILD": "OFF",
+				"ENABLE_PCH": "ON",
+				"TFS_COMPILE_JOBS": "2",
+				"TFS_LINK_JOBS": "1",
+				"USE_MIMALLOC": "OFF"
+			}
+		},
+		{
+			"name": "linux-benchmarks",
+			"generator": "Ninja",
+			"description": "Google Benchmark profile for WSL2/Ubuntu with Ninja, ccache, and bounded parallelism",
+			"binaryDir": "${sourceDir}/build-bench",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"CMAKE_PREFIX_PATH": "/usr/local;$env{HOME}/.local",
+				"LUA_INCLUDE_DIR": "/usr/local/include",
+				"LUA_LIBRARY": "/usr/local/lib/liblua.a",
+				"LUA_LIBRARIES": "/usr/local/lib/liblua.a;m;dl",
+				"BUILD_BENCHMARKING": "ON",
+				"BUILD_TESTING": "OFF",
+				"DISABLE_STATS": "1",
+				"ENABLE_CCACHE": "ON",
+				"ENABLE_LTO": "OFF",
+				"ENABLE_BENCHMARK_LTO": "OFF",
+				"ENABLE_UNITY_BUILD": "ON",
+				"UNITY_BUILD_BATCH_SIZE": "8",
+				"ENABLE_PCH": "OFF",
+				"TFS_COMPILE_JOBS": "4",
+				"TFS_LINK_JOBS": "1"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "default",
+			"configurePreset": "default"
+		},
+		{
+			"name": "vcpkg",
+			"configurePreset": "vcpkg"
+		},
+		{
+			"name": "asan-linux",
+			"configurePreset": "asan-linux",
+			"configuration": "Debug"
+		},
+		{
+			"name": "asan-linux-tests",
+			"configurePreset": "asan-linux-tests",
+			"configuration": "Debug"
+		},
+		{
+			"name": "valgrind-linux",
+			"configurePreset": "valgrind-linux",
+			"configuration": "RelWithDebInfo"
+		},
+		{
+			"name": "release-portable-linux",
+			"configurePreset": "release-portable-linux",
+			"configuration": "Release"
+		},
+		{
+			"name": "asan-vcpkg",
+			"configurePreset": "asan-vcpkg",
+			"configuration": "Debug"
+		},
+		{
+			"name": "vcpkg-benchmarks",
+			"configurePreset": "vcpkg-benchmarks",
+			"configuration": "Release"
+		},
+		{
+			"name": "release-tests",
+			"configurePreset": "release-tests",
+			"configuration": "Release"
+		},
+		{
+			"name": "release-tests-lto",
+			"configurePreset": "release-tests-lto",
+			"configuration": "Release"
+		},
+		{
+			"name": "release-tests-vcpkg",
+			"configurePreset": "release-tests-vcpkg",
+			"configuration": "Release"
+		},
+		{
+			"name": "release-tests-vcpkg-lto",
+			"configurePreset": "release-tests-vcpkg-lto",
+			"configuration": "Release"
+		},
+		{
+			"name": "linux-low-memory",
+			"configurePreset": "linux-low-memory",
+			"configuration": "Release",
+			"jobs": 2
+		},
+		{
+			"name": "linux-balanced",
+			"configurePreset": "linux-balanced",
+			"configuration": "Release",
+			"jobs": 4
+		},
+		{
+			"name": "linux-full-performance",
+			"configurePreset": "linux-full-performance",
+			"configuration": "Release",
+			"jobs": 4
+		},
+		{
+			"name": "linux-asan-ubsan",
+			"configurePreset": "linux-asan-ubsan",
+			"configuration": "Debug",
+			"jobs": 2
+		},
+		{
+			"name": "linux-benchmarks",
+			"configurePreset": "linux-benchmarks",
+			"configuration": "Release",
+			"jobs": 4
+		}
+	],
+	"testPresets": [
+		{
+			"name": "default",
+			"configurePreset": "default"
+		},
+		{
+			"name": "vcpkg",
+			"configurePreset": "vcpkg"
+		},
+		{
+			"name": "asan-linux",
+			"configurePreset": "asan-linux",
+			"configuration": "Debug"
+		},
+		{
+			"name": "asan-linux-tests",
+			"configurePreset": "asan-linux-tests",
+			"configuration": "Debug"
+		},
+		{
+			"name": "valgrind-linux",
+			"configurePreset": "valgrind-linux",
+			"configuration": "RelWithDebInfo"
+		},
+		{
+			"name": "release-portable-linux",
+			"configurePreset": "release-portable-linux",
+			"configuration": "Release"
+		},
+		{
+			"name": "asan-vcpkg",
+			"configurePreset": "asan-vcpkg",
+			"configuration": "Debug"
+		},
+		{
+			"name": "vcpkg-benchmarks",
+			"configurePreset": "vcpkg-benchmarks",
+			"configuration": "Release"
+		},
+		{
+			"name": "release-tests",
+			"configurePreset": "release-tests",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "release-tests-lto",
+			"configurePreset": "release-tests-lto",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "release-tests-vcpkg",
+			"configurePreset": "release-tests-vcpkg",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "release-tests-vcpkg-lto",
+			"configurePreset": "release-tests-vcpkg-lto",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-low-memory",
+			"configurePreset": "linux-low-memory",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"jobs": 1,
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-balanced",
+			"configurePreset": "linux-balanced",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"jobs": 2,
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-asan-ubsan",
+			"configurePreset": "linux-asan-ubsan",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"jobs": 1,
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-benchmarks",
+			"configurePreset": "linux-benchmarks",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"jobs": 1,
+				"noTestsAction": "error"
+			}
+		}
+	]
+}
