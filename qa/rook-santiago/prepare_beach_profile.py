@@ -12,15 +12,18 @@ def build(base,out):
   raise ValueError('Unexpected map')
  x,y,z=ROUTE['start']
  cfg=(base/'config.lua.dist').read_text(encoding="utf-8")
- for key,v in {'mapName':'"Angelion-ClientID"','newPlayerChooseVoc':'false',
+ for key,v in {'mapName':'"Angelion-ClientID"','npcSystem':'"crystal"','newPlayerChooseVoc':'false',
   'newPlayerSpawnPosX':x,'newPlayerSpawnPosY':y,'newPlayerSpawnPosZ':z,
   'newPlayerTownId':6,'newPlayerLevel':1,'newPlayerMagicLevel':0,
   'newPlayerHealth':150,'newPlayerMana':0,'newPlayerCap':400,
-  'loginProtocolPort':17171,'gameProtocolPort':17172,
+  'loginProtocolPort':17171,'gameProtocolPort':17172,'statusProtocolPort':17171,
   'ip':'"127.0.0.1"','bindOnlyGlobalAddress':'true',
   'mysqlHost':'"127.0.0.1"','mysqlPort':13316,'mysqlDatabase':'"angelion_beach_disposable_qa"'}.items():
   cfg,count=re.subn(r'(?m)^'+key+r'\s*=.*$',f'{key} = {v}',cfg)
   if count!=1: raise ValueError(key)
+ # Upstream declares adminPort twice; the last assignment wins in Lua.
+ cfg, count = re.subn(r'(?m)^adminPort\s*=.*$', 'adminPort = 0', cfg)
+ if count != 2: raise ValueError('Unexpected number of adminPort entries')
  player=base/'src/player.cpp'
  native=player.read_text(encoding="utf-8")
  outcpp=one(native,

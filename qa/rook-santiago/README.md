@@ -37,6 +37,8 @@ lua qa/rook-santiago/test_santiago_dialogue.lua RUTA_OVERLAY_NUEVA
 
 La preparación valida las huellas del mapa ClientID, spawn y NPC de partida y
 acepta LF o CRLF en los dos archivos de texto sin ocultar cambios de contenido.
+El perfil selecciona Crystal de forma explícita y limita el juego y el estado
+a loopback 17171/17172; desactiva el protocolo de administración.
 Sólo escribe siete archivos en un directorio nuevo. No arranca nada ni toca
 la base de datos. El directorio de salida no es un segundo servidor completo.
 
