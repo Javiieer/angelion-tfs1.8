@@ -1,0 +1,9 @@
+﻿clave;sección;subsección;registro_origen;ruta_origen;función_o_definición;selector_origen;selector_tfs;colocaciones;estado;evidencia;siguiente
+Mod-0001;Mod;config;mods/AntiBot.xml;;check_system;AntiBot System;;;No activar;Activo en el donante, no habilitado en TFS.;"Revisar permisos, privacidad y desconexiones; no importar completo."
+Mod-0002;Mod;talkaction;mods/AntiBot.xml;;/check;AntiBot System;;;No activar;Activo en el donante, no habilitado en TFS.;"Revisar permisos, privacidad y desconexiones; no importar completo."
+Mod-0003;Mod;event;mods/AntiBot.xml;;AFK_Protection;AntiBot System;;;No activar;Activo en el donante, no habilitado en TFS.;"Revisar permisos, privacidad y desconexiones; no importar completo."
+Mod-0004;Mod;event;mods/AntiBot.xml;;AFK_Login;AntiBot System;;;No activar;Activo en el donante, no habilitado en TFS.;"Revisar permisos, privacidad y desconexiones; no importar completo."
+Mod-0005;Mod;event;mods/AntiBot.xml;;AFK_Logout;AntiBot System;;;No activar;Activo en el donante, no habilitado en TFS.;"Revisar permisos, privacidad y desconexiones; no importar completo."
+Mod-0006;Mod;talkaction;mods/AntiBot.xml;;!afk;AntiBot System;;;No activar;Activo en el donante, no habilitado en TFS.;"Revisar permisos, privacidad y desconexiones; no importar completo."
+Mod-0007;Mod;config;mods/firstitems.xml;;firstitems_config;First Items;;;No activar;Activo en el donante, no habilitado en TFS.;Mantener el arranque sin kit.
+Mod-0008;Mod;event;mods/firstitems.xml;;FirstItems;First Items;;;No activar;Activo en el donante, no habilitado en TFS.;Mantener el arranque sin kit.

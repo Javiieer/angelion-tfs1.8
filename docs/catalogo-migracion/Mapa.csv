@@ -1,0 +1,5 @@
+﻿clave;sección;subsección;registro_origen;ruta_origen;función_o_definición;selector_origen;selector_tfs;colocaciones;estado;evidencia;siguiente
+Mapa-0001;Mapa;datos, no callback;data/world/World.otbm;;Mapa Global;;;;Conversión probada;;"Verificar carga y juego en QA; no exportar base privada."
+Mapa-0002;Mapa;datos, no callback;data/world/spawn.xml;;Spawns;;;;Conversión probada;;"Verificar carga y juego en QA; no exportar base privada."
+Mapa-0003;Mapa;datos, no callback;data/world/house.xml;;Casas;;;;Conversión probada;;"Verificar carga y juego en QA; no exportar base privada."
+Mapa-0004;Mapa;datos, no callback;data/items/items.otb;;Catálogo de ítems;;;;Por revisar;;"Verificar carga y juego en QA; no exportar base privada."
