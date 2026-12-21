@@ -1,0 +1,372 @@
+{
+  "donor_sha": "028bc7b6e7060204075641a397456662ee898dd6",
+  "target_sha": "f160f12ccf65532e64fd71e0972a4e4b68779db9",
+  "map_sha": "e57545554e12e83bbc7da1a6ab88e957b100a6755e80febb477880990c83e3bc",
+  "rewards": [
+    {
+      "anchor": [
+        33282,
+        32214,
+        7,
+        2474
+      ],
+      "client_prize": 3357,
+      "count": 1,
+      "legacy_prize": 2463,
+      "source": "other/ghostship.lua",
+      "source_sha": "6181840864af1b508a5f769d74d7932d3ec50ba9b94e60181eb0fb363d8702ab",
+      "storage": 1554,
+      "uid": 1555
+    },
+    {
+      "anchor": [
+        32084,
+        32181,
+        8,
+        467
+      ],
+      "client_prize": 3379,
+      "count": 1,
+      "legacy_prize": 2485,
+      "source": "quests/doublet.lua",
+      "source_sha": "d0685c93e1254731e914686df89ef36fae22f98ce01902d2511db5f76f47b6d6",
+      "storage": 2001,
+      "uid": 4506
+    },
+    {
+      "anchor": [
+        31984,
+        32246,
+        10,
+        2474
+      ],
+      "client_prize": 3462,
+      "count": 1,
+      "legacy_prize": 2559,
+      "source": "quests/SmallAxe_SkeletonRook.lua",
+      "source_sha": "c3b60ba3a097790039fd3dac1873a0c7546cf786715c44a06782d493115f4c62",
+      "storage": 13200,
+      "uid": 13200
+    },
+    {
+      "anchor": [
+        33084,
+        31651,
+        12,
+        4024
+      ],
+      "client_prize": 3320,
+      "count": 1,
+      "legacy_prize": 2432,
+      "source": "quests/fire_axe.lua",
+      "source_sha": "bbf1aa79d96880a1e41427b64baa9ac29441513c8dd99a1cc126ec74d8b16160",
+      "storage": 14260,
+      "uid": 14260
+    },
+    {
+      "anchor": [
+        32078,
+        31976,
+        8,
+        2472
+      ],
+      "client_prize": 3359,
+      "count": 1,
+      "legacy_prize": 2465,
+      "source": "Island of Destiny/knight/brassarmor.lua",
+      "source_sha": "0a44ee4a8c1a02ffb4726efea3ba12e9fb983263f3dc80304f0f115a2cd288c7",
+      "storage": 61900,
+      "uid": 61900
+    },
+    {
+      "anchor": [
+        32079,
+        31976,
+        8,
+        2472
+      ],
+      "client_prize": 3372,
+      "count": 1,
+      "legacy_prize": 2478,
+      "source": "Island of Destiny/knight/brasslegs.lua",
+      "source_sha": "e8184b6f64e8e8aecd612c8b2e64a6f62a891a1fbaa047e1b03ef03c31507ccf",
+      "storage": 61901,
+      "uid": 61901
+    },
+    {
+      "anchor": [
+        32091,
+        31976,
+        8,
+        2472
+      ],
+      "client_prize": 3409,
+      "count": 1,
+      "legacy_prize": 2509,
+      "source": "Island of Destiny/knight/steelshield.lua",
+      "source_sha": "39775d4d991ec3ae4a9f1ec4466b4a6619e253e438390442d298f2ca012a3723",
+      "storage": 61902,
+      "uid": 61902
+    },
+    {
+      "anchor": [
+        32092,
+        31976,
+        8,
+        2472
+      ],
+      "client_prize": 3375,
+      "count": 1,
+      "legacy_prize": 2481,
+      "source": "Island of Destiny/knight/soldierhelmet.lua",
+      "source_sha": "17c92813af60f4504c1c9aa592f1f055efb21a1f1e86884ebb4c34e4f0bb4e8b",
+      "storage": 61903,
+      "uid": 61903
+    },
+    {
+      "anchor": [
+        32110,
+        31976,
+        8,
+        2472
+      ],
+      "client_prize": 3571,
+      "count": 1,
+      "legacy_prize": 2660,
+      "source": "Island of Destiny/paladin/rangercloak.lua",
+      "source_sha": "9e186bfe03627c1ace2cc4ac23e348df963cc57ea375e1232c68f7db67c39a5b",
+      "storage": 61907,
+      "uid": 61907
+    },
+    {
+      "anchor": [
+        32112,
+        31976,
+        8,
+        2472
+      ],
+      "client_prize": 8095,
+      "count": 1,
+      "legacy_prize": 8923,
+      "source": "Island of Destiny/paladin/rangerlegs.lua",
+      "source_sha": "d9e638b7bf9ad1896969e3fd460d823f2e12266ab1f23d728108512aa91304fe",
+      "storage": 61908,
+      "uid": 61908
+    },
+    {
+      "anchor": [
+        32111,
+        31977,
+        8,
+        2472
+      ],
+      "client_prize": 3350,
+      "count": 1,
+      "legacy_prize": 2456,
+      "source": "Island of Destiny/paladin/weapon.lua",
+      "source_sha": "c089951c40f57328cbfc0866535126685db59bf469a1e08b68149af58f0b496b",
+      "storage": 61909,
+      "uid": 61909
+    },
+    {
+      "anchor": [
+        32105,
+        31978,
+        8,
+        2481
+      ],
+      "client_prize": 3447,
+      "count": 100,
+      "legacy_prize": 2544,
+      "source": "Island of Destiny/paladin/arrow.lua",
+      "source_sha": "6abefaf827fbc355b038731535529e766aa6d7178ea74662b2ad410fe2ae0cb1",
+      "storage": 61910,
+      "uid": 61910
+    },
+    {
+      "anchor": [
+        32083,
+        32012,
+        8,
+        2472
+      ],
+      "client_prize": 7992,
+      "count": 1,
+      "legacy_prize": 8820,
+      "source": "Island of Destiny/sorcerer/magehat.lua",
+      "source_sha": "11b5af25c48c058d76b15e9d013bf6dbb62666c89bf3ed5de4d9462bdeb5c680",
+      "storage": 61911,
+      "uid": 61911
+    },
+    {
+      "anchor": [
+        32087,
+        32012,
+        8,
+        2472
+      ],
+      "client_prize": 7991,
+      "count": 1,
+      "legacy_prize": 8819,
+      "source": "Island of Destiny/sorcerer/magicianrobe.lua",
+      "source_sha": "febd8e9a50a1359e5bb34670f06218bcb72a8394f5b957b38c393cfc056ff454",
+      "storage": 61912,
+      "uid": 61912
+    },
+    {
+      "anchor": [
+        32081,
+        32007,
+        8,
+        2472
+      ],
+      "client_prize": 648,
+      "count": 1,
+      "legacy_prize": 2175,
+      "source": "Island of Destiny/sorcerer/spellbook.lua",
+      "source_sha": "bc9289baa6bb1c3e20a620a1d059ac266ebf0ebbd57d4ae1e7e81e7d77fe2715",
+      "storage": 61913,
+      "uid": 61913
+    },
+    {
+      "anchor": [
+        32089,
+        32007,
+        8,
+        2472
+      ],
+      "client_prize": 3074,
+      "count": 1,
+      "legacy_prize": 2190,
+      "source": "Island of Destiny/sorcerer/weapon.lua",
+      "source_sha": "a1580b5e369ffec4ef3c67ea0c3209749be36222f732f2062f6093180eb277c2",
+      "storage": 61914,
+      "uid": 61914
+    },
+    {
+      "anchor": [
+        32114,
+        32008,
+        8,
+        2472
+      ],
+      "client_prize": 7992,
+      "count": 1,
+      "legacy_prize": 8820,
+      "source": "Island of Destiny/druid/magehat.lua",
+      "source_sha": "390aa111e0a8c5dc2a6c4cea2a1be7e3064fa0dd3e66d3a7cc6a9fde4ec12e34",
+      "storage": 61915,
+      "uid": 61915
+    },
+    {
+      "anchor": [
+        32117,
+        32008,
+        8,
+        2472
+      ],
+      "client_prize": 7991,
+      "count": 1,
+      "legacy_prize": 8819,
+      "source": "Island of Destiny/druid/magicianrobe.lua",
+      "source_sha": "4fee1bc7640697f240fbac20cc7d04a4a711fcec500af3c3ab9dae9f9e73986d",
+      "storage": 61916,
+      "uid": 61916
+    },
+    {
+      "anchor": [
+        32119,
+        32011,
+        8,
+        2482
+      ],
+      "client_prize": 648,
+      "count": 1,
+      "legacy_prize": 2175,
+      "source": "Island of Destiny/druid/spellbook.lua",
+      "source_sha": "fd05632451c0a285b189c48840e53ed33721a728640d41c33e141ecb94c0fabf",
+      "storage": 61917,
+      "uid": 61917
+    },
+    {
+      "anchor": [
+        32108,
+        32007,
+        8,
+        2472
+      ],
+      "client_prize": 3066,
+      "count": 1,
+      "legacy_prize": 2182,
+      "source": "Island of Destiny/druid/weapon.lua",
+      "source_sha": "410fd707f8d8893b2ae7a6aefd92232bec72b337140ff665f4e2440806ff748c",
+      "storage": 61918,
+      "uid": 61918
+    },
+    {
+      "anchor": [
+        32172,
+        32169,
+        7,
+        2449
+      ],
+      "client_prize": 3587,
+      "count": 1,
+      "legacy_prize": 2676,
+      "source": "quests/BananaPalm.lua",
+      "source_sha": "b67fa3cd1ccf872fd1ba4bdeb0a8b2f1a3023b9b73825e336b2deaff5254b4f8",
+      "storage": 61000,
+      "uid": 64114
+    },
+    {
+      "anchor": [
+        32769,
+        31968,
+        7,
+        3634
+      ],
+      "client_prize": 3734,
+      "count": 1,
+      "legacy_prize": 2798,
+      "source": "quests/blood_herb.lua",
+      "source_sha": "4cb48bfb99fbcf8d1bf72298bf0b10642f10d9c1c0b5efec3eb015a4a67e3426",
+      "storage": 59659,
+      "uid": 65535
+    }
+  ],
+  "step_flags": [
+    {
+      "aid": 58262,
+      "client_item": 7739,
+      "points": [
+        [
+          32780,
+          31161,
+          14
+        ]
+      ],
+      "source": "azerusarmy.lua",
+      "source_sha": "878333be6e0243a01aa9fca9ef31fab87bb7c1b6b49a33ac756665756f68d7a5",
+      "storage": 10510
+    },
+    {
+      "aid": 62325,
+      "client_item": 353,
+      "points": [
+        [
+          33082,
+          31532,
+          7
+        ],
+        [
+          33082,
+          31533,
+          7
+        ]
+      ],
+      "source": "stair.lua",
+      "source_sha": "47e3b7f7c0d5a8043cd15caf631a61c0aed91bdbff3e7bbd975b4eede69758f0",
+      "storage": 7343
+    }
+  ]
+}
