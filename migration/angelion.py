@@ -404,6 +404,8 @@ npcHandler:addModule(FocusModule:new())"""
             return 'return Angelion18.pythius.'+('enter' if kind=='StepIn' else 'drop')
         if rel == 'katanaquestdoor.lua' and kind == 'Use':
             return (LUA / 'katanaquestdoor.lua').read_text('utf8').rstrip()
+        if rel == 'pitsofinferno/blightwalkertile.lua' and kind in ('StepIn', 'StepOut'):
+            return 'return Angelion18.blightwalker.'+kind.lower()
         special = mech.special(rel,kind,code)
         if special:
             return special
@@ -519,6 +521,8 @@ end"""
         self.output(rel,tools.replace('{ ids = {3456}, callback = onUsePick }',
             '{ ids = {3456}, callback = function(...) return Angelion18.pythius.pick(...) end }'))
         registrations.append("Angelion18.pythius = dofile('data/angelion/pythius.lua')")
+        self.output('angelion/blightwalker_bridge.lua', HEADER+(LUA/'blightwalker_bridge.lua').read_text('utf8'))
+        registrations.append("Angelion18.blightwalker = dofile('data/angelion/blightwalker_bridge.lua')")
         registrations += ["Angelion18.mech = dofile('data/angelion/mechanisms.lua')",
                           "Angelion18.waves = dofile('data/angelion/waves.lua')","local callbacks = {}"]
         handlers = {}

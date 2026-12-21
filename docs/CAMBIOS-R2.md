@@ -60,6 +60,9 @@ Las marcas de código no certifican una partida. La hoja [RUTA-DOT.csv](RUTA-DOT
 - **Katana (D102, UID 60048):** adaptación nativa del enlace entre palanca y puerta, sin convertir un objetivo que no usa el script. En TFS 1.8 local con el mapa Global y un Scout normal nivel 300, la palanca abrió, el Scout cruzó sin teletransportarse a través de la puerta y la segunda activación restauró ambos objetos. Conserva el par 5107/5108 y no cierra el paso si hay una criatura en el marco.
 - **Firewalker:** los ClientID 2118, 2119, 2123 y 2124 quedaron con un solo registro StepIn por campo, el nativo del catálogo. El arranque combinado ya no reporta esos duplicados. En prueba nativa con movimiento real del motor, el daño inicial con botas equipadas pasó de 20 a 2 en 2118 y de 10 a 1 en los otros tres campos. El calendario y el número de pulsos siguen siendo los de TFS 1.8; no certifica paridad con 0.4. Regenera en una carpeta de salida nueva para no arrastrar el Lua de Firewalker de una salida anterior.
 
+- **Venore (D002, UID 3333):** con Dustrunner y Lightfoot en el paso, el cierre no tocó las rocas. Al quedar libres las dos casillas, el Scout volvió a usar la palanca, ambas rocas reaparecieron y la palanca recuperó su estado. No requirió cambio de código.
+- **Estalagmitas (D023, UID 13229):** el único acceso constatado en el mapa base es el puente temporal que abre la placa AID 43200. No se movió la palanca ni se editó el OTBM. El flujo anterior eliminaba el suelo original al salir de la placa. La adaptación restaura el suelo 727 sólo después de que el puente y la placa se desocupan. El motor, sin cliente ni base, comprobó entrada a la placa, cruce a pie, dos usos de la palanca y restauración del terreno. La variante con varios personajes sobre la placa y un cruce ocupado se cubrió con la prueba Lua, no con dos clientes.
+
 No se desplegó al VPS. Esta prueba no certifica los demás mecanismos, temporizadores ni la persistencia global.
 
 Con Python y Lupa 2.9 instalados, ejecutar desde la raíz del repositorio con una ruta de salida nueva. El segundo comando ejecuta las verificaciones locales y regenera los listados. Si la hoja CSV ya contiene resultados, el generador se detiene para conservarlos.
@@ -67,4 +70,5 @@ Con Python y Lupa 2.9 instalados, ejecutar desde la raíz del repositorio con un
 ```powershell
 python migration/angelion.py --target data --output out/r2
 python migration/checklist.py out/r2
+lua migration/test_blightwalker_bridge.lua migration/lua/blightwalker_bridge.lua
 ```
