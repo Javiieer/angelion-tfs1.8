@@ -9,3 +9,15 @@ __pycache__/
 *.pem
 *.key
 config.lua
+
+# Materialized Angelion QA world and local output
+/data/world/Angelion-ClientID.otbm
+/data/world/spawn.xml
+/data/world/house.xml
+*.log
+*.db
+*.p12
+*.pfx
+*.exe
+*.dll
+/.vs/
