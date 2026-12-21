@@ -12,15 +12,19 @@ SPAWN = Path("data/world/spawn.xml")
 NPC_HASH = "e83d14b26fb9e6bca12cd3ec50abe34daaeb56f2719b5a1dee3d8efc4402a1bd"
 SPAWN_HASH = "b3a4c4239b51d3745be9c0e78356544a59fcf4454c3275a74071e81eaceaec82"
 
+def canonical_sha256(content):
+    # Git for Windows may check out the donor XML as CRLF. Ignore only CRLF.
+    return hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest()
+
 def prepare(base, output):
     output, base = output.resolve(), base.resolve()
     if output.exists() or output.is_relative_to(base):
         raise ValueError("Output must be new and outside the prepared server.")
-    npc = (base/NPC).read_text(encoding="utf-8").encode()
-    if hashlib.sha256(npc).hexdigest() != NPC_HASH:
+    npc = (base/NPC).read_bytes()
+    if canonical_sha256(npc) != NPC_HASH:
         raise ValueError("Crystal Santiago baseline did not match; do not mix overlays.")
     spawn = (base/SPAWN).read_bytes()
-    if hashlib.sha256(spawn).hexdigest() != SPAWN_HASH:
+    if canonical_sha256(spawn) != SPAWN_HASH:
         raise ValueError("Spawn baseline did not match pinned donor bytes.")
     block = (ROOT/"cellar-spawn.xml").read_bytes()
     xml = ET.fromstring(block)

@@ -36,7 +36,8 @@ lua qa/rook-santiago/test_santiago_dialogue.lua RUTA_OVERLAY_NUEVA
 ```
 
 La preparación valida las huellas del mapa ClientID, spawn y NPC de partida y
-sólo escribe siete archivos en un directorio nuevo. No arranca nada ni toca
+acepta LF o CRLF en los dos archivos de texto sin ocultar cambios de contenido.
+Sólo escribe siete archivos en un directorio nuevo. No arranca nada ni toca
 la base de datos. El directorio de salida no es un segundo servidor completo.
 
 ## Pendiente antes de fusionar
