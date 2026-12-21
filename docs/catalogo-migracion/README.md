@@ -2,7 +2,7 @@
 
 Este catálogo organiza la migración desde el datapack original. No describe Angelion OTZ ni el VPS. Los CSV tienen una fila por registro, misión, definición o librería, con estado, evidencia y siguiente paso. En Actions y Movements, filtra por `subsección` para ver **UID, AID y ClientID** sin duplicar filas. Los estados de QA cubren sólo el caso citado, no todo el archivo.
 
-**Fuentes:** [Angelion original](https://github.com/Giorox/AngelionOT-Repo/tree/028bc7b6e7060204075641a397456662ee898dd6) · [Mateuz TFS](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60/tree/f160f12ccf65532e64fd71e0972a4e4b68779db9). Corte: 21 de diciembre de 2026, después de abrir el PR #7.
+**Fuentes:** [Angelion original](https://github.com/Giorox/AngelionOT-Repo/tree/028bc7b6e7060204075641a397456662ee898dd6) · [Mateuz TFS](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60/tree/f160f12ccf65532e64fd71e0972a4e4b68779db9). Corte: 21 de diciembre de 2026, después del primer lote de 10 scripts de Rookgaard.
 
 | Sección | Registros | Rutas de origen distintas | Primer frente |
 |---|---:|---:|---|
@@ -28,12 +28,12 @@ Este catálogo organiza la migración desde el datapack original. No describe An
 
 - **QA en juego:** el caso citado pasó en Astra. En [PR #1](https://github.com/Javiieer/angelion-tfs1.8/pull/1), Doublet entregó una vez y rechazó el segundo uso; Banana pasó falta de espacio, reintento y reconexión; Small Axe entregó una vez y dejó ítem/storage; los AID 62325/58262 guardaron sus storages, con texto aún pendiente. En [PR #3](https://github.com/Javiieer/angelion-tfs1.8/pull/3) se vendió una Rapier por 5 gp. En [PR #4](https://github.com/Javiieer/angelion-tfs1.8/pull/4) se completaron los cuatro formularios; el recorrido físico no se validó.
 - **Nativo comprobado:** el caso funciona sin port nuevo, con el alcance citado. **Candidato nativo** sólo significa que hay un registro comparable; no prueba equivalencia.
-- **QA de código** o **Conversión probada:** pasó una prueba Lua o de datos; no implica que esté activo. [Comida #5](https://github.com/Javiieer/angelion-tfs1.8/pull/5), [Beholder #6](https://github.com/Javiieer/angelion-tfs1.8/pull/6) y [POI #7](https://github.com/Javiieer/angelion-tfs1.8/pull/7) siguen pendientes de sus pruebas en juego.
+- **QA de código** o **Conversión probada:** pasó una prueba Lua o de datos; no implica que esté activo. [Comida #5](https://github.com/Javiieer/angelion-tfs1.8/pull/5), [Beholder #6](https://github.com/Javiieer/angelion-tfs1.8/pull/6) y [POI #7](https://github.com/Javiieer/angelion-tfs1.8/pull/7) siguen pendientes de sus pruebas en juego. Lo mismo aplica a [Trainers #9](https://github.com/Javiieer/angelion-tfs1.8/pull/9) y [Rookgaard #10](https://github.com/Javiieer/angelion-tfs1.8/pull/10): diez scripts originales de Rookgaard tienen pruebas Lua, no validación en Astra.
 - **Bloqueo / Sin anclaje / No activar:** retener en su fila con el motivo. No borrar registros ni mover coordenadas para que cuadren.
 
 ## Orden de ejecución
 
 1. Arranque limpio con la estructura integrada; confirmar mapa, registros y MariaDB de QA. Sin cambios en VPS ni en Angelion OTZ.
-2. Cerrar en Astra Pumin + portal, alimento, Beholder y los cofres pendientes. Anotar paso concreto, rollback y evidencia después de reconectar.
+2. Cerrar en Astra Trainers, Rookgaard, Pumin + portal, alimento, Beholder y los cofres pendientes. Anotar paso concreto, rollback y evidencia después de reconectar.
 3. Luego revisar quests por cadena completa: selector original → callback → storage → recompensa → repetición y persistencia. Resolver dependencias y conflictos antes de activar.
 4. Actualizar la misma fila al terminar cada módulo. Para CSV en Excel usa delimitador punto y coma y UTF-8. No transformar UID/AID, storages o efectos como números de ítems.
