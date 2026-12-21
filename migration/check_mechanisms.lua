@@ -5,9 +5,17 @@ local cid=Angelion18.client
 local pending,world,occupied={}, {}, {}
 local function key(p) return p.x..','..p.y..','..p.z end
 local function at(v) return Position(v[1],v[2],v[3]) end
+local timerId = 0
 function addEvent(fn,ms,...)
-    table.insert(pending,{fn,ms,{...}})
-    return #pending
+    timerId=timerId+1
+    table.insert(pending,{fn,ms,{...},timerId})
+    return timerId
+end
+function stopEvent(id)
+    for i,event in ipairs(pending) do
+        if event[4]==id then table.remove(pending,i) return true end
+    end
+    return false
 end
 local function tick(ms)
     local nextCall=table.remove(pending,1)

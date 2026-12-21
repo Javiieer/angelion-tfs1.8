@@ -63,6 +63,8 @@ Las marcas de código no certifican una partida. La hoja [RUTA-DOT.csv](RUTA-DOT
 - **Venore (D002, UID 3333):** con Dustrunner y Lightfoot en el paso, el cierre no tocó las rocas. Al quedar libres las dos casillas, el Scout volvió a usar la palanca, ambas rocas reaparecieron y la palanca recuperó su estado. No requirió cambio de código.
 - **Estalagmitas (D023, UID 13229):** el único acceso constatado en el mapa base es el puente temporal que abre la placa AID 43200. No se movió la palanca ni se editó el OTBM. El flujo anterior eliminaba el suelo original al salir de la placa. La adaptación restaura el suelo 727 sólo después de que el puente y la placa se desocupan. El motor, sin cliente ni base, comprobó entrada a la placa, cruce a pie, dos usos de la palanca y restauración del terreno. La variante con varios personajes sobre la placa y un cruce ocupado se cubrió con la prueba Lua, no con dos clientes.
 
+- **Pythius (AID 60126):** una apertura abandonada se restaura tras 120 s. Si todavía hay criaturas en el paso, la restauración espera y reintenta sin cerrar encima de ellas. Luego desaparece el portal y se reponen el suelo mixto, la roca y el sello para que otro jugador pueda abrir. La ventana de recuperación es nueva y no se atribuye al datapack 0.4. En el motor se comprobó que el plazo real de 120 s respeta un paso ocupado; otra prueba nativa aceleró sólo el plazo inicial para verificar el cierre al despejarse el paso y la reapertura. Lua también cubre entrada normal, fallo parcial y temporizador de una apertura anterior.
+
 No se desplegó al VPS. Esta prueba no certifica los demás mecanismos, temporizadores ni la persistencia global.
 
 Con Python y Lupa 2.9 instalados, ejecutar desde la raíz del repositorio con una ruta de salida nueva. El segundo comando ejecuta las verificaciones locales y regenera los listados. Si la hoja CSV ya contiene resultados, el generador se detiene para conservarlos.
@@ -71,4 +73,5 @@ Con Python y Lupa 2.9 instalados, ejecutar desde la raíz del repositorio con un
 python migration/angelion.py --target data --output out/r2
 python migration/checklist.py out/r2
 lua migration/test_blightwalker_bridge.lua migration/lua/blightwalker_bridge.lua
+lua migration/test_pythius_restore.lua out/r2/data/angelion/pythius.lua
 ```

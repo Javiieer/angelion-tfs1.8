@@ -44,13 +44,16 @@ function Spell()
     return setmetatable({register=function(self) return self.onCastSpell~=nil end},{__index=function() return noop end})
 end
 createCombatArea=noop
-for _,module in ipairs({'objects','switches','firewalker','lifecycle','raids','signs','admin','spells','player_commands'}) do
+for _,module in ipairs({'objects','switches','lifecycle','raids','signs','admin','spells','player_commands'}) do
     dofile('data/scripts/angelion/'..module..'.lua')
 end
 local count=0
 for id in pairs(requested) do assert(seen[id],id) count=count+1 end
 for id in pairs(seen) do assert(requested[id],id) end
 assert(not seen.use8040 and not seen.use5304 and not seen.use8267)
+for _,id in ipairs({2118,2119,2123,2124}) do
+    assert(not seen['stepin'..id], 'Firewalker fields are registered by the native item catalog')
+end
 for word,c in pairs(commands) do
     if word:sub(1,1)=='/' or word=='!z' or word=='!x' or word=='!y' then
         assert(c.accessOnly and c.role==6,word)
