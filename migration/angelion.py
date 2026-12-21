@@ -1,0 +1,621 @@
+"""Build an isolated Angelion QA overlay for Mateuzkl TFS 1.8 (8.60)."""
+import argparse
+import collections
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+import zipfile
+
+from convert_otbm_clientid import catalog
+
+ROOT = Path(__file__).resolve().parents[1]
+LUA = ROOT / 'migration/lua'
+INDEX = json.loads((ROOT/'docs/angelion-map.json').read_text('utf8'))
+STAGE = ROOT/'qa/actions-movements/data/scripts'
+HEADER = '-- Angelion / Giorox (GPL-3.0), adapted for Mateuzkl TFS 1.8 8.60\n'
+
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content.rstrip()+'\n', encoding='utf8', newline='\n')
+
+
+def decode(raw):
+    try:
+        return raw.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        return raw.decode('cp1252', 'replace')
+
+
+def lua_table(values):
+    if isinstance(values, (list, tuple)):
+        return '{' + ', '.join(map(lua_table, values)) + '}'
+    if isinstance(values, dict):
+        return '{' + ', '.join('['+lua_table(k)+'] = '+lua_table(v) for k, v in values.items()) + '}'
+    return json.dumps(values, ensure_ascii=False)
+
+
+def selectors(t):
+    for k, att in [('uid', 'uniqueid'), ('aid', 'actionid'), ('id', 'itemid')]:
+        text = t.get(att, t.get('from'+k, t.get('id') if k == 'id' else None))
+        if text:
+            for chunk in text.split(';'):
+                limits = chunk.split('-')
+                yield from ((k, n) for n in range(int(limits[0]), int(t.get('to'+k, limits[-1]))+1))
+
+
+def source_name(t):
+    return t.get('script') or (t.get('value') if t.get('event') == 'script' else None)
+
+
+class Port:
+    def __init__(self, destination, target):
+        from lupa.lua55 import LuaRuntime
+        self.lua = LuaRuntime()
+        self.z = zipfile.ZipFile(ROOT/'artifacts/datapack-original.zip')
+        self.names = {n.lower(): n for n in self.z.namelist()}
+        self.destination = destination
+        self.data = destination/'data'
+        self.target = target
+        self.files = {n: 'Pendiente' for n in self.z.namelist() if n.endswith('.lua')}
+        self.events = []
+        self.npcs = {}
+        self.messages = []
+        old = catalog(self.z.read('data/items/items.otb'), False)
+        new = catalog((target/'items/items.otb').read_bytes(), True)
+        self.ids = {i: v[0] for i, v in sorted(old.items()) if v[0] in new}
+        self.quests = []
+        self.claimed = set()
+
+    def source(self, name):
+        return decode(self.z.read(self.names[name.lower()])).replace('\r', '')
+
+    def output(self, rel, code):
+        self.lua.compile(code, name=str(rel))
+        write(self.data/rel, code)
+
+    def convert(self, value):
+        sid = int(value)
+        if sid not in self.ids:
+            raise ValueError(f'ítem {sid} sin ClientID')
+        return str(self.ids[sid])
+
+    def npc_script(self, name):
+        code = self.source(name).replace(r"I\m the captain", "I am the captain")
+        code = code.replace('getVocationInfo(v).name', 'Vocation(v):getName()')
+        code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_DEFAULT and 0 or cid', 'cid')
+        code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_PRIVATE and 0 or cid', 'cid')
+        if name.endswith('/Demonguard.lua'):
+            return HEADER + (LUA/'demonguard.lua').read_text('utf8')
+        if name.endswith('/unna.lua'):
+            code = code.replace('doPlayerRemoveItem(cid, skull_id, 1)\n', 'if not doPlayerRemoveItem(cid, skull_id, 1) then return true end\n')
+            code = re.sub(r'local skull = doCreateItemEx.*?doPlayerAddItemEx\(cid, skull\)', '''
+            local skull = Game.createItem(Angelion18.client(skull_id), 1)
+            if not skull then return true end
+            skull:setActionId(24151)
+            if Player(cid):addItemEx(skull, false) ~= RETURNVALUE_NOERROR then
+                skull:remove()
+                return true
+            end''', code, flags=re.S)
+        if Path(name).stem in ('Pompan','Esrik','Cael','Swolt','Arkulius'):
+            if name.endswith('/Pompan.lua'):
+                code = code.replace('itemsList[#itemsList] =', 'itemsList[#itemsList + 1] =')
+                code = re.sub(r'local function setNewTradeTable.*?(?=local function creatureSayCallback)', '', code, flags=re.S)
+                code = re.sub(r'local items = setNewTradeTable.*?openShopWindow\(cid, getTable\(player\), onBuy, onSell\)',
+                              'openAngelionShop(npcHandler, cid, getTable(player))', code, flags=re.S)
+            else:
+                code = re.sub(r'openShopWindow\(cid, items,.*?\n\s*\)', 'openAngelionShop(npcHandler, cid, items)', code, flags=re.S)
+            lines = []
+            for line in code.splitlines():
+                match = re.search(r'\bid\s*=\s*(\d+)', line)
+                if match and 'name=' in line:
+                    if int(match[1]) not in self.ids:
+                        self.messages.append([Path(name).stem, 'dinámica', 'sin ClientID', [match[1]]])
+                        continue
+                    line = line[:match.start(1)]+self.convert(match[1])+line[match.end(1):]
+                lines.append(line)
+            code = '\n'.join(lines)
+        if name.endswith('/Halvar.lua'):
+            code = code.replace('local cost = 0', '''local levelneeded, cost = 0, 0
+    if getPlayerStorageValue(cid, 42355) >= 3 then
+        npcHandler:say("You have completed all three levels.", cid)
+        return true
+    end
+    if getPlayerStorageValue(cid, 42351) == 1 then
+        npcHandler:say("Your entry is already paid.", cid)
+        return true
+    end''').replace('doPlayerRemoveMoney(cid, cost)', 'if not doPlayerRemoveMoney(cid, cost) then return true end')
+        code = code.replace('npcHandler:resetNpc()', 'npcHandler:resetNpc(cid)')
+        if name.endswith('/bank.lua'):
+            return HEADER + (LUA/'bank.lua').read_text('utf8')
+        if name.endswith('/raymondstriker.lua'):
+            code = code.replace('tasks["pirate ghost"]', '{storage = 14005, amount = 3000}')
+            code = code.replace('elseif (getPlayerStorageValue(cid, pirate.storage) == pirate.amount) then',
+                                'elseif getPlayerStorageValue(cid, 14005) == 3000 then\n'
+                                '            if getPlayerStorageValue(cid, 14105) < 1 then setPlayerStorageValue(cid, 14105, 1) end')
+        if name.endswith('/iodship.lua'):
+            code = re.sub(r'''npcHandler:say\("Nope, wha'ever.*?\n\s*Topic\[cid\] = 5''',
+                          'npcHandler:say("Please choose a valid city.", cid)\\n            Topic[cid] = 4', code)
+            code = code.replace('local v = getTownId(Town[cid])', 'local v = getTownId(Town[cid])\n'
+                                '            if not v then Topic[cid] = 4 return true end')
+        if name.split('/')[-1] in ('Lightfoot.lua', 'Golem Guardian.lua', 'Dustrunner.lua', 'Demon Skeleton.lua'):
+            code = self.source('data/npc/scripts/default.lua')
+        if name.endswith('/killinginthenameof.lua'):
+            return HEADER + (LUA/'grizzly.lua').read_text('utf8')
+        if re.search(r'\b(?:db\.|io\.|os\.execute|dofile\(|loadfile\(|require\(|loadstring|doItemSetAttribute|doPlayerAddAddons|doTargetCombatCondition|openShopWindow|doNpcSellItem|doNPCTalkALot|getVocationInfo|doCreatureSayWithDelay|isSkulled|doNpcSetCreatureFocus)', code):
+            raise ValueError('API especial, SQL o tienda personalizada')
+        if 'NpcSystem.parseParameters' not in code or 'onCreatureSay' not in code:
+            raise ValueError('protocolo NPC personalizado')
+        # The 1.8 XML backend sends userdata to NpcHandler, which passes numeric
+        # cids to dialogue callbacks. Publish only the engine entry points.
+        code = re.sub(r'\bdoPlayerSetStorageValue\b', 'setPlayerStorageValue', code)
+        code = re.sub(r'\btable\.maxn\(([\w.]+)\)', r'#\1', code)
+        code = re.sub(r'\bunpack\(', 'table.unpack(', code)
+        for voc in ('Sorcerer', 'Druid', 'Knight', 'Paladin'):
+            code = re.sub(r'\bis'+voc+r'\((\w+)\)', r'Player(\1):is'+voc+'()', code)
+        # Resolve only item arguments. Never translate prices, subtypes or storages.
+        def shop(m):
+            result = m[1]+self.convert(m[2])
+            if m[3]:
+                result += ', '+self.convert(m[3])
+            return result
+        for method in ('addBuyableItemContainer', 'addSellableItem', 'addBuyableItem'):
+            tail = r',\s*(\d+)' if method.endswith('Container') else '()'
+            code, count = re.subn(r'(:'+method+r'\s*\(\s*\{[^}]*\}\s*,\s*)(\d+)'+tail, shop, code)
+            if count != code.count(':'+method+'('):
+                raise ValueError('tienda dinámica')
+        code = re.sub(r'(:addBuyableItem\(\s*\{[^}]*\}\s*,\s*\d+\s*,\s*\d+\s*,\s*)([\'"])',
+                      r'\g<1>1, \2', code)
+        export = '\n'.join(f'_G.{fn} = {fn}' for fn in
+                           ('onCreatureAppear', 'onCreatureDisappear', 'onCreatureSay', 'onThink',
+                            'onCreatureMove', 'onPlayerCloseChannel', 'onPlayerEndTrade')
+                           if re.search(r'function\s+'+fn+r'\s*\(', code))
+        return HEADER + 'local _ENV = Angelion18.environment()\n' + code + '\n' + export
+
+    def build_npcs(self):
+        from lupa.lua55 import LuaSyntaxError
+        scripts = {}
+        spawns = collections.defaultdict(set)
+        for npc in ET.parse(ROOT/'artifacts/spawn.xml').iter('npc'):
+            name = npc.get('name')
+            spawns[name.lower()].add(name)
+        for name in self.files:
+            if name.startswith('data/npc/scripts/'):
+                try:
+                    code = self.npc_script(name)
+                    self.lua.compile(code, name=name)
+                    scripts[name] = code
+                    self.files[name] = 'Sin XML activo'
+                except (ValueError, LuaSyntaxError) as exc:
+                    self.files[name] = 'Revisar '+str(exc).splitlines()[0]
+        for path in sorted(self.z.namelist()):
+            if not re.fullmatch('data/npc/[^/]+[.]xml', path):
+                continue
+            stem = Path(path).stem
+            try:
+                doc = ET.fromstring(self.source(path))
+                rel = re.sub('^data/npc/scripts/', '', doc.get('script', '').replace('\\','/'), flags=re.I)
+                key = self.names.get('data/npc/scripts/'+rel.lower())
+                if key not in scripts:
+                    raise ValueError(self.files.get(key, 'Sin script '+rel))
+                look = doc.find('look')
+                if stem == 'Marina' and look is not None and look.get('head') == '5811':
+                    look.attrib.clear()
+                    look.set('typeex', '5811')  # Mermaid sprite, not an outfit colour
+                shops = {}
+                for param in doc.iter('parameter'):
+                    if param.get('key', '').lower() not in ('shop_buyable', 'shop_sellable'):
+                        continue
+                    direction = param.get('key').lower()
+                    if stem == 'Obi':
+                        direction = 'shop_buyable' if direction == 'shop_sellable' else 'shop_sellable'
+                        param.set('key', direction)
+                    offers = {}
+                    for offer in param.get('value', '').split(';'):
+                        if not offer.strip():
+                            continue
+                        cols = offer.strip().split(',')
+                        if len(cols) < 3 or not cols[1].strip().isdigit() or not cols[2].strip().isdigit():
+                            raise ValueError('oferta mal formada '+offer[:50])
+                        if stem == 'Willie':
+                            cols[1] = dict(meat=2666, salmon=2668, ham=2671, cherry=2679,
+                                           carrot=2684, bread=2689, egg=2695, cheese=2696)[cols[0]]
+                        cols[1] = self.convert(cols[1])
+                        item_key = (cols[1], cols[3] if len(cols) > 3 else '')
+                        if item_key in offers or int(cols[2]) <= 0:
+                            if offers.get(item_key) != cols:
+                                self.messages.append([stem, direction, 'duplicada o sin precio', cols])
+                            continue
+                        offers[item_key] = cols
+                    shops[direction] = (param, offers)
+                prices = shops.get('shop_buyable', (None, {}))[1]
+                for direction, (param, offers) in shops.items():
+                    valid = []
+                    for item_key, cols in offers.items():
+                        if direction == 'shop_sellable' and item_key in prices and int(prices[item_key][2]) < int(cols[2]):
+                            self.messages.append([stem, direction, 'recompra superior al precio', cols])
+                        else:
+                            valid.append(','.join(cols))
+                    param.set('value', ';'.join(valid))
+                rel = 'angelion/'+key.removeprefix('data/npc/scripts/')
+                doc.set('script', rel)
+                self.output('npc/scripts/'+rel, scripts[key])
+                self.files[key] = 'NPC XML'
+                for alias in sorted(spawns.get(stem.lower(), {stem})):
+                    if Path(alias).name != alias:
+                        raise ValueError('nombre de NPC inesperado')
+                    xml = ET.tostring(doc, encoding='unicode', xml_declaration=True)
+                    write(self.data/'npc'/(alias+'.xml'), xml)
+                self.npcs[stem] = key
+            except (ValueError, ET.ParseError) as exc:
+                self.npcs[stem] = 'Pendiente '+str(exc)
+        self.missing = sorted(alias for aliases in spawns.values() for alias in aliases
+                              if not (self.data/'npc'/(alias+'.xml')).is_file())
+
+
+    def build_hunt(self):
+        tasks = {}
+        journal = {**{n: 14002+n for n in range(5, 20)}, 20: 14001, 21: 14022,
+                   22: 14002, 27: 14004, 28: 14003, 30: 14006}
+        bosses = {5: 14007, 6: 14008, 10: 14012, 17: 14019, 18: 14020,
+                  19: 14021, 20: 14001, 21: 14022, 22: 14002, 25: 14005, 27: 14004, 28: 14003}
+        npc = self.source('data/npc/scripts/killinginthenameof.lua')
+        for line in npc.splitlines():
+            m = re.search(r'\[(\d+)\] = \{questStarted = (\d+), questStorage = (\d+), killsRequired = (\d+), raceName = "([^"]+)"', line)
+            if not m:
+                continue
+            i, started, total, limit = map(int, m.groups()[:4])
+            row = dict(started=started, total=total, limit=limit, name=m[5], monsters={})
+            for key, number in re.findall(r'type = "(\w+)", values = (\d+)', line):
+                row['experience' if key == 'exp' else key] = int(number)
+            if i == 30:
+                row['flag'] = 65535
+            if i in journal:
+                row['journal'] = journal[i]
+            if i in bosses:
+                row['boss'] = bosses[i]
+            tasks[i] = row
+        path = 'data/creaturescripts/scripts/killinginthenameof.lua'
+        for name, start, total, key, limit in re.findall(
+                r'\["([^"]+)"\] = \{questStarted = (\d+), questStorage = (\d+), creatureStorage = (\d+), killsRequired = (\d+)', self.source(path)):
+            row = tasks[int(start)-1509]
+            if row['limit'] != int(limit) or row['total'] != int(total):
+                raise ValueError(name)
+            row['monsters'][name.replace('carriom worm', 'carrion worm')] = int(key)
+        if len(tasks) != 30 or sum(len(t['monsters']) for t in tasks.values()) != 76:
+            raise ValueError('Catálogo de cacerías incompleto')
+        self.quests = tasks
+        self.files[path] = 'Cacerías'
+        self.output('angelion/tasks.lua', HEADER+'return {\n'+''.join(
+            f'  [{i}] = {lua_table(t)},\n' for i, t in tasks.items())+'}\n')
+        self.output('scripts/angelion/hunting.lua', HEADER+(LUA/'hunting.lua').read_text('utf8'))
+        journal_xml = self.source('data/XML/quests.xml')
+        for mission in ET.fromstring(journal_xml).iter('mission'):
+            key = int(mission.get('storageid'))
+            if key not in (14501, 14502):
+                if not any(t.get('journal') == key and t['limit'] == int(mission.get('endvalue'))
+                           for t in tasks.values()):
+                    raise ValueError(mission.get('name'))
+        self.journal = [t.attrib for t in ET.fromstring(journal_xml).iter('mission')]
+        write(self.data/'XML/quests.xml', journal_xml)
+
+    def reward(self, rel, uid, code):
+        if rel == 'quests/arenareward.lua':
+            block = code.split(f'item.actionid == {uid} then')[1].split('elseif')[0].split('end')[0]
+            sid = re.search(r'doCreateItemEx\((\d+),', block)[1]
+            contents = [[int(self.convert(i)),int(n)] for i,n in
+                        re.findall(r'doAddContainerItem\(reward, (\d+), (\d+)\)', block)]
+            result = dict(key=uid//10*10+1, arena=(uid-42350)//10, item=int(self.convert(sid)),
+                          count=1, message='You received your arena prize.', empty='It is empty.')
+            if contents:
+                result['contents'] = contents
+            return result
+        if rel in ('quests/bkkey.lua', 'quests/fibula.lua'):
+            values = dict(re.findall(r'(storage|key_id|key_aid) = (\d+)',code))
+            return dict(key=int(values['storage']), aid=int(values['key_aid']), allowZero=True,
+                        item=int(self.convert(values['key_id'])), count=1,
+                        message='You have found a key.', empty='It is empty.')
+        if rel == 'quests/bk.lua':
+            key, sid, name, effect = {20000:(50309,2519,'Crown Shield',28),
+                                      20001:(50308,2487,'Crown Armor',29)}[uid]
+            return dict(key=key, item=int(self.convert(sid)), count=1, effect=effect,
+                        message=f'You have found a {name}.', empty='The dead tree is empty.')
+        choice = rel.startswith('other/poba') or rel in ('quests/copy of annihilator.lua', 'quests/azeruschest.lua', 'island of destiny/knight/weapons.lua', 'quests/inqchests.lua', 'quests/poirewards.lua')
+        if choice:
+            branches = re.split(r'(?:else)?if\s+item\.(?:uid|actionid)\s*==\s*(\d+)\s+then', code)
+            code = dict(zip(branches[1::2], branches[2::2])).get(str(uid), '')
+        elif not rel.startswith(('starting/', 'quests/')):
+            return
+        config = dict(re.findall(r'\b(storage|item|key_id)\s*=\s*(\d+)', code))
+        code = re.sub(r'config\.(storage|key_id|item)\b', lambda m: config.get(m[1], m[0]), code)
+        read = re.findall(r'getPlayerStorageValue\(\s*cid,\s*(\d+)\)', code)
+        grant = re.findall(r'doPlayerAddItem\(\s*cid,\s*(\d+),\s*(\d+)\)', code)
+        saved = re.findall(r'setPlayerStorageValue\(\s*cid,\s*(\d+),\s*1\)', code)
+        messages = re.findall(r'doPlayerSendTextMessage\(cid,\s*(?:22|25|MESSAGE_INFO_DESCR),\s*"([^"]*)"', code)
+        if len(read) != 1 or len(grant) != 1 or len(messages) != 2 or not saved:
+            return
+        if read != saved and uid != 61906:
+            return
+        calls = set(re.findall(r'\b(\w+)\s*\(', code))
+        if not choice and (calls - {'onUse', 'if', 'getPlayerStorageValue', 'setPlayerStorageValue',
+                                    'doPlayerSendTextMessage', 'doPlayerAddItem', 'doAddContainerItem',
+                                    'doSetItemActionId','doSetItemText'} or
+                           code.count('if ') != 1 or '== -1' not in code):
+            return
+        prize = dict(key=int(read[0]), item=int(self.convert(grant[0][0])), count=int(grant[0][1]),
+                     message=messages[0], empty=messages[1])
+        if uid in range(1300, 1309):
+            prize['outfit'] = True
+        children = re.findall(r'doAddContainerItem\(\w+,\s*(\d+),\s*(\d+)\)', code)
+        if uid == 10548:
+            children = [(sid, 1) for sid in (12520, 12522, 12526, 12524)]
+        elif len(children) != code.count('doAddContainerItem'):
+            return
+        if children:
+            prize['contents'] = [[int(self.convert(i)), int(n)] for i, n in children]
+        if 'doSetItemActionId' in code:
+            prize['aid'] = int(re.search(r'doSetItemActionId\(\w+,\s*(\d+)\)', code)[1])
+        if 'doSetItemText' in code and uid != 10552:
+            text = re.search(r'doSetItemText\(\w+,\s*"([^"]+)"\)', code)
+            if not text:
+                return
+            if uid == 16440:
+                prize['contents'][-1].append(text[1].replace('\\n','\n'))
+            else:
+                prize['text'] = text[1].replace('\\n','\n')
+        if uid == 10552:
+            prize['text'] = re.search(r'doSetItemText\(book,"([^"]+)"', code)[1].replace('\\n', '\n')
+        return prize
+
+
+    def adapted(self, rel, kind, code):
+        if rel == 'pitsofinferno/thrones.lua':
+            code = code.rstrip().removesuffix('return 1')
+        if rel == 'hometown/isle of solitude_citizen.lua':
+            code = code.replace('doPlayerSetTown(cid,4)', 'doPlayerSetTown(cid,21)')
+        if rel == 'quests/annihilator.lua':
+            return (LUA/'annihilator.lua').read_text('utf8')
+        if rel == 'unna/bones.lua':
+            return '''return function(player)
+    if player:getStorageValue(17935) == 2 then
+        if player:addItemExact(Angelion18.client(11073), 1) then
+            player:setStorageValue(17935, 3)
+            player:say("You dig out the skull Lazaran talked about.", TALKTYPE_MONSTER_SAY)
+        else
+            player:sendCancelMessage("You do not have enough room or capacity.")
+        end
+    end
+    return true
+end'''
+        if rel == 'quests/inqlever.lua':
+            return '''return function(player)
+    if player:getStorageValue(6079) < 1 then
+        player:setStorageValue(6079, 1)
+        player:say("You may now access the rewards room.", TALKTYPE_MONSTER_SAY)
+        player:getPosition():sendMagicEffect(15)
+    else
+        player:sendCancelMessage("You already have access.")
+    end
+    return true
+end'''
+        if rel in ('arenaroom.lua', 'leavearena.lua', 'didarenalevel.lua'):
+            return 'return Angelion18.arenaStep'
+        if rel == 'arenagoblet.lua':
+            if kind == 'StepOut':
+                return 'return function(_, item) item:transform(item:getId()+1) return true end'
+            return '''return function(player, item, pos)
+    local aid = item:getActionId()
+    local level = (aid-42350)//10
+    if player:getStorageValue(42355) >= level and player:getStorageValue(aid) < 1 then
+        local trophy = Game.createItem(Angelion18.client(5808-level), 1, Position(pos.x,pos.y-1,pos.z))
+        if trophy then
+            trophy:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Awarded to "..player:getName().." in the barbarian arena.")
+            player:setStorageValue(aid, 1)
+        end
+    end
+    item:transform(item:getId()-1)
+    return true
+end'''
+        if rel == 'tasks.lua':
+            rooms = code.partition('local function getCreaturesInArea')[0]
+            return rooms + """
+local enter = dofile('data/angelion/bosses.lua')
+return function(player, item, _, from) return enter(teleports, player, item, from) end"""
+        if rel.endswith('puminthroneportal.lua'):
+            return """return function(player, item, position, from)
+    local dest = Position(32786,32308,15)
+    if player:getStorageValue(356) == 2 and Tile(dest) and player:teleportTo(dest, true) then
+        return true
+    end
+    player:teleportTo(from, true)
+    player:sendCancelMessage("You do not have access to Pumin's Throne Room.")
+    return true
+end"""
+        if rel == 'rook_leveltile.lua':
+            return """return function(player, item, position, from)
+    if player:getLevel() < 2 and player:getGroup():getId() == 1 then
+        player:teleportTo(from, true)
+    end
+    return true
+end"""
+        if kind not in ('StepIn', 'StepOut', 'Use') or not re.search(r'function\s+on'+kind+r'\s*\(', code):
+            raise ValueError('firma de evento')
+        code = re.sub(r'--[^\n]*', '', code)
+        functions = set(re.findall(r'(?<![.:\w])(\w+)\s*\(', code))
+        known = set("""onUse onStepIn onStepOut onAddItem onRemoveItem isPlayer if elseif and or not
+            getPlayerStorageValue getCreatureStorage setPlayerStorageValue doPlayerSetStorageValue
+            doSendMagicEffect doCreatureSay doTeleportThing getCreaturePosition getPlayerPosition
+            doPlayerSendTextMessage doPlayerSendCancel doPlayerSetTown getPlayerLevel getPlayerVocation
+            isPremium isKnight isDruid isSorcerer isPaladin doMoveCreature getPlayerLookDir
+            getThingfromPos getThingFromPos doTransformItem doRemoveItem doCreateItem doDecayItem doCreateTeleport
+            getPlayerItemCount doPlayerRemoveItem getTileItemById doCreatureAddHealth getCreatureHealth
+            doSendAnimatedText isInArray getCreatureName getThingPos getThingPosition getThing
+            getTopCreature getPlayerSex getPlayerGroupId pairs ipairs tonumber tostring type""".split())
+        unknown = functions - known
+        if unknown:
+            raise ValueError('dependencia '+', '.join(sorted(unknown)))
+        if re.search(r'\b(?:db|os|io|exhaustion|configManager|arena)\.', code):
+            raise ValueError('dependencia de sistema')
+        if 'lastPosition, fromPosition' in code:
+            code = code.replace('lastPosition, fromPosition, toPosition, actor', 'fromPosition')
+        if kind == 'Use':
+            args = 'player:getId(), Angelion18.thing(item), pos, Angelion18.thing(target), dest'
+        else:
+            args = 'player:getId(), Angelion18.thing(item), pos, target'
+        return 'local _ENV = Angelion18.environment()\n'+code+f"""
+return function(player, item, pos, target, dest)
+    return on{kind}({args})
+end"""
+
+    def build_events(self):
+        from lupa.lua55 import LuaSyntaxError
+        registrations = ["local bind = dofile('data/angelion/bind.lua')",
+                         "local grant = dofile('data/angelion/rewards.lua')"]
+        arena = self.source('data/lib/arena.lua')
+        names = {int(k): v for k,v in re.findall(r'''arena_monsters\[(\d+)\] = ['"](.+?)['"]\s*(?:--.*)?$''', arena, re.M)}
+        if len(names) != 30:
+            raise ValueError('Arena incompleta')
+        loc = {i:INDEX['uid'][str(i)][0][0] for i in range(42300,42310)}
+        self.output('angelion/arena.lua', HEADER+'local names = '+lua_table(names)+'\nlocal locations = '+
+                    lua_table(loc)+'\n'+(LUA/'arena.lua').read_text('utf8'))
+        registrations.append("Angelion18.arenaStep = dofile('data/angelion/arena.lua')")
+        self.files['data/lib/arena.lua'] = self.files['data/creaturescripts/scripts/arenakill.lua'] = 'Arena'
+        handlers = {}
+        staged = set()
+        for p in STAGE.rglob('*.lua'):
+            code = p.read_text('utf8')
+            self.output('scripts/'+p.relative_to(STAGE).as_posix(), code)
+            for match in re.finditer(r'^(reward|stepFlag)\((\d+),', code, re.M):
+                staged.add(('Use' if match[1] == 'reward' else 'StepIn',
+                            'uid' if match[1] == 'reward' else 'aid', int(match[2])))
+        for group in ('actions', 'movements'):
+            for node in ET.fromstring(self.source(f'data/{group}/{group}.xml')):
+                kind = node.get('type', 'Use')
+                rel = source_name(node)
+                path = self.names.get(f'data/{group}/scripts/{rel}'.lower())
+                for selector, n in selectors(node):
+                    binding = (kind, selector, n)
+                    anchors = INDEX.get(selector, {}).get(str(n), [])
+                    dynamic = rel == 'inq.lua' and 1001 <= n <= 1006
+                    if dynamic:
+                        # These AIDs are created on boss death. AID 1001 is also used by 350 unrelated items.
+                        portals = [(33157,31725), (33123,31689), (33194,31768),
+                                   (33235,31734), (33200,31704), (33107,31735)]
+                        anchors = [[[*portals[n-1001], 11], int(self.convert(9773))]]
+                    row = dict(kind=kind, selector=selector, number=n, file=path or rel or node.get('value'),
+                               anchors=anchors, dynamic=dynamic, status='Pendiente')
+                    self.events.append(row)
+                    if not rel:
+                        row['status'] = 'Función del motor, cotejar'
+                    elif not path:
+                        row['status'] = 'Falta fuente'
+                    elif selector == 'id':
+                        row['status'] = 'Cotejar registro nativo por ítem'
+                        row['client'] = self.ids.get(n)
+                    elif not anchors:
+                        row['status'] = 'Sin anclaje'
+                    elif selector == 'uid' and len(anchors) != 1:
+                        row['status'] = 'UID duplicado'
+                    elif binding in self.claimed:
+                        row['status'] = 'Conflicto XML'
+                    elif binding in staged:
+                        self.claimed.add(binding)
+                        self.files[path] = row['status'] = 'Lote previo'
+                    else:
+                        code = self.source(path)
+                        try:
+                            prize = self.reward(rel.lower(), n, code) if kind == 'Use' else None
+                            if prize:
+                                callback = f'function(player) return grant(player, {lua_table(prize)}) end'
+                                row['reward'] = prize
+                            else:
+                                key = (path, kind)
+                                if key not in handlers:
+                                    adapted = self.adapted(rel.lower(), kind, code)
+                                    sub = f'angelion/{kind}/'+path.split('/scripts/')[1]
+                                    self.output(sub, HEADER+adapted)
+                                    handlers[key] = sub
+                                    registrations.append(f'local h{len(handlers)} = dofile("data/{sub}")')
+                                callback = 'h'+str(list(handlers).index(key)+1)
+                            registrations.append(f'bind("{kind}", "{selector}", {n}, {lua_table(anchors)}, {callback})')
+                        except (ValueError, LuaSyntaxError) as exc:
+                            row['status'] = 'Revisar '+str(exc).splitlines()[0]
+                            continue
+                        self.claimed.add(binding)
+                        row['status'] = 'RevScript'
+                        self.files[path] = 'RevScript'
+        self.output('scripts/angelion/events.lua', HEADER+'\n'.join(registrations))
+        for event in self.events:
+            path = event['file']
+            if path in self.files and self.files[path] == 'RevScript' and event['status'] not in (
+                    'RevScript', 'Sin anclaje'):
+                self.files[path] = 'Parcial'
+
+    def build(self):
+        self.build_hunt()
+        self.build_npcs()
+        self.build_events()
+        for name in ('bridge', 'bind', 'rewards', 'bosses'):
+            self.output('angelion/'+name+'.lua', HEADER+(LUA/(name+'.lua')).read_text('utf8'))
+        self.output('angelion/items.lua', HEADER+'return '+lua_table(self.ids))
+        lib = (self.target/'lib/lib.lua').read_text('utf8')
+        if 'angelion/bridge' in lib:
+            raise ValueError('Se requiere un motor limpio')
+        self.output('lib/lib.lua', lib+"\ndofile('data/angelion/bridge.lua')")
+        for filename, fn, ranges in [('quest_reward_common', 'questReward', [(5000,9000),(10000,12000)]),
+                                     ('teleport_item','teleportItem', [(15001,20000)])]:
+            rel = 'scripts/actions/systems/'+filename+'.lua'
+            source = (self.target/rel).read_text('utf8')
+            skip = {n: True for kind, selector, n in sorted(self.claimed) if kind == 'Use'
+                    and selector == 'uid' and any(a <= n <= b for a, b in ranges)}
+            line = fn+':uid(uniqueRange)'
+            if source.count(line) != len(ranges):
+                raise ValueError('Registro nativo inesperado '+filename)
+            code = 'local angelionUID = '+lua_table(skip)+'\n'+source.replace(
+                line, 'if not angelionUID[uniqueRange] then '+line+' end')
+            self.output(rel, code)
+        self.output('scripts/angelion/inquisition.lua', HEADER+(LUA/'inquisition.lua').read_text('utf8'))
+        self.files['data/creaturescripts/scripts/Inquisition.lua'] = 'Portales'
+        # TFS stores movement IDs as uint16. The native reset range wraps around.
+        patches = {
+            'movements/system/reset_tile.lua': ('resetTile:aid(aid)',
+                'if aid % 65536 ~= 19911 and aid % 65536 ~= 19914 then resetTile:aid(aid) end'),
+            'movements/system/forge_instance_portal.lua': ('portalMovement:register()',
+                '-- AID 1001 reserved for Inquisition on this map')
+        }
+        for filename, (before, after) in patches.items():
+            rel = 'scripts/'+filename
+            code = (self.target/rel).read_text('utf8')
+            if code.count(before) != 1:
+                raise ValueError(rel)
+            self.output(rel, code.replace(before, after))
+        for filename, methods in [('actions/systems/boss_room.lua', ['exitMovement']),
+                                  ('movements/system/imbuments_instance_portal.lua', ['entryMovement','exitMovement']),
+                                  ('movements/system/dungeon_instance.lua', ['entryMovement','exitMovement'])]:
+            rel = 'scripts/'+filename
+            code = (self.target/rel).read_text('utf8')
+            for method in methods:
+                register = method+':register()'
+                assert code.count(register) == 1
+                code = code.replace(register, '-- '+method+' disabled on the Angelion map (Inquisition)')
+            self.output(rel, code)
+        for name in ('commands','announcement'):
+            self.output('scripts/angelion/'+name+'.lua', (LUA/(name+'.lua')).read_text('utf8'))
+        for name in ('spells', 'money', 'pvp'):
+            self.files['data/talkactions/scripts/'+name+'.lua'] = 'QA previo'
+        self.files['data/globalevents/scripts/autobroadcast.lua'] = 'QA previo'
+        write(self.destination/'report.json', json.dumps(dict(offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
+              missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
+        print(collections.Counter(self.files.values()).most_common(14))
+        print('NPC XML', sum(v.startswith('data/') for v in self.npcs.values()), 'missing', self.missing)
+        print(collections.Counter(r['status'] for r in self.events).most_common(15))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--target', type=Path, required=True, help='Carpeta data del motor limpio')
+    ap.add_argument('--output', type=Path, required=True)
+    args = ap.parse_args()
+    args.output.mkdir(parents=True, exist_ok=False)
+    Port(args.output, args.target).build()

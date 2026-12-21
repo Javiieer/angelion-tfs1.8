@@ -1,0 +1,44 @@
+"""Check compiled overlay, registrations, map and callbacks with Lua 5.5."""
+import json
+from pathlib import Path
+import runpy
+import sys
+import xml.etree.ElementTree as ET
+
+from lupa.lua55 import LuaRuntime
+from angelion import ROOT, STAGE, lua_table
+
+
+def check(out):
+    report = json.loads((out/'report.json').read_text('utf8'))
+    assert len(report['files']) == 1219 and len(report['missions']) == 23
+    assert not report['missing'], report['missing']
+    for file in (out/'data/npc').glob('*.xml'):
+        script = ET.parse(file).getroot().get('script')
+        assert (out/'data/npc/scripts'/script).is_file()
+    for npc in ET.parse(ROOT/'artifacts/spawn.xml').iter('npc'):
+        assert (out/'data/npc'/(npc.get('name')+'.xml')).is_file(), npc.get('name')
+    compiler = LuaRuntime()
+    for path in (out/'data').rglob('*.lua'):
+        compiler.compile(path.read_text('utf8'), name=path.name)
+    stage = STAGE.parents[1]
+    prev = runpy.run_path(str(stage/'test_actions_stage.py'))
+    meta = json.loads((stage/'actions-stage2-evidence.json').read_text('utf8'))
+    rewards = [[r['uid'], *r['anchor'], r['storage'], r['client_prize'], r['count']] for r in meta['rewards']]
+    steps = [[m['aid'], m['client_item'], m['storage'], m['points']] for m in meta['step_flags']]
+    LuaRuntime().execute(prev['STUB']+'\n'+'\n'.join((out/p.relative_to(stage)).read_text('utf8')
+                         for p in STAGE.rglob('*.lua'))+'\nlocal rewards='+lua_table(rewards)+
+                         '\nlocal movements='+lua_table(steps)+'\n'+prev['CHECK'])
+    rows = [r for r in report['events'] if r['status']=='RevScript']
+    assert len(rows) == len({(r['kind'],r['selector'],r['number']) for r in rows})
+    towns = json.loads((ROOT/'docs/map-structure.json').read_text('utf8'))['towns']
+    runtime = LuaRuntime()
+    runtime.globals().load_source = lambda path: (out/path).read_text('utf8')
+    runtime.execute("function dofile(path) return assert(load(load_source(path),'@'..path))() end")
+    runtime.execute('entries='+lua_table(rows)+'\ntowns='+lua_table({k:p for k, _, p in towns}))
+    runtime.execute((ROOT/'migration/check_angelion.lua').read_text('utf8'))
+    print('OK',len(rows),'new registrations')
+
+
+if __name__ == '__main__':
+    check(Path(sys.argv[1]))
