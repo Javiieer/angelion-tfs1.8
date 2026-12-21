@@ -1,0 +1,7 @@
+﻿clave;sección;subsección;registro_origen;ruta_origen;función_o_definición;selector_origen;selector_tfs;colocaciones;estado;evidencia;siguiente
+GlobalEvent-0001;GlobalEvent;temporizado;data/globalevents/globalevents.xml;data/globalevents/scripts/save.lua;save;save;;;Candidato nativo;"Registro nativo detectado; no implica equivalencia.";"Mantener el nativo; no duplicar tareas que escriben o limpian el mapa."
+GlobalEvent-0002;GlobalEvent;temporizado;data/globalevents/globalevents.xml;data/globalevents/scripts/clean.lua;clean;clean;;;Candidato nativo;"Registro nativo detectado; no implica equivalencia.";"Mantener el nativo; no duplicar tareas que escriben o limpian el mapa."
+GlobalEvent-0003;GlobalEvent;temporizado;data/globalevents/globalevents.xml;data/globalevents/scripts/autobroadcast.lua;information;information;;;QA de código;Candidato local de apartados.;Cerrar prueba real antes de habilitar.
+GlobalEvent-0004;GlobalEvent;temporizado;data/globalevents/globalevents.xml;data/globalevents/scripts/napis.lua;napis;napis;;;Bloqueo;;Verificar anclajes, temporización y solapamiento con eventos nativos.
+GlobalEvent-0005;GlobalEvent;temporizado;data/globalevents/globalevents.xml;data/globalevents/scripts/raidSystem.lua;raidSystem;raidSystem;;;Bloqueo;;Verificar anclajes, temporización y solapamiento con eventos nativos.
+GlobalEvent-0006;GlobalEvent;temporizado;data/globalevents/globalevents.xml;data/globalevents/scripts/ZzaionRaid.lua;ZzaionRaid;ZzaionRaid;;;Bloqueo;;Verificar anclajes, temporización y solapamiento con eventos nativos.

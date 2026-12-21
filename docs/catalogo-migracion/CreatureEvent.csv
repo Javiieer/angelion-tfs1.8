@@ -1,0 +1,12 @@
+﻿clave;sección;subsección;registro_origen;ruta_origen;función_o_definición;selector_origen;selector_tfs;colocaciones;estado;evidencia;siguiente
+CreatureEvent-0001;CreatureEvent;login;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/login.lua;PlayerLogin;PlayerLogin;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0002;CreatureEvent;joinchannel;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/guildmotd.lua;GuildMotd;GuildMotd;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0003;CreatureEvent;receivemail;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/mail.lua;Mail;Mail;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0004;CreatureEvent;reportbug;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/reportbug.lua;SaveReportBug;SaveReportBug;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0005;CreatureEvent;advance;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/advancesave.lua;AdvanceSave;AdvanceSave;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0006;CreatureEvent;kill;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/arenakill.lua;ArenaKill;ArenaKill;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0007;CreatureEvent;death;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/PythiusTheRotten.lua;PythiusTheRotten;PythiusTheRotten;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0008;CreatureEvent;kill;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/killinginthenameof.lua;KillingInTheNameOf;KillingInTheNameOf;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0009;CreatureEvent;kill;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/Inquisition.lua;inquisitionPortals;inquisitionPortals;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0010;CreatureEvent;think;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/idle.lua;Idle;Idle;;;Por revisar;;Convertir callback y probar en sesión QA.
+CreatureEvent-0011;CreatureEvent;think;data/creaturescripts/creaturescripts.xml;data/creaturescripts/scripts/skullcheck.lua;SkullCheck;SkullCheck;;;Por revisar;;Convertir callback y probar en sesión QA.

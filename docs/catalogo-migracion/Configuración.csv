@@ -1,0 +1,7 @@
+﻿clave;sección;subsección;registro_origen;ruta_origen;función_o_definición;selector_origen;selector_tfs;colocaciones;estado;evidencia;siguiente
+Configuración-0001;Configuración;datos, no callback;data/XML/channels.xml;;channels;;;;Por revisar;;"Comparar modelo TFS; no copiar grupos, rates ni datos de servidores automáticamente."
+Configuración-0002;Configuración;datos, no callback;data/XML/groups.xml;;groups;;;;Por revisar;;"Comparar modelo TFS; no copiar grupos, rates ni datos de servidores automáticamente."
+Configuración-0003;Configuración;datos, no callback;data/XML/outfits.xml;;outfits;;;;Por revisar;;"Comparar modelo TFS; no copiar grupos, rates ni datos de servidores automáticamente."
+Configuración-0005;Configuración;datos, no callback;data/XML/servers.xml;;servers;;;;Por revisar;;"Comparar modelo TFS; no copiar grupos, rates ni datos de servidores automáticamente."
+Configuración-0006;Configuración;datos, no callback;data/XML/stages.xml;;stages;;;;Por revisar;;"Comparar modelo TFS; no copiar grupos, rates ni datos de servidores automáticamente."
+Configuración-0007;Configuración;datos, no callback;data/XML/vocations.xml;;vocations;;;;Por revisar;;"Comparar modelo TFS; no copiar grupos, rates ni datos de servidores automáticamente."
