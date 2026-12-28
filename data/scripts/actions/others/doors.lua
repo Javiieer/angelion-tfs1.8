@@ -245,7 +245,9 @@ function questDoor.onUse(player, item, fromPosition, target, toPosition, isHotke
 			local position = item:getPosition()
 			local isWaldoDoor = item.itemid == 5113 and position.x == 32515 and position.y == 32248 and position.z == 8
 			local waldoStage = isWaldoDoor and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08) or -1
-			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (not isWaldoDoor and item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess())) then
+			local isSantaDoor = item.itemid == 1644 and position.x == 32567 and position.y == 32023 and position.z == 6
+			local santaStage = isSantaDoor and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission09) or -1
+			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (not isWaldoDoor and not isSantaDoor and item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess())) then
 				item:transform(value.openDoor)
 				item:getPosition():sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR, player)
 				player:teleportTo(toPosition, true, CONST_ME_NONE)
