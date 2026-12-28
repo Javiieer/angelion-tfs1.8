@@ -57,9 +57,11 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 			local isGobletDoor = item.itemid == 1699 and position.x == 32550 and position.y == 32652 and position.z == 10
 			local thieves = Storage and Storage.Quest and Storage.Quest.U8_2 and Storage.Quest.U8_2.TheThievesGuildQuest
 			local gobletAllowed = isGobletDoor and thieves and player:getStorageValue(thieves.Questline) >= 5 and player:getStorageValue(thieves.Mission05) >= 1
+			local isThievesRewardDoor = item.itemid == 1643 and item.actionid == 0 and position.x == 32314 and position.y == 32210 and position.z == 8
+			local thievesRewardAllowed = isThievesRewardDoor and thieves and player:getStorageValue(thieves.Questline) == 9 and player:getStorageValue(thieves.Mission08) == 3 and player:getStorageValue(thieves.Door) == 1
 			local isRoyalDoor = isRoyalPostmanDoor(item, position)
 			local royalAllowed = isRoyalDoor and postman and player:getStorageValue(postman.Rank) == 5 and player:getStorageValue(postman.Door) == 1
-			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or royalAllowed or gobletAllowed or (not isWaldoDoor and not isSantaDoor and not isPresentDoor and not isRoyalDoor and not isGobletDoor and player:getStorageValue(item.actionid) ~= -1) then
+			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or royalAllowed or gobletAllowed or thievesRewardAllowed or (not isThievesRewardDoor and not isWaldoDoor and not isSantaDoor and not isPresentDoor and not isRoyalDoor and not isGobletDoor and player:getStorageValue(item.actionid) ~= -1) then
 				return true
 			else
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")
