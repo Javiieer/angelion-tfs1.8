@@ -39,6 +39,10 @@ def check_map(buf):
     for pos,cid in INDEX['aid']['62378']:
         exactly(b'\xfe\x06'+esc(struct.pack('<HBH',cid,4,62378))+b'\xff',pos)
 
+    # Four empty, untagged chests stand on the original effect tiles.
+    for x in range(32477,32481):
+        node=b'\xfe\x05'+bytes([x%256,31900%256])+bytes.fromhex('0301000000099901fe061109fffe06a809ffff')
+        assert sum(location(m.start())==(x,31900,1) for m in re.finditer(re.escape(node),buf))==1
     actual=Counter()
     for node in re.finditer(rb'\xfe\x06[\x4a-\x51]\x03\xff',buf):
         actual[(*location(node.start()),struct.unpack('<H',node[0][2:4])[0])]+=1

@@ -233,6 +233,39 @@ end
 assert(p.s[65535]==1 and p.s[14503]==1 and p.s[14501]==p.s[32150])
 print('OK',count,'rewards, 30 tasks, 3 arena levels, towns')
 
+do
+    local originalTile=Tile
+    local flags,walker={},player(50)
+    function walker:kv()
+        return {scoped=function(_,scope)
+            assert(scope=="angelion-paradox")
+            return {set=function(_,k,v) flags[k]=v return true end}
+        end}
+    end
+    walker.s[1013],walker.s[1014]=9,12
+    for aid=11006,11009 do
+        local row=index['StepIn'..aid]
+        assert(#row.anchors==3)
+        local key='plate-'..aid
+        for _,anchor in ipairs(row.anchors) do
+            local plate={kind=row.kind,selector=row.selector,number=aid,anchors={anchor}}
+            flags[key]=nil
+            Tile=function() return nil end
+            invoke(plate,walker)
+            assert(not flags[key])
+            Tile=function(pos)
+                assert(pos.x==32477+aid-11006 and pos.y==31900 and pos.z==1)
+                return {getItemById=function(_,id) return id==2472 end}
+            end
+            invoke(plate,walker,true)
+            assert(not flags[key])
+            invoke(plate,walker)
+            assert(flags[key] and walker.grants==0 and walker.s[1013]==9 and walker.s[1014]==12)
+        end
+    end
+    Tile=originalTile
+    print('OK R4: 12 Paradox plates, no Demon Oak mutation or implicit reward')
+end
 for _,s in ipairs({{62375,32886,32632,11},{62376,32892,32632,11},{62377,32858,32666,9}}) do
     local row=index['StepIn'..s[1]]
     local walker=player(44)

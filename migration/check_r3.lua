@@ -378,6 +378,27 @@ for _,spec in ipairs({{9113,6800,6796},{9172,6802,6798}}) do
     actions[key].onUse(p,{itemid=key,actionid=200},nil,entry,entry.pos)
     eq(entry.id,native)
 end
+do
+    local pos=Position(15,10,7)
+    for _,id in ipairs({8040,5304,5747,8267,8268,9569}) do
+        local obj=item(id,0,70001)
+        assert(not extra.door(p,obj,pos) and obj.id==id)
+    end
+    local obj=item(5745,0,70001)
+    assert(extra.door(p,obj,pos) and obj.id==5746)
+    occupied=true
+    extra.close(nil,obj,pos)
+    eq(obj.id,5746)
+    occupied=false
+    obj.uid=4777
+    extra.close(nil,obj,pos)
+    assert(not extra.door(p,obj,pos) and obj.id==5746)
+    obj.uid,obj.aid=70001,555
+    assert(not extra.door(p,obj,pos) and obj.id==5746)
+    obj.aid=0
+    extra.close(nil,obj,pos)
+    eq(obj.id,5745)
+end
 local fieldIds={}
 function MoveEvent()
     return {type=function(_,kind) eq(kind,"stepin") return true end,

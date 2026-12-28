@@ -29,6 +29,7 @@ HANDLERS = {
     'dcq/go1.lua':'cross','dcq/go2.lua':'cross','other/catedra_switches.lua':'cathedral',
     'other/bazirmirror.lua':'tapestry','other/bazirmirror1.lua':'mirror',
     'paradox_actions/paradox_lvl5.lua':'food','paradox_movements/paradox_lvl1.lua':'bush',
+    'paradox_movements/paradox_questroom.lua':'paradoxRoom',
     'paradox_movements/paradox_lvl3.lua':'box','merge.lua':'merge','dcq/d-ring.lua':'drop',
     'bsword.lua':'drop','pitsofinferno/poi_glowny.lua':'poi','pitsofinferno/sqmpoi.lua':'stone',
     'other/poi_stone2.lua':'openStone','quests/system.lua':'chest',

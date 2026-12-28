@@ -210,6 +210,14 @@ def finish(port):
             message='Sin activar · '+', '.join(f"{e['kind']} {e['selector'].upper()} {e['number']}" for e in rows)
             if path.endswith('LavaLever.lua'):
                 message+=' · En 32915/32215/15 ya está Infernatil 10286 y falta la segunda palanca.'
+            elif path.endswith('paradox_reward.lua'):
+                message+=' · Cuatro cofres vacíos sin UID en 32477–32480/31900/1. El Lua usa 5045–5048 y los premios difieren de las placas.'
+            elif path.endswith('trainingmonk.lua'):
+                from angelion import INDEX
+                assert not any(str(i) in INDEX['uid'] for i in range(17000,17123))
+                message+=' · Faltan las 123 plazas de entrenamiento con UID 17000–17122.'
+            elif path.endswith('fanfare_quest.lua'):
+                message+=' · AID 3520 identifica tres puertas de destino, no el cofre de la llave.'
             elif path.endswith('PythiusTheRotten_Exit.lua'):
                 message+=' · El destino del original pertenece a otro mapa.'
         elif status=='Compilado sin XML':

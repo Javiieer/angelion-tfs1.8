@@ -195,6 +195,20 @@ function M.food(_,item)
     end
     return true
 end
+-- The old plate flags 1013 and 1014 also belong to Demon Oak. No reward is
+-- implied here: the unmarked chests and the two old prize lists disagree.
+local paradoxPlates={[11006]=32477,[11007]=32478,[11008]=32479,[11009]=32480}
+function M.paradoxRoom(player,item)
+    local aid=item:getActionId()
+    local x=paradoxPlates[aid]
+    if not x or item:getId()~=431 then return true end
+    local p=Position(x,31900,1)
+    local t=Tile(p)
+    if t and t:getItemById(2472) and player:kv():scoped("angelion-paradox"):set("plate-"..aid,true) then
+        p:sendMagicEffect(CONST_ME_EXPLOSIONAREA)
+    end
+    return true
+end
 function M.box(moved,_,p)
     if moved:getId()~=cid(1739) then return true end
     local ladder={32478,31904,5}
