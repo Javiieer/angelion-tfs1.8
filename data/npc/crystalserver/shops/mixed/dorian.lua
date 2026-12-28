@@ -58,6 +58,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local pending = npcHandler:getTopic(playerId)
+	local confirmed = string.lower(message):match("^%s*yes%s*$") ~= nil
+	if pending and pending >= 1 and pending <= 9 and not confirmed then
+		npcHandler:setTopic(playerId, 0)
+	end
+
 	if MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 1 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission01) < 1 then
 			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission01, 1)
@@ -145,20 +151,22 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Have you finished your mission?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
 		end
-	elseif MsgContains(message, "yes") then
+	elseif confirmed then
 		if npcHandler:getTopic(playerId) == 1 then
-			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 1)
-			npcHandler:say({
-				"Excellent. You'll learn this trade from scratch. Our operations cover many fields of work. Some aren't even illegal. ...",
-				"Well, as long as you don't get caught at least. Ask me for a mission whenever you're ready.",
-			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) < 1 then
+				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 1)
+				npcHandler:say({
+					"Excellent. You'll learn this trade from scratch. Our operations cover many fields of work. Some aren't even illegal. ...",
+					"Well, as long as you don't get caught at least. Ask me for a mission whenever you're ready.",
+				}, npc, creature)
+			end
 		elseif npcHandler:getTopic(playerId) == 2 then
-			if player:removeItem(3044, 10) then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 1 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission01) == 1 and player:removeItem(3044, 10) then
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission01, 2)
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 2)
 				npcHandler:say("What a fine material. That will be worth a coin or two. So far, so good. Ask me for another mission if you're ready for it.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 3 then
 			if player:removeItem(227, 1) then
