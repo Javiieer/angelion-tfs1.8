@@ -193,8 +193,8 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/quests/koshei.lua` · Registrado por ítem
 - [ ] `data/actions/scripts/quests/lastdoor.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/lever.lua` · RevScript
-- [ ] `data/actions/scripts/quests/lighthouse.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
-- [ ] `data/actions/scripts/quests/lighthouse2.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [x] `data/actions/scripts/quests/lighthouse.lua` · Anclaje recuperado · [R4](REVISION-R4.md)
+- [x] `data/actions/scripts/quests/lighthouse2.lua` · Anclaje recuperado · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/mummy.lua` · RevScript
 - [x] `data/actions/scripts/quests/necro_quest.lua` · RevScript
 - [x] `data/actions/scripts/quests/orcshaman.lua` · RevScript
@@ -356,7 +356,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/arenaroom.lua` · RevScript
 - [x] `data/movements/scripts/azerusarmy.lua` · Lote previo
 - [x] `data/movements/scripts/azerusdeath.lua` · Registrado por ítem
-- [ ] `data/movements/scripts/banuta.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/banuta.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/banuta1.lua` · RevScript
 - [x] `data/movements/scripts/banuta2.lua` · RevScript
 - [x] `data/movements/scripts/banuta3.lua` · RevScript
@@ -452,10 +452,10 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/sunken.lua` · RevScript
 - [x] `data/movements/scripts/swimming.lua` · Registrado por ítem
 - [ ] `data/movements/scripts/task/demodras.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
-- [ ] `data/movements/scripts/task/fox.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
-- [ ] `data/movements/scripts/task/necropharus.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
-- [ ] `data/movements/scripts/task/nexious.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
-- [ ] `data/movements/scripts/task/pirate.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/fox.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/necropharus.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/nexious.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/pirate.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [ ] `data/movements/scripts/task/revange.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/tasks.lua` · RevScript
 - [x] `data/movements/scripts/teleports.lua` · RevScript

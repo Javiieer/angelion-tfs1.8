@@ -2,6 +2,11 @@
 
 Se parte de los 83 archivos de reserva y los 25 restantes de R3. Cada fila corresponde a una fuente. Las variantes comparten una función con otro registro y pueden tener diferencias de comportamiento. Las cifras y [pruebas con coordenadas](CAMBIOS-R4.md) distinguen el código activo en QA de los módulos de reserva.
 
+## Anclaje recuperado (2)
+
+- `data/actions/scripts/quests/lighthouse.lua` · Lighthouse · AID antiguo 12901 · AID 2000 y UID 46574 en 32225/32265/10 · premio 3305 · storage 5601
+- `data/actions/scripts/quests/lighthouse2.lua` · Lighthouse · AID antiguo 12902 · AID 2000 y UID 46575 en 32226/32265/10 · premio 3421 · storage 5600
+
 ## Biblioteca adaptada (7)
 
 - `data/actions/lib/actions.lua` · Listas de herramientas y adaptador de destroyItem al jugador y objeto de TFS.
@@ -59,19 +64,16 @@ Se parte de los 83 archivos de reserva y los 25 restantes de R3. Cada fila corre
 - `data/spells/scripts/support/magic prison.lua` · Callback independiente. Falta el registro XML original.
 - `data/talkactions/scripts/bantime.lua` · Callback independiente. Falta el registro XML original.
 
-## Compilado sin anclaje (30)
+## Compilado sin anclaje (23)
 
 - `data/actions/scripts/other/LavaLever.lua` · Sin activar · Use UID 56330, Use UID 56331 · En 32915/32215/15 ya está Infernatil 10286 y falta la segunda palanca.
 - `data/actions/scripts/other/czerwone drzwi.lua` · Sin activar · Use AID 42261
 - `data/actions/scripts/other/skrot_poidrzwi.lua` · Sin activar · Use AID 61133
 - `data/actions/scripts/other/yalahar drzwi.lua` · Sin activar · Use AID 58266
-- `data/actions/scripts/paradox_actions/paradox_reward.lua` · Sin activar · Use AID 9901, Use AID 9902, Use AID 9903, Use AID 9904
-- `data/actions/scripts/quests/fanfare_quest.lua` · Sin activar · Use UID 57346
-- `data/actions/scripts/quests/lighthouse.lua` · Sin activar · Use AID 12901
-- `data/actions/scripts/quests/lighthouse2.lua` · Sin activar · Use AID 12902
+- `data/actions/scripts/paradox_actions/paradox_reward.lua` · Sin activar · Use AID 9901, Use AID 9902, Use AID 9903, Use AID 9904 · Cuatro cofres vacíos sin UID en 32477–32480/31900/1. El Lua usa 5045–5048 y los premios difieren de las placas.
+- `data/actions/scripts/quests/fanfare_quest.lua` · Sin activar · Use UID 57346 · AID 3520 identifica tres puertas de destino, no el cofre de la llave.
 - `data/movements/scripts/Koshei the Deathless.lua` · Sin activar · StepIn AID 21190, StepIn AID 21191
 - `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Exit.lua` · Sin activar · AddItem UID 60127, StepIn UID 60127 · El destino del original pertenece a otro mapa.
-- `data/movements/scripts/banuta.lua` · Sin activar · StepIn AID 32772
 - `data/movements/scripts/dcq/teleport_tower.lua` · Sin activar · StepIn AID 9631
 - `data/movements/scripts/dcq/teleport_tower1.lua` · Sin activar · StepIn AID 9632
 - `data/movements/scripts/dcq/teleport_tower2.lua` · Sin activar · StepIn AID 9633
@@ -84,13 +86,9 @@ Se parte de los 83 archivos de reserva y los 25 restantes de R3. Cada fila corre
 - `data/movements/scripts/holyicon.lua` · Sin activar · StepIn UID 7232
 - `data/movements/scripts/pythius.lua` · Sin activar · StepIn AID 14061
 - `data/movements/scripts/rokbridge.lua` · Sin activar · StepIn UID 10300, StepIn UID 10301, StepIn UID 10302, StepIn UID 10303
-- `data/movements/scripts/task/demodras.lua` · Sin activar · StepIn AID 16345
-- `data/movements/scripts/task/fox.lua` · Sin activar · StepIn AID 16337
-- `data/movements/scripts/task/necropharus.lua` · Sin activar · StepIn AID 16340
-- `data/movements/scripts/task/nexious.lua` · Sin activar · StepIn AID 16350
-- `data/movements/scripts/task/pirate.lua` · Sin activar · StepIn AID 16339
-- `data/movements/scripts/task/revange.lua` · Sin activar · StepIn AID 16335
-- `data/movements/scripts/trainingmonk.lua` · Sin activar · StepIn UID 16000
+- `data/movements/scripts/task/demodras.lua` · Demodras · AID anterior 16345 · UID 14506 en 32769/32290/10 · salida 32748/32286/10 · Falta una fuente comprobada para el permiso 14506.
+- `data/movements/scripts/task/revange.lua` · Tiquandas Revenge · AID anterior 16335 · UID 14505 en 32877/32583/7 · salida 32888/32578/4 · Falta una fuente comprobada para el permiso 14505.
+- `data/movements/scripts/trainingmonk.lua` · Sin activar · StepIn UID 16000 · Faltan las 123 plazas de entrenamiento con UID 17000–17122.
 
 ## Parcial (1)
 
@@ -121,7 +119,7 @@ Se parte de los 83 archivos de reserva y los 25 restantes de R3. Cada fila corre
 - `data/npc/scripts/The Bone Master.lua` · Variante sin activar. Los XML usan otra progresión.
 - `data/npc/scripts/The Dream Master.lua` · Variante sin activar. Los XML usan otra progresión.
 
-## Variante cubierta (17)
+## Variante cubierta (22)
 
 - `data/actions/scripts/dcq/tp.lua` · DCQ usa el portal del mapa. Se descarta el transformador sin destino · AID 33227 · data/movements/scripts/dcq/go.lua
 - `data/actions/scripts/foods/Copy of veggie_casserole.lua` · Copia idéntica de la receta registrada · ID 9997 · data/actions/scripts/foods/veggie_casserole.lua
@@ -135,7 +133,12 @@ Se parte de los 83 archivos de reserva y los 25 restantes de R3. Cada fila corre
 - `data/movements/scripts/3.lua` · Ab’Dendriel · AID 30024 · data/movements/scripts/Hometown/Ab Dendriel_Citizen.lua
 - `data/movements/scripts/4.lua` · Ankrahmun · AID 30027 · data/movements/scripts/Hometown/Ankrahmun_Citizen.lua
 - `data/movements/scripts/alterstp.lua` · Los altares 7801–7805 ya tienen destinos locales en Thais y Venore · AID 7801 · data/movements/scripts/alters/alterstpthais.lua
+- `data/movements/scripts/banuta.lua` · Banuta · el AID anterior 32772 comparte destino con 62375 en 32890/32632/11. Se exige el permiso 62378.
 - `data/movements/scripts/paradox_movements/paradox_box.lua` · Paradox, caja y escalera al colocar y retirar · AID 11004 · data/movements/scripts/paradox_movements/paradox_lvl3.lua
+- `data/movements/scripts/task/fox.lua` · The Horned Fox · AID anterior 16337 · UID 14004 en 32450/31988/9 · salida 32457/31992/9 · tarea 27 · permiso 14104. Se conserva la selección de jefe de tasks.lua.
+- `data/movements/scripts/task/necropharus.lua` · Necropharus · AID anterior 16340 · UID 14003 en 33046/32439/11 · salida 33028/32429/12 · tarea 28 · permiso 14103. Se conserva la selección de jefe de tasks.lua.
+- `data/movements/scripts/task/nexious.lua` · The Noxious Spawn · AID anterior 16350 · UID 14002 en 32842/32660/11 · salida 32842/32666/11 · tarea 22 · permiso 14102. Se conserva la selección de jefe de tasks.lua.
+- `data/movements/scripts/task/pirate.lua` · Lethal Lissy · AID anterior 16339 · UID 14005 en 31977/32853/1 · salida 31974/32896/0 · tarea 25 · permiso 14105. Se conserva la selección de jefe de tasks.lua.
 - `data/npc/scripts/bootmaker.lua` · Misma reparación de Soft Boots, mismo callback. · data/npc/scripts/Aldo.lua
 - `data/npc/scripts/oracle.lua` · Se conserva el oráculo de Isla del Destino. Varak, Rhyves y Jorvik no son ciudades de Angelion. · data/npc/scripts/The Oracle.lua
 - `data/talkactions/scripts/spell.lua` · El comando !spell ya lista los hechizos del jugador.

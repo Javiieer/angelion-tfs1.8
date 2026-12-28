@@ -409,8 +409,8 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [ ] 46005 · 33104/32155/8 (2523)
 - [ ] 46533 · 32953/31472/4 (4156)
 - [ ] 46535 · 32971/31460/10 (2469)
-- [ ] 46574 · 32225/32265/10 (2472)
-- [ ] 46575 · 32226/32265/10 (2472)
+- [x] 46574 · 32225/32265/10 (2472) · Lighthouse por AID 2000 · simulado · [pruebas](CAMBIOS-R4.md)
+- [x] 46575 · 32226/32265/10 (2472) · Lighthouse por AID 2000 · simulado · [pruebas](CAMBIOS-R4.md)
 - [ ] 46757 · 32845/31917/6 (2469)
 - [ ] 51140 · 32406/32764/1 (4285)
 - [ ] 52372 · 32427/31591/15 (2436)
@@ -628,16 +628,16 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **11004** · RemoveItem · `paradox_movements/paradox_lvl3.lua` · RevScript · 32476/31900/5 (431)
 - [x] **11004** · Use · `paradox_actions/paradox_lvl4.lua` · RevScript · 32479/31905/4 (2772)
 - [x] **11005** · Use · `paradox_actions/paradox_lvl5.lua` · RevScript · 32478/31904/3 (2772)
-- [x] **11006** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · 32476/31903/1 (431), 32477/31903/1 (431), 32478/31903/1 (431)
-- [x] **11007** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · 32476/31902/1 (431), 32479/31903/1 (431), 32481/31902/1 (431)
-- [x] **11008** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · 32478/31902/1 (431), 32479/31902/1 (431), 32480/31902/1 (431)
-- [x] **11009** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · 32477/31902/1 (431), 32480/31903/1 (431), 32481/31903/1 (431)
+- [x] **11006** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · simulado · KV angelion-paradox · premios pendientes · 32476/31903/1 (431), 32477/31903/1 (431), 32478/31903/1 (431)
+- [x] **11007** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · simulado · KV angelion-paradox · premios pendientes · 32476/31902/1 (431), 32479/31903/1 (431), 32481/31902/1 (431)
+- [x] **11008** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · simulado · KV angelion-paradox · premios pendientes · 32478/31902/1 (431), 32479/31902/1 (431), 32480/31902/1 (431)
+- [x] **11009** · StepIn · `paradox_movements/paradox_questroom.lua` · RevScript · simulado · KV angelion-paradox · premios pendientes · 32477/31902/1 (431), 32480/31903/1 (431), 32481/31903/1 (431)
 - [x] **12333** · StepIn · `desert_escape.lua` · RevScript · 32676/32100/8 (1949)
 - [x] **12770** · StepIn · `banuta2.lua` · RevScript · 32839/32533/9 (1949)
 - [x] **12771** · StepIn · `banuta3.lua` · RevScript · 32749/32538/10 (1949)
 - [x] **12772** · StepIn · `banuta4.lua` · RevScript · 32854/32544/10 (1949)
-- [ ] **12901** · Use · `quests/lighthouse.lua` · Sin anclaje · módulo en reserva
-- [ ] **12902** · Use · `quests/lighthouse2.lua` · Sin anclaje · módulo en reserva
+- [x] **12901** · Use · `quests/lighthouse.lua` · Anclaje recuperado · variante antigua en reserva · Lighthouse · AID antiguo 12901 · AID 2000 y UID 46574 en 32225/32265/10 · premio 3305 · storage 5601
+- [x] **12902** · Use · `quests/lighthouse2.lua` · Anclaje recuperado · variante antigua en reserva · Lighthouse · AID antiguo 12902 · AID 2000 y UID 46575 en 32226/32265/10 · premio 3421 · storage 5600
 - [x] **12942** · Use · `dcq/tictac_switch.lua` · RevScript · 32834/32285/14 (2772)
 - [x] **12965** · Use · `other/inq1.lua` · RevScript · 33240/31722/11 (2772)
 - [x] **12966** · Use · `other/inq2.lua` · RevScript · 33224/31722/11 (2772)
@@ -665,11 +665,11 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **15113** · StepIn · `alters/energy.lua` · RevScript · 33059/32710/5 (775), 33063/32711/5 (775), 33059/32717/5 (775), 33063/32716/5 (775)
 - [x] **15114** · StepIn · `alters/fire.lua` · RevScript · 32907/32337/15 (775), 32907/32342/15 (775), 32914/32337/15 (775), 32914/32342/15 (775)
 - [ ] **16335** · StepIn · `task/revange.lua` · Sin anclaje · módulo en reserva
-- [ ] **16337** · StepIn · `task/fox.lua` · Sin anclaje · módulo en reserva
-- [ ] **16339** · StepIn · `task/pirate.lua` · Sin anclaje · módulo en reserva
-- [ ] **16340** · StepIn · `task/necropharus.lua` · Sin anclaje · módulo en reserva
+- [ ] **16337** · StepIn · `task/fox.lua` · Variante cubierta · variante antigua en reserva · The Horned Fox · AID anterior 16337 · UID 14004 en 32450/31988/9 · salida 32457/31992/9 · tarea 27 · permiso 14104. Se conserva la selección de jefe de tasks.lua.
+- [ ] **16339** · StepIn · `task/pirate.lua` · Variante cubierta · variante antigua en reserva · Lethal Lissy · AID anterior 16339 · UID 14005 en 31977/32853/1 · salida 31974/32896/0 · tarea 25 · permiso 14105. Se conserva la selección de jefe de tasks.lua.
+- [ ] **16340** · StepIn · `task/necropharus.lua` · Variante cubierta · variante antigua en reserva · Necropharus · AID anterior 16340 · UID 14003 en 33046/32439/11 · salida 33028/32429/12 · tarea 28 · permiso 14103. Se conserva la selección de jefe de tasks.lua.
 - [ ] **16345** · StepIn · `task/demodras.lua` · Sin anclaje · módulo en reserva
-- [ ] **16350** · StepIn · `task/nexious.lua` · Sin anclaje · módulo en reserva
+- [ ] **16350** · StepIn · `task/nexious.lua` · Variante cubierta · variante antigua en reserva · The Noxious Spawn · AID anterior 16350 · UID 14002 en 32842/32660/11 · salida 32842/32666/11 · tarea 22 · permiso 14102. Se conserva la selección de jefe de tasks.lua.
 - [x] **16772** · StepIn · `pitsofinferno/poi_teles.lua` · RevScript · 32767/32358/15 (353)
 - [x] **16773** · StepIn · `pitsofinferno/poi_teles.lua` · RevScript · 32749/32382/15 (2576)
 - [x] **16774** · StepIn · `pitsofinferno/poi_teles.lua` · RevScript · 32741/32382/15 (2576)
@@ -723,7 +723,7 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **30049** · StepIn · `fibula.lua` · RevScript · 32212/32433/10 (1949)
 - [x] **30081** · StepIn · `fibula_back.lua` · RevScript · 32208/32433/10 (1949), 32234/32502/10 (1949)
 - [x] **32560** · StepIn · `sunken.lua` · RevScript · 32950/31182/6 (469), 32950/31183/6 (469), 32951/31182/6 (469), 32951/31183/6 (469)
-- [ ] **32772** · StepIn · `banuta.lua` · Sin anclaje · módulo en reserva
+- [ ] **32772** · StepIn · `banuta.lua` · Variante cubierta · variante antigua en reserva · Banuta · el AID anterior 32772 comparte destino con 62375 en 32890/32632/11. Se exige el permiso 62378.
 - [x] **32778** · StepIn · `banuta1.lua` · RevScript · 32883/32633/11 (1949)
 - [x] **33216** · Use · `piano.lua` · RevScript · 32406/32794/9 (6123)
 - [x] **33227** · StepIn · `dcq/go.lua` · RevScript · 32849/32233/9 (3134)

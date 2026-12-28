@@ -7,7 +7,7 @@ import sys
 from angelion import ROOT, STAGE, INDEX, write
 from check_angelion import check
 
-PORTED = {'Por posición','Biblioteca adaptada','NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
+PORTED = {'Anclaje recuperado','Por posición','Biblioteca adaptada','NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
 NATIVE={'Variante nativa','Biblioteca nativa','Selector nativo','Palabras distintas','Motor C++','Programación del motor'}
 RESERVE={'Compilado sin anclaje','Compilado sin XML','Sin XML activo'}
 PREVIOUS = {'Lote previo','QA previo','Paquete QA'}
@@ -52,7 +52,7 @@ def generate(out):
         '- [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.',
         '- [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.',
         '- [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.',
-        '- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei y lava.',
+        '- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.',
         '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
@@ -117,11 +117,13 @@ def generate(out):
                     status += f" · simulado · storage {old[n]['storage']} · premio {old[n]['client_prize']} × {old[n]['count']}"
                 else:
                     status += ' · simulado · storage '+str({58262:10510,62325:7343}[n])
+            if r['file'].endswith('/paradox_questroom.lua'):
+                status+=' · simulado · KV angelion-paradox · premios pendientes'
             if r.get('dynamic'):
                 status += ' · temporal'
             coords = ', '.join('/'.join(map(str,p))+f' ({i})' for p,i in r['anchors'])
             if n==24151: coords='Inventario del jugador (10159)'
-            if r.get('reserve'): status+=' · módulo en reserva'
+            if r.get('reserve'): status+=' · variante antigua en reserva' if r.get('coveredBy') else ' · módulo en reserva'
             if r.get('reason'): status+=' · '+r['reason']
             path = r['file'].split('/scripts/')[-1]
             lines.append(f"- [{'x' if done else ' '}] **{n}** · {r['kind']} · `{path}` · {status} · {coords}".rstrip(' ·'))
@@ -130,6 +132,9 @@ def generate(out):
         for n, entries in sorted(INDEX[kind].items(), key=lambda x:int(x[0])):
             if (kind,n) not in seen:
                 coords=', '.join('/'.join(map(str,p))+f' ({i})' for p,i in entries)
+                if kind=='uid' and n in ('46574','46575'):
+                    lines.append(f"- [x] {n} · {coords} · Lighthouse por AID 2000 · simulado · [pruebas](CAMBIOS-R4.md)")
+                    continue
                 if kind=='uid' and n=='64111':
                     lines.append(f"- [x] {n} · {coords} · duplicado atendido por AID 2000 y posición · simulado · [límites](CAMBIOS-R3.md)")
                     continue
