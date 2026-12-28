@@ -93,7 +93,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Of course it would be rude to point out this mistake to the king. It will be your job to get us an invitation to the ball. ...",
 				"Moreover, It will be a great chance to check the castle for, well, opportunities. I'm sure you understand. However, it's up to that pest Oswald to give out invitations, so he's the man you're looking for.",
 			}, npc, creature)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission03) == 2 then
+		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 3 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission03) == 2 then
 			npcHandler:say("Have you finished your mission?", npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 4 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) < 1 then
@@ -176,7 +176,8 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
-			if player:removeItem(7933, 1) then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 3 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission03) == 2 and player:removeItem(7933, 1) then
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission03, 3)
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 4)
 				npcHandler:say({
