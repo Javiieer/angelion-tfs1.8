@@ -46,7 +46,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
-| Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, primera tarea, recompensa de cocodrilos y acceso/combate/salida de 12 salas de jefe verificados por tramos; tareas restantes, botín y variantes pendientes |
+| Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Perfil optativo de migración R6 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
