@@ -1,5 +1,6 @@
 -- The Postman Missions: mission 9, Dear Santa.
-local quest = Storage.Quest.U7_24.ThePostmanMissions
+local quest = Storage and Storage.Quest and Storage.Quest.U7_24 and Storage.Quest.U7_24.ThePostmanMissions
+if not quest then return end
 local chest = Action()
 function chest.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() ~= 2472 then
