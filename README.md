@@ -51,7 +51,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
 | Isla del Destino: armas de caballero | ✅ Tres elecciones excluyentes, rechazo y reintento por capacidad verificados |
 | Unnatural Selection: Lazaran | 🟡 Recuperación y entrega del cráneo, diálogos y progreso comprobados por tramos; resto de la misión pendiente |
-| The Annihilator Quest | 🟡 Entrada de cuatro jugadores de nivel 100, seis demonios y rechazos por nivel, número y ocupación comprobados; combate final y premios pendientes |
+| The Annihilator Quest | 🟡 Entrada de cuatro jugadores, seis demonios, combate del pasillo, acceso a recompensas y las cuatro opciones excluyentes comprobados por tramos; salida del equipo y reinicio pendientes |
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
@@ -84,6 +84,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Lazaran: diálogo y progreso](https://github.com/Javiieer/angelion-tfs1.8/pull/43), recuperación y entrega del cráneo con reintentos y persistencia comprobados.
 
 - [Annihilator: inicio del encuentro](https://github.com/Javiieer/angelion-tfs1.8/pull/44), preparación estable, entrada del equipo y restricciones comprobadas.
+
+- [Annihilator: acceso a recompensas](https://github.com/Javiieer/angelion-tfs1.8/pull/45), combate del pasillo, paso a la cámara y selección de premios verificados por tramos.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
