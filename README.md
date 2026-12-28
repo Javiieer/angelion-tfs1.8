@@ -57,6 +57,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; Azerus y Palimuth aparecen y dialogan en perfil optativo; reconstrucción histórica y recorrido natural pendientes |
 | Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
 | Children of the Revolution | 🟡 Cuatro oleadas cronometradas, dos participantes, exclusión de un no participante, portal y limpieza comprobados; recorrido completo pendiente |
+| Pythius the Rotten | 🟡 Apertura, entrada, rechazo por nivel/progreso/ocupación y jefe único comprobados; traslado de objetos y salida pendientes |
+| Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
