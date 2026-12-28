@@ -1,6 +1,7 @@
 local internalNpcName = "Carlos"
 local npcType = Game.createNpcType(internalNpcName)
 local npcConfig = {}
+local storeTalkCid = {}
 
 npcConfig.name = internalNpcName
 npcConfig.description = internalNpcName
@@ -45,6 +46,16 @@ end
 -- On sell npc shop message
 npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
 	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
+	-- The compatibility shop invokes this callback only after successfully
+	-- removing items and paying gold. No dialogue alone grants sale credit.
+	local q = Storage.Quest.U8_2.TheBeginningQuest
+	if (itemId == 3577 or itemId == 3582) and amount > 0 and totalCost == amount * 2
+		and player:getStorageValue(q.CarlosNpcGreetStorage) == 6
+		and player:getStorageValue(q.CarlosNpcTradeStorage) == 1 then
+		player:setStorageValue(q.CarlosNpcGreetStorage, 7)
+		player:setStorageValue(q.CarlosNpcTradeStorage, 0)
+		storeTalkCid[player:getId()] = 7
+	end
 end
 -- On check npc shop message (look item)
 npcType.onCheckItem = function(npc, player, clientId, subType) end
@@ -76,8 +87,6 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-local storeTalkCid = {}
-
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -104,34 +113,20 @@ local function greetCallback(npc, creature)
 		storeTalkCid[playerId] = 5
 	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage) == 6 then
 		if player:getItemCount(3577) > 0 or player:getItemCount(3582) > 0 then
-			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, Isleth Eagonst! Do you still have that piece of meat or ham? If so, please ask me for a {trade} and I'll give you some gold for it.")
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, |PLAYERNAME|! Do you still have that piece of meat or ham? If so, please ask me for a {trade} and I'll give you some gold for it.")
 			storeTalkCid[playerId] = 6
 		else
 			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, |PLAYERNAME|! Where did you put that delicious piece of food? Did you eat it yourself? Well, if you find another one, please come back.")
-			npcHandler:removeInteraction(npc, creature)
-			npcHandler:resetNpc(creature)
+			storeTalkCid[playerId] = 6
 		end
 	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage) == 7 then
-		npcHandler:setMessage(MESSAGE_GREET, "Hey there, |PLAYERNAME|! Well, that's how trading with NPCs like me works. I think you are ready now to cross the bridge to Rookgaard! Take care!")
-		player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosQuestLog, 7)
-		player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 8)
-		npcHandler:removeInteraction(npc, creature)
-		npcHandler:resetNpc(creature)
+		npcHandler:setMessage(MESSAGE_GREET, "Hey there, |PLAYERNAME|! Now that you've traded with me, are you {ready} to cross the bridge to Rookgaard?")
+		storeTalkCid[playerId] = 7
 	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage) == 8 then
 		npcHandler:setMessage(MESSAGE_GREET, "Hello again, |PLAYERNAME|! What are you still doing here? You should head over the bridge to Rookgaard village now!")
-		npcHandler:removeInteraction(npc, creature)
-		npcHandler:resetNpc(creature)
+		storeTalkCid[playerId] = nil
 	end
 	return true
-end
-
-local function releasePlayer(npc, creature)
-	if not Player(creature) then
-		return
-	end
-
-	npcHandler:removeInteraction(npc, creature)
-	npcHandler:resetNpc(creature)
 end
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -142,14 +137,21 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "yes", "help", "ok" }, message) then
+	local topic = storeTalkCid[playerId]
+	local word = message:lower()
+	if table.contains({ "yes", "ok", "okay" }, word)
+		or (topic == 1 and MsgContains(word, "outfit"))
+		or (topic == 2 and MsgContains(word, "help"))
+		or (topic == 3 and MsgContains(word, "food"))
+		or ((topic == 4 or topic == 5) and (MsgContains(word, "meat") or MsgContains(word, "ham")))
+		or (topic == 7 and MsgContains(word, "ready")) then
 		if storeTalkCid[playerId] == 1 then
 			npcHandler:say("Very well. Just choose an outfit and a colour combination that suits you. You can open this dialogue anytime by right-clicking on yourself and selecting 'Set Outfit'. Just try it and then talk to me again!", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 2)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosQuestLog, 2)
 			player:sendTutorial(12)
-			npcHandler:removeInteraction(npc, creature)
-			npcHandler:resetNpc(creature)
+			player:sendOutfitWindow()
+			storeTalkCid[playerId] = 2
 		elseif storeTalkCid[playerId] == 2 then
 			npcHandler:say("You see, I'm quite hungry from standing here all day. Could you get me some {food}?", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 3)
@@ -164,8 +166,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Splendid. I'll be awaiting your return eagerly. Don't forget that you can click on the 'Chase Opponent' button to run after those fast creatures. Good {bye} for now!", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 5)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosQuestLog, 5)
-			npcHandler:removeInteraction(npc, creature)
-			npcHandler:resetNpc(creature)
+			storeTalkCid[playerId] = 5
 		elseif storeTalkCid[playerId] == 5 then
 			if player:getItemCount(3577) > 0 or player:getItemCount(3582) > 0 then
 				npcHandler:say("What's that delicious smell? That must be a piece of meat! Please hurry, simply ask me for a {trade} and I'll give you two gold pieces for it!", npc, creature)
@@ -175,10 +176,8 @@ local function creatureSayCallback(npc, creature, type, message)
 				storeTalkCid[playerId] = 6
 			else
 				npcHandler:say("Hmm. No, I don't think you have something with you that I'd like to eat. Please come back once you looted a piece of meat or a piece of ham from a rabbit or deer.", npc, creature)
-				npcHandler:removeInteraction(npc, creature)
-				npcHandler:resetNpc(creature)
 			end
-		elseif storeTalkCid[playerId] == 7 then
+		elseif storeTalkCid[playerId] == 7 and player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage) == 7 then
 			npcHandler:say({
 				"Well, that's how trading with NPCs like me works. I think you are ready now to cross the bridge to Rookgaard, just follow the path to the northwest. Good luck, |PLAYERNAME|! ...",
 				"And by the way: if you thought all of this was boring and you'd rather skip the tutorial with your next character, just say 'skip tutorial' to Santiago. ...",
@@ -186,35 +185,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosQuestLog, 7)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 8)
-			npcHandler:removeInteraction(npc, creature)
-			npcHandler:resetNpc(creature)
+			-- Do not release focus before all three queued instructions arrive.
+			storeTalkCid[playerId] = nil
 		end
-	elseif MsgContains(message, "outfit") then
-		if storeTalkCid[playerId] == 1 then
-			npcHandler:say({
-				"Well, that's how trading with NPCs like me works. I think you are ready now to cross the bridge to Rookgaard, just follow the path to the northwest. Good luck, |PLAYERNAME|! ...",
-				"And by the way: if you thought all of this was boring and you'd rather skip the tutorial with your next character, just say 'skip tutorial' to Santiago. ...",
-				"Then you'll miss out on those nice items and experience though. Hehehe! It's your choice. Well, take care for now!",
-			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosQuestLog, 7)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 8)
-			addEvent(function()
-				releasePlayer(npc, creature)
-			end, 1000)
-		end
-	elseif MsgContains(message, "ready") then
-		if storeTalkCid[playerId] == 7 then
-			npcHandler:say({
-				"Well, that's how trading with NPCs like me works. I think you are ready now to cross the bridge to Rookgaard, just follow the path to the northwest. Good luck, |PLAYERNAME|! ...",
-				"And by the way: if you thought all of this was boring and you'd rather skip the tutorial with your next character, just say 'skip tutorial' to Santiago. ...",
-				"Then you'll miss out on those nice items and experience though. Hehehe! It's your choice. Well, take care for now!",
-			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosQuestLog, 7)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcGreetStorage, 8)
-			addEvent(function()
-				releasePlayer(npc, creature)
-			end, 5000)
-		end
+	elseif topic == 6 and MsgContains(word, "ready") then
+		npcHandler:say("Sell me a piece of meat or ham in the {trade} window first.", npc, creature)
 	end
 	return true
 end
@@ -223,7 +198,9 @@ local function onTradeRequest(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
 
-	if player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcTradeStorage) ~= 1 then
+	local q = Storage.Quest.U8_2.TheBeginningQuest
+	if player:getStorageValue(q.CarlosNpcGreetStorage) ~= 6
+		or player:getStorageValue(q.CarlosNpcTradeStorage) ~= 1 then
 		return false
 	end
 
@@ -237,6 +214,7 @@ end
 
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
 
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Very nice! Food for me! Sell it to me, fast! Once you sold your food to me, just say {ready} to let me know you are done.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye |PLAYERNAME|!.")

@@ -101,7 +101,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "yes", "quest", "ok" }, message) then
+	if table.contains({ "yes", "quest", "ok" }, message) or (storeTalkCid[playerId] == 7 and MsgContains(message, "explain")) then
 		if storeTalkCid[playerId] == 0 then
 			npcHandler:say("By the way, 'quest' is a keyword that many NPCs react to, especially those which have tasks for you. So darling, about that {quest}... are you listening?", npc, creature)
 			storeTalkCid[playerId] = 1
@@ -140,8 +140,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.ZirellaQuestLog, 6)
 			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.ZirellaNpcGreetStorage, 6)
 			Position(32064, 32273, 7):sendMagicEffect(CONST_ME_TUTORIALARROW)
-			npcHandler:removeInteraction(npc, creature)
-			npcHandler:resetNpc(creature)
+			-- Releasing focus here cancels all queued private speech chunks in
+			-- the 8.60 compatibility handler. Let the normal bye/walk-away
+			-- close the conversation after the instructions have been heard.
+			storeTalkCid[playerId] = 7
 		elseif storeTalkCid[playerId] == 7 then
 			npcHandler:say({
 				"Well, you know that old women like me like to talk a lot. If you see three dots at the end of a sentence, I have still something to say and you should not interrupt, like now ...",

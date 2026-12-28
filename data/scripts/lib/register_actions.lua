@@ -241,6 +241,21 @@ end
 function onUseCrowbar(player, item, fromPosition, target, toPosition, isHotkey)
 	if not table.contains({3304, 9598}, item.itemid) then return false end
 
+	-- The Postman Missions: repair the existing mailbox on Folda's mountain.
+	if target and target:isItem() and target:getId() == 3501 then
+		local pos = target:getPosition()
+		if pos.x == 32013 and pos.y == 31562 and pos.z == 4 then
+			if item:getTopParent() ~= player then return false end
+			local mission = Storage.Quest.U7_24.ThePostmanMissions.Mission02
+			if player:getStorageValue(mission) == 1 then
+				player:setStorageValue(mission, 2)
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have repaired the mailbox.")
+			else
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The mailbox does not need your help.")
+			end
+			return true
+		end
+	end
 	return destroyItem(player, target, toPosition)
 end
 

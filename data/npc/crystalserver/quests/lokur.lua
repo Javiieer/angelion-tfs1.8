@@ -97,9 +97,13 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "measurements") then
-		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) >= 6 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.MeasurementsKroox) ~= 1 then
+		local postman = Storage.Quest.U7_24.ThePostmanMissions
+		local stage = player:getStorageValue(postman.Mission07)
+		if (stage == 6 or stage == 7) and player:getStorageValue(postman.MeasurementsKroox) ~= 1 then
 			npcHandler:say("Come on, I have no clue what they are. Better ask my armorer Kroox for such nonsense.Go and ask him for good ol' Lokurs measurements, he'll know.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07, player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) + 1)
+			if stage == 6 then
+				player:setStorageValue(postman.Mission07, 7)
+			end
 		end
 	end
 

@@ -123,9 +123,15 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("I can't believe it. Finally I will be rich! I could move to Edron and enjoy my retirement! But ... wait a minute! I will not start working without a contract! Are you willing to sign one?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif npcHandler:getTopic(playerId) == 3 then
-			player:addItem(129, 1)
-			npcHandler:say("Fine! Here is the contract. Please sign it. Talk to me about it again when you're done.", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Contract, 1)
+			-- Keep the contract available for a later attempt if inventory delivery fails.
+			if player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Questline) ~= 29 or player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Contract) >= 1 then
+				npcHandler:say("We already discussed the contract.", npc, creature)
+			elseif player:addItem(129, 1, false) then
+				player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Contract, 1)
+				npcHandler:say("Fine! Here is the contract. Please sign it. Talk to me about it again when you're done.", npc, creature)
+			else
+				npcHandler:say("Make room for the contract first. We can try again later.", npc, creature)
+			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 4 then
 			if not player:removeItem(128, 1) then

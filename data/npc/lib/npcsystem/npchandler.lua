@@ -366,6 +366,15 @@ if NpcHandler == nil then
 
     -- Translates all message tags found in msg using parseInfo
     function NpcHandler:parseMessage(msg, parseInfo)
+        -- Crystal NPCs may provide a sequence of greeting lines. Preserve
+        -- that sequence and parse the tags in each line before scheduling it.
+        if type(msg) == "table" then
+            local parsed = {}
+            for i = 1, #msg do
+                parsed[i] = self:parseMessage(msg[i], parseInfo)
+            end
+            return parsed
+        end
         local ret = msg
         for search, replace in pairs(parseInfo) do
             ret = string.gsub(ret, search, replace)
