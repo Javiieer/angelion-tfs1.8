@@ -332,6 +332,9 @@ end
 print('OK R5: no implicit access for Demodras or Tiquandas Revenge')
 local team, monsters, busy = {}, {}, false
 local blockedSpawn, relocatedSpawn = false, false
+local closedGate, lockedGate, openGate = Angelion18.client(5108), Angelion18.client(5107), Angelion18.client(5109)
+local missingGate, failedGate = false, false
+local gateDoor={id=lockedGate,getId=function(self) return self.id end,transform=function(self,id) if not failedGate then self.id=id end end}
 function Game.getSpectators() return busy and {p} or {} end
 function Monster(id) return monsters[id] end
 function Game.createMonster(name,pos)
@@ -345,17 +348,21 @@ end
 function Tile(pos)
     return {getTopCreature=function() return pos.y==31671 and team[pos.x] or nil end,
         hasProperty=function() return blockedSpawn and pos.x==33221 and pos.y==31657 end,
-        getItemById=function() end}
+        getItemById=function(_,id) if pos.x==33225 and pos.y==31659 and not missingGate and gateDoor.id==id then return gateDoor end end}
 end
 local lever={id=2772,getId=function(self) return self.id end,transform=function(self,id) self.id=id end}
 local start=dofile('data/angelion/Use/quests/annihilator.lua')
 start(p,lever)
-assert(not next(monsters))
+assert(not next(monsters) and gateDoor.id==lockedGate)
 for i=1,4 do
     local member=player(i)
     function member:getLevel() return 100 end
     team[33226-i]=member
 end
+missingGate=true
+start(p,lever)
+assert(lever.id==2772 and not next(monsters) and gateDoor.id==lockedGate)
+missingGate=false
 blockedSpawn=true
 start(p,lever)
 assert(lever.id==2772 and not next(monsters))
@@ -364,14 +371,24 @@ relocatedSpawn=true
 start(p,lever)
 assert(lever.id==2772 and not next(monsters))
 relocatedSpawn=false
+failedGate=true
+start(p,lever)
+assert(lever.id==2772 and not next(monsters) and gateDoor.id==lockedGate)
+for i=1,4 do assert(team[33226-i].pos.x==33226-i and team[33226-i].pos.y==31671) end
+failedGate=false
 start(p,lever)
 local amount=0
 for _ in pairs(monsters) do amount=amount+1 end
-assert(lever.id==2773 and amount==6)
+assert(lever.id==2773 and amount==6 and gateDoor.id==closedGate)
 busy=true
 start(p,lever)
 assert(lever.id==2773 and next(monsters))
 busy=false
+start(p,lever)
+assert(lever.id==2772 and not next(monsters))
+gateDoor.id=openGate
+start(p,lever)
+assert(lever.id==2773 and gateDoor.id==closedGate)
 start(p,lever)
 assert(lever.id==2772 and not next(monsters))
 p=player(1)
