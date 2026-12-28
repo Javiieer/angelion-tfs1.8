@@ -45,7 +45,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Blessed Stake y What a Foolish Quest | 🟡 Tramos y recompensas verificados |
 | The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
-| The Thieves Guild | 🟡 Misiones 1–4 verificadas por tramos (Thais, Carlin, Ankrahmun y Venore); misión 5 en revisión |
+| The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Perfil optativo de migración R6 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
@@ -70,6 +70,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Mediciones de Lokur y Kroox](https://github.com/Javiieer/angelion-tfs1.8/pull/22), [interacciones y viajes del Postman](https://github.com/Javiieer/angelion-tfs1.8/pull/23).
 - [Perfil R3](https://github.com/Javiieer/angelion-tfs1.8/pull/14), [perfil R4](https://github.com/Javiieer/angelion-tfs1.8/pull/19), [compatibilidad XML/Crystal](https://github.com/Javiieer/angelion-tfs1.8/pull/24) y [perfil R5](https://github.com/Javiieer/angelion-tfs1.8/pull/25) y [perfil R6](https://github.com/Javiieer/angelion-tfs1.8/pull/27).
 - [Regalo de Postman y entrega a Dermot](https://github.com/Javiieer/angelion-tfs1.8/pull/26), [precios de correo](https://github.com/Javiieer/angelion-tfs1.8/pull/28) y [accesos clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/29) [adicionales](https://github.com/Javiieer/angelion-tfs1.8/pull/30).
+
+- **The Thieves Guild:** [Carlin](https://github.com/Javiieer/angelion-tfs1.8/pull/31), [documentos](https://github.com/Javiieer/angelion-tfs1.8/pull/32), [disfraz](https://github.com/Javiieer/angelion-tfs1.8/pull/33), [Venore](https://github.com/Javiieer/angelion-tfs1.8/pull/34), [cáliz](https://github.com/Javiieer/angelion-tfs1.8/pull/35), [pez](https://github.com/Javiieer/angelion-tfs1.8/pull/36) y [recompensa final](https://github.com/Javiieer/angelion-tfs1.8/pull/37).
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
