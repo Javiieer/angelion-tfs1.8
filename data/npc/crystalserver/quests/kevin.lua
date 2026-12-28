@@ -81,7 +81,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local topic = npcHandler:getTopic(playerId)
-	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 11) or topic == 13 or topic == 14 or topic == 15 or topic == 16 or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
+	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 11) or topic == 13 or topic == 14 or topic == 15 or topic == 16 or topic == 18 or topic == 19 or topic == 20 or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
 		npcHandler:setTopic(playerId, 0)
 	end
 
@@ -296,17 +296,26 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("First you need to complete your current mission.", npc, creature)
 			end
 		elseif npcHandler:getTopic(playerId) == 18 then
-			npcHandler:say("Good. Go there and find out what taste he dislikes most: mouldy cheese, a piece of fur or a banana skin. Tell him to SNIFF, then the object. Show him the object and ask 'Do you like that?'. DONT let the guards know what you are doing.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 7)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 6 then
+				npcHandler:say("Good. Go there and find out what taste he dislikes most: mouldy cheese, a piece of fur or a banana skin. Tell him to SNIFF, then the object. Show him the object and ask 'Do you like that?'. DONT let the guards know what you are doing.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 7)
+			end
 		elseif npcHandler:getTopic(playerId) == 19 then
-			npcHandler:say("Good, so listen. Hugo Chief informed me that he needs the measurements of our postofficers. Go and bring me the measurements of Ben, Lokur, Dove, Liane, Chrystal and Olrik.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07, 1)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 13 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) < 1 then
+				npcHandler:say("Good, so listen. Hugo Chief informed me that he needs the measurements of our postofficers. Go and bring me the measurements of Ben, Lokur, Dove, Liane, Chrystal and Olrik.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07, 1)
+			end
 		elseif npcHandler:getTopic(playerId) == 20 then
-			npcHandler:say("From now on it shall be known that you are a grand postman. You are now a privilegedmember until the end of days. Most captains around the world have an agreement with our guild to transport our privileged members, like you, for less gold.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 3)
-			npcHandler:setTopic(playerId, 19)
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 13 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 2 then
+				npcHandler:say("From now on it shall be known that you are a grand postman. You are now a privilegedmember until the end of days. Most captains around the world have an agreement with our guild to transport our privileged members, like you, for less gold.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 3)
+				if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) < 1 then
+					npcHandler:setTopic(playerId, 19)
+				end
+			end
 		elseif npcHandler:getTopic(playerId) == 21 then
 			npcHandler:say("Ok but your next assignment might be dangerous. Our Courier Waldo has been missing for a while. I must assume he is dead. Can you follow me so far?", npc, creature)
 			npcHandler:setTopic(playerId, 22)
