@@ -141,8 +141,8 @@ def audit(port,previous):
     # no window transform and is tested separately in both Lua environments.
     port.files[WINDOWS]='Selector nativo'
     batch[WINDOWS]['detail']='60 transformaciones nativas en ambos sentidos. El ServerID 5305 devuelve false en el Lua original y la barandilla 5304 queda sin registro.'
-    batch[DOORS]['detail']+=' Se verifican 110 puertas de misión. Se conservan las demás categorías nativas.'
-    batch[FOOD]['detail']+=' Cuatro alimentos y la vela usan la API de TFS. Los seis helados conservan la duración nativa.'
+    batch[DOORS]['detail']='110 puertas de misión verificadas offline. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.'
+    batch[FOOD]['detail']='Cuatro alimentos y la vela usan la API de TFS. Los seis helados conservan la duración nativa. El 8040 es una armadura y queda excluido.'
     for path,row in batch.items():
         row['after']=port.files[path]
     return dict(files=batch,windows=windows,doors=doors(port))
