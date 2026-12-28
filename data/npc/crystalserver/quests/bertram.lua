@@ -59,11 +59,15 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "key") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06) == 1 and player:getSex() == PLAYERSEX_FEMALE then
+		local quest = Storage.Quest.U8_2.TheThievesGuildQuest
+		if player:getStorageValue(quest.Questline) == 6 and player:getStorageValue(quest.Mission06) == 1 and player:getSex() == PLAYERSEX_FEMALE then
 			local headItem = player:getSlotItem(CONST_SLOT_HEAD)
 			if headItem and headItem.itemid == 3576 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5 then
-				player:addItem(7934, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06, 2)
+				if player:getItemCount(7934) == 0 and not player:addItem(7934, 1, false) then
+					npcHandler:say("You don't have enough room to carry the key.", npc, creature)
+					return true
+				end
+				player:setStorageValue(quest.Mission06, 2)
 				npcHandler:say("Oh my! You look so great in your uniform! You archpostwomen are not only daring but also beautiful. Here take it, that's the key you wanted. Just promise to visit me now and then!", npc, creature)
 			end
 		end
