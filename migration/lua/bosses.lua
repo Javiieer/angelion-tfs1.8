@@ -17,7 +17,14 @@ return function(rooms, player, item, from)
         for y = room.from.y, room.to.y do
             local tile = Tile(Position(x,y,room.from.z))
             if tile and tile:getCreatureCount() > 0 then
-                return reject('Someone else is in the room.')
+                -- Necropharus has four mapped ordinary Necromancers inside his room.
+                -- They are not another player or a previously active boss.
+                if uid ~= 14003 then return reject('Someone else is in the room.') end
+                for _, occupant in ipairs(tile:getCreatures() or {}) do
+                    if not occupant:isMonster() or occupant:getName():lower() ~= 'necromancer' or occupant:getMaster() then
+                        return reject('Someone else is in the room.')
+                    end
+                end
             end
         end
     end
