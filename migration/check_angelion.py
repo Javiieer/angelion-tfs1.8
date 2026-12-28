@@ -36,10 +36,21 @@ def check(out):
     towns = json.loads((ROOT/'docs/map-structure.json').read_text('utf8'))['towns']
     runtime = LuaRuntime()
     from mechanisms import WALLS, PUZZLES, PORTALS, GATES, BRIDGES
-    runtime.globals().load_source = lambda path: ((ROOT/'migration' if path=='check_mechanisms.lua' else out)/path).read_text('utf8')
+    runtime.globals().load_source = lambda path: ((ROOT/'migration' if path in ('check_mechanisms.lua','check_routes.lua') else out)/path).read_text('utf8')
     runtime.globals().testTiles = runtime.table_from(json.loads((ROOT/'docs/tiles-qa.json').read_text('utf8')),recursive=True)
     runtime.execute('testBridges='+lua_table(BRIDGES)+'\ntestGates='+lua_table(GATES)+'\ntestWalls='+lua_table(WALLS)+'\ntestPuzzles='+lua_table(PUZZLES)+'\ntestPortals='+lua_table(PORTALS))
     runtime.execute("function dofile(path) return assert(load(load_source(path),'@'..path))() end")
+    bosses={'Ushuriel','Zugurosh','Madareth','Latrivan','Golgordan','Annihilon','Hellgorak'}
+    spawns={}
+    for area in ET.parse(ROOT/'artifacts/spawn.xml').iter('spawn'):
+        for monster in area.findall('monster'):
+            name=monster.get('name')
+            if name in bosses:
+                assert name not in spawns
+                spawns[name]=[int(area.get('center'+a))+int(monster.get(a)) for a in 'xy']+[int(area.get('centerz'))]
+    assert spawns.keys()==bosses and spawns['Golgordan']==[33236,31728,11] and spawns['Latrivan']==[33228,31728,11]
+    runtime.execute('testSpawns='+lua_table(spawns))
+    runtime.execute('questRoutes='+lua_table({int(k):v for k,v in report['quest_routes'].items()}))
     runtime.execute('entries='+lua_table(rows)+'\ntowns='+lua_table({k:p for k, _, p in towns}))
     runtime.execute((ROOT/'migration/check_angelion.lua').read_text('utf8'))
     itemkeys={r['kind'].lower()+str(r['client']):True for r in report['events'] if r['status']=='RevScript por ítem'}

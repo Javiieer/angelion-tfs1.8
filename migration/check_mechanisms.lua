@@ -1,6 +1,6 @@
 -- Run against the generated event dispatcher and real baseline map contents.
 local env = ...
-local handlers,index,player,tiles,walls,puzzles,portals=table.unpack(env)
+local handlers,index,player,tiles,walls,puzzles,portals,creatures=table.unpack(env)
 local cid=Angelion18.client
 local pending,world,occupied={}, {}, {}
 local function key(p) return p.x..','..p.y..','..p.z end
@@ -223,6 +223,7 @@ do
     end
     print("OK R6: POI stairs, six effects, three portals, Paradox key, crate and ladder ownership")
 end
+assert(load(load_source("check_routes.lua"),"@check_routes.lua"))(handlers,index,player,creatures,object,at,key,tick,pending)
 trigger('StepIn',13003)()
 assert(get({32478,31902,7},1385))
 tick(45000)
