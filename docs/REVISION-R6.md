@@ -57,7 +57,7 @@ Partimos de 40 reservas y cuatro parciales. Las casillas indican cobertura offli
 
 ## Puertas
 
-Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. Hay 78 puertas con AID 100 sin marca, 16 que exigen progreso positivo y 20 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. Falta verificar cada paso en el cliente.
+Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. Hay 78 puertas con AID 100 sin marca, 14 que exigen progreso positivo, dos que exigen rango 4 de su orden y 20 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. Falta verificar cada paso en el cliente.
 
 | Juego | AID | x/y/z | Cerrada → abierta | Requisito |
 |---|---:|---|---|---|
@@ -165,8 +165,8 @@ Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden 
 | ☐ | 10510 | 32780/31205/7 | 1674 → 1675 | Storage 10510 > 0 |
 | ☐ | 10510 | 32780/31208/7 | 1674 → 1675 | Storage 10510 > 0 |
 | ☐ | 13059 | 32872/31957/11 | 5104 → 5105 | Storage 13059 > 0 |
-| ☐ | 15005 | 32839/32226/14 | 5113 → 5114 | Storage 15005 > 0 |
-| ☐ | 15006 | 32787/32227/14 | 5113 → 5114 | Storage 15006 > 0 |
+| ☐ | 15005 | 32839/32226/14 | 5113 → 5114 | [Rango 4 de Nightmare](CAMBIOS-R8.md) |
+| ☐ | 15006 | 32787/32227/14 | 5113 → 5114 | [Rango 4 de Brotherhood](CAMBIOS-R8.md) |
 | ☐ | 25235 | 32953/31460/9 | 8259 → 8260 | Storage 25235 > 0 |
 | ☐ | 32700 | 32360/32808/6 | 1674 → 1675 | Storage 32700 > 0 |
 | ☐ | 32700 | 32500/31622/6 | 1642 → 1643 | Storage 32700 > 0 |

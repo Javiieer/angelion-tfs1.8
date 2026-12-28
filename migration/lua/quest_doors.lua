@@ -1,5 +1,6 @@
 -- Return nil only for positions outside this rule or the native closing path.
 local M={}
+local orders=dofile("data/angelion/orders.lua")
 local function rule(p)
     return p and locations[table.concat({p.x,p.y,p.z},",")]
 end
@@ -17,6 +18,7 @@ local function allowed(player,item,p,entry)
         return post and type(post.Rank)=="number" and type(post.Door)=="number"
             and player:getStorageValue(post.Rank)==5 and player:getStorageValue(post.Door)==1
     end
+    if entry[1]==15005 or entry[1]==15006 then return orders.authorized(player,entry[1]) end
     return entry[1]==100 or player:getStorageValue(entry[1])>0
 end
 function M.use(player,item,p)

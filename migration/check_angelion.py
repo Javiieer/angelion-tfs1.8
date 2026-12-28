@@ -52,14 +52,16 @@ def check(out):
     runtime.execute('testSpawns='+lua_table(spawns))
     runtime.execute('questRoutes='+lua_table({int(k):v for k,v in report['quest_routes'].items()}))
     runtime.execute('entries='+lua_table(rows)+'\ntowns='+lua_table({k:p for k, _, p in towns}))
-    runtime.execute((ROOT/'migration/check_angelion.lua').read_text('utf8'))
+    hooks=runtime.execute((ROOT/'migration/check_angelion.lua').read_text('utf8')+
+                          '\nreturn {handlers=handlers,creatures=creatures,player=player}')
     itemkeys={r['kind'].lower()+str(r['client']):True for r in report['events'] if r['status']=='RevScript por ítem'}
     native = json.loads((ROOT/'docs/registry-1.8.json').read_text('utf8'))
     for event in report['events']:
         if event['status'] == 'RevScript por ítem':
             kind = event['kind'].lower()
             assert str(event['client']) not in native.get(kind, {}), event
-    runtime.execute((ROOT/'migration/check_extra.lua').read_text('utf8'),runtime.table_from(itemkeys))
+    hooks['items']=runtime.execute((ROOT/'migration/check_extra.lua').read_text('utf8')+'\nreturn seen',runtime.table_from(itemkeys))
+    runtime.execute((ROOT/'migration/check_orders.lua').read_text('utf8'),hooks,name='check_orders.lua')
     from check_r3 import check as check_r3
     check_r3(out, report)
     from check_r4 import check as check_r4
