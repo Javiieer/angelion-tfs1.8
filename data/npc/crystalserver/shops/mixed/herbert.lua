@@ -58,24 +58,40 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local quest = Storage.Quest.U8_2.TheThievesGuildQuest
+	local active = player:getStorageValue(quest.Questline) == 6 and player:getStorageValue(quest.Mission06) == 1
+	local pending = npcHandler:getTopic(playerId)
+	local confirmed = string.lower(message):match("^%s*yes%s*$") ~= nil
+	if pending and ((pending == 1 and not MsgContains(message, "gold")) or (pending == 2 and not confirmed)) then
+		npcHandler:setTopic(playerId, 0)
+	end
 	if MsgContains(message, "letter") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06) == 1 then
+		if active and player:getItemCount(7940) == 0 then
 			npcHandler:say("Well it's a simple letter from Venore for Chantalle. But I can't give it to you. The trust in a postman is of more value than {gold}, you know?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif MsgContains(message, "gold") then
-		if npcHandler:getTopic(playerId) == 1 then
+		if active and pending == 1 and player:getItemCount(7940) == 0 then
 			npcHandler:say("Uh, about how much gold are we talking here? About 1000?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 2 then
-			if player:removeMoneyBank(1000) then
-				player:addItem(7940, 1)
-				npcHandler:say("Well, in that case you may deliver that letter to Chantalle. Here it is and now let me count my glittering gold.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
+	elseif confirmed and pending == 2 then
+		npcHandler:setTopic(playerId, 0)
+		if not active or player:getItemCount(7940) > 0 then return true end
+		if player:getMoney() + player:getBankBalance() < 1000 then
+			npcHandler:say("You don't have enough money.", npc, creature)
+			return true
 		end
+		local letter = player:addItem(7940, 1, false)
+		if not letter then
+			npcHandler:say("You don't have enough room to carry the letter.", npc, creature)
+			return true
+		end
+		if not player:removeMoneyBank(1000) then
+			letter:remove()
+			return true
+		end
+		npcHandler:say("Well, in that case you may deliver that letter to Chantalle. Here it is and now let me count my glittering gold.", npc, creature)
 	end
 	return true
 end
