@@ -49,6 +49,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
+| Isla del Destino: armas de caballero | ✅ Tres elecciones excluyentes, rechazo y reintento por capacidad verificados |
+| Unnatural Selection: Lazaran | 🟡 Recuperación y entrega del cráneo, diálogos y progreso comprobados por tramos; resto de la misión pendiente |
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
@@ -78,6 +80,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Paw and Fur: tareas originales y conteos](https://github.com/Javiieer/angelion-tfs1.8/pull/39), [12 salas de jefe](https://github.com/Javiieer/angelion-tfs1.8/pull/40).
 - [R7: Inquisition, Pits of Inferno y Paradox](https://github.com/Javiieer/angelion-tfs1.8/pull/41), con accesos, recompensas y mecanismos revisados en QA.
 - [R8: Brotherhood of Bones y Nightmare Knights](https://github.com/Javiieer/angelion-tfs1.8/pull/42), ascensos, escudos, puertas y documentos comprobados.
+- [Lazaran: diálogo y progreso](https://github.com/Javiieer/angelion-tfs1.8/pull/43), recuperación y entrega del cráneo con reintentos y persistencia comprobados.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
