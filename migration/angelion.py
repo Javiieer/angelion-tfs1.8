@@ -431,6 +431,8 @@ npcHandler:addModule(FocusModule:new())"""
             return 'return Angelion18.pythius.'+('enter' if kind=='StepIn' else 'drop')
         if rel == 'katanaquestdoor.lua' and kind == 'Use':
             return (LUA / 'katanaquestdoor.lua').read_text('utf8').rstrip()
+        if rel == 'quests/arenadoors.lua' and kind == 'Use':
+            return (LUA / 'arena_doors.lua').read_text('utf8').rstrip()
         if rel == 'pitsofinferno/blightwalkertile.lua' and kind in ('StepIn', 'StepOut'):
             return 'return Angelion18.blightwalker.'+kind.lower()
         if rel=='banutashortcut.lua' and kind=='StepIn':
