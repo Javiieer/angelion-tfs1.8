@@ -122,11 +122,13 @@ end, function(player)
 	end
 end)
 
-addTravelKeyword("cormaya", { "Do you seek a ride to Cormaya for |TRAVELCOST|?", "Full steam ahead!", "We would like to serve you some time." }, 160, { "postman" }, Position(33311, 31989, 15), function(player)
+local cormayaTravel = keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a ride to Cormaya for |TRAVELCOST|?", cost = 160, discount = { "postman" } })
+cormayaTravel:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, text = "Full steam ahead!", cost = 160, discount = { "postman" }, destination = Position(33311, 31989, 15) }, nil, function(player)
 	if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) == 4 then
 		player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01, 5)
 	end
 end)
+cormayaTravel:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
 
 addTravelKeyword("gnomprona", { "Would you like to travel to Gnomprona for |TRAVELCOST|?", "Full steam ahead!", "Then not." }, 200, "postman", Position(33516, 32856, 14))
 keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want me take you to {Cormaya}, {Farmine} or to {Gnomprona}?" })
