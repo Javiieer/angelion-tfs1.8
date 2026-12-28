@@ -1,6 +1,6 @@
 # Angelion R4 para TFS 1.8
 
-El lote parte de `71355b0` del PR #14, que incorpora main en `b02aacc`, y revisa los 83 Lua en reserva y los 25 clasificados como otros en R3. Solo cambia el perfil de QA que genera la migración. El mapa y la base de datos siguen intactos.
+El lote parte de `71355b0` del PR #14, integrado en main mediante `3cce1e4`, y revisa los 83 Lua en reserva y los 25 clasificados como otros en R3. Solo cambia el perfil de QA que genera la migración. El mapa y la base de datos siguen intactos.
 
 [Revisión de cada archivo y las 91 máquinas](REVISION-R4.md) · [Total por grupo](CHECKLIST-1.8.md) · [UID y AID](CHECK-UID-AID.md) · [Excepciones](EXCEPCIONES-R2.md)
 
@@ -56,6 +56,8 @@ El generador comprueba las seis exclusiones contra el código original, el catá
 El mecanismo alternativo de lava necesitaría dos palancas. La primera posición ya corresponde a Infernatil y falta la segunda. Los módulos de Koshei, lava, los dos maestros de addons, las tiendas alternativas y ocho hechizos permanecen fuera de `data`. Las variantes de los maestros usan storages diferentes a los de los NPC activos. No se añadieron palabras de hechizo, premios, ciudades ni puntos de aparición sin registro.
 
 ## Verificación offline
+
+La base incluye la corrección de David Brassacres en main (1d94bac). El perfil deja intacto el NPC de Crystal. La regresión ejecuta su callback de Postman 3 con dos jugadores, confirmación cancelada, entrega sin factura, reintento y segundo uso.
 
 El verificador coteja las piezas, el puente, los cofres, los portales y el altar con el OTBM empaquetado, compila los Lua y ejecuta pruebas con dobles. Simula casillas ocupadas, fallos y reversión, el cobro del viaje, datos de administración ficticios, confirmaciones por jugador, capacidad insuficiente, recompensas repetidas y temporizadores. Comprueba la carga de callbacks de reserva sin registrarlos. Estas pruebas no validan una partida.
 

@@ -76,6 +76,11 @@ def check(out,report):
         assert (out/'reserve'/path).is_file()==(status in {'Sin XML activo','Compilado sin XML'}),path
     shop=(out/'reserve/data/npc/scripts/Sell/food.lua').read_text('utf8')
     assert "{'grape'}, 3592," in shop and "{'strawberry'}, 3591," in shop
+    david='data/npc/crystalserver/quests/a_strange_fellow.lua'
+    assert not (out/david).exists()
+    npc=LuaRuntime()
+    npc.globals().davidSource=(ROOT/david).read_text('utf8')
+    npc.execute((ROOT/'migration/check_david.lua').read_text('utf8'),name='check_david.lua')
     vm=LuaRuntime()
     vm.globals().source=lambda p:(out/p).read_text('utf8')
     vm.globals().pairsToTest=vm.table_from(json.loads((ROOT/'migration/machines.json').read_text('utf8')),recursive=True)
