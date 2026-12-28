@@ -90,6 +90,13 @@ class Port:
         if name.endswith(('/Azerus.lua','/Palimuth.lua')):
             code = re.sub(r'function doCreatureSayWithDelay.*?(?=function creatureSayCallback)', '', code,flags=re.S)
             code = re.sub(r'doNPCTalkALot\((msgs1?),(\d+)\)',r'npcHandler:say(\1,cid,false,true,\2)',code)
+        if name in ('data/npc/scripts/The Bone Master.lua','data/npc/scripts/The Dream Master.lua'):
+            from reserve import module_with
+            first,male,shield=(21161,278,6433) if 'Bone' in name else (28341,268,6391)
+            assert all(str(i) in code for i in (first,first+1,male,male+1,shield,6500))
+            return HEADER+module_with('master',first=first,male=male,shield=self.ids[shield],essence=self.ids[6500])
+        if name=='data/npc/scripts/Sell/food.lua':
+            code=code.replace("{'grape'}, 2680,", "{'grape'}, 2681,")
         if name.endswith(('/Aldo.lua','/bootmaker.lua')):
             if not hasattr(self, 'bootmaker'):
                 catalog = ET.parse(self.target/'items/items.xml')
@@ -426,6 +433,9 @@ npcHandler:addModule(FocusModule:new())"""
             return (LUA / 'katanaquestdoor.lua').read_text('utf8').rstrip()
         if rel == 'pitsofinferno/blightwalkertile.lua' and kind in ('StepIn', 'StepOut'):
             return 'return Angelion18.blightwalker.'+kind.lower()
+        if rel=='banutashortcut.lua' and kind=='StepIn':
+            from recovered import shortcut
+            return shortcut(code)
         special = mech.special(rel,kind,code)
         if special:
             return special
@@ -534,7 +544,8 @@ end"""
                     lua_table(loc)+'\n'+(LUA/'arena.lua').read_text('utf8'))
         registrations.append("Angelion18.arenaStep = dofile('data/angelion/arena.lua')")
         self.files['data/lib/arena.lua'] = self.files['data/creaturescripts/scripts/arenakill.lua'] = 'Arena'
-        for name, config in [('mechanisms',dict(bridges=mech.BRIDGES,gates=mech.GATES,walls=mech.WALLS,portals=mech.PORTALS,puzzles=mech.PUZZLES)),
+        from recovered import lighthouse_config
+        for name, config in [('mechanisms',dict(lighthouse=lighthouse_config(),bridges=mech.BRIDGES,gates=mech.GATES,walls=mech.WALLS,portals=mech.PORTALS,puzzles=mech.PUZZLES)),
                              ('waves',dict(waves=mech.waves(self)))]:
             source = ''.join('local '+k+' = '+lua_table(v)+'\n' for k,v in config.items())
             self.output('angelion/'+name+'.lua', HEADER+source+(LUA/(name+'.lua')).read_text('utf8'))
@@ -657,7 +668,7 @@ end"""
         from extra import items
         compare(self)
         items(self)
-        for name in ('bridge', 'bind', 'rewards', 'bosses', 'legacy', 'legacy_data'):
+        for name in ('bridge', 'bind', 'rewards', 'bosses', 'legacy', 'legacy_data', 'compat_r4', 'rook_bridge'):
             self.output('angelion/'+name+'.lua', HEADER+(LUA/(name+'.lua')).read_text('utf8'))
         self.output('angelion/items.lua', HEADER+'return '+lua_table(self.ids))
         lib = (self.target/'lib/lib.lua').read_text('utf8')
@@ -713,8 +724,11 @@ end"""
         from systems import install
         install(self)
         from reserve import reserve
+        from batch_r4 import migrate, finish
+        migrate(self)
         reserve(self)
-        write(self.destination/'report.json', json.dumps(dict(aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
+        finish(self)
+        write(self.destination/'report.json', json.dumps(dict(batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
               missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
         print(collections.Counter(self.files.values()).most_common(14))
         print('NPC XML', sum(v.startswith('data/') for v in self.npcs.values()), 'missing', self.missing)

@@ -79,6 +79,8 @@ local legacyLib = dofile('data/angelion/legacy.lua')
 for name,fn in pairs(legacyLib) do
     if name~="scope" then api[name]=fn end
 end
+dofile('data/angelion/compat_r4.lua')(api,client)
+dofile('data/angelion/patterns.lua')(api)
 setmetatable(api, {__index = _G})
 Angelion18 = {
     client = client,

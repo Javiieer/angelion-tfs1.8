@@ -8,8 +8,10 @@ import struct
 
 
 def check_chests():
+    from check_r4 import check_map
     # Pin the three unescaped item nodes in the shipped map, alongside its position index.
     otbm = lzma.decompress((ROOT/'artifacts/Angelion-ClientID.otbm.xz').read_bytes())
+    check_map(otbm)
     for uid, pos, cid, gift in (
         (64111, [32130,32066,12], 2473, 3483),
         (64111, [32174,32149,11], 4240, 3300),

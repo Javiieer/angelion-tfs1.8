@@ -1,26 +1,27 @@
 # Checklist de Angelion en TFS 1.8 / 8.60
 
-El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. «Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Plantillas» agrupa copias equivalentes a un script activo. «Reserva» queda fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.
+El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. «Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Compartidos» agrupa plantillas y variantes cubiertas por otro registro. «Reserva» queda fuera de data sin activación. «Otros» incluye seis archivos sin lógica y cuatro parciales, tres de ellos con selectores excluidos por catálogo. Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.
 
-| Grupo | Originales | Adaptados | De ellos, previos | Motor | Plantillas | Reserva | Otros |
+| Grupo | Originales | Adaptados | De ellos, previos | Motor | Compartidos | Reserva | Otros |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| actions | 265 | 198 | 32 | 36 | 0 | 26 | 5 |
-| creaturescripts | 14 | 7 | 0 | 4 | 0 | 2 | 1 |
-| globalevents | 10 | 4 | 1 | 2 | 0 | 2 | 2 |
-| lib | 16 | 13 | 0 | 0 | 0 | 0 | 3 |
-| movements | 170 | 134 | 7 | 4 | 0 | 31 | 1 |
-| npc | 591 | 539 | 0 | 0 | 39 | 6 | 7 |
+| actions | 265 | 203 | 32 | 42 | 7 | 10 | 3 |
+| creaturescripts | 14 | 7 | 0 | 5 | 0 | 1 | 1 |
+| globalevents | 10 | 5 | 1 | 4 | 0 | 0 | 1 |
+| lib | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| movements | 170 | 134 | 7 | 5 | 11 | 19 | 1 |
+| npc | 591 | 541 | 0 | 5 | 41 | 4 | 0 |
 | raids | 2 | 0 | 0 | 0 | 0 | 1 | 1 |
-| spells | 91 | 2 | 0 | 80 | 0 | 8 | 1 |
-| talkactions | 56 | 20 | 3 | 26 | 0 | 7 | 3 |
+| spells | 91 | 3 | 0 | 80 | 0 | 8 | 0 |
+| talkactions | 56 | 23 | 3 | 28 | 2 | 1 | 2 |
 | weapons | 4 | 0 | 0 | 3 | 0 | 0 | 1 |
-| Total | 1219 | 917 | 43 | 155 | 39 | 83 | 25 |
+| Total | 1219 | 932 | 43 | 172 | 61 | 44 | 10 |
 
-[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)
+[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [Revisión de 108 Lua de R4](REVISION-R4.md) · [Pruebas y coordenadas de R4](CAMBIOS-R4.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)
 
 - [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.
 - [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.
 - [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.
+- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.
 - [ ] Las verificaciones dentro del juego quedan a cargo del dueño.
 
 ## Pruebas con dobles de la API de TFS
@@ -105,7 +106,7 @@ El inicio usa 14503. Los puntos se reflejan en 14501 y el rango en 14502. El XML
 ## Pendientes prioritarios
 
 - [ ] Validar los dos cofres 64111 en el cliente. Faltan los UID 10300 a 10303 y 64115 en el mapa.
-- [ ] Resolver los 11 selectores de uso y los 10 conflictos de equipo y campos. Verificar la creación de campos fuera del combate.
+- [ ] Quedan 7 selectores de uso excluidos o retenidos y 10 conflictos de equipo y campos. Verificar la creación de campos fuera del combate.
 - [ ] Validar en el cliente los mecanismos de R2. AID 6462 conserva el anillo mientras falten los árboles.
 - [ ] Verificar la paridad de los registros nativos y los cambios de permisos, economía y palabras de hechizo.
 - [ ] Revisar los mods XML AntiBot y First Items por separado. No forman parte de los 1,219 Lua.

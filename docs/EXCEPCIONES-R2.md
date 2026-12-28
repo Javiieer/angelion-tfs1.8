@@ -1,27 +1,22 @@
-# Excepciones de Angelion tras R3
+# Excepciones de Angelion tras R4
 
 ## Registros de ítem sin activar
 
 | Evento | ServerID | ClientID | Archivo | Motivo |
 |---|---:|---:|---|---|
-| Use | 7913 | 844 | data/actions/scripts/machine.lua | Componente lateral sin operación definida |
-| Use | 7914 | 845 | data/actions/scripts/machine.lua | Componente lateral sin operación definida |
-| Use | 7917 | 848 | data/actions/scripts/machine.lua | Componente lateral sin operación definida |
-| Use | 7918 | 849 | data/actions/scripts/machine.lua | Componente lateral sin operación definida |
-| Use | 8868 | 8040 | data/actions/scripts/foods/food.lua | 8040 es velvet mantle, no comida |
+| Use | 8868 | 8040 | data/actions/scripts/foods/food.lua | Excluido por catálogo · velvet mantle |
 | Use | 3744 | 5024 | decreaseItemId | Conflicto de catálogo entre 5024 y 2116 |
-| Use | 5305 | 5304 | data/actions/scripts/other/windows.lua | 5304 es barandilla de piedra |
-| Use | 5747 | 5747 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
-| Use | 9183 | 8267 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
-| Use | 9184 | 8268 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
-| Use | 10486 | 9569 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
+| Use | 5305 | 5304 | data/actions/scripts/other/windows.lua | Excluido por catálogo · white stone railing |
+| Use | 5747 | 5747 | data/actions/scripts/other/doors.lua | Excluido por catálogo · earth pile |
+| Use | 9183 | 8267 | data/actions/scripts/other/doors.lua | Excluido por catálogo · stone wall |
+| Use | 9184 | 8268 | data/actions/scripts/other/doors.lua | Excluido por catálogo · stone wall |
+| Use | 10486 | 9569 | data/actions/scripts/other/doors.lua | Excluido por catálogo · limestone window |
 
 ## XML sin posición de activación en este mapa
 
 - [ ] AID 4211 · Use · data/actions/scripts/training_room.lua · reserve/Use/aid-4211.lua
 - [ ] AID 4212 · Use · data/actions/scripts/training_room.lua · reserve/Use/aid-4212.lua
 - [ ] AID 4213 · Use · data/actions/scripts/training_room.lua · reserve/Use/aid-4213.lua
-- [ ] AID 1133 · Use · data/actions/scripts/other/rats.lua · reserve/Use/aid-1133.lua
 - [ ] AID 60034 · Use · data/actions/scripts/piano.lua · reserve/Use/aid-60034.lua
 - [ ] AID 9901 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
 - [ ] AID 9902 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
@@ -31,8 +26,6 @@
 - [ ] UID 57346 · Use · data/actions/scripts/quests/fanfare_quest.lua · reserve/Use/uid-57346.lua
 - [ ] UID 30015 · Use · data/actions/scripts/quests/annihilator.lua · reserve/Use/uid-30015.lua
 - [ ] UID 64115 · Use · data/actions/scripts/quests/BananaPalm.lua · reserve/Use/uid-64115.lua
-- [ ] AID 12901 · Use · data/actions/scripts/quests/lighthouse.lua · reserve/Use/aid-12901.lua
-- [ ] AID 12902 · Use · data/actions/scripts/quests/lighthouse2.lua · reserve/Use/aid-12902.lua
 - [ ] AID 42261 · Use · data/actions/scripts/other/czerwone drzwi.lua · reserve/Use/aid-42261.lua
 - [ ] AID 58266 · Use · data/actions/scripts/other/yalahar drzwi.lua · reserve/Use/aid-58266.lua
 - [ ] AID 61133 · Use · data/actions/scripts/other/skrot_poidrzwi.lua · reserve/Use/aid-61133.lua
@@ -50,14 +43,9 @@
 - [ ] AID 24061 · StepIn · data/movements/scripts/yalaharr.lua · reserve/StepIn/aid-24061.lua
 - [ ] AID 14061 · StepIn · data/movements/scripts/pythius.lua · reserve/StepIn/aid-14061.lua
 - [ ] AID 16335 · StepIn · data/movements/scripts/task/revange.lua · reserve/StepIn/aid-16335.lua
-- [ ] AID 16337 · StepIn · data/movements/scripts/task/fox.lua · reserve/StepIn/aid-16337.lua
-- [ ] AID 16339 · StepIn · data/movements/scripts/task/pirate.lua · reserve/StepIn/aid-16339.lua
-- [ ] AID 16340 · StepIn · data/movements/scripts/task/necropharus.lua · reserve/StepIn/aid-16340.lua
 - [ ] AID 16345 · StepIn · data/movements/scripts/task/demodras.lua · reserve/StepIn/aid-16345.lua
-- [ ] AID 16350 · StepIn · data/movements/scripts/task/nexious.lua · reserve/StepIn/aid-16350.lua
 - [ ] AID 21190 · StepIn · data/movements/scripts/Koshei the Deathless.lua · reserve/StepIn/aid-21190.lua
 - [ ] AID 21191 · StepIn · data/movements/scripts/Koshei the Deathless.lua · reserve/StepIn/aid-21191.lua
-- [ ] AID 32772 · StepIn · data/movements/scripts/banuta.lua · reserve/StepIn/aid-32772.lua
 - [ ] AID 28821 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · reserve/StepIn/aid-28821.lua
 - [ ] AID 28822 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · reserve/StepIn/aid-28822.lua
 - [ ] AID 28826 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · reserve/StepIn/aid-28826.lua
@@ -73,13 +61,10 @@
 
 ## Fuentes que requieren decisión o carecen de registro
 
-- [ ] data/actions/scripts/foods/food.lua · Parcial
-- [ ] data/actions/scripts/machine.lua · Parcial
-- [ ] data/actions/scripts/other/doors.lua · Parcial
-- [ ] data/actions/scripts/other/windows.lua · Parcial
-- [ ] data/globalevents/scripts/start.lua · Sin registro XML
+- [ ] data/actions/scripts/foods/food.lua · Selectores válidos
+- [ ] data/actions/scripts/other/doors.lua · Selectores válidos
+- [ ] data/actions/scripts/other/windows.lua · Selectores válidos
 - [ ] data/talkactions/scripts/gamemaster.lua · Parcial
-- [ ] data/talkactions/scripts/notations.lua · Requiere tabla bans de 0.4
 
 ## Referencias nativas
 

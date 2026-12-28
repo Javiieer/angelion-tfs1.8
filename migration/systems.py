@@ -56,7 +56,6 @@ def install(port):
         playerPosition.x,playerPosition.y,playerPosition.z,message:sub(1,1024))
     if kv.set("angelion.reports."..id,entry) then kv.set("angelion.reports.latest",id) end"""))
     port.files['data/creaturescripts/scripts/reportbug.lua']='Evento'
-    port.files['data/talkactions/scripts/notations.lua']='Requiere tabla bans de 0.4'
     port.files['data/raids/scripts/raidevent.lua']='Sin registro XML'
     # The item catalogue already registers these fields in C++, before RevScriptSys.
     # Registering them again neither replaces StepInField nor preserves its semantics.
@@ -161,7 +160,8 @@ assert(signsEvent:register())""")
     # Keep orphaned NPC files compiled and selectable without loading unused scripts into the server.
     for path,status in port.files.items():
         if status=='Sin XML activo':
-            write(port.destination/'reserve'/path,port.npc_script(path))
+            if path not in ('data/npc/scripts/bootmaker.lua','data/npc/scripts/oracle.lua'):
+                write(port.destination/'reserve'/path,port.npc_script(path))
         elif status=='Pendiente' and ('/lib/' in path):
             text=re.sub(r'--[^\n]*','',port.source(path)).strip()
             port.files[path]='Biblioteca sin código' if not text else 'Biblioteca heredada'

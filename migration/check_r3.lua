@@ -233,6 +233,43 @@ for _,s in ipairs({{2473,32130,32066,12,3483,64111},{4240,32174,32149,11,3300,70
     eq(#rewards,before+1)
     eq(rewards[#rewards],s[5])
 end
+for _,s in ipairs({{46574,32225,3305,5601},{46575,32226,3421,5600}}) do
+    local uid,x,gift,legacy=table.unpack(s)
+    local chest=item(2472,2000,uid)
+    chest.pos=Position(x,32265,10)
+    local inside=item(gift)
+    function inside:clone() return item(self.id) end
+    function chest:getItem(n) eq(n,0) return inside end
+    local before=#rewards
+    chest.pos.z=11
+    assert(not mech.chest(p,chest))
+    chest.pos.z=10
+    chest.uid=0
+    assert(not mech.chest(p,chest))
+    chest.uid=uid
+    inside.id=1
+    assert(not mech.chest(p,chest))
+    inside.id=gift
+    for _,v in ipairs({0,1}) do
+        p.storage[legacy]=v
+        assert(mech.chest(p,chest))
+    end
+    p.storage[legacy]=nil
+    p.storage[uid]=1
+    assert(mech.chest(p,chest))
+    p.storage[uid]=nil
+    p.full=true
+    assert(mech.chest(p,chest))
+    eq(#rewards,before)
+    assert(not p.storage[legacy] and not p.storage[uid])
+    p.full=false
+    assert(mech.chest(p,chest) and mech.chest(p,chest))
+    eq(#rewards,before+1)
+    eq(rewards[#rewards],gift)
+    eq(p.storage[legacy],1)
+    eq(p.storage[uid],1)
+end
+print("OK R4 Lighthouse: both storage layouts, capacity and physical chest identity")
 local function reserve(name) return dofile('reserve/'..name..'.lua') end
 local from=Position(10,11,7)
 function p:getItemCount(id) return self.count end
@@ -340,6 +377,27 @@ for _,spec in ipairs({{9113,6800,6796},{9172,6802,6798}}) do
     eq(entry.id,open-1)
     actions[key].onUse(p,{itemid=key,actionid=200},nil,entry,entry.pos)
     eq(entry.id,native)
+end
+do
+    local pos=Position(15,10,7)
+    for _,id in ipairs({8040,5304,5747,8267,8268,9569}) do
+        local obj=item(id,0,70001)
+        assert(not extra.door(p,obj,pos) and obj.id==id)
+    end
+    local obj=item(5745,0,70001)
+    assert(extra.door(p,obj,pos) and obj.id==5746)
+    occupied=true
+    extra.close(nil,obj,pos)
+    eq(obj.id,5746)
+    occupied=false
+    obj.uid=4777
+    extra.close(nil,obj,pos)
+    assert(not extra.door(p,obj,pos) and obj.id==5746)
+    obj.uid,obj.aid=70001,555
+    assert(not extra.door(p,obj,pos) and obj.id==5746)
+    obj.aid=0
+    extra.close(nil,obj,pos)
+    eq(obj.id,5745)
 end
 local fieldIds={}
 function MoveEvent()

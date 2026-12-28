@@ -127,20 +127,45 @@ command("/reports",function(p,arg)
 end)
 command("/notations",function(p,arg)
     if arg=="" then return false end
-    local row=db.storeQuery("SELECT account_id FROM players WHERE name="..db.escapeString(arg)..MultiWorld.sqlFilter().." LIMIT 1")
-    if not row then info(p,"Player not found.") return end
+    local name=db.escapeString(arg)
+    local row=db.storeQuery("SELECT account_id FROM players WHERE name="..name..MultiWorld.sqlFilter().." LIMIT 1")
+    if not row then
+        row=db.storeQuery("SELECT p.account_id FROM players p JOIN accounts a ON a.id=p.account_id WHERE a.name="
+            ..name..MultiWorld.sqlFilter("p").." LIMIT 1")
+    end
+    if not row then info(p,"Player or account not found in this world.") return end
     local account=result.getNumber(row,"account_id")
     result.free(row)
-    -- The stock schema has bans, but no Angelion notations. Never confuse a ban with a note.
+    -- Use world-scoped staff notes when available. Never reinterpret an account ban as a note.
+    local notes=kv.scoped("angelion-notes"):scoped(tostring(MultiWorld.currentId())):scoped(tostring(account))
+    local last=math.tointeger(tonumber(notes:get("latest")) or 0) or 0
+    if last>0 then
+        local shown=0
+        for id=last,math.max(1,last-19),-1 do
+            local note=notes:scoped(tostring(id))
+            local comment=note:get("comment")
+            if type(comment)=="string" and note:get("active")==true then
+                local stamp=tonumber(note:get("added")) or 0
+                local date=stamp>0 and stamp<32503680000 and os.date("%Y-%m-%d",math.floor(stamp)) or "?"
+                info(p,("%s %s [%s] %s"):format(date,tostring(note:get("author") or "unknown"),
+                    tostring(note:get("reason") or "-"),comment):sub(1,1024))
+                shown=shown+1
+            end
+        end
+        if shown==0 then info(p,"No active notes in the latest entries.") end
+        return
+    end
+    if MultiWorld.isEnabled() then info(p,"No notes for this world.") return end
+    -- Single-world installations may still have the original 0.4 table.
     local check=db.storeQuery("SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='bans' AND column_name IN ('type','value','comment','active','added')")
-    if not check then info(p,"Notation schema unavailable.") return end
+    if not check then info(p,"Cannot check the legacy notes.") return end
     local present=result.getNumber(check,"n")==5
     result.free(check)
-    if not present then info(p,"Legacy notations are not installed for this world.") return end
-    local notes=db.storeQuery("SELECT comment, added FROM bans WHERE type=4 AND active=1 AND value="..account.." ORDER BY added DESC LIMIT 20")
-    if not notes then info(p,"No active notations.") return end
+    if not present then info(p,"No notations on file.") return end
+    local old=db.storeQuery("SELECT comment, added FROM bans WHERE type=4 AND active=1 AND value="..account.." ORDER BY added DESC LIMIT 20")
+    if not old then info(p,"No active notations.") return end
     repeat
-        info(p,os.date("%Y-%m-%d",result.getNumber(notes,"added")).." "..result.getString(notes,"comment"))
-    until not result.next(notes)
-    result.free(notes)
+        info(p,os.date("%Y-%m-%d",result.getNumber(old,"added")).." "..result.getString(old,"comment"))
+    until not result.next(old)
+    result.free(old)
 end)

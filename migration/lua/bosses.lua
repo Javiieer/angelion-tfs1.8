@@ -4,11 +4,11 @@ return function(rooms, player, item, from)
     local room = rooms[uid]
     local key = uid < 14500 and uid + 100 or uid
     local function reject(reason)
-        player:teleportTo(from, true)
+        if from and from.x~=CONTAINER_POSITION and Tile(from) then player:teleportTo(from, true) end
         player:sendCancelMessage(reason)
         return true
     end
-    if not room or player:getStorageValue(key) ~= 1 then
+    if item:getId()~=1949 or not room or player:getStorageValue(key) ~= 1 then
         return reject('You do not have access to this room.')
     end
     local dest, spawn = Position(room.telePos), Position(room.spawnPos)

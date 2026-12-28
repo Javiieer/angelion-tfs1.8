@@ -1,6 +1,22 @@
 local function gemIndex(list,sid)
     for i,value in ipairs(list) do if value==sid then return i end end
 end
+local altar={
+    ["32887,32633,11"]=2084, ["32887,32634,11"]=2086,
+    ["32888,32633,11"]=2085, ["32888,32634,11"]=2087
+}
+function M.egg(player,item,_,target)
+    if item:getId()~=9606 or item:getTopParent()~=player or not target or not target:isItem()
+        or target:getActionId()~=62378 then return false end
+    local pos=target:getPosition()
+    if altar[table.concat({pos.x,pos.y,pos.z},",")]~=target:getId() then return false end
+    if player:getStorageValue(62378)==1 then return true end
+    if not item:remove(1) then return false end
+    player:setStorageValue(62378,1)
+    pos:sendMagicEffect(CONST_ME_WATERSPLASH)
+    return true
+end
+
 function M.enchant(player,item,_,target,p)
     if not target or not target:isItem() then return false end
     local gem,base=Angelion18.thing(item).itemid,Angelion18.thing(target).itemid
@@ -101,16 +117,18 @@ end
 function M.door(player,item,p)
     local id=item:getId()
     local entrance=id==6800 or id==6802
+    if not entrance and id~=5745 and id~=5746 then return false end
     if (not entrance and item:getActionId()~=0) or item:getUniqueId()<=65535 or p.x==CONTAINER_POSITION then return false end
     local t=Tile(p)
     if not t or t:getHouse() or t:getCreatureCount()>0 or t:hasFlag(TILESTATE_PROTECTIONZONE) and player:isPzLocked() then return false end
     -- The old map also contains open entrances outside the native door table.
     -- Close only. Reopening a locked entrance remains the native key handler's job.
     if entrance then return item:transform(id-1) end
-    item:transform(id==5745 and 5746 or 5745)
-    return true
+    return item:transform(id==5745 and 5746 or 5745)
 end
 function M.close(_,item,p)
-    if item:getId()==5746 and Tile(p):getCreatureCount()==0 and item:getActionId()==0 and item:getUniqueId()>65535 and not Tile(p):getHouse() then item:transform(5745) end
+    local t=Tile(p)
+    if t and item:getId()==5746 and t:getCreatureCount()==0 and item:getActionId()==0
+        and item:getUniqueId()>65535 and not t:getHouse() then return item:transform(5745) end
     return true
 end
