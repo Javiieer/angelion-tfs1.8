@@ -106,7 +106,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Secondly, you'll need a disguise. Percybald in Carlin is an eccentric actor that might help you with that. ...",
 				"As soon as you got both things, travel to Venore and find the merchant Nurik. Trade the false documents for the famous painting of Mina Losa and bring it to me.",
 			}, npc, creature)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) == 7 then
+		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 4 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) == 7 then
 			npcHandler:say("Have you finished your mission?", npc, creature)
 			npcHandler:setTopic(playerId, 5)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 5 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission05) < 1 then
@@ -187,7 +187,8 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 5 then
-			if player:removeItem(7871, 1) then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 4 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) == 7 and player:removeItem(7871, 1) then
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04, 8)
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 5)
 				npcHandler:say("Excellent, that serves this fool right. I fear in your next mission, you'll have to get your hands dirty. Just ask me to learn more about it.", npc, creature)
