@@ -135,18 +135,27 @@ local function creatureSayCallback(npc, creature, type, message)
 				"We'd like to ease our lives somewhat. Therefore, we would appreciate the cooperation with one of the Venore city guards. ...",
 				"Find some dirt about one of them. It's unimportant what it is. As soon as we have a foothold, we'll convince him to cooperate. Bring me whatever you may find.",
 			}, npc, creature)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission07) == 1 then
+		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 7 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission07) == 1 then
 			npcHandler:say("Have you finished your mission?", npc, creature)
 			npcHandler:setTopic(playerId, 8)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 8 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08) < 1 then
+			if player:getItemCount(7873) == 0 and not player:addItem(7873, 1, false) then
+				npcHandler:say("You don't have enough room to carry the note.", npc, creature)
+				return true
+			end
 			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08, 1)
-			player:addItem(7873, 1)
 			npcHandler:say({
 				"Competition might be an interesting challenge but our guild isn't really keen on competition. ...",
 				"Unfortunately, we are lacking some good fighters, which is quite a disadvantage against certain other organisations. However, I think you're a really good fighter ...",
 				"Travel to the Plains of Havoc and find the base of our competitors under the ruins of the dark cathedral ...",
 				"On the lowest level, you'll find a wall with two trophies. Place a message of our guild on the wall, right between the trophies. On your way, get rid of as many of our competitors as you can.",
 			}, npc, creature)
+		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 8 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08) == 1 and player:getItemCount(7873) == 0 then
+			if player:addItem(7873, 1, false) then
+				npcHandler:say("Here is another note. Place it on the wall between the trophies.", npc, creature)
+			else
+				npcHandler:say("You don't have enough room to carry the note.", npc, creature)
+			end
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08) == 2 then
 			npcHandler:say("Have you finished your mission?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
@@ -211,7 +220,8 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 8 then
-			if player:removeItem(7935, 1) then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 7 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission07) == 1 and player:removeItem(7935, 1) then
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission07, 2)
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 8)
 				npcHandler:say({
