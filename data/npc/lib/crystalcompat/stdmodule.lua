@@ -30,7 +30,8 @@ function CrystalStdModule.getTravelCost(player, baseCost, discount)
 
 	for _, d in ipairs(discounts) do
 		if d == "postman" then
-			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5 then
+			local rank = player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank)
+			if rank >= 3 and rank <= 5 then
 				cost = cost - 10
 			end
 		elseif d == "new frontier" then
