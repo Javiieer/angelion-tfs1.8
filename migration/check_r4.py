@@ -19,6 +19,8 @@ def check_map(buf,doors):
         dx,dy=unesc(buf[tile+2:tile+6])[:2]
         return x+dx,y+dy,z
 
+    from orders import check_map as check_orders
+    check_orders(buf,location)
     from recovered import LIGHTHOUSE, ROOMS, BANUTA
     from angelion import INDEX
 
