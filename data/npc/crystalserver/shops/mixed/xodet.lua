@@ -150,9 +150,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			player:addItem(itemId, 1)
-			npcHandler:say("Here you are young adept, take care yourself.", npc, creature)
-			player:setStorageValue(Storage.FirstMageWeapon, 1)
+			-- A one-time reward must be delivered to inventory, not the public floor.
+			if not itemId or player:getStorageValue(Storage.FirstMageWeapon) ~= -1 then
+				npcHandler:say("You are not eligible for a first magic weapon.", npc, creature)
+			elseif player:addItem(itemId, 1, false) then
+				player:setStorageValue(Storage.FirstMageWeapon, 1)
+				npcHandler:say("Here you are young adept, take care yourself.", npc, creature)
+			else
+				npcHandler:say("Make room for your magic weapon first. You can ask me again.", npc, creature)
+			end
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 1 then

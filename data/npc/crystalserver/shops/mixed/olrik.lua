@@ -58,26 +58,38 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local postman = Storage.Quest.U7_24.ThePostmanMissions
+	local stage = player:getStorageValue(postman.Mission07)
+	local eligible = stage >= 1 and stage <= 5 and player:getStorageValue(postman.MeasurementsOlrik) ~= 1
 	if MsgContains(message, "measurements") then
-		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) >= 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.MeasurementsOlrik) ~= 1 then
+		if eligible then
 			npcHandler:say("My measurements? Listen, lets make that a bit more exciting ... No, no, not what you think! I mean let's gamble. I will roll a dice. If I roll a 6 you win and I'll tell you what you need to know, else I win and get 5 gold. Deal? ", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		else
 			npcHandler:say("...", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
-	elseif MsgContains(message, "yes") then
-		if player:getMoney() + player:getBankBalance() >= 5 then
-			player:removeMoneyBank(5)
-			local number = math.random(6)
-			if number ~= 6 then
-				npcHandler:say("Ok, here we go ... " .. number .. "! You lose! Try again.", npc, creature)
-			else
-				npcHandler:say("Ok, here we go ... " .. number .. "! You have won! How lucky you are! So listen ...<tells you what you need to know> ", npc, creature)
-				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07, player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) + 1)
-				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.MeasurementsOlrik, 1)
-				npcHandler:setTopic(playerId, 0)
-			end
+	elseif MsgContains(message, "yes") or MsgContains(message, "no") then
+		if npcHandler:getTopic(playerId) ~= 1 then
+			return true
+		end
+		if not eligible or not message:lower():match("^%s*yes%s*$") then
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		if player:getMoney() + player:getBankBalance() < 5 or not player:removeMoneyBank(5) then
+			npcHandler:say("You don't have enough gold.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		local number = math.random(6)
+		if number ~= 6 then
+			npcHandler:say("Ok, here we go ... " .. number .. "! You lose! Try again.", npc, creature)
+		else
+			npcHandler:say("Ok, here we go ... " .. number .. "! You have won! How lucky you are! So listen ...<tells you what you need to know> ", npc, creature)
+			player:setStorageValue(postman.Mission07, stage + 1)
+			player:setStorageValue(postman.MeasurementsOlrik, 1)
+			npcHandler:setTopic(playerId, 0)
 		end
 	end
 	return true

@@ -441,7 +441,7 @@ local config = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 4 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 29 },
 		},
-		addItem = { itemId = 127 },
+		addItem = { itemId = 127, requireInventory = true },
 	},
 	[29] = {
 		text = {
@@ -451,6 +451,7 @@ local config = {
 		},
 		yes = true,
 		checkStorage = Storage.Quest.U8_1.WhatAFoolishQuest.Contract,
+		checkStorageValue = 2,
 		updateStorages = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 5 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 30 },
@@ -636,6 +637,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 
 		if not targetValue.yes then
+			-- Do not advance a one-time item grant before it reaches inventory.
+			if targetValue.addItem and targetValue.addItem.requireInventory then
+				if not player:addItem(targetValue.addItem.itemId, targetValue.addItem.count or 1, false) then
+					npcHandler:say("Make room for the magical inkwell first, then ask me about your mission again.", npc, creature)
+					return true
+				end
+			end
 			if targetValue.updateStorages then
 				for i = 1, #targetValue.updateStorages do
 					local storage = targetValue.updateStorages[i]
@@ -643,7 +651,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				end
 			end
 
-			if targetValue.addItem then
+			if targetValue.addItem and not targetValue.addItem.requireInventory then
 				player:addItem(targetValue.addItem.itemId, targetValue.addItem.count or 1)
 			end
 		end
@@ -689,7 +697,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			local targetValue = value[playerId]
 			if targetValue.checkStorage then
-				if player:getStorageValue(targetValue.checkStorage) ~= 1 then
+				if player:getStorageValue(targetValue.checkStorage) ~= (targetValue.checkStorageValue or 1) then
 					npcHandler:say(targetValue.text[2], npc, creature)
 					npcHandler:setTopic(playerId, 0)
 					return true

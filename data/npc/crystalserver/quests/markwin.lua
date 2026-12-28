@@ -85,6 +85,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if npcHandler:getTopic(playerId) == 1 and not string.lower(message):match("^%s*yes%s*$") then
+		npcHandler:setTopic(playerId, 0)
+	end
+
 	if MsgContains(message, "letter") then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10) == 1 then
 			if player:getItemCount(3220) > 0 then
@@ -99,10 +103,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Uhm, well thank you, hornless being.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10, 2)
-			player:removeItem(3220, 1)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10) == 1 and player:removeItem(3220, 1) then
+				npcHandler:say("Uhm, well thank you, hornless being.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10, 2)
+			else
+				npcHandler:say("You do not have a letter from my Moohmy.", npc, creature)
+			end
 		elseif npcHandler:getTopic(playerId) == 2 then
 			if not player:removeItem(130, 1) then
 				npcHandler:say("You have no cookie that I'd like.", npc, creature)

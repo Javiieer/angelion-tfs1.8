@@ -30,7 +30,8 @@ function CrystalStdModule.getTravelCost(player, baseCost, discount)
 
 	for _, d in ipairs(discounts) do
 		if d == "postman" then
-			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5 then
+			local rank = player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank)
+			if rank >= 3 and rank <= 5 then
 				cost = cost - 10
 			end
 		elseif d == "new frontier" then
@@ -159,7 +160,10 @@ function CrystalStdModule.travel(...)
 				end
 				local destinationPos = Position(destination)
 				local position = player:getPosition()
-				player:teleportTo(destinationPos)
+				local travelled = player:teleportTo(destinationPos)
+				if travelled and node and node.action then
+					node.action(player)
+				end
 
 				position:sendMagicEffect(CONST_ME_TELEPORT)
 				destinationPos:sendMagicEffect(CONST_ME_TELEPORT)
