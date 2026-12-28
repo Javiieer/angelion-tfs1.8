@@ -134,3 +134,59 @@ do
     math.random=rng
 end
 print("OK R5: mechanical rod, exact exchange, ownership and failed transform")
+
+do
+    local oldTile=Tile
+    local tile={getHouse=noop,hasFlag=noop,getCreatureCount=function(t) return t.busy and 1 or 0 end}
+    function Tile() return tile end
+    local pos=Position(32084,32776,11)
+    pos.sendSingleSoundEffect=noop
+    local door={id=5745,getId=stone.getId,transform=stone.transform,
+        getUniqueId=function() return 70002 end,getActionId=function() return 100 end}
+    local user={sendTextMessage=noop,teleportTo=function(self,target) self.to=target return true end}
+    assert(not seen.use5745(user,door,Position(pos.x,pos.y,10)) and door.id==5745)
+    assert(seen.use5745(user,door,pos) and door.id==5746 and user.to==pos)
+    tile.busy=true
+    assert(seen.stepout5746(user,door,pos) and door.id==5746)
+    tile.busy=false
+    assert(seen.stepout5746(user,door,pos) and door.id==5745)
+    Tile=oldTile
+end
+print("OK R6: extra 5745/5746 door at 32084/32776/11")
+
+do
+    local diner={getVocation=function() return {} end,getName=function() return "Player" end}
+    function diner:getCondition()
+        return {getTicks=function() return self.seconds*1000 end}
+    end
+    function diner:feed(n) self.seconds=self.seconds+n return true end
+    function diner:say(text) self.msg=text end
+    function diner:sendCancelMessage() self.full=true end
+    local food={getId=stone.getId,transform=stone.transform}
+    function food:remove(n)
+        assert(n==1)
+        if self.fail then return false end
+        self.used=self.used+1
+        return true
+    end
+    for _,entry in ipairs({{3215,84,"Gulp."},{130,24,"Crunch."},{5678,96,"Gulp."},{904,180,"Mmmm."}}) do
+        local id,n,phrase=table.unpack(entry)
+        local eat=assert(seen['use'..id])
+        food.id,food.used,food.fail=id,0,true
+        diner.seconds,diner.full,diner.msg=1200-n,nil,nil
+        assert(not eat(diner,food) and diner.seconds==1200-n and not diner.msg)
+        food.fail=false
+        assert(eat(diner,food) and diner.seconds==1200 and food.used==1 and diner.msg==phrase)
+        diner.seconds=1201-n
+        assert(eat(diner,food) and diner.full and food.used==1 and diner.seconds==1201-n)
+    end
+    local floor=Position(42,43,7)
+    function diner:getPosition() return floor end
+    function floor:sendMagicEffect() self.effect=true end
+    for _,from in ipairs({floor,{x=CONTAINER_POSITION}}) do
+        food.id,floor.effect=6279,nil
+        assert(seen.use6279(diner,food,from) and food.id==6278 and floor.effect)
+        assert(diner.msg=="Player blew out the candle." and food.used==1)
+    end
+end
+print("OK R6: four additional foods, exact limit, failed removal and candle")

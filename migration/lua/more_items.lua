@@ -114,8 +114,10 @@ function M.rail(player,item,p)
     if player:teleportTo(p) then ride(player:getId(),p,dir,0) end
     return true
 end
+local questDoors=dofile('data/angelion/quest_doors.lua')
 function M.door(player,item,p)
     local id=item:getId()
+    if id==5745 and questDoors.isExtra(item,p) then return questDoors.use(player,item,p) end
     local entrance=id==6800 or id==6802
     if not entrance and id~=5745 and id~=5746 then return false end
     if (not entrance and item:getActionId()~=0) or item:getUniqueId()<=65535 or p.x==CONTAINER_POSITION then return false end
@@ -128,7 +130,7 @@ function M.door(player,item,p)
 end
 function M.close(_,item,p)
     local t=Tile(p)
-    if t and item:getId()==5746 and t:getCreatureCount()==0 and item:getActionId()==0
+    if t and item:getId()==5746 and t:getCreatureCount()==0 and (item:getActionId()==0 or questDoors.isExtra(item,p))
         and item:getUniqueId()>65535 and not t:getHouse() then return item:transform(5745) end
     return true
 end

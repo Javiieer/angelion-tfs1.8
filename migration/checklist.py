@@ -35,7 +35,7 @@ def generate(out):
     grouped['Total'] = Counter(files.values())
     summary = ['# Checklist de Angelion en TFS 1.8 / 8.60', '',
         'El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. '
-        '«Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Compartidos» agrupa plantillas y variantes cubiertas por otro registro. «Reserva» queda fuera de data sin activación. «Otros» incluye seis archivos sin lógica y cuatro parciales, tres de ellos con selectores excluidos por catálogo. '
+        '«Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Compartidos» agrupa plantillas y variantes cubiertas por otro registro. «Reserva» queda fuera de data sin activación. «Otros» incluye seis archivos sin lógica y tres parciales, dos de ellos con selectores excluidos por catálogo. '
         'Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.', '',
         '| Grupo | Originales | Adaptados | De ellos, previos | Motor | Compartidos | Reserva | Otros |',
         '|---|---:|---:|---:|---:|---:|---:|---:|']
@@ -48,6 +48,7 @@ def generate(out):
         summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {native} | {shared} | {reserve} | {counter.total()-done-native-reserve-shared} |')
     summary += ['', '[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · '
         '[Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · '
+        '[Revisión de 44 Lua de R6](REVISION-R6.md) · [Pruebas y coordenadas de R6](CAMBIOS-R6.md) · '
         '[Revisión de 48 Lua de R5](REVISION-R5.md) · [Pruebas y coordenadas de R5](CAMBIOS-R5.md) · '
         '[Revisión de 108 Lua de R4](REVISION-R4.md) · [Pruebas y coordenadas de R4](CAMBIOS-R4.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
         '- [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.',
@@ -55,6 +56,7 @@ def generate(out):
         '- [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.',
         '- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.',
         '- [x] R5 con dobles de Lua. Cíclope y amuleto de Koshei, caña mecánica, cuatro equivalencias nativas, accesos de jefes, Paradox y separación de perfiles Postman.',
+        '- [x] R6 con dobles de Lua. 114 puertas, incluidas 20 postales, 60 transformaciones de ventana, cuatro alimentos, una vela, /cliport, POI y Paradox.',
         '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
@@ -96,6 +98,7 @@ def generate(out):
         'La marca indica un registro adaptado. «Simulado» señala una prueba de callback concreta. '
         'Los puntos indican x/y/z y ClientID del objeto. Los portales dinámicos dependen de un jefe, una secuencia o un objeto. '
         'El índice de mapa se conserva en [angelion-map.json](angelion-map.json).', '']
+    reviewed=data['batch_r6']
     by_file = defaultdict(set)
     seen = set()
     for kind in ('uid','aid'):
@@ -121,6 +124,11 @@ def generate(out):
                     status += ' · simulado · storage '+str({58262:10510,62325:7343}[n])
             if r['file'].endswith('/paradox_questroom.lua'):
                 status+=' · simulado · KV angelion-paradox · premios pendientes'
+            if (kind,n,r['kind']) in {('uid',11001,'Use'),('aid',11003,'Use'),
+                    ('aid',11004,'AddItem'),('aid',11004,'RemoveItem'),('uid',51886,'StepIn'),
+                    ('uid',51886,'StepOut'),('uid',14551,'StepIn'),('aid',16772,'StepIn'),
+                    ('aid',16773,'StepIn'),('aid',16774,'StepIn')}:
+                status+=' · simulado · [R6](CAMBIOS-R6.md)'
             if r.get('dynamic'):
                 status += ' · temporal'
             coords = ', '.join('/'.join(map(str,p))+f' ({i})' for p,i in r['anchors'])
@@ -134,13 +142,22 @@ def generate(out):
         for n, entries in sorted(INDEX[kind].items(), key=lambda x:int(x[0])):
             if (kind,n) not in seen:
                 coords=', '.join('/'.join(map(str,p))+f' ({i})' for p,i in entries)
+                if kind=='aid':
+                    count=sum(aid==int(n) for aid,*_ in reviewed['doors'].values())
+                    if count:
+                        if n=='42535':
+                            coords+=' · [Sam y Kroox](CAMBIOS-R3.md) · pendiente en cliente'
+                        coords+=f' · [R6 · puertas simuladas {count}/{len(entries)}](REVISION-R6.md#puertas)'
+                        if count==len(entries):
+                            lines.append(f"- [x] {n} · {coords}")
+                            continue
                 if kind=='uid' and n in ('46574','46575'):
                     lines.append(f"- [x] {n} · {coords} · Lighthouse por AID 2000 · simulado · [pruebas](CAMBIOS-R4.md)")
                     continue
                 if kind=='uid' and n=='64111':
                     lines.append(f"- [x] {n} · {coords} · duplicado atendido por AID 2000 y posición · simulado · [límites](CAMBIOS-R3.md)")
                     continue
-                if (kind,n) in {('uid','62382'), ('aid','42535')}:
+                if (kind,n)==('uid','62382'):
                     coords+=' · [Sam y Kroox](CAMBIOS-R3.md) · pendiente en cliente'
                 lines.append(f"- [ ] {n} · {coords}"+(' · duplicado' if kind=='uid' and len(entries)>1 else ''))
         lines.append('')
@@ -152,7 +169,9 @@ def generate(out):
         by_file[r['file']].add(r['status'])
     for name, status in sorted(files.items()):
         extra = ''
-        if name in data['batch_r5']:
+        if name in reviewed['files']:
+            extra=' · [R6](REVISION-R6.md)'
+        elif name in data['batch_r5']:
             extra=' · [R5](REVISION-R5.md)'
         elif name in data['batch_r4']:
             extra=' · [R4](REVISION-R4.md)'
@@ -195,6 +214,28 @@ def generate(out):
             lines.append(f"- [{ 'x' if owner else ' ' }] {path} · {e['detail']}{owner}")
         lines.append('')
     write(report/'REVISION-R5.md','\n'.join(lines).rstrip()+'\n')
+    lines=['# Revisión de los 44 Lua de R6','',
+           'Partimos de 40 reservas y cuatro parciales. Las casillas indican cobertura offline del archivo. '
+           'El estado dentro del juego queda pendiente en [la ruta de pruebas](CAMBIOS-R6.md).','']
+    for title,states in [('Cobertura nativa',NATIVE),('Parciales',PARTIAL),('En reserva',HELD)]:
+        group=sorted((p,e) for p,e in reviewed['files'].items() if e['after'] in states)
+        lines += [f'## {title} ({len(group)})','']
+        for path,e in group:
+            source=e.get('source',e['after'])
+            mark='x' if e['after'] in NATIVE else ' '
+            lines.append(f"- [{mark}] {path} · {source} · {e['detail']}")
+        lines.append('')
+    lines+=['## Puertas','',
+            'Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. '
+            'Hay 78 puertas con AID 100 sin marca, 16 que exigen progreso positivo y 20 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. '
+            'Falta verificar cada paso en el cliente.','',
+            '| Juego | AID | x/y/z | Cerrada → abierta | Requisito |','|---|---:|---|---|---|']
+    for loc,(aid,closed,opened,*mailbox) in sorted(reviewed['doors'].items(),key=lambda r:(r[1][0],r[0])):
+        condition='Sin marca' if aid==100 else f'Storage {aid} > 0'
+        if mailbox:
+            condition='Archpostman · buzón '+'/'.join(map(str,mailbox[0]))
+        lines.append(f"| ☐ | {aid} | {loc.replace(',','/')} | {closed} → {opened} | {condition} |")
+    write(report/'REVISION-R6.md','\n'.join(lines)+'\n')
     lines = ['# NPC de Angelion', '', 'La marca acredita XML y Lua generados. '
              'El perfil usa NpcSystem de TFS y el cargador XML. No acredita el diálogo ni cada compra o venta.', '']
     for name, value in sorted(data['npcs'].items()):
@@ -204,7 +245,7 @@ def generate(out):
     for npc, direction, reason, offer in data['offers']:
         lines.append(f"- [ ] {npc} · {direction} · {reason} · {', '.join(offer)}")
     write(report/'CHECK-NPC.md','\n'.join(lines))
-    lines=['# Excepciones de Angelion tras R5','',
+    lines=['# Excepciones de Angelion tras R6','',
            '## Registros de ítem sin activar','',
            '| Evento | ServerID | ClientID | Archivo | Motivo |','|---|---:|---:|---|---|']
     for row in data['events']:

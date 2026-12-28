@@ -6,7 +6,7 @@ import re
 DIRECT={'egg':'egg','destroy':'destroy','rozjebka':'destroy','stamina':'stamina','weddingoutfitbox':'wedding',
         'koshei':'blade','machine':'machine','snow':'snow','trawa':'grass','azerusdeath':'azerusdeath',
         'walkback':'walkback','dough':'dough','createbread':'bread','teleport':'climb'}
-BRIDGE={'hydrawater','piano','nexus','bigboil','druid','makerum','lotery','decayto','music','food'}
+BRIDGE={'hydrawater','piano','nexus','bigboil','druid','makerum','lotery','decayto','music'}
 EXTEND={'watch':('watch.lua','action'),'spellbook':('spellbook.lua','spellbook'),
         'containers':('fluids.lua','action'),'drown':('drowning.lua',None)}
 
@@ -66,6 +66,18 @@ def items(port):
                 targets=[r for r in targets if r['client'] in (5745,5746,6800,6802)]
             if label=='machine' and {r['client'] for r in targets} != set(range(842,850)):
                 raise ValueError('Unexpected machine sequence')
+        elif path=='data/actions/scripts/foods/food.lua':
+            # Keep 77 native registrations, including the six ice creams from PR 5.
+            # Only translate the four donor-only foods and the lit party cake.
+            values={int(k):(int(n),text) for k,n,text in re.findall(
+                r'\[(\d+)\]\s*=\s*\{(\d+),\s*"([^"]+)"\}',code)}
+            extra={r['client']:values[r['number']] for r in targets if r['number'] in values}
+            assert set(extra)=={3215,130,5678,904} and port.ids[6280]==6279 and port.ids[6279]==6278
+            assert 'getPlayerFood(cid) + size > MAX_FOOD' in code and '}, 1200' in code
+            targets=[r for r in targets if r['client'] in extra or r['number']==6280]
+            assert len(targets)==5
+            snippets.append('local angelionFoods='+lua_table(extra)+'\n'+(LUA/'food_r6.lua').read_text('utf8'))
+            fn='angelionEat'
         elif '/foods/' in path and label!='food':
             fn='extra.snack'
             for row in targets:
@@ -113,8 +125,6 @@ end
                 code=code.replace('doSummonCreature(config.boss, config.bosspos[1])','').replace('setGlobalStorageValue(4358, 1)','')
                 code=code.replace('addEvent(doQuest, 90000)','').replace('addEvent(YakchalAttack, 19500)','addEvent(YakchalAttack,19500,boss:getId())')
                 assert 'doQuest' not in code and 'GlobalStorage' not in code
-            if label=='food':
-                targets=[r for r in targets if '['+str(r['number'])+']' in code or r['number']==6280]
             if label=='druid':
                 code=code.replace('doPlayerRemoveItem(cid, 4869, 1)\n','').replace('doPlayerAddItem(cid, 5937, 1)',
                     'if not Player(cid):addItemExact(Angelion18.client(5937),1) then return true end\n doRemoveItem(item.uid,1)')

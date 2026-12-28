@@ -1,4 +1,4 @@
-# Excepciones de Angelion tras R5
+# Excepciones de Angelion tras R6
 
 ## Registros de ítem sin activar
 
@@ -63,7 +63,6 @@
 
 - [ ] data/actions/scripts/foods/food.lua · Selectores válidos
 - [ ] data/actions/scripts/other/doors.lua · Selectores válidos
-- [ ] data/actions/scripts/other/windows.lua · Selectores válidos
 - [ ] data/talkactions/scripts/gamemaster.lua · Parcial
 
 ## Referencias nativas

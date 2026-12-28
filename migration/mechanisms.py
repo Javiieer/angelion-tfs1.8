@@ -30,6 +30,8 @@ HANDLERS = {
     'other/bazirmirror.lua':'tapestry','other/bazirmirror1.lua':'mirror',
     'paradox_actions/paradox_lvl5.lua':'food','paradox_movements/paradox_lvl1.lua':'bush',
     'paradox_movements/paradox_questroom.lua':'paradoxRoom',
+    'paradox_actions/paradox_box.lua':'paradoxCrate',
+    'pitsofinferno/poi_explosion.lua':'poiExplosion',
     'paradox_movements/paradox_lvl3.lua':'box','merge.lua':'merge','dcq/d-ring.lua':'drop',
     'bsword.lua':'drop','pitsofinferno/poi_glowny.lua':'poi','pitsofinferno/sqmpoi.lua':'stone',
     'other/poi_stone2.lua':'openStone','quests/system.lua':'chest',
@@ -43,6 +45,24 @@ HANDLERS.update({'paradox_actions/key.lua':'key','quests/parch.lua':'parch',
 
 
 def special(rel,kind,code):
+    if rel=='pitsofinferno/poi_ladder.lua':
+        assert 'item.uid == 51886' in code and 'doCreateItem(5543,1' in code
+        return 'return Angelion18.mech.'+{'StepIn':'poiDown','StepOut':'poiUp'}[kind]
+    if rel=='pitsofinferno/poi_teles.lua':
+        from angelion import lua_table
+        from reserve import position
+        routes={aid:position(code,name) for aid,name in [(16772,'go'),(16773,'thrower'),(16774,'back')]}
+        return 'local routes='+lua_table(routes)+'''
+return function(player,item,_,from)
+    local aid=item:getActionId()
+    local coords=routes[aid]
+    if not coords or item:getId()~=(aid==16772 and 353 or 2576) then return true end
+    local to=Position(table.unpack(coords))
+    if not Tile(to) or not player:teleportTo(to) then
+        if from and Tile(from) then player:teleportTo(from,true) end
+    end
+    return true
+end'''
     if rel in HANDLERS:
         fn=HANDLERS[rel]
         return 'return Angelion18.mech.'+fn

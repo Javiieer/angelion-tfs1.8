@@ -174,10 +174,26 @@ assert(not use(p,necklace,nil,corpse))
 corpse.pos.z,necklace.blocked=12,true
 use(p,necklace,nil,corpse)
 assert(not p.s[36205] and not necklace.used)
+local doors=dofile("data/angelion/quest_doors.lua")
+local door,entry,from=obj(5131),Position(33269,32446,12),Position(33269,32445,12)
+function door:getActionId() return 36205 end
+function door:getUniqueId() return 65536 end
+function Tile() return {getHouse=noop,hasFlag=noop,getCreatureCount=function() return 0 end} end
+entry.sendSingleSoundEffect=noop
+for _,player in ipairs({p,q}) do
+    player.sendTextMessage=noop
+    function player:getPlayer() return self end
+    function player:teleportTo(dest) self.dest=dest return true end
+end
+assert(doors.use(p,door,entry) and door.id==5131 and not p.dest)
 necklace.blocked=false
 use(p,necklace,nil,corpse)
 use(p,necklace,nil,corpse)
 assert(p.s[36205]==1 and necklace.used==1)
+assert(doors.use(p,door,entry) and door.id==5132 and p.dest==entry)
+assert(doors.step(p,door,entry,from))
+assert(not doors.step(q,door,entry,from) and q.dest==from and not q.s[36205])
+print("OK R6: amulet -> Koshei door 36205, failed consumption and second player")
 for aid=9901,9904 do
     local grant=dofile("reserve/Use/aid-"..aid..".lua")
     assert(not grant(p) and not p.s[9000])

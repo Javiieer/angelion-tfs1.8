@@ -144,7 +144,10 @@ end"""
     return true
 end"""
         elif rel in ('quests/lastdoor.lua','poilast.lua'):
-            module=module_with('door',poi=True,uid=rel=='quests/lastdoor.lua',finish=rel=='poilast.lua')
+            # No evidence connects the eighth donor flag to any of the seven
+            # registered thrones. Never grant 83422 or open UID 5999 by analogy.
+            module="""-- Unbound POI ending. Missing source for storage 10006.
+return function() return false end"""
         elif path.startswith(('data/actions/','data/movements/')):
             try:
                 prize=port.reward(rel,0,code) if path.startswith('data/actions/') else None
