@@ -46,7 +46,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
-| Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, primera tarea, recompensa de cocodrilos y combate/entrada/salida de The Snapper verificados por tramos; tareas restantes y otros jefes pendientes |
+| Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, primera tarea, recompensa de cocodrilos y acceso/combate/salida de 12 salas de jefe verificados por tramos; tareas restantes, botín y variantes pendientes |
 | Perfil optativo de migración R6 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
@@ -73,7 +73,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Regalo de Postman y entrega a Dermot](https://github.com/Javiieer/angelion-tfs1.8/pull/26), [precios de correo](https://github.com/Javiieer/angelion-tfs1.8/pull/28) y [accesos clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/29) [adicionales](https://github.com/Javiieer/angelion-tfs1.8/pull/30).
 
 - **The Thieves Guild:** [Carlin](https://github.com/Javiieer/angelion-tfs1.8/pull/31), [documentos](https://github.com/Javiieer/angelion-tfs1.8/pull/32), [disfraz](https://github.com/Javiieer/angelion-tfs1.8/pull/33), [Venore](https://github.com/Javiieer/angelion-tfs1.8/pull/34), [cáliz](https://github.com/Javiieer/angelion-tfs1.8/pull/35), [pez](https://github.com/Javiieer/angelion-tfs1.8/pull/36) y [recompensa final](https://github.com/Javiieer/angelion-tfs1.8/pull/37) y [utilería del teatro](https://github.com/Javiieer/angelion-tfs1.8/pull/38).
-- [Paw and Fur: tareas originales y conteos](https://github.com/Javiieer/angelion-tfs1.8/pull/39).
+- [Paw and Fur: tareas originales y conteos](https://github.com/Javiieer/angelion-tfs1.8/pull/39), [12 salas de jefe](https://github.com/Javiieer/angelion-tfs1.8/pull/40).
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
