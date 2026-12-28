@@ -57,20 +57,7 @@ function M.enchant(player,item,_,target,p)
     end
     return true
 end
-function M.documents(player,item)
-    local brother=player:getStorageValue(15001)==1
-    if not brother and player:getStorageValue(15002)~=1 then return false end
-    local rank=Angelion18.thing(item).itemid-7843
-    if player:getStorageValue(brother and 15003 or 15004)<rank then return false end
-    local key=rank==1 and (brother and 15009 or 15010) or 15009+rank
-    if player:getStorageValue(key)~=1 and item:remove(1) then
-        for _,look in ipairs(brother and {278,279} or {268,269}) do
-            if rank==1 then player:addOutfit(look) else player:addOutfitAddon(look,rank-1) end
-        end
-        player:setStorageValue(key,1)
-    end
-    return true
-end
+M.documents=dofile("data/angelion/orders.lua").documents
 function M.soil(_,item,_,target,p)
     local spec=soils[Angelion18.thing(item).itemid]
     if not spec or not isTarget(target,spec.useOn) then return false end

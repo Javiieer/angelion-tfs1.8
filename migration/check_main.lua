@@ -145,6 +145,13 @@ function p:teleportTo(dest)
     return true
 end
 local total,public,postal=0,0,0
+local ranks={}
+function p:kv()
+    return {scoped=function(_,scope)
+        assert(scope=="angelion-orders")
+        return {get=function(_,key) return ranks[key] end}
+    end}
+end
 for key,entry in pairs(r6.doors) do
     local aid,closed,open,mailbox=table.unpack(entry)
     if closed~=5745 then
@@ -157,6 +164,8 @@ for key,entry in pairs(r6.doors) do
         for _,stage in ipairs({-1,0,1}) do
             p.destination=nil
             p.storage[aid]=stage
+            ranks={}
+            if aid==15005 or aid==15006 then ranks[aid==15005 and "15004" or "15003"]=stage==1 and 4 or 0 end
             local allow=not mailbox and (aid==100 or stage>0)
             assert(use(p,door,pos,nil,pos))
             assert(door.itemid==(allow and open or closed) and (p.destination==pos)==allow)

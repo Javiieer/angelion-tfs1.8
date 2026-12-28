@@ -90,6 +90,9 @@ class Port:
         if name.endswith(('/Azerus.lua','/Palimuth.lua')):
             code = re.sub(r'function doCreatureSayWithDelay.*?(?=function creatureSayCallback)', '', code,flags=re.S)
             code = re.sub(r'doNPCTalkALot\((msgs1?),(\d+)\)',r'npcHandler:say(\1,cid,false,true,\2)',code)
+        if name in ('data/npc/scripts/bone.lua','data/npc/scripts/dream.lua'):
+            from orders import npc
+            return npc(name)
         if name in ('data/npc/scripts/The Bone Master.lua','data/npc/scripts/The Dream Master.lua'):
             from reserve import module_with
             first,male,shield=(21161,278,6433) if 'Bone' in name else (28341,268,6391)
@@ -430,6 +433,8 @@ npcHandler:addModule(FocusModule:new())"""
 
 
     def adapted(self, rel, kind, code):
+        if rel=='doc.lua' and kind=='Use':
+            return 'return dofile("data/angelion/orders.lua").lever'
         if rel=='pythiustherotten/pythiustherotten_enterance.lua':
             return 'return Angelion18.pythius.'+('enter' if kind=='StepIn' else 'drop')
         if rel == 'katanaquestdoor.lua' and kind == 'Use':
@@ -731,6 +736,8 @@ end"""
         migrate(self)
         reserve(self)
         finish(self)
+        from orders import install as install_orders
+        install_orders(self)
         from batch_r5 import audit
         batch_r5=audit(self)
         from batch_r6 import audit as audit_r6
