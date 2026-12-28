@@ -43,22 +43,23 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard → Isla del Destino → Thais | ✅ Recorrido continuo de prueba con personaje QA |
 | NPC, tiendas, banco y promoción | ✅ Casos específicos verificados |
 | Blessed Stake y What a Foolish Quest | 🟡 Tramos y recompensas verificados |
-| The Postman Missions | 🟡 Misiones 1–5 y 7–10 verificadas por tramos; misión 6 y beneficios restantes en revisión |
-| Perfil optativo de migración R5 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
+| The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
+| Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
+| Perfil optativo de migración R6 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
-### Inventario del perfil R5
+### Inventario del perfil R6
 
 | Clasificación del Lua original | Archivos |
 | :--- | ---: |
 | Adaptados al perfil | 932 |
-| Cubiertos por TFS nativo | 176 |
+| Cubiertos por TFS nativo | 177 |
 | Compartidos | 61 |
-| Reservados / parciales | 40 / 4 |
+| Reservados / parciales | 40 / 3 |
 | Sin código ejecutable | 6 |
 | Total revisado | 1,219 |
 
-Este inventario mide archivos de código, no el porcentaje de misiones completas. Consulta la [revisión R5](docs/REVISION-R5.md) para conocer las decisiones y lo que continúa pendiente.
+Este inventario mide archivos de código, no el porcentaje de misiones completas. Consulta la [revisión R6](docs/REVISION-R6.md) para conocer las decisiones y lo que continúa pendiente.
 
 ### Integraciones recientes
 
@@ -66,8 +67,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Salida clásica de Rookgaard](https://github.com/Javiieer/angelion-tfs1.8/pull/16), [banco](https://github.com/Javiieer/angelion-tfs1.8/pull/17) y [saludos de NPC](https://github.com/Javiieer/angelion-tfs1.8/pull/18).
 - [Promociones](https://github.com/Javiieer/angelion-tfs1.8/pull/20) y [firma de contrato de Bozo](https://github.com/Javiieer/angelion-tfs1.8/pull/21).
 - [Mediciones de Lokur y Kroox](https://github.com/Javiieer/angelion-tfs1.8/pull/22), [interacciones y viajes del Postman](https://github.com/Javiieer/angelion-tfs1.8/pull/23).
-- [Perfil R3](https://github.com/Javiieer/angelion-tfs1.8/pull/14), [perfil R4](https://github.com/Javiieer/angelion-tfs1.8/pull/19), [compatibilidad XML/Crystal](https://github.com/Javiieer/angelion-tfs1.8/pull/24) y [perfil R5](https://github.com/Javiieer/angelion-tfs1.8/pull/25).
-- [Regalo de Postman y entrega a Dermot](https://github.com/Javiieer/angelion-tfs1.8/pull/26).
+- [Perfil R3](https://github.com/Javiieer/angelion-tfs1.8/pull/14), [perfil R4](https://github.com/Javiieer/angelion-tfs1.8/pull/19), [compatibilidad XML/Crystal](https://github.com/Javiieer/angelion-tfs1.8/pull/24) y [perfil R5](https://github.com/Javiieer/angelion-tfs1.8/pull/25) y [perfil R6](https://github.com/Javiieer/angelion-tfs1.8/pull/27).
+- [Regalo de Postman y entrega a Dermot](https://github.com/Javiieer/angelion-tfs1.8/pull/26), [precios de correo](https://github.com/Javiieer/angelion-tfs1.8/pull/28) y [accesos clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/29) [adicionales](https://github.com/Javiieer/angelion-tfs1.8/pull/30).
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
