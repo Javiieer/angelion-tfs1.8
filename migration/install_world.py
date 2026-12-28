@@ -15,6 +15,8 @@ WORLD = {
     "house.xml": "1dc691f784ecf74e408b2252d25500a127c16dd2b1ec67e57e7729675d2898ff",
 }
 MAP_BYTES = 95_417_258
+# Explicit opt-in output; WORLD remains the immutable original input profile.
+YALAHAR_SPAWN_OUTPUT = "4d267ca33ac7da74917fded11f86458a284ed76a59956f3c496742e3b6602c10"
 
 
 def digest(path):
@@ -31,7 +33,13 @@ def verified(path, expected):
         raise ValueError(f"Archivo inesperado, ausente o alterado: {path}")
 
 
-def materialize(root):
+def _yalahar_spawn_bytes(source):
+    # Optional dependency; the default profile does not import the generator.
+    from apply_yalahar_spawns import generate
+    return generate(source.read_bytes())
+
+
+def materialize(root, yalahar_spawns=False):
     root = root.resolve(strict=True)
     for sub in ("artifacts", "data", "data/items", "data/world"):
         path = root / sub
@@ -43,10 +51,24 @@ def materialize(root):
     for name in ("spawn.xml", "house.xml"):
         verified(root / "artifacts" / name, WORLD[name])
     output = root / "data/world"
+    # Only the selected output hash changes; all upstream source hashes above
+    # still require the original artifacts, never a previously generated overlay.
+    output_world = dict(WORLD)
+    if yalahar_spawns:
+        output_world["spawn.xml"] = YALAHAR_SPAWN_OUTPUT
     missing = []
-    for name, expected in WORLD.items():
+    for name, expected in output_world.items():
         path = output / name
         if path.exists() or not physical(path):
+            if name == "spawn.xml" and physical(path) and path.is_file():
+                current = digest(path)
+                other = WORLD["spawn.xml"] if yalahar_spawns else YALAHAR_SPAWN_OUTPUT
+                if current == other and current != expected:
+                    raise ValueError(
+                        "spawn.xml pertenece al perfil contrario (original/--yalahar-spawns). "
+                        "No se reemplazará. Selecciona el perfil correspondiente o prepara "
+                        "un directorio nuevo con los artifacts originales."
+                    )
             verified(path, expected)
         else:
             missing.append(name)
@@ -68,11 +90,15 @@ def materialize(root):
                             buffer.write(chunk)
                     if total != MAP_BYTES:
                         raise ValueError("Tamaño del mapa inesperado")
+                elif name == "spawn.xml" and yalahar_spawns:
+                    # Recheck the pinned source even after preflight.
+                    verified(source, WORLD[name])
+                    buffer.write(_yalahar_spawn_bytes(source))
                 else:
                     with source.open("rb") as stream:
                         shutil.copyfileobj(stream, buffer)
                 buffer.seek(0)
-                if hashlib.file_digest(buffer, "sha256").hexdigest() != WORLD[name]:
+                if hashlib.file_digest(buffer, "sha256").hexdigest() != output_world[name]:
                     raise ValueError(f"No coincide el SHA-256 de {name}")
                 buffer.seek(0)
                 target = output / name
@@ -89,12 +115,19 @@ def materialize(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument(
+        "--yalahar-spawns", action="store_true",
+        help="Perfil optativo: añade únicamente Azerus y Palimuth en coordenadas de referencia provisionales; no reemplaza archivos existentes.",
+    )
     args = parser.parse_args()
     try:
-        count = materialize(args.root)
+        count = materialize(args.root, yalahar_spawns=args.yalahar_spawns)
     except (OSError, ValueError, lzma.LZMAError) as error:
         parser.exit(1, f"Verificación fallida: {error}\n")
-    print(f"Mundo Angelion ClientID verificado ({count} archivos nuevos).")
+    if args.yalahar_spawns:
+        print(f"Mundo Angelion ClientID con spawns Yalahar provisionales verificado ({count} archivos nuevos).")
+    else:
+        print(f"Mundo Angelion ClientID verificado ({count} archivos nuevos).")
 
 
 if __name__ == "__main__":

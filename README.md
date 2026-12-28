@@ -54,7 +54,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Annihilator Quest | ✅ Desde la palanca: equipo de cuatro jugadores, combate del pasillo, cuatro opciones excluyentes, salida por el portal, reinicio y persistencia comprobados en QA; llegada natural y balance pendientes |
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
-| Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; ubicación de NPCs y recorrido natural pendientes |
+| Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; Azerus y Palimuth aparecen y dialogan en perfil optativo; reconstrucción histórica y recorrido natural pendientes |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -108,6 +108,8 @@ python3 migration/install_world.py
 ```
 
 En Windows, puedes utilizar `py -3 migration/install_world.py` en lugar de `python3`. El materializador comprueba los hashes de los artefactos y no sustituye mapas diferentes.
+
+**Perfil optativo de Yalahar:** en una instancia nueva de QA con los artefactos originales, `python3 migration/install_world.py --yalahar-spawns` genera únicamente dos apariciones adicionales (Azerus y Palimuth). Se verificaron las apariciones y los diálogos con el servidor nativo y el perfil Lua adaptado. Las coordenadas se apoyan en referencias públicas y son provisionales, no una reconstrucción histórica certificada. No se reemplaza un mundo ya creado ni se modifica el perfil predeterminado.
 
 ### 2. Compilar el servidor
 
