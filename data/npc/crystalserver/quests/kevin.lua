@@ -69,7 +69,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local topic = npcHandler:getTopic(playerId)
-	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 8) or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
+	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 10) or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
 		npcHandler:setTopic(playerId, 0)
 	end
 
@@ -83,6 +83,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02) == 2 then
 			npcHandler:say("Excellent, you got it fixed! This will teach this mailbox a lesson indeed! Are you interested in another assignment?", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02, 3)
+			npcHandler:setTopic(playerId, 9)
+		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) < 1 then
+			npcHandler:say("You repaired the mailbox. Are you interested in another assignment?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03) == 2 then
 			npcHandler:say("You truly got him? Quite impressive. You are a very promising candidate! I think I have another mission for you. Are you interested?", npc, creature)
@@ -150,9 +153,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03) == 3 then
 			npcHandler:say("So are you ready for another mission?", npc, creature)
 			npcHandler:setTopic(playerId, 11)
-		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 1 then
+		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03) < 1 then
 			npcHandler:say("So are you ready for another mission?", npc, creature)
 			npcHandler:setTopic(playerId, 10)
+		elseif player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03) == 1 then
+			npcHandler:say("First you need to complete your current mission.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "dress pattern") then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 2 then
@@ -214,14 +220,22 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 9 then
-			npcHandler:say("For your noble deeds I grant you the title Assistant Postofficer. All Postofficers will charge you less money from now on. After every second mission ask me for an ADVANCEMENT. Your next task will be a bit more challenging. Do you feel ready for it?", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 1)
-			npcHandler:setTopic(playerId, 10)
-		elseif npcHandler:getTopic(playerId) == 10 then
-			npcHandler:say("I need you to deliver a bill to the stage magician David Brassacres. He's hiding from his creditors somewhere in Venore. It's likely you will have to trick him somehow to reveal his identity. Report back when you delivered this bill.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03, 1)
-			player:addItem(3216, 1)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) < 1 then
+				npcHandler:say("For your noble deeds I grant you the title Assistant Postofficer. All Postofficers will charge you less money from now on. After every second mission ask me for an ADVANCEMENT. Your next task will be a bit more challenging. Do you feel ready for it?", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 1)
+				npcHandler:setTopic(playerId, 10)
+			end
+		elseif npcHandler:getTopic(playerId) == 10 then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission02) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03) < 1 then
+				if player:addItem(3216, 1, false) then
+					npcHandler:say("I need you to deliver a bill to the stage magician David Brassacres. He's hiding from his creditors somewhere in Venore. It's likely you will have to trick him somehow to reveal his identity. Report back when you delivered this bill.", npc, creature)
+					player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03, 1)
+				else
+					npcHandler:say("You need enough room to carry the bill.", npc, creature)
+				end
+			end
 		elseif npcHandler:getTopic(playerId) == 11 then
 			npcHandler:say("Ok, listen: we have some serious trouble with agressive dogs lately. We have accumulated some bones as a sort of pacifier but we need more. Collect 20 bones like the one in my room to the left and report here.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03, 3)
