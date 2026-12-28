@@ -61,16 +61,24 @@ local function creatureSayCallback(npc, creature, type, message)
 	if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03) ~= 1 then
 		return true
 	end
+	if npcHandler:getTopic(playerId) == 7 and not string.lower(message):match("^%s*yes%s*$") then
+		npcHandler:setTopic(playerId, 6)
+	end
 	if MsgContains(message, "bill") then
 		if npcHandler:getTopic(playerId) == 6 then
 			npcHandler:say("A bill? Oh boy so you are delivering another bill to poor me?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
 		end
 	elseif MsgContains(message, "yes") then
-		if player:removeItem(3216, 1) and npcHandler:getTopic(playerId) == 7 then
-			npcHandler:say("Ok, ok, I'll take it. I guess I have no other choice anyways. And now leave me alone in my misery please.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03, 2)
-			npcHandler:setTopic(playerId, 0)
+		if npcHandler:getTopic(playerId) == 7 and string.lower(message):match("^%s*yes%s*$") then
+			npcHandler:setTopic(playerId, 6)
+			if player:removeItem(3216, 1) then
+				npcHandler:say("Ok, ok, I'll take it. I guess I have no other choice anyways. And now leave me alone in my misery please.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03, 2)
+				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("You do not have the bill.", npc, creature)
+			end
 		end
 	elseif MsgContains(message, "hat") then
 		if npcHandler:getTopic(playerId) < 1 then
