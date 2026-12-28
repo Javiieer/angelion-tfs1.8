@@ -27,7 +27,20 @@ function Position(x,y,z)
     if type(x)=='table' then return Position(x.x,x.y,x.z) end
     return {x=x,y=y,z=z,sendMagicEffect=function() end}
 end
-function Tile(pos) return {getCreatureCount=function() return occupied and 1 or 0 end} end
+local roomOccupants = {}
+local function mockOccupant(name, summoned)
+    return {isMonster=function() return true end, getName=function() return name end,
+        getMaster=function() return summoned and {} or nil end}
+end
+function Tile(pos)
+    return {
+        getCreatureCount=function() return occupied and 1 or #roomOccupants end,
+        getCreatures=function()
+            if occupied then return {{isMonster=function() return false end}} end
+            return roomOccupants
+        end
+    }
+end
 function pushThing(item) return {itemid=item:getId(),uid=item:getUniqueId(),actionid=item:getActionId()} end
 function doTeleportThing(id,pos) return Player(id):teleportTo(pos) end
 function doPlayerSetTown(id,town) Player(id).town=town end
@@ -218,6 +231,15 @@ for n,t in ipairs(Angelion18.tasks) do
         invoke(row,p)
         assert(serial==created and not stranger.s[t.boss+100] and p.s[t.boss+100]==1)
         occupied=false
+        if t.boss == 14003 then
+            roomOccupants={mockOccupant('Necromancer', true)}
+            invoke(row,p)
+            assert(serial==created and p.s[t.boss+100]==1)
+            roomOccupants={mockOccupant('Necropharus', false)}
+            invoke(row,p)
+            assert(serial==created and p.s[t.boss+100]==1)
+            roomOccupants={mockOccupant('Necromancer', false),mockOccupant('Necromancer', false),mockOccupant('Necromancer', false),mockOccupant('Necromancer', false)}
+        end
         local create,teleport=Game.createMonster,p.teleportTo
         local removed=false
         Game.createMonster=function() return {remove=function() removed=true end} end
@@ -228,6 +250,7 @@ for n,t in ipairs(Angelion18.tasks) do
         invoke(row,p)
         invoke(row,p)
         assert(p.s[t.boss+100]==2 and serial==created+1)
+        if t.boss==14003 then assert(#roomOccupants==4);roomOccupants={} end
     end
 end
 assert(p.s[65535]==1 and p.s[14503]==1 and p.s[14501]==p.s[32150])
