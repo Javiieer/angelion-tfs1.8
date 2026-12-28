@@ -39,6 +39,21 @@ def check_map(buf,doors):
     for pos,cid in INDEX['aid']['62378']:
         exactly(b'\xfe\x06'+esc(struct.pack('<HBH',cid,4,62378))+b'\xff',pos)
 
+    # Original tile payloads for Paradox and POI mechanisms, including the
+    # empty landing squares. Encode x/y offsets just like other OTBM fields.
+    for (x,y,z),payload in {
+        (32497,31887,7):'096700fe06e911fffe06320e05f92affff',
+        (32481,31904,5):'0301000000099901fe06d40a04fb2affff',
+        (32479,31900,5):'09af01ff', (32476,31900,5):'fe06af0104fc2affff',
+        (32478,31904,5):'0301000000099901ff',
+        (32906,32287,12):'fe06af0105aecaffff', (32854,32321,11):'095f01ff',
+        (32826,32273,12):'fe06af0105d738ffff',
+        (32767,32358,15):'fe066101048441ffff', (32754,32365,15):'095f01ff',
+        (32749,32382,15):'096101fe06100a048541ffff', (32725,32381,15):'099901ff',
+        (32741,32382,15):'096101fe06100a048641ffff', (32827,32241,12):'099a01ff',
+    }.items():
+        node=b'\xfe\x05'+esc(bytes([x%256,y%256]))+bytes.fromhex(payload)
+        assert sum(location(m.start())==(x,y,z) for m in re.finditer(re.escape(node),buf))==1,(x,y,z)
     # Four empty, untagged chests stand on the original effect tiles.
     for x in range(32477,32481):
         node=b'\xfe\x05'+bytes([x%256,31900%256])+bytes.fromhex('0301000000099901fe061109fffe06a809ffff')

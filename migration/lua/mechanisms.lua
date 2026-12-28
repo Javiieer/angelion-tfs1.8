@@ -209,13 +209,55 @@ function M.paradoxRoom(player,item)
     end
     return true
 end
-function M.box(moved,_,p)
-    if moved:getId()~=cid(1739) then return true end
+-- A switch only owns the ladder that it created. Never remove stack position 1.
+local marker="angelion-switch"
+local function makeLadder(target,sid,switch)
+    if at(target,sid) then return nil end
+    local obj=create(target,sid)
+    if obj and not obj:setCustomAttribute(marker,switch) then obj:remove() return nil end
+    return obj
+end
+local function removeLadder(target,sid,switch)
+    local obj=at(target,sid)
+    if not obj or obj:getCustomAttribute(marker)~=switch then return true end
+    return obj:remove()
+end
+function M.box(moved,tile,p)
+    if tile:getId()~=431 or moved:getId()~=cid(1739) then return true end
     local ladder={32478,31904,5}
-    if at(coords(p),1739) then put(ladder,1386)
-    else
-        local obj=at(ladder,1386)
-        if obj then obj:remove() end
+    if at(coords(p),1739) then makeLadder(ladder,1386,11004)
+    else removeLadder(ladder,1386,11004) end
+    return true
+end
+function M.paradoxCrate(player,item)
+    if item:getId()~=cid(1945) or player:getStorageValue(10008)~=-1 then return true end
+    local target={32479,31900,5}
+    if at(target,1739) or not free(target) then return true end
+    local crate=create(target,1739)
+    if not crate then return true end
+    if not item:transform(cid(1946)) or item:getId()~=cid(1946) then
+        crate:remove()
+        return true
+    end
+    player:setStorageValue(10008,1)
+    return true
+end
+local poiStairs={32854,32321,11}
+function M.poiDown(_,pad)
+    if pad:getId()~=cid(426) then return true end
+    local stairs=makeLadder(poiStairs,5543,51886)
+    if stairs and (not pad:transform(cid(425)) or pad:getId()~=cid(425)) then stairs:remove() end
+    return true
+end
+function M.poiUp(_,pad,p)
+    if pad:getId()~=cid(425) or not free(coords(p)) then return true end
+    if removeLadder(poiStairs,5543,51886) then pad:transform(cid(426)) end
+    return true
+end
+function M.poiExplosion(player,pad)
+    if pad:getId()==431 and player:getStorageValue(45114)==-1 then
+        player:setStorageValue(45114,1)
+        for y=32274,32279 do Position(32826,y,12):sendMagicEffect(4) end
     end
     return true
 end
@@ -323,7 +365,8 @@ end
 function M.key(player)
     if player:getStorageValue(10004)==-1 then
         local key=Game.createItem(cid(2089),1)
-        key:setActionId(3899)
+        if not key then return true end
+        if not key:setActionId(3899) or key:getActionId()~=3899 then key:remove() return true end
         deliver(player,key,10004)
     end
     return true

@@ -27,7 +27,9 @@ local function object(id,p,uid,aid)
     function obj:getId() return self.id end
     function obj:getUniqueId() return self.uid end
     function obj:getActionId() return self.aid end
-    function obj:setActionId(a) self.aid=a end
+    function obj:setActionId(a) self.aid=a return true end
+    function obj:setCustomAttribute(k,v) self[k]=v return true end
+    function obj:getCustomAttribute(k) return self[k] end
     function obj:transform(i) self.id=i return true end
     function obj:remove() assert(not self.gone) self.gone=true return true end
     function obj:setDestination(dest) self.dest=dest end
@@ -121,6 +123,38 @@ for _,n in ipairs({12942,51061}) do
     assert(not get(portals[aid],1387))
     assert(tester.pos.x==(aid==2222 and 32875 or 32920))
 end
+do
+    local keyUse=trigger('Use',11001)
+    local buyer=player(66)
+    local create=Game.createItem
+    Game.createItem=function() return nil end
+    keyUse(buyer)
+    assert(not buyer.s[10004])
+    Game.createItem=create
+    buyer.full=true
+    keyUse(buyer)
+    assert(not buyer.s[10004] and buyer.grants==0)
+    buyer.full=false
+    keyUse(buyer) keyUse(buyer)
+    assert(buyer.s[10004]==1 and buyer.grants==1 and buyer.gift.aid==3899 and buyer.gift.id==cid(2089))
+    local crank,lever=trigger('Use',11003)
+    local dest={32479,31900,5}
+    local change=lever.transform
+    lever.transform=function() return false end
+    crank(buyer)
+    assert(not buyer.s[10008] and not get(dest,1739))
+    lever.transform=change
+    occupied[key(at(dest))]=true
+    crank(buyer)
+    assert(not buyer.s[10008] and not get(dest,1739))
+    occupied[key(at(dest))]=nil
+    crank(buyer)
+    assert(get(dest,1739) and buyer.s[10008]==1 and lever.id==2773)
+    get(dest,1739):remove()
+    lever.id=2772
+    crank(buyer)
+    assert(not get(dest,1739))
+end
 local stair={32478,31904,5}
 local box=put({32476,31900,5,1739})
 trigger('AddItem',11004)(box)
@@ -128,6 +162,67 @@ assert(get(stair,1386))
 box:remove()
 trigger('RemoveItem',11004)(box)
 assert(not get(stair,1386))
+local foreign=put({32478,31904,5,1386})
+trigger('RemoveItem',11004)(box)
+assert(not foreign.gone)
+foreign:remove()
+do
+    local press,pad=trigger('StepIn',51886)
+    local release=trigger('StepOut',51886)
+    local dest={32854,32321,11}
+    local decoy=put({32854,32321,11,2160})
+    local change=pad.transform
+    pad.transform=function() return false end
+    press()
+    assert(pad.id==431 and not get(dest,5543))
+    pad.transform=change
+    local existing=put({32854,32321,11,5543})
+    press() release()
+    assert(not existing.gone and pad.id==431)
+    existing:remove()
+    press() press()
+    assert(pad.id==430 and get(dest,5543))
+    occupied['32906,32287,12']=true
+    release()
+    assert(pad.id==430 and get(dest,5543))
+    occupied['32906,32287,12']=nil
+    release() release()
+    assert(pad.id==431 and not get(dest,5543) and not decoy.gone)
+    local explode=trigger('StepIn',14551)
+    local oldPosition,effects=Position,0
+    function Position(x,y,z)
+        local p=oldPosition(x,y,z)
+        function p:sendMagicEffect(effect)
+            effects=effects+1
+            assert(x==32826 and y==32273+effects and z==12 and effect==4)
+        end
+        return p
+    end
+    explode() explode()
+    Position=oldPosition
+    assert(effects==6 and tester.s[45114]==1)
+    for _,s in ipairs({{16772,32754,32365,15},{16773,32725,32381,15},{16774,32827,32241,12}}) do
+        local run,obj=trigger('StepIn',s[1])
+        local p=at(index['StepIn'..s[1]].anchors[1][1])
+        local id,previous=obj.id,tester.pos
+        obj.id=431
+        run()
+        assert(tester.pos==previous)
+        obj.id=id
+        local teleport=tester.teleportTo
+        function tester:teleportTo(to,push)
+            if not push then return false end
+            self.pos=to
+            return true
+        end
+        handlers['stepinaid'..s[1]](tester,obj,p,p)
+        assert(tester.pos==p)
+        tester.teleportTo=teleport
+        run()
+        assert(tester.pos.x==s[2] and tester.pos.y==s[3] and tester.pos.z==s[4])
+    end
+    print("OK R6: POI stairs, six effects, three portals, Paradox key, crate and ladder ownership")
+end
 trigger('StepIn',13003)()
 assert(get({32478,31902,7},1385))
 tick(45000)
