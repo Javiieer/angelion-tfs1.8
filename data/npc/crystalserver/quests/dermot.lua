@@ -58,6 +58,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if npcHandler:getTopic(playerId) == 1 and not string.lower(message):match("^%s*yes%s*$") then
+		npcHandler:setTopic(playerId, 0)
+	end
+
 	if MsgContains(message, "present") then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05) == 2 then
 			npcHandler:say("You have a present for me?? Realy?", npc, creature)
@@ -68,10 +72,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 2)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			if player:removeItem(3218, 1) then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05) == 2 and player:removeItem(3218, 1) then
 				npcHandler:say("Thank you very much!", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05, 3)
-				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("You don't have the present.", npc, creature)
 			end
 		elseif npcHandler:getTopic(playerId) == 2 then
 			if player:removeMoneyBank(2000) then
