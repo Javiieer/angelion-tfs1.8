@@ -452,12 +452,12 @@ La marca acredita XML y Lua generados. El perfil usa NpcSystem de TFS y el carga
 - [x] Rokyn · data/npc/scripts/bank.lua
 - [x] Romella · data/npc/scripts/Romella.lua
 - [x] Romir · data/npc/scripts/Romir.lua
-- [x] Rose · data/npc/scripts/default.lua
+- [x] Rose · data/npc/scripts/Rose.lua
 - [x] Ross · data/npc/scripts/Ross.lua
 - [x] Rowenna · data/npc/scripts/Rowenna.lua
 - [x] Rudolph · data/npc/scripts/Rudolph.lua
 - [x] Ruprecht · data/npc/scripts/Ruprecht.lua
-- [x] Sam · data/npc/scripts/default.lua
+- [x] Sam · data/npc/scripts/Sam.lua
 - [x] Samir · data/npc/scripts/Samir.lua
 - [x] Sandra · data/npc/scripts/Sandra.lua
 - [x] Santiago · data/npc/scripts/npc/cockroachlegs.lua

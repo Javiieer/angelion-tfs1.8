@@ -52,7 +52,18 @@ def items(port):
             if label=='rozjebka':
                 cutters.update({r['client']:True for r in targets})
             if label=='doors':
-                targets=[r for r in targets if r['client'] in (5745,5746)]
+                # Route original quest keys through the engine's existing key-door handler.
+                keys = [r for r in targets if r['number'] in (10032,10091)]
+                if {r['client'] for r in keys} != {9113,9172}:
+                    raise ValueError('Unexpected key mapping')
+                doors = 'scripts/actions/others/doors.lua'
+                base = (port.target/doors).read_text('utf8')
+                if base.count('keyDoor:register()') != 1:
+                    raise ValueError('Unexpected key handler')
+                patches[doors] = base.replace('keyDoor:register()', 'keyDoor:id(9113, 9172)\nkeyDoor:register()')
+                for row in keys:
+                    row.update(status='Ampliación nativa',installed=doors)
+                targets=[r for r in targets if r['client'] in (5745,5746,6800,6802)]
             if label=='machine':
                 targets=[r for r in targets if r['number'] in (7911,7912,7915,7916)]
         elif '/foods/' in path and label!='food':

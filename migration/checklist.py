@@ -7,7 +7,7 @@ import sys
 from angelion import ROOT, STAGE, INDEX, write
 from check_angelion import check
 
-PORTED = {'NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
+PORTED = {'Biblioteca adaptada','NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
 NATIVE={'Selector nativo','Palabras distintas','Motor C++','Programación del motor'}
 RESERVE={'Compilado sin anclaje','Compilado sin XML','Sin XML activo'}
 PREVIOUS = {'Lote previo','QA previo','Paquete QA'}
@@ -35,21 +35,23 @@ def generate(out):
     grouped['Total'] = Counter(files.values())
     summary = ['# Checklist de Angelion en TFS 1.8 / 8.60', '',
         'El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. '
-        '«Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Reserva» compila fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. '
+        '«Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Plantillas» agrupa copias equivalentes a un script activo. «Reserva» queda fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. '
         'Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.', '',
-        '| Grupo | Originales | Adaptados | De ellos, previos | Motor | Reserva | Otros |',
-        '|---|---:|---:|---:|---:|---:|---:|']
+        '| Grupo | Originales | Adaptados | De ellos, previos | Motor | Plantillas | Reserva | Otros |',
+        '|---|---:|---:|---:|---:|---:|---:|---:|']
     for group, counter in sorted(grouped.items(), key=lambda p: (p[0]=='Total',p[0])):
         done = sum(counter[k] for k in PORTED)
         previous = sum(counter[k] for k in PREVIOUS)
         native=sum(counter[k] for k in NATIVE)
+        shared=counter['Plantilla compartida']
         reserve=sum(counter[k] for k in RESERVE)
-        summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {native} | {reserve} | {counter.total()-done-native-reserve} |')
+        summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {native} | {shared} | {reserve} | {counter.total()-done-native-reserve-shared} |')
     summary += ['', '[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · '
         '[Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · '
-        '[Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
+        '[Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
         '- [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.',
         '- [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.',
+        '- [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.',
         '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
@@ -81,8 +83,8 @@ def generate(out):
     for mission in data['missions']:
         summary.append(f"- [ ] {mission['name']} · storage {mission['storageid']} · {mission['startvalue']} a {mission['endvalue']}")
     summary += ['', '## Pendientes prioritarios', '',
-        '- [ ] Resolver el UID 64111 duplicado y los UID 10300 a 10303 y 64115 ausentes en el mapa.',
-        '- [ ] Revisar los 15 selectores de ítem retenidos, los 278 registros de equipo y los 68 de campos.',
+        '- [ ] Validar los dos cofres 64111 en el cliente. Faltan los UID 10300 a 10303 y 64115 en el mapa.',
+        '- [ ] Resolver los 11 selectores de uso y los 10 conflictos de equipo y campos. Verificar la creación de campos fuera del combate.',
         '- [ ] Validar en el cliente los mecanismos de R2. AID 6462 conserva el anillo mientras falten los árboles.',
         '- [ ] Verificar la paridad de los registros nativos y los cambios de permisos, economía y palabras de hechizo.',
         '- [ ] Revisar los mods XML AntiBot y First Items por separado. No forman parte de los 1,219 Lua.']
@@ -127,6 +129,11 @@ def generate(out):
         for n, entries in sorted(INDEX[kind].items(), key=lambda x:int(x[0])):
             if (kind,n) not in seen:
                 coords=', '.join('/'.join(map(str,p))+f' ({i})' for p,i in entries)
+                if kind=='uid' and n=='64111':
+                    lines.append(f"- [x] {n} · {coords} · duplicado atendido por AID 2000 y posición · simulado · [límites](CAMBIOS-R3.md)")
+                    continue
+                if (kind,n) in {('uid','62382'), ('aid','42535')}:
+                    coords+=' · [Sam y Kroox](CAMBIOS-R3.md) · pendiente en cliente'
                 lines.append(f"- [ ] {n} · {coords}"+(' · duplicado' if kind=='uid' and len(entries)>1 else ''))
         lines.append('')
     write(report/'CHECK-UID-AID.md','\n'.join(lines))
@@ -137,7 +144,9 @@ def generate(out):
         by_file[r['file']].add(r['status'])
     for name, status in sorted(files.items()):
         extra = ''
-        if status not in PORTED and name in by_file:
+        if name in data['aliases']:
+            extra=' · '+data['aliases'][name]
+        elif status not in PORTED and name in by_file:
             extra = ' · '+', '.join(sorted(by_file[name]))
         lines.append(f"- [{'x' if status in PORTED else ' '}] `{name}` · {status}{extra}")
     write(report/'CHECK-SCRIPTS.md','\n'.join(lines))
@@ -150,11 +159,11 @@ def generate(out):
     for npc, direction, reason, offer in data['offers']:
         lines.append(f"- [ ] {npc} · {direction} · {reason} · {', '.join(offer)}")
     write(report/'CHECK-NPC.md','\n'.join(lines))
-    lines=['# Excepciones de Angelion R2','',
+    lines=['# Excepciones de Angelion tras R3','',
            '## Registros de ítem sin activar','',
            '| Evento | ServerID | ClientID | Archivo | Motivo |','|---|---:|---:|---|---|']
     for row in data['events']:
-        if row['selector']=='id' and not row.get('installed') and not row.get('native') and not row['status'].startswith('Revisar '):
+        if row['selector']=='id' and not row.get('installed') and not row.get('native') and 'itemName' not in row and not row['status'].startswith('Revisar '):
             lines.append(f"| {row['kind']} | {row['number']} | {row['client']} | {row['file']} | {row['status']} |")
     lines+=['','## XML sin posición de activación en este mapa','']
     for row in data['events']:
@@ -163,15 +172,26 @@ def generate(out):
             lines.append(f"- [ ] {row['selector'].upper()} {row['number']} · {row['kind']} · {row['file']} · {description}")
     lines+=['','## Fuentes que requieren decisión o carecen de registro','']
     for path,status in sorted(files.items()):
-        if status not in PORTED|NATIVE|RESERVE|{'Biblioteca sin código','Biblioteca heredada'}:
+        if status not in PORTED|NATIVE|RESERVE|{'Biblioteca sin código','Biblioteca heredada','Plantilla compartida'}:
             lines.append(f'- [ ] {path} · {status}')
     lines+=['','## Referencias nativas','',
         'El campo native de report.json identifica la fuente del motor cuando se encontró el selector. '
-        'Los registros de equipamiento y campos internos requieren revisar la implementación de C++ por separado.','']
+        'Los 346 registros de equipo y campos, incluidos los diez conflictos, se detallan en [Movimientos R3](MOVIMIENTOS-R3.md).','']
     for row in data['native']:
         installed=row.get('installed') or row.get('native') or 'Sin equivalencia'
         lines.append(f"- {row['value']} · {row['file']} → {installed}")
     write(report/'EXCEPCIONES-R2.md','\n'.join(lines))
+    lines=['# Equipo y campos de Angelion en TFS 1.8','',
+           'Cada fila representa un evento de movements.xml. Los dos identificadores corresponden al servidor original y al catálogo 8.60. '
+           'El cotejo es estático. Véanse los [alcances y pendientes](CAMBIOS-R3.md).','',
+           '| Evento | ServerID | ClientID | Objeto | Ranura original | Estado | Detalle | Referencia |',
+           '|---|---:|---:|---|---|---|---|---|']
+    for row in data['events']:
+        if 'itemName' in row:
+            ref=row.get('installed') or row.get('native') or 'Pendiente'
+            lines.append(f"| {row['kind']} | {row['number']} | {row['client']} | {row['itemName']} | "
+                         f"{row.get('expectedSlot','')} | {row['status']} | {row['detail']} | {ref} |")
+    write(report/'MOVIMIENTOS-R3.md','\n'.join(lines))
 
 
 if __name__=='__main__':

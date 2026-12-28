@@ -94,6 +94,8 @@ def install(port):
             row['status']='Revisar equipo en el motor'
         elif row['status'].startswith('Función') and row['kind']!='Use':
             row['status']='Revisar campo en el motor'
+    from catalog_events import catalog_events
+    catalog_events(port, catalog)
     swaps={}
     for row in port.events:
         if row['kind']=='Use' and row['status']=='Función del motor, cotejar':
@@ -142,6 +144,20 @@ assert(signsEvent:register())""")
     port.files['data/globalevents/scripts/napis.lua']='Evento'
     for name in ('ZzaionRaid','raidSystem'):
         port.files['data/globalevents/scripts/'+name+'.lua']='Evento'
+    # Keep the XML's chosen dialogue. Verify identical unused templates against
+    # the default handler and report them as aliases, never as new active NPCs.
+    default = 'data/npc/scripts/default.lua'
+    sample = ' '.join(port.source(default).split())
+    aliases = {}
+    identical = port.lua.eval('function(a,b) return string.dump(assert(load(a)),true) == string.dump(assert(load(b)),true) end')
+    assert port.files[default] == 'NPC XML'
+    for path,status in port.files.items():
+        if status=='Sin XML activo' and ' '.join(port.source(path).split()) == sample:
+            # Require identical Lua bytecode as well, including constants.
+            if identical(port.npc_script(path), port.npc_script(default)):
+                aliases[path] = default
+                port.files[path]='Plantilla compartida'
+    port.aliases=aliases
     # Keep orphaned NPC files compiled and selectable without loading unused scripts into the server.
     for path,status in port.files.items():
         if status=='Sin XML activo':
@@ -149,6 +165,11 @@ assert(signsEvent:register())""")
         elif status=='Pendiente' and ('/lib/' in path):
             text=re.sub(r'--[^\n]*','',port.source(path)).strip()
             port.files[path]='Biblioteca sin código' if not text else 'Biblioteca heredada'
+    for name in ('001-class','002-wait','004-database','011-string','012-table','031-vocations',
+                 '032-position','033-ip','034-exhaustion','051-storages','101-war'):
+        path='data/lib/'+name+'.lua'
+        assert port.files[path]=='Biblioteca heredada'
+        port.files[path]='Biblioteca adaptada'
     for group in ('actions','movements','talkactions','spells','weapons','creaturescripts','globalevents'):
         bindings=set()
         for node in ET.fromstring(port.source(f'data/{group}/{group}.xml')):

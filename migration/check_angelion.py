@@ -49,6 +49,8 @@ def check(out):
             kind = event['kind'].lower()
             assert str(event['client']) not in native.get(kind, {}), event
     runtime.execute((ROOT/'migration/check_extra.lua').read_text('utf8'),runtime.table_from(itemkeys))
+    from check_r3 import check as check_r3
+    check_r3(out, report)
     print('OK', len(rows), 'generated bindings, 40 reused from PRs 7/9/10, 24 from PR 1')
 
 

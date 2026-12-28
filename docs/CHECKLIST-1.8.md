@@ -1,25 +1,26 @@
 # Checklist de Angelion en TFS 1.8 / 8.60
 
-El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. «Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Reserva» compila fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.
+El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. «Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Plantillas» agrupa copias equivalentes a un script activo. «Reserva» queda fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.
 
-| Grupo | Originales | Adaptados | De ellos, previos | Motor | Reserva | Otros |
-|---|---:|---:|---:|---:|---:|---:|
-| actions | 265 | 198 | 32 | 36 | 26 | 5 |
-| creaturescripts | 14 | 7 | 0 | 4 | 2 | 1 |
-| globalevents | 10 | 4 | 1 | 2 | 2 | 2 |
-| lib | 16 | 1 | 0 | 0 | 0 | 15 |
-| movements | 170 | 135 | 7 | 3 | 31 | 1 |
-| npc | 591 | 537 | 0 | 0 | 47 | 7 |
-| raids | 2 | 0 | 0 | 0 | 1 | 1 |
-| spells | 91 | 2 | 0 | 80 | 8 | 1 |
-| talkactions | 56 | 20 | 3 | 26 | 7 | 3 |
-| weapons | 4 | 0 | 0 | 3 | 0 | 1 |
-| Total | 1219 | 904 | 43 | 154 | 124 | 37 |
+| Grupo | Originales | Adaptados | De ellos, previos | Motor | Plantillas | Reserva | Otros |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| actions | 265 | 198 | 32 | 36 | 0 | 26 | 5 |
+| creaturescripts | 14 | 7 | 0 | 4 | 0 | 2 | 1 |
+| globalevents | 10 | 4 | 1 | 2 | 0 | 2 | 2 |
+| lib | 16 | 13 | 0 | 0 | 0 | 0 | 3 |
+| movements | 170 | 134 | 7 | 4 | 0 | 31 | 1 |
+| npc | 591 | 539 | 0 | 0 | 39 | 6 | 7 |
+| raids | 2 | 0 | 0 | 0 | 0 | 1 | 1 |
+| spells | 91 | 2 | 0 | 80 | 0 | 8 | 1 |
+| talkactions | 56 | 20 | 3 | 26 | 0 | 7 | 3 |
+| weapons | 4 | 0 | 0 | 3 | 0 | 0 | 1 |
+| Total | 1219 | 917 | 43 | 155 | 39 | 83 | 25 |
 
-[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)
+[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)
 
 - [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.
 - [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.
+- [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.
 - [ ] Las verificaciones dentro del juego quedan a cargo del dueño.
 
 ## Pruebas con dobles de la API de TFS
@@ -103,8 +104,8 @@ El inicio usa 14503. Los puntos se reflejan en 14501 y el rango en 14502. El XML
 
 ## Pendientes prioritarios
 
-- [ ] Resolver el UID 64111 duplicado y los UID 10300 a 10303 y 64115 ausentes en el mapa.
-- [ ] Revisar los 15 selectores de ítem retenidos, los 278 registros de equipo y los 68 de campos.
+- [ ] Validar los dos cofres 64111 en el cliente. Faltan los UID 10300 a 10303 y 64115 en el mapa.
+- [ ] Resolver los 11 selectores de uso y los 10 conflictos de equipo y campos. Verificar la creación de campos fuera del combate.
 - [ ] Validar en el cliente los mecanismos de R2. AID 6462 conserva el anillo mientras falten los árboles.
 - [ ] Verificar la paridad de los registros nativos y los cambios de permisos, economía y palabras de hechizo.
 - [ ] Revisar los mods XML AntiBot y First Items por separado. No forman parte de los 1,219 Lua.

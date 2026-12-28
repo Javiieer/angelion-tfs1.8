@@ -86,7 +86,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/other/destroy.lua` · Registrado por ítem
 - [ ] `data/actions/scripts/other/dice.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/other/dolls.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/other/doors.lua` · Parcial · No es puerta estándar en el catálogo nuevo, RevScript por ítem, Selector nativo
+- [ ] `data/actions/scripts/other/doors.lua` · Parcial · Ampliación nativa, No es puerta estándar en el catálogo nuevo, RevScript por ítem, Selector nativo
 - [ ] `data/actions/scripts/other/draw_well.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/enchanting.lua` · Registrado por ítem
 - [ ] `data/actions/scripts/other/fireworksrocket.lua` · Selector nativo · Selector nativo
@@ -292,21 +292,21 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/globalevents/scripts/start.lua` · Sin registro XML
 - [ ] `data/globalevents/scripts/uptime.lua` · Compilado sin XML
 - [ ] `data/lib/000-constant.lua` · Biblioteca heredada
-- [ ] `data/lib/001-class.lua` · Biblioteca heredada
-- [ ] `data/lib/002-wait.lua` · Biblioteca heredada
-- [ ] `data/lib/004-database.lua` · Biblioteca heredada
-- [ ] `data/lib/011-string.lua` · Biblioteca heredada
-- [ ] `data/lib/012-table.lua` · Biblioteca heredada
-- [ ] `data/lib/031-vocations.lua` · Biblioteca heredada
-- [ ] `data/lib/032-position.lua` · Biblioteca heredada
-- [ ] `data/lib/033-ip.lua` · Biblioteca heredada
-- [ ] `data/lib/034-exhaustion.lua` · Biblioteca heredada
+- [x] `data/lib/001-class.lua` · Biblioteca adaptada
+- [x] `data/lib/002-wait.lua` · Biblioteca adaptada
+- [x] `data/lib/004-database.lua` · Biblioteca adaptada
+- [x] `data/lib/011-string.lua` · Biblioteca adaptada
+- [x] `data/lib/012-table.lua` · Biblioteca adaptada
+- [x] `data/lib/031-vocations.lua` · Biblioteca adaptada
+- [x] `data/lib/032-position.lua` · Biblioteca adaptada
+- [x] `data/lib/033-ip.lua` · Biblioteca adaptada
+- [x] `data/lib/034-exhaustion.lua` · Biblioteca adaptada
 - [ ] `data/lib/050-function.lua` · Biblioteca heredada
-- [ ] `data/lib/051-storages.lua` · Biblioteca heredada
+- [x] `data/lib/051-storages.lua` · Biblioteca adaptada
 - [ ] `data/lib/100-compat.lua` · Biblioteca heredada
-- [ ] `data/lib/101-war.lua` · Biblioteca heredada
+- [x] `data/lib/101-war.lua` · Biblioteca adaptada
 - [x] `data/lib/arena.lua` · Arena
-- [ ] `data/lib/data.lua` · Biblioteca heredada
+- [x] `data/lib/data.lua` · Arena
 - [ ] `data/movements/lib/movements.lua` · Biblioteca sin código
 - [ ] `data/movements/scripts/1.lua` · Compilado sin XML
 - [ ] `data/movements/scripts/2.lua` · Compilado sin XML
@@ -402,7 +402,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/explorer.lua` · RevScript
 - [x] `data/movements/scripts/fibula.lua` · RevScript
 - [x] `data/movements/scripts/fibula_back.lua` · RevScript
-- [x] `data/movements/scripts/firewalker.lua` · Registrado por ítem
+- [ ] `data/movements/scripts/firewalker.lua` · Motor C++ · Motor C++
 - [ ] `data/movements/scripts/holyicon.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/movements/scripts/inq.lua` · RevScript
 - [x] `data/movements/scripts/leavearena.lua` · RevScript
@@ -507,7 +507,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Al Dee.lua` · NPC XML
 - [x] `data/npc/scripts/Albert.lua` · NPC XML
 - [x] `data/npc/scripts/Aldo.lua` · NPC XML
-- [ ] `data/npc/scripts/Alesar.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Alesar.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Alexander.lua` · NPC XML
 - [x] `data/npc/scripts/Alia.lua` · NPC XML
 - [x] `data/npc/scripts/Allen.lua` · NPC XML
@@ -552,7 +552,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Bezil.lua` · NPC XML
 - [x] `data/npc/scripts/Billy.lua` · NPC XML
 - [x] `data/npc/scripts/Black Bert.lua` · NPC XML
-- [ ] `data/npc/scripts/Blind Orc.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Blind Orc.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Blossom Bonecrusher.lua` · NPC XML
 - [x] `data/npc/scripts/Bo'Ques.lua` · NPC XML
 - [x] `data/npc/scripts/Bonifacius.lua` · NPC XML
@@ -564,7 +564,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Brasith.lua` · NPC XML
 - [x] `data/npc/scripts/Brengus.lua` · NPC XML
 - [x] `data/npc/scripts/Brewster.lua` · NPC XML
-- [ ] `data/npc/scripts/Briasol.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Briasol.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Brodrosch.lua` · NPC XML
 - [x] `data/npc/scripts/Bron.lua` · NPC XML
 - [x] `data/npc/scripts/Bruce.lua` · NPC XML
@@ -598,7 +598,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Carlson.lua` · NPC XML
 - [x] `data/npc/scripts/Cedrik.lua` · NPC XML
 - [x] `data/npc/scripts/Ceiron.lua` · NPC XML
-- [ ] `data/npc/scripts/Chantalle.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Chantalle.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Charles.lua` · NPC XML
 - [x] `data/npc/scripts/Charlotta.lua` · NPC XML
 - [x] `data/npc/scripts/Chartan.lua` · NPC XML
@@ -611,7 +611,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Christoph.lua` · NPC XML
 - [x] `data/npc/scripts/Chrystal.lua` · NPC XML
 - [x] `data/npc/scripts/Chuckles.lua` · NPC XML
-- [ ] `data/npc/scripts/Cipfried.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Cipfried.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Clark.lua` · NPC XML
 - [x] `data/npc/scripts/Clyde.lua` · NPC XML
 - [x] `data/npc/scripts/Cobra.lua` · NPC XML
@@ -622,7 +622,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Dagomir.lua` · NPC XML
 - [x] `data/npc/scripts/Dalbrect.lua` · NPC XML
 - [x] `data/npc/scripts/Dalbrect2.lua` · NPC XML
-- [ ] `data/npc/scripts/Dallheim.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Dallheim.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Dane.lua` · NPC XML
 - [x] `data/npc/scripts/Daniel Steelsoul.lua` · NPC XML
 - [x] `data/npc/scripts/Dankwart.lua` · NPC XML
@@ -632,7 +632,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Demonguard.lua` · NPC XML
 - [x] `data/npc/scripts/Dermot.lua` · NPC XML
 - [x] `data/npc/scripts/Digger.lua` · NPC XML
-- [ ] `data/npc/scripts/Dixi.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Dixi.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Djema.lua` · NPC XML
 - [x] `data/npc/scripts/Donald McRonald.lua` · NPC XML
 - [x] `data/npc/scripts/Dorbin.lua` · NPC XML
@@ -642,7 +642,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Duncan.lua` · NPC XML
 - [x] `data/npc/scripts/Duria.lua` · NPC XML
 - [x] `data/npc/scripts/Dustrunner.lua` · NPC XML
-- [ ] `data/npc/scripts/Ebenizer.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Ebenizer.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Edala.lua` · NPC XML
 - [x] `data/npc/scripts/Eddy.lua` · NPC XML
 - [x] `data/npc/scripts/Edoch.lua` · NPC XML
@@ -664,7 +664,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Esrik.lua` · NPC XML
 - [x] `data/npc/scripts/Ethan.lua` · NPC XML
 - [x] `data/npc/scripts/Etzel.lua` · NPC XML
-- [ ] `data/npc/scripts/Eva.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Eva.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Evan.lua` · NPC XML
 - [x] `data/npc/scripts/Exchanger.lua` · NPC XML
 - [x] `data/npc/scripts/Fa'Hradin.lua` · NPC XML
@@ -674,10 +674,10 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Fenbala.lua` · NPC XML
 - [x] `data/npc/scripts/Fenech.lua` · NPC XML
 - [x] `data/npc/scripts/Fergus.lua` · NPC XML
-- [ ] `data/npc/scripts/Ferks.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Ferks.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Ferryman Kamil Meluna.lua` · NPC XML
 - [x] `data/npc/scripts/Ferryman Kamil.lua` · NPC XML
-- [ ] `data/npc/scripts/Finarfin.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Finarfin.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Fiona.lua` · NPC XML
 - [x] `data/npc/scripts/Florentine.lua` · NPC XML
 - [x] `data/npc/scripts/Frans.lua` · NPC XML
@@ -686,7 +686,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Frodo.lua` · NPC XML
 - [x] `data/npc/scripts/Fynn.lua` · NPC XML
 - [x] `data/npc/scripts/Gabel.lua` · NPC XML
-- [ ] `data/npc/scripts/Gail.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Gail.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Galuna.lua` · NPC XML
 - [x] `data/npc/scripts/Gamel.lua` · NPC XML
 - [x] `data/npc/scripts/Gamon.lua` · NPC XML
@@ -739,7 +739,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Humgolf.lua` · NPC XML
 - [x] `data/npc/scripts/Humnog, the guard.lua` · NPC XML
 - [x] `data/npc/scripts/Humphrey.lua` · NPC XML
-- [ ] `data/npc/scripts/Hyacinth.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Hyacinth.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Imalas.lua` · NPC XML
 - [x] `data/npc/scripts/Imbul.lua` · NPC XML
 - [x] `data/npc/scripts/Irea.lua` · NPC XML
@@ -751,7 +751,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Isimov.lua` · NPC XML
 - [x] `data/npc/scripts/Iskan.lua` · NPC XML
 - [x] `data/npc/scripts/Isolde.lua` · NPC XML
-- [ ] `data/npc/scripts/Iwan.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Iwan.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Iwar.lua` · NPC XML
 - [x] `data/npc/scripts/Iyad.lua` · NPC XML
 - [x] `data/npc/scripts/Izsh.lua` · NPC XML
@@ -762,9 +762,9 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Janz.lua` · NPC XML
 - [x] `data/npc/scripts/Jason.lua` · NPC XML
 - [x] `data/npc/scripts/Jean Claude.lua` · NPC XML
-- [ ] `data/npc/scripts/Jefrey.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Jefrey.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Jerom.lua` · NPC XML
-- [ ] `data/npc/scripts/Jessica.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Jessica.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Jezzara.lua` · NPC XML
 - [x] `data/npc/scripts/Jimbin.lua` · NPC XML
 - [x] `data/npc/scripts/John.lua` · NPC XML
@@ -781,7 +781,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Kjesse.lua` · NPC XML
 - [x] `data/npc/scripts/Klaus.lua` · NPC XML
 - [x] `data/npc/scripts/Kroox.lua` · NPC XML
-- [ ] `data/npc/scripts/Kulag, The Guard.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Kulag, The Guard.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Lailene.lua` · NPC XML
 - [x] `data/npc/scripts/Lea.lua` · NPC XML
 - [x] `data/npc/scripts/Lector.lua` · NPC XML
@@ -790,16 +790,16 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Legola.lua` · NPC XML
 - [x] `data/npc/scripts/Liane.lua` · NPC XML
 - [x] `data/npc/scripts/Lightfoot.lua` · NPC XML
-- [ ] `data/npc/scripts/Lily.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Lily.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Lisander.lua` · NPC XML
 - [x] `data/npc/scripts/Livielle.lua` · NPC XML
 - [x] `data/npc/scripts/Lizard Tunnel Guard.lua` · NPC XML
-- [ ] `data/npc/scripts/Lokur.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Lokur.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Lorbas.lua` · NPC XML
 - [x] `data/npc/scripts/Lorek.lua` · NPC XML
 - [x] `data/npc/scripts/Loria.lua` · NPC XML
 - [x] `data/npc/scripts/Lorietta.lua` · NPC XML
-- [ ] `data/npc/scripts/Loui.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Loui.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Lubo.lua` · NPC XML
 - [x] `data/npc/scripts/Luna.lua` · NPC XML
 - [x] `data/npc/scripts/Lungelen.lua` · NPC XML
@@ -823,7 +823,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Memech.lua` · NPC XML
 - [x] `data/npc/scripts/Menacing Mummy.lua` · NPC XML
 - [x] `data/npc/scripts/Meraya.lua` · NPC XML
-- [ ] `data/npc/scripts/Miles, The Guard.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Miles, The Guard.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Mirabell.lua` · NPC XML
 - [x] `data/npc/scripts/Miraia.lua` · NPC XML
 - [x] `data/npc/scripts/Morgan.lua` · NPC XML
@@ -834,10 +834,10 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Mugluf.lua` · NPC XML
 - [x] `data/npc/scripts/Muhad.lua` · NPC XML
 - [x] `data/npc/scripts/Muriel.lua` · NPC XML
-- [ ] `data/npc/scripts/Muzir.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Muzir.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Myra.lua` · NPC XML
-- [ ] `data/npc/scripts/Nah'Bob.lua` · Sin XML activo
-- [ ] `data/npc/scripts/Naji.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Nah'Bob.lua` · Plantilla compartida · data/npc/scripts/default.lua
+- [ ] `data/npc/scripts/Naji.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Nelliem.lua` · NPC XML
 - [x] `data/npc/scripts/Nelly.lua` · NPC XML
 - [x] `data/npc/scripts/Nemal.lua` · NPC XML
@@ -851,10 +851,10 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Norma.lua` · NPC XML
 - [x] `data/npc/scripts/Norris.lua` · NPC XML
 - [x] `data/npc/scripts/Nydala.lua` · NPC XML
-- [ ] `data/npc/scripts/Obi.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Obi.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Ocelus.lua` · NPC XML
 - [x] `data/npc/scripts/Odemara.lua` · NPC XML
-- [ ] `data/npc/scripts/Oiriz.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Oiriz.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Old Adall.lua` · NPC XML
 - [x] `data/npc/scripts/Oldrak.lua` · NPC XML
 - [x] `data/npc/scripts/Oliver.lua` · NPC XML
@@ -868,13 +868,13 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Paolo.lua` · NPC XML
 - [x] `data/npc/scripts/Parlan.lua` · NPC XML
 - [x] `data/npc/scripts/Partos.lua` · NPC XML
-- [ ] `data/npc/scripts/Paulie.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Paulie.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Peggy.lua` · NPC XML
 - [x] `data/npc/scripts/Pemaret.lua` · NPC XML
 - [x] `data/npc/scripts/Perac.lua` · NPC XML
 - [x] `data/npc/scripts/Percy Silverhand.lua` · NPC XML
 - [x] `data/npc/scripts/Percybald.lua` · NPC XML
-- [ ] `data/npc/scripts/Perod.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Perod.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Peter.lua` · NPC XML
 - [x] `data/npc/scripts/Petros.lua` · NPC XML
 - [x] `data/npc/scripts/Phillip.lua` · NPC XML
@@ -894,7 +894,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Rashid.lua` · NPC XML
 - [x] `data/npc/scripts/Rata'Mari.lua` · NPC XML
 - [x] `data/npc/scripts/Ray.lua` · NPC XML
-- [ ] `data/npc/scripts/Raymond Striker.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Raymond Striker.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Razan.lua` · NPC XML
 - [x] `data/npc/scripts/Red Lilly.lua` · NPC XML
 - [x] `data/npc/scripts/Redward.lua` · NPC XML
@@ -904,18 +904,18 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Robin.lua` · NPC XML
 - [x] `data/npc/scripts/Roderick.lua` · NPC XML
 - [x] `data/npc/scripts/Rodney.lua` · NPC XML
-- [ ] `data/npc/scripts/Rokyn.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Rokyn.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Romella.lua` · NPC XML
 - [x] `data/npc/scripts/Romir.lua` · NPC XML
-- [ ] `data/npc/scripts/Rose.lua` · Sin XML activo
+- [x] `data/npc/scripts/Rose.lua` · NPC XML
 - [x] `data/npc/scripts/Ross.lua` · NPC XML
 - [x] `data/npc/scripts/Rowenna.lua` · NPC XML
 - [x] `data/npc/scripts/Rudolph.lua` · NPC XML
 - [x] `data/npc/scripts/Ruprecht.lua` · NPC XML
-- [ ] `data/npc/scripts/Sam.lua` · Sin XML activo
+- [x] `data/npc/scripts/Sam.lua` · NPC XML
 - [x] `data/npc/scripts/Samir.lua` · NPC XML
 - [x] `data/npc/scripts/Sandra.lua` · NPC XML
-- [ ] `data/npc/scripts/Santiago.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Santiago.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Sarina.lua` · NPC XML
 - [x] `data/npc/scripts/Scott.lua` · NPC XML
 - [x] `data/npc/scripts/Sebastian Nargor.lua` · NPC XML
@@ -941,8 +941,8 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Snake Eye.lua` · NPC XML
 - [x] `data/npc/scripts/Soilance.lua` · NPC XML
 - [x] `data/npc/scripts/Storkus.lua` · NPC XML
-- [ ] `data/npc/scripts/Stutch.lua` · Sin XML activo
-- [ ] `data/npc/scripts/Suzy.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Stutch.lua` · Plantilla compartida · data/npc/scripts/default.lua
+- [ ] `data/npc/scripts/Suzy.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Sven.lua` · NPC XML
 - [x] `data/npc/scripts/Svenson.lua` · NPC XML
 - [x] `data/npc/scripts/Swolt.lua` · NPC XML
@@ -955,7 +955,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Tarak Sunken.lua` · NPC XML
 - [x] `data/npc/scripts/Tarak.lua` · NPC XML
 - [x] `data/npc/scripts/Telas.lua` · NPC XML
-- [ ] `data/npc/scripts/Tesha.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Tesha.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Tezila.lua` · NPC XML
 - [x] `data/npc/scripts/Thanita.lua` · NPC XML
 - [x] `data/npc/scripts/The Blind Prophet.lua` · NPC XML
@@ -970,7 +970,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Thorgrinfarmine.lua` · NPC XML
 - [x] `data/npc/scripts/Thorwulf.lua` · NPC XML
 - [x] `data/npc/scripts/Tibra.lua` · NPC XML
-- [ ] `data/npc/scripts/Tim, The Guard.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Tim, The Guard.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Timothy.lua` · NPC XML
 - [x] `data/npc/scripts/Timur.lua` · NPC XML
 - [x] `data/npc/scripts/Todd.lua` · NPC XML
@@ -1006,7 +1006,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Vladruc.lua` · NPC XML
 - [x] `data/npc/scripts/Vulturenose.lua` · NPC XML
 - [x] `data/npc/scripts/Wally.lua` · NPC XML
-- [ ] `data/npc/scripts/Walter, The Guard.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Walter, The Guard.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Warbert.lua` · NPC XML
 - [x] `data/npc/scripts/Willard.lua` · NPC XML
 - [x] `data/npc/scripts/William.lua` · NPC XML
@@ -1017,7 +1017,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Xed.lua` · NPC XML
 - [x] `data/npc/scripts/Xodet.lua` · NPC XML
 - [x] `data/npc/scripts/Yalahari.lua` · NPC XML
-- [ ] `data/npc/scripts/Yaman.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Yaman.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Yanni.lua` · NPC XML
 - [x] `data/npc/scripts/Yberius.lua` · NPC XML
 - [x] `data/npc/scripts/Yoem.lua` · NPC XML
@@ -1026,9 +1026,9 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Zalamon.lua` · NPC XML
 - [x] `data/npc/scripts/Zarak.lua` · NPC XML
 - [x] `data/npc/scripts/Zebron.lua` · NPC XML
-- [ ] `data/npc/scripts/Zerbrus.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Zerbrus.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Zirella.lua` · NPC XML
-- [ ] `data/npc/scripts/Znozel.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Znozel.lua` · Plantilla compartida · data/npc/scripts/default.lua
 - [x] `data/npc/scripts/Zoltan.lua` · NPC XML
 - [x] `data/npc/scripts/Zora.lua` · NPC XML
 - [x] `data/npc/scripts/Zumtah.lua` · NPC XML
