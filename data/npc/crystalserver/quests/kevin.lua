@@ -69,7 +69,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local topic = npcHandler:getTopic(playerId)
-	if (topic == 21 or topic == 22) and not string.lower(message):match("^%s*yes%s*$") then
+	if (topic == 21 or topic == 22 or topic == 23 or topic == 24) and not string.lower(message):match("^%s*yes%s*$") then
 		npcHandler:setTopic(playerId, 0)
 	end
 
@@ -272,17 +272,23 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 23 then
-			if player:removeItem(3219, 1) then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08) == 2 and player:removeItem(3219, 1) then
 				npcHandler:say("Thank you. We will honour this. Your next mission will be a very special one. Good thing you are a special person as well. Are you ready?", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08, 3)
 				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission09, 0)
 				npcHandler:setTopic(playerId, 28)
 			end
 		elseif npcHandler:getTopic(playerId) == 24 then
-			npcHandler:say("From now on you are a grand postman for special operations. You are an honoured member of our guild and earned the privilege of your own post horn. Here, take it.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 4)
-			player:addItem(2957, 1)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 3 then
+				if player:addItem(2957, 1, false) then
+					npcHandler:say("From now on you are a grand postman for special operations. You are an honoured member of our guild and earned the privilege of your own post horn. Here, take it.", npc, creature)
+					player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 4)
+				else
+					npcHandler:say("You need enough room to carry your post horn.", npc, creature)
+				end
+			end
 		elseif npcHandler:getTopic(playerId) == 25 then
 			npcHandler:say("So listen well. Behind the lower left door you will find a bag. The letters in the bag are for none other than Santa Claus! Deliver them to his house on the isle of Vega, {use} thebag on his mailbox and report back here.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission09, 1)
