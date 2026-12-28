@@ -58,6 +58,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local thieves = Storage.Quest.U8_2.TheThievesGuildQuest
+	local active = player:getStorageValue(thieves.Questline) == 4 and player:getStorageValue(thieves.Mission04) == 5
+	local pending = npcHandler:getTopic(playerId)
+	local confirmed = string.lower(message):match("^%s*yes%s*$") ~= nil
+	if pending and pending >= 1 and pending <= 13 and (not active or (pending % 2 == 1 and not confirmed)) then
+		npcHandler:setTopic(playerId, 0)
+	end
 	if MsgContains(message, "disguise") then
 		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.TheatreScript) < 0 then
 			npcHandler:say({
@@ -67,11 +74,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.TheatreScript, 0)
 		end
 	elseif MsgContains(message, "test") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) == 5 then
+		if active then
 			npcHandler:say("I hope you learnt your role! I'll tell you a line from the script and you'll have to answer with the corresponding line! Ready?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
-	elseif MsgContains(message, "yes") then
+	elseif confirmed and active and pending and pending >= 1 and pending <= 13 and pending % 2 == 1 then
 		if npcHandler:getTopic(playerId) == 1 then
 			npcHandler:say("How dare you? Are you mad? I hold the princess hostage and you drop your weapons. You're all lost!", npc, creature)
 			npcHandler:setTopic(playerId, 2)
@@ -91,10 +98,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You're such a monster!", npc, creature)
 			npcHandler:setTopic(playerId, 12)
 		elseif npcHandler:getTopic(playerId) == 13 then
-			npcHandler:say("Ah well, I think you passed the test! Here is your disguise kit! Now get lost, fate awaits me!", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04, 6)
-			player:addItem(7865, 1)
 			npcHandler:setTopic(playerId, 0)
+			if player:addItem(7865, 1, false) then
+				player:setStorageValue(thieves.Mission04, 6)
+				npcHandler:say("Ah well, I think you passed the test! Here is your disguise kit! Now get lost, fate awaits me!", npc, creature)
+			else
+				npcHandler:say("You don't have enough room to carry the disguise kit.", npc, creature)
+			end
 		end
 	elseif npcHandler:getTopic(playerId) == 2 then
 		if MsgContains(message, "I don't think so, dear doctor!") then
