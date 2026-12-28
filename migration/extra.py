@@ -64,8 +64,8 @@ def items(port):
                 for row in keys:
                     row.update(status='Ampliación nativa',installed=doors)
                 targets=[r for r in targets if r['client'] in (5745,5746,6800,6802)]
-            if label=='machine':
-                targets=[r for r in targets if r['number'] in (7911,7912,7915,7916)]
+            if label=='machine' and {r['client'] for r in targets} != set(range(842,850)):
+                raise ValueError('Unexpected machine sequence')
         elif '/foods/' in path and label!='food':
             fn='extra.snack'
             for row in targets:
@@ -212,7 +212,9 @@ end""")
     event:id({','.join(ids)})
     assert(event:register())
 end""")
-    code='local cutters='+lua_table(cutters)+'\nlocal snacks='+lua_table(snacks)+'\n'
+    from batch_r4 import machine_pairs
+    code='local machines='+lua_table(machine_pairs())+'\n'
+    code+='local cutters='+lua_table(cutters)+'\nlocal snacks='+lua_table(snacks)+'\n'
     constants=port.source('data/lib/000-constant.lua')
     for name in ('enchantableGems','enchantingAltars','enchantedGems','enchantedItems'):
         source=re.search('^'+name+r'\s*=\s*(\{.*?^\}|\{[^\n]+\})',constants,re.M|re.S)

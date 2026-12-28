@@ -13,12 +13,22 @@ local worlds = {
 }
 local pvp = TalkAction("!pvp")
 function pvp.onSay(player, words, param)
+    if param and param:lower()=="info" then
+        local lines={}
+        for _,name in ipairs({"PZ_LOCKED","PROTECTION_LEVEL","WHITE_SKULL_TIME","KILLS_TO_RED","FRAG_TIME","KILLS_TO_BLACK"}) do
+            lines[#lines+1]=name.."  "..configManager.getNumber(configKeys[name])
+        end
+        lines[#lines+1]="FREE_PREMIUM  "..tostring(configManager.getBoolean(configKeys.FREE_PREMIUM))
+        player:popupFYI(table.concat(lines,"\n"))
+        return false
+    end
     local world = worlds[Game.getWorldType()]
     if world then
         player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "World type is currently set to " .. world .. ".")
     end
     return false
 end
+pvp:separator(" ")
 pvp:register()
 
 local spellList = TalkAction("!spell")
