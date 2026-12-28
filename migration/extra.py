@@ -140,6 +140,18 @@ return function(player,item,p,target,dest)
 end
 end)()""")
         elif label=='constructionkits':
+            # The converted item 7865 is a quest disguise, not furniture.
+            # Its dedicated native action must own the selector exactly once.
+            disguise = [row for row in targets if row['client'] == 7865]
+            if disguise:
+                native_path = 'scripts/actions/quests/angelion_thieves_disguise.lua'
+                if not (port.target/native_path).is_file():
+                    raise ValueError('Missing native dwarf disguise action')
+                for row in disguise:
+                    row.update(native='data/'+native_path, status='Selector nativo', installed=native_path)
+                targets = [row for row in targets if row['client'] != 7865]
+                if not targets:
+                    continue
             mapping={int(s):int(v) for s,v in re.findall(r'\[(\d+)\]\s*=\s*(\d+)',code)}
             kits={r['client']:port.ids[mapping[r['number']]] for r in targets}
             snippets.append('local kits='+lua_table(kits)+"""
