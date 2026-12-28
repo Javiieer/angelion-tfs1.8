@@ -8,7 +8,7 @@ from angelion import ROOT
 from convert_otbm_clientid import unesc, esc
 
 
-def check_map(buf):
+def check_map(buf,doors):
     # This fixture has plain, untagged machine parts. Compare each tile's area and offset,
     # not just the number of items. OTBM repeats area headers within the same 256x256 block.
     def location(offset):
@@ -43,6 +43,18 @@ def check_map(buf):
     for x in range(32477,32481):
         node=b'\xfe\x05'+bytes([x%256,31900%256])+bytes.fromhex('0301000000099901fe061109fffe06a809ffff')
         assert sum(location(m.start())==(x,31900,1) for m in re.finditer(re.escape(node),buf))==1
+    # These doors have a single unescaped AID and no other item attributes.
+    expected=Counter((tuple(map(int,k.split(','))),cid,aid) for k,(aid,cid,_) in doors.items())
+    actual=Counter()
+    candidates={(cid,aid) for _,cid,aid in expected}
+    for match in re.finditer(rb'\xfe\x06..\x04..\xff',buf,re.S):
+        cid,_,aid=struct.unpack('<HBH',match[0][2:7])
+        if (cid,aid) not in candidates:
+            continue
+        record=(location(match.start()),cid,aid)
+        if record in expected:
+            actual[record]+=1
+    assert actual==expected and len(actual)==110
     actual=Counter()
     for node in re.finditer(rb'\xfe\x06[\x4a-\x51]\x03\xff',buf):
         actual[(*location(node.start()),struct.unpack('<H',node[0][2:4])[0])]+=1

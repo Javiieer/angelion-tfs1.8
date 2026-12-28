@@ -7,11 +7,11 @@ import lzma
 import struct
 
 
-def check_chests():
+def check_chests(report):
     from check_r4 import check_map
     # Pin the three unescaped item nodes in the shipped map, alongside its position index.
     otbm = lzma.decompress((ROOT/'artifacts/Angelion-ClientID.otbm.xz').read_bytes())
-    check_map(otbm)
+    check_map(otbm,report['batch_r6']['doors'])
     for uid, pos, cid, gift in (
         (64111, [32130,32066,12], 2473, 3483),
         (64111, [32174,32149,11], 4240, 3300),
@@ -25,7 +25,7 @@ def check_chests():
 
 
 def check(out, report):
-    check_chests()
+    check_chests(report)
     for npc in ('Sam','Rose','Kroox'):
         xml = ET.parse(out/'data/npc'/f'{npc}.xml').getroot()
         assert xml.get('script') == f'angelion/{npc}.lua'
@@ -47,19 +47,28 @@ def check(out, report):
     vm.globals().source = lambda rel: (out/rel).read_text('utf8')
     vm.execute("function dofile(rel) return assert(load(source(rel),'@'..rel))() end")
     vm.execute((ROOT/'migration/check_r3.lua').read_text('utf8'), name='check_r3.lua')
-    # Of the 39 data changes in main through b02aacc, only doors.lua may be extended.
+    # Preserve the exact native code outside the keys and the scoped R6 hooks.
+    from batch_r6 import extend, USE, STEP
     doors='data/scripts/actions/others/doors.lua'
     original=(ROOT/doors).read_text('utf8')
     extended=(out/doors).read_text('utf8')
     assert original.count('keyDoor:register()')==1
-    assert extended.strip()==original.replace('keyDoor:register()', 'keyDoor:id(9113, 9172)\nkeyDoor:register()').strip()
-    for action in ('foolish_contract','waldo_corpse','santa_letterbag'):
+    keys=original.replace('keyDoor:register()', 'keyDoor:id(9113, 9172)\nkeyDoor:register()')
+    assert extended.strip()==extend(keys,USE).strip()
+    assert (out/'data'/STEP).read_text('utf8').strip()==extend((ROOT/'data'/STEP).read_text('utf8'),STEP).strip()
+    for action in ('foolish_contract','waldo_corpse','santa_letterbag','postman_present'):
         assert not (out/f'data/scripts/actions/quests/angelion_{action}.lua').exists()
     assert not any(e.get('installed') and e.get('client') in (127,3217) and e['kind']=='Use'
                    for e in report['events'])
     integration=LuaRuntime()
     integration.globals().source=lambda path: ((out/path) if (out/path).is_file() else (ROOT/path)).read_text('utf8')
     integration.execute("function dofile(path) return assert(load(source(path),'@'..path))() end")
+    integration.globals().r6=integration.table_from(report['batch_r6'],recursive=True)
+    from zipfile import ZipFile
+    from batch_r6 import WINDOWS
+    from angelion import decode
+    with ZipFile(ROOT/'artifacts/datapack-original.zip') as archive:
+        integration.globals().originalWindows=decode(archive.read(WINDOWS))
     integration.execute((ROOT/'migration/check_main.lua').read_text('utf8'),name='check_main.lua')
     seymour=LuaRuntime()
     seymour.globals().arg=seymour.table_from([(out/'data/npc/scripts/angelion/Seymour.lua').as_posix()])

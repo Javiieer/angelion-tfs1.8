@@ -134,3 +134,22 @@ do
     math.random=rng
 end
 print("OK R5: mechanical rod, exact exchange, ownership and failed transform")
+
+do
+    local oldTile=Tile
+    local tile={getHouse=noop,hasFlag=noop,getCreatureCount=function(t) return t.busy and 1 or 0 end}
+    function Tile() return tile end
+    local pos=Position(32084,32776,11)
+    pos.sendSingleSoundEffect=noop
+    local door={id=5745,getId=stone.getId,transform=stone.transform,
+        getUniqueId=function() return 70002 end,getActionId=function() return 100 end}
+    local user={sendTextMessage=noop,teleportTo=function(self,target) self.to=target return true end}
+    assert(not seen.use5745(user,door,Position(pos.x,pos.y,10)) and door.id==5745)
+    assert(seen.use5745(user,door,pos) and door.id==5746 and user.to==pos)
+    tile.busy=true
+    assert(seen.stepout5746(user,door,pos) and door.id==5746)
+    tile.busy=false
+    assert(seen.stepout5746(user,door,pos) and door.id==5745)
+    Tile=oldTile
+end
+print("OK R6: extra 5745/5746 door at 32084/32776/11")

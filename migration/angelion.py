@@ -733,7 +733,9 @@ end"""
         finish(self)
         from batch_r5 import audit
         batch_r5=audit(self)
-        write(self.destination/'report.json', json.dumps(dict(batch_r5=batch_r5,batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
+        from batch_r6 import audit as audit_r6
+        batch_r6=audit_r6(self,batch_r5)
+        write(self.destination/'report.json', json.dumps(dict(batch_r6=batch_r6,batch_r5=batch_r5,batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
               missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
         print(collections.Counter(self.files.values()).most_common(14))
         print('NPC XML', sum(v.startswith('data/') for v in self.npcs.values()), 'missing', self.missing)
