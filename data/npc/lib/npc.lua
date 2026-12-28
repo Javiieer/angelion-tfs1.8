@@ -443,6 +443,12 @@ do
 		end
 	end
 
+	local classicPostOffices = {
+		benjamin = true, chemar = true, chrystal = true, dove = true,
+		herbert = true, jakahr = true, liane = true, lokur = true,
+		murim = true, olrik = true, ray = true, redward = true, wally = true,
+	}
+
 	local function normalizeShopItems(items, npcName)
 		local normalized = {}
 		if type(items) ~= "table" then
@@ -451,6 +457,15 @@ do
 
 		for _, item in ipairs(items) do
 			local itemType = resolveItemType(item.id or item.itemId or item.itemid or item.itemName or item.itemname or item.name, item.clientId or item.clientid)
+			-- These classic postal supplies have explicit ClientIDs. The
+			-- name "parcel" is also attached to an unrelated item (140).
+			local postalId = item.clientId or item.clientid
+			if npcName and classicPostOffices[npcName:lower()] and
+				((postalId == 3503 and item.buy == 15) or
+				 (postalId == 3505 and item.buy == 8) or
+				 (postalId == 3507 and item.buy == 1)) then
+				itemType = ItemType(postalId)
+			end
 			if itemType and itemType:getId() ~= 0 then
 				registerItemShopPrice(itemType:getId(), item.buy, item.sell, npcName)
 				normalized[#normalized + 1] = {
@@ -856,6 +871,24 @@ do
 		return GetFormattedShopCategoryNames(getCategoryNames(itemsTable, selectedCategory))
 	end
 
+	-- In the classic Postman guild, Assistant Postman and above pay
+	-- 5 gold for a letter and 10 for a parcel at the original post offices.
+	-- Keep the normalized table per player; never alter the shared registry.
+	local function applyClassicPostmanPrices(npcName, player, shopItems, currency)
+		if currency ~= 0 or not classicPostOffices[npcName:lower()] then return end
+		local postman = Storage and Storage.Quest and Storage.Quest.U7_24 and Storage.Quest.U7_24.ThePostmanMissions
+		if not postman then return end
+		local rank = player:getStorageValue(postman.Rank)
+		if rank < 1 or rank > 5 then return end
+		for _, item in ipairs(shopItems) do
+			if item.id == 3505 and item.buy == 8 then
+				item.buy = 5
+			elseif item.id == 3503 and item.buy == 15 then
+				item.buy = 10
+			end
+		end
+	end
+
 	local function openCompatShopWindow(npc, player, itemsTable)
 		local playerObject = getPlayerObject(player)
 		if not playerObject then
@@ -869,6 +902,7 @@ do
 
 		local shopItems = normalizeShopItems(itemsTable, npc:getName())
 		local currency = npcData.currency or 0
+		applyClassicPostmanPrices(npc:getName(), playerObject, shopItems, currency)
 		local onBuyItem = npcData.onBuyItem
 		local onSellItem = npcData.onSellItem
 
