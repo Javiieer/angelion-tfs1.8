@@ -24,7 +24,9 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 		 if value.openDoor == item.itemid then
 			local isWaldoDoor = item.itemid == 5114 and position.x == 32515 and position.y == 32248 and position.z == 8
 			local waldoStage = isWaldoDoor and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission08) or -1
-			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (not isWaldoDoor and player:getStorageValue(item.actionid) ~= -1) then
+			local isSantaDoor = item.itemid == 1645 and position.x == 32567 and position.y == 32023 and position.z == 6
+			local santaStage = isSantaDoor and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission09) or -1
+			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (not isWaldoDoor and not isSantaDoor and player:getStorageValue(item.actionid) ~= -1) then
 				return true
 			else
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")
