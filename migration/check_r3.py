@@ -12,6 +12,8 @@ def check_chests(report):
     # Pin the three unescaped item nodes in the shipped map, alongside its position index.
     otbm = lzma.decompress((ROOT/'artifacts/Angelion-ClientID.otbm.xz').read_bytes())
     check_map(otbm,report['batch_r6']['doors'])
+    from quest_routes import check_map_routes
+    check_map_routes(otbm,report)
     for uid, pos, cid, gift in (
         (64111, [32130,32066,12], 2473, 3483),
         (64111, [32174,32149,11], 4240, 3300),

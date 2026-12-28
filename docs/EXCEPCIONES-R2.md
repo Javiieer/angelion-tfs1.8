@@ -1,4 +1,4 @@
-# Excepciones de Angelion tras R6
+# Excepciones de Angelion tras R7
 
 ## Registros de ítem sin activar
 
@@ -46,9 +46,9 @@
 - [ ] AID 16345 · StepIn · data/movements/scripts/task/demodras.lua · reserve/StepIn/aid-16345.lua
 - [ ] AID 21190 · StepIn · data/movements/scripts/Koshei the Deathless.lua · reserve/StepIn/aid-21190.lua
 - [ ] AID 21191 · StepIn · data/movements/scripts/Koshei the Deathless.lua · reserve/StepIn/aid-21191.lua
-- [ ] AID 28821 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · reserve/StepIn/aid-28821.lua
-- [ ] AID 28822 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · reserve/StepIn/aid-28822.lua
-- [ ] AID 28826 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · reserve/StepIn/aid-28826.lua
+- [ ] AID 28821 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · El Lua define el destino, pero falta la casilla de origen con este AID.
+- [ ] AID 28822 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · El Lua define el destino, pero falta la casilla de origen con este AID.
+- [ ] AID 28826 · StepIn · data/movements/scripts/pitsofinferno/teleports.lua · El Lua define el destino, pero falta la casilla de origen con este AID.
 - [ ] AID 9631 · StepIn · data/movements/scripts/dcq/teleport_tower.lua · reserve/StepIn/aid-9631.lua
 - [ ] AID 9632 · StepIn · data/movements/scripts/dcq/teleport_tower1.lua · reserve/StepIn/aid-9632.lua
 - [ ] AID 9633 · StepIn · data/movements/scripts/dcq/teleport_tower2.lua · reserve/StepIn/aid-9633.lua
