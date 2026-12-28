@@ -28,6 +28,7 @@ local function object(id,p,uid,aid)
     function obj:getUniqueId() return self.uid end
     function obj:getActionId() return self.aid end
     function obj:setActionId(a) self.aid=a return true end
+    function obj:setAttribute(k,v) self[k]=v return true end
     function obj:setCustomAttribute(k,v) self[k]=v return true end
     function obj:getCustomAttribute(k) return self[k] end
     function obj:transform(i) self.id=i return true end

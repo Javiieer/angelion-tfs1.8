@@ -19,6 +19,13 @@ def install(port):
     assert any(e.get('type')=='kill' and e.get('script')=='Inquisition.lua' for e in events)
     assert 'timeToRemove = 120' in bosses and 'teleportId = 9773' in bosses
     assert port.ids[9773]==8859 and port.ids[1387]==1949 and port.ids[1970]==2836
+    donor=port.source('data/items/items.xml')
+    assert '<item id="9773" article="a" name="magic forcefield">' in donor
+    assert 'item.uid == 10560' not in port.source('data/actions/scripts/quests/poirewards.lua')
+    assert '10560' not in INDEX['uid']
+    assert [[31950,31045,7],5736] in INDEX['aid']['1001']
+    assert INDEX['uid']['6076']==[[[33104,31724,11],2772]]
+    assert INDEX['aid']['6079']==[[[32320,32258,9],5104]]
     portals={}
     for name,pos,aid in re.findall(r'\["(\w+)"\]\s*=\s*\{\s*pos=(\{[^}]+\}),\s*aid=(\d+)',bosses):
         point,=coordinates(pos)

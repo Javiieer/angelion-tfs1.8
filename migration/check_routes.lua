@@ -63,10 +63,18 @@ for n,route in pairs(questRoutes) do
     end
 end
 assert(total==60)
+-- AID 1001 is also on unrelated map items. Even a matching portal type
+-- with a token must be inert away from the boss tile.
+local unrelated=object(8859,nil,70001,1001)
+unrelated:setCustomAttribute("angelion-inquisition",1)
+p.pos,p.s[56123]=from,nil
+handlers.stepinaid1001(p,unrelated,Position(31950,31045,7),from)
+assert(p.pos==from and not p.s[56123])
 for _,n in ipairs({28821,28822,28826}) do
     assert(not handlers["stepinaid"..n] and not dofile("reserve/StepIn/aid-"..n..".lua")(p))
 end
 
+ITEM_ATTRIBUTE_NAME="name"
 dofile("data/scripts/angelion/inquisition.lua")
 function p:registerEvent(name) self.registered=name end
 assert(creatures.AngelionInquisitionLogin.onLogin(p) and p.registered=="AngelionInquisition")
@@ -100,7 +108,7 @@ local function run(n,boss)
     assert(#pending==0)
     kill(p,boss)
     local first=assert(portal())
-    assert(first.aid==n)
+    assert(first.aid==n and first.name=='magic forcefield')
     kill(p,boss)
     assert(#pending==1)
     p.s[56123]=-1
@@ -127,5 +135,24 @@ for i,name in ipairs({"Ushuriel","Zugurosh","Madareth","twins","Annihilon","Hell
         run(1000+i,monster(name,table.unpack(testSpawns[name])))
     end
 end
+-- The in-room lever grants access to a distinct, map-backed quest door.
+-- The chest lock (6076) must remain separate from the access key (6079).
+local access=player(868)
+local lever=object(2772,nil,6076)
+local door=object(5104,nil,70001,6079)
+local entry=Position(32320,32258,9)
+local gates=dofile("data/angelion/quest_doors.lua")
+function Tile() return {getHouse=function() end,hasFlag=function() return false end,
+    getCreatureCount=function() return 0 end} end
+function access:sendTextMessage() end
+function access:sendCancelMessage() end
+function entry:sendSingleSoundEffect() end
+assert(gates.use(access,door,entry) and door.id==5104)
+local use=handlers.useuid6076
+use(access,lever,Position(33104,31724,10))
+assert(not access.s[6079])
+for i=1,2 do use(access,lever,Position(33104,31724,11)) end
+assert(access.s[6079]==1 and not access.s[6076])
+assert(gates.use(access,door,entry) and door.id==5105 and access.pos==entry)
 Tile=oldTile
 print("OK R7: 60 starts, Tible, floors, Inquisition thresholds, both twins, replay and old timers")

@@ -37,7 +37,10 @@ function kill.onKill(player, monster)
     local item = Game.createItem(portalId, 1, p)
     if item then
         generation=generation+1
-        if not item:setActionId(aid) or item:getActionId()~=aid or not item:setCustomAttribute(marker,generation)
+        -- 8859 is named "ghost charm" in the target XML. Keep the donor
+        -- label on these instances only, without changing the item catalogue.
+        if not item:setAttribute(ITEM_ATTRIBUTE_NAME,"magic forcefield")
+            or not item:setActionId(aid) or item:getActionId()~=aid or not item:setCustomAttribute(marker,generation)
             or not addEvent(removePortal,120000,x,y,z,aid,generation) then
             item:remove()
             return true
