@@ -81,7 +81,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local topic = npcHandler:getTopic(playerId)
-	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 11) or topic == 13 or topic == 14 or topic == 15 or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
+	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 11) or topic == 13 or topic == 14 or topic == 15 or topic == 16 or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
 		npcHandler:setTopic(playerId, 0)
 	end
 
@@ -287,10 +287,14 @@ local function creatureSayCallback(npc, creature, type, message)
 				end
 			end
 		elseif npcHandler:getTopic(playerId) == 16 then
-			npcHandler:say("Ok. We need a new set of uniforms, and only the best will do for us. Please travel to Venore and negotiate with Hugo Chief acontract for new uniforms.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05, 4)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 1)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 2 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) < 1 then
+				npcHandler:say("Ok. We need a new set of uniforms, and only the best will do for us. Please travel to Venore and negotiate with Hugo Chief acontract for new uniforms.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05, 4)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 1)
+			else
+				npcHandler:say("First you need to complete your current mission.", npc, creature)
+			end
 		elseif npcHandler:getTopic(playerId) == 18 then
 			npcHandler:say("Good. Go there and find out what taste he dislikes most: mouldy cheese, a piece of fur or a banana skin. Tell him to SNIFF, then the object. Show him the object and ask 'Do you like that?'. DONT let the guards know what you are doing.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 7)
