@@ -331,17 +331,21 @@ for _,s in ipairs({{14505,16693,16694},{14506,16730,16733}}) do
 end
 print('OK R5: no implicit access for Demodras or Tiquandas Revenge')
 local team, monsters, busy = {}, {}, false
+local blockedSpawn, relocatedSpawn = false, false
 function Game.getSpectators() return busy and {p} or {} end
 function Monster(id) return monsters[id] end
-function Game.createMonster(name)
+function Game.createMonster(name,pos)
     serial=serial+1
     local id=serial
+    local actual=relocatedSpawn and pos.x==33221 and Position(33222,31659,13) or pos
     monsters[id]={getId=function() return id end, getName=function() return name end,
-        remove=function() monsters[id]=nil end}
+        getPosition=function() return actual end, remove=function() monsters[id]=nil end}
     return monsters[id]
 end
 function Tile(pos)
-    return {getTopCreature=function() return team[pos.x] end, getItemById=function() end}
+    return {getTopCreature=function() return pos.y==31671 and team[pos.x] or nil end,
+        hasProperty=function() return blockedSpawn and pos.x==33221 and pos.y==31657 end,
+        getItemById=function() end}
 end
 local lever={id=2772,getId=function(self) return self.id end,transform=function(self,id) self.id=id end}
 local start=dofile('data/angelion/Use/quests/annihilator.lua')
@@ -352,6 +356,14 @@ for i=1,4 do
     function member:getLevel() return 100 end
     team[33226-i]=member
 end
+blockedSpawn=true
+start(p,lever)
+assert(lever.id==2772 and not next(monsters))
+blockedSpawn=false
+relocatedSpawn=true
+start(p,lever)
+assert(lever.id==2772 and not next(monsters))
+relocatedSpawn=false
 start(p,lever)
 local amount=0
 for _ in pairs(monsters) do amount=amount+1 end
