@@ -227,3 +227,35 @@ for k,v in pairs(r6.windows) do
 end
 assert(count==60)
 print("OK R6: 60 native window transforms, house restrictions, GM access and donor no-op 5305")
+
+-- /cliport stays on the engine's existing account and access gates.
+do
+    local command
+    function TalkAction(word)
+        assert(word=="/cliport" and not command)
+        command={separator=noop,register=noop,access=function(t,b) t.staff=b end,
+            accountType=function(t,n) t.rank=n end}
+        return command
+    end
+    CONDITION_CLIPORT,CONDITIONID_DEFAULT,CONDITION_PARAM_TICKS='cliport','default','ticks'
+    function Condition(kind,sub)
+        assert(kind==CONDITION_CLIPORT and sub==CONDITIONID_DEFAULT)
+        return {setParameter=function(_,k,v) assert(k==CONDITION_PARAM_TICKS and v==-1) end}
+    end
+    function p:getCondition(kind,sub)
+        assert(kind==CONDITION_CLIPORT and sub==CONDITIONID_DEFAULT)
+        return self.cliport
+    end
+    function p:addCondition(obj) self.cliport=obj end
+    function p:removeCondition() self.cliport=nil end
+    p.sendCancelMessage,p.isInGhostMode=noop,noop
+    local effects=0
+    function p:getPosition() return {sendMagicEffect=function() effects=effects+1 end} end
+    dofile("data/scripts/talkactions/god/navigation/cliport.lua")
+    assert(command.staff and command.rank==6)
+    command.onSay(p)
+    assert(p.cliport and effects==1)
+    command.onSay(p)
+    assert(not p.cliport and effects==1)
+end
+print("OK R6: native cliport registration and toggle")
