@@ -83,3 +83,54 @@ local stone={id=475,transform=function(self,id) self.id=id return true end,getId
 assert(seen.use475(p,stone) and stone.id==476)
 assert(seen.use476(p,stone) and stone.id==475)
 print('OK',count,'unique item handlers, GM restrictions, gold refund, premium cost, raid intervals')
+
+-- Test the actual registered onUse, not a separately loaded fishing helper.
+do
+    local fish=assert(seen.use9306)
+    assert(not seen.use3483)
+    local user={nails=1,tries=0}
+    function user:getId() return 5 end
+    function user:getTile() return {hasFlag=function() return self.pz end} end
+    function user:getSkillLevel() return 55 end
+    function user:exchangeItemsExact(src,n,dst,k)
+        assert(src==953 and dst==9307 and n==1 and k==1)
+        if self.full or self.nails<1 then return false end
+        self.nails=self.nails-1
+        return true
+    end
+    function user:addSkillTries(_,n) self.tries=self.tries+n end
+    function user:addItem(id,n) assert(n==1) self.loot=id end
+    local rod={getId=function() return 9306 end,getTopParent=function(t) return t.owner end}
+    local target={id=4597,isItem=function() return true end,getId=stone.getId,
+        getAttribute=function(t) return t.owner end,getUniqueId=function() return 70000 end,
+        getActionId=function() return 0 end,isContainer=function() return true end,
+        getSize=function(t) return t.size or 0 end,decay=noop,
+        transform=function(t,id) if not t.fail then t.id=id end return true end}
+    local rng=math.random
+    math.random=function(a,b) if b then assert(b==105) return 1 end return 50 end
+    local function cast(id)
+        target.id=id
+        return fish(user,rod,nil,target,Position(100,200,7))
+    end
+    assert(not cast(4597))
+    rod.owner=user
+    assert(not cast(12345))
+    user.pz=true
+    assert(cast(4597))
+    user.pz=false
+    assert(cast(622))
+    user.full=true
+    assert(cast(4597) and user.nails==1 and user.tries==0)
+    user.full=false
+    assert(cast(4597) and cast(4597) and user.nails==0 and user.tries==1)
+    target.owner=6
+    assert(cast(9582) and target.id==9582)
+    target.owner,target.size=5,1
+    assert(cast(9582) and target.id==9582)
+    target.size,target.fail=0,true
+    assert(cast(9582) and target.id==9582 and not user.loot)
+    target.fail=false
+    assert(cast(9582) and target.id==2886 and user.loot==9303)
+    math.random=rng
+end
+print("OK R5: mechanical rod, exact exchange, ownership and failed transform")

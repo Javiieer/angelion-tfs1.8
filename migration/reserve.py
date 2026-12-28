@@ -248,8 +248,7 @@ return function(player,rod,_,target,p)
         result=chance>0.83 and 7158 or chance>0.7 and 2669 or chance>0.5 and 7159 or 2667
     elseif not mechanical and chance>0.7 then result=2667 end
     if result then
-        if not player:removeItem(bait,1) then return true end
-        if not player:addItemExact(c(result),1) then player:addItem(bait,1) return true end
+        if not player:exchangeItemsExact(bait,1,c(result),1) then return true end
         if target:transform(c(id+(id==7236 and 1 or 6))) then target:decay() end
     elseif math.random(100)<=10 then player:removeItem(bait,1) end
     player:addSkillTries(SKILL_FISHING,result and 2 or 1)
