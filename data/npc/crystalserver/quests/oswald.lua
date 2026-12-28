@@ -91,27 +91,44 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local quest = Storage.Quest.U8_2.TheThievesGuildQuest
+	local pending = npcHandler:getTopic(playerId)
+	local confirmed = string.lower(message):match("^%s*yes%s*$") ~= nil
+	local active = player:getStorageValue(quest.Questline) == 3 and player:getStorageValue(quest.Mission03) == 1
+	if pending and pending >= 1 and pending <= 3 and not confirmed then
+		npcHandler:setTopic(playerId, 0)
+	end
+
 	if MsgContains(message, "invitation") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission03) == 1 then
+		if active then
 			npcHandler:say("What? So why in the world should I give you an invitation? It's not as if you were someone important, are you?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
+	elseif confirmed then
+		npcHandler:setTopic(playerId, 0)
+		if active and (pending == 1 or pending == 2) then
 			npcHandler:say("Well, rich and generous people are always welcome in the palace.If you donate 1000 gold to a fund I oversee, I'll give you an invitation, ok?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
-		elseif npcHandler:getTopic(playerId) == 3 then
-			if player:removeMoneyBank(1000) then
-				player:addItem(7933, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission03, 2)
-				npcHandler:say("Excellent! Here is your invitation!", npc, creature)
-			else
+		elseif active and pending == 3 then
+			if player:getMoney() + player:getBankBalance() < 1000 then
 				npcHandler:say("You don't have enough money.", npc, creature)
+				return true
 			end
-			npcHandler:setTopic(playerId, 0)
+			local invitation = player:addItem(7933, 1, false)
+			if not invitation then
+				npcHandler:say("You don't have enough room to carry the invitation.", npc, creature)
+				return true
+			end
+			if not player:removeMoneyBank(1000) then
+				invitation:remove()
+				npcHandler:say("You don't have enough money.", npc, creature)
+				return true
+			end
+			player:setStorageValue(quest.Mission03, 2)
+			npcHandler:say("Excellent! Here is your invitation!", npc, creature)
 		end
 	elseif MsgContains(message, "gold") then
-		if npcHandler:getTopic(playerId) == 1 then
+		if active and pending == 1 then
 			npcHandler:say("Not that I am bribeable but I doubt that you own 1000 gold pieces. Or do you?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		end
