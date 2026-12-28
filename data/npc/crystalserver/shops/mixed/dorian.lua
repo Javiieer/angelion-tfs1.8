@@ -156,7 +156,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			else
 				npcHandler:say("You don't have enough room to carry the note.", npc, creature)
 			end
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08) == 2 then
+		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 8 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08) == 2 then
 			npcHandler:say("Have you finished your mission?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
 		end
@@ -231,14 +231,16 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 9 then
-			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08, 3)
-			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 9)
-			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Door, 1)
-			npcHandler:say({
-				"Once again you've finished your job, and I'll keep my promise. From now on, you can trade with old Black Bert somewhere upstairs to get access to certain items that mightbe of value to someone like you. ...",
-				"If you like, you can also enter the room to the left and pick one item of your choice.",
-			}, npc, creature)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) == 8 and player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08) == 2 then
+				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission08, 3)
+				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline, 9)
+				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Door, 1)
+				npcHandler:say({
+					"Once again you've finished your job, and I'll keep my promise. From now on, you can trade with old Black Bert somewhere upstairs to get access to certain items that mightbe of value to someone like you. ...",
+					"If you like, you can also enter the room to the left and pick one item of your choice.",
+				}, npc, creature)
+			end
 		end
 	elseif MsgContains(message, "thieves") or MsgContains(message, "join") then
 		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) < 1 then
