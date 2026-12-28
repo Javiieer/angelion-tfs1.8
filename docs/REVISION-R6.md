@@ -9,7 +9,7 @@ Partimos de 40 reservas y cuatro parciales. Las casillas indican cobertura offli
 ## Parciales (3)
 
 - [ ] data/actions/scripts/foods/food.lua · Selectores válidos · Cuatro alimentos y la vela usan la API de TFS. Los seis helados conservan la duración nativa. El 8040 es una armadura y queda excluido.
-- [ ] data/actions/scripts/other/doors.lua · Selectores válidos · 110 puertas de misión verificadas offline. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.
+- [ ] data/actions/scripts/other/doors.lua · Selectores válidos · 114 puertas verificadas offline, incluidas 17 junto a buzones. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.
 - [ ] data/talkactions/scripts/gamemaster.lua · Parcial · /cliport ya es nativo. /squelch requiere un filtro anterior al envío de mensajes privados en C++.
 
 ## En reserva (40)
@@ -57,14 +57,17 @@ Partimos de 40 reservas y cuatro parciales. Las casillas indican cobertura offli
 
 ## Puertas
 
-Las 110 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. Las 94 puertas con AID 100 no piden progreso. Las otras 16 exigen un valor positivo en el storage del mismo número. Falta verificar cada paso en el cliente.
+Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. Hay 81 puertas con AID 100 sin marca, 16 que exigen progreso positivo y 17 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. Falta verificar cada paso en el cliente.
 
 | Juego | AID | x/y/z | Cerrada → abierta | Requisito |
 |---|---:|---|---|---|
+| ☐ | 0 | 32059/32733/13 | 5289 → 5290 | Archpostman · buzón 32059/32732/13 |
+| ☐ | 0 | 32535/31970/7 | 1644 → 1645 | Archpostman · buzón 32535/31969/7 |
+| ☐ | 0 | 33201/31064/9 | 9874 → 9875 | Archpostman · buzón 33200/31064/9 |
 | ☐ | 100 | 31921/32652/8 | 5122 → 5123 | Sin marca |
 | ☐ | 100 | 31934/32838/7 | 5287 → 5288 | Sin marca |
 | ☐ | 100 | 31978/32856/3 | 5287 → 5288 | Sin marca |
-| ☐ | 100 | 32008/32863/5 | 5289 → 5290 | Sin marca |
+| ☐ | 100 | 32008/32863/5 | 5289 → 5290 | Archpostman · buzón 32008/32862/5 |
 | ☐ | 100 | 32084/32776/11 | 5745 → 5746 | Sin marca |
 | ☐ | 100 | 32101/31264/7 | 7040 → 7041 | Sin marca |
 | ☐ | 100 | 32134/31095/6 | 7040 → 7041 | Sin marca |
@@ -82,16 +85,16 @@ Las 110 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden 
 | ☐ | 100 | 32246/31862/14 | 5113 → 5114 | Sin marca |
 | ☐ | 100 | 32316/32264/8 | 5104 → 5105 | Sin marca |
 | ☐ | 100 | 32369/32796/10 | 1644 → 1645 | Sin marca |
-| ☐ | 100 | 32386/32951/7 | 5289 → 5290 | Sin marca |
-| ☐ | 100 | 32423/32096/15 | 5104 → 5105 | Sin marca |
+| ☐ | 100 | 32386/32951/7 | 5289 → 5290 | Archpostman · buzón 32386/32950/7 |
+| ☐ | 100 | 32423/32096/15 | 5104 → 5105 | Archpostman · buzón 32423/32095/15 |
 | ☐ | 100 | 32441/31912/12 | 5113 → 5114 | Sin marca |
-| ☐ | 100 | 32448/31965/10 | 5104 → 5105 | Sin marca |
-| ☐ | 100 | 32453/31975/10 | 5113 → 5114 | Sin marca |
-| ☐ | 100 | 32455/31975/10 | 5113 → 5114 | Sin marca |
-| ☐ | 100 | 32459/31965/10 | 5104 → 5105 | Sin marca |
+| ☐ | 100 | 32448/31965/10 | 5104 → 5105 | Archpostman · buzón 32448/31964/10 |
+| ☐ | 100 | 32453/31975/10 | 5113 → 5114 | Archpostman · buzón 32454/31975/10 |
+| ☐ | 100 | 32455/31975/10 | 5113 → 5114 | Archpostman · buzón 32454/31975/10 |
+| ☐ | 100 | 32459/31965/10 | 5104 → 5105 | Archpostman · buzón 32459/31964/10 |
 | ☐ | 100 | 32542/32143/7 | 1642 → 1643 | Sin marca |
 | ☐ | 100 | 32576/31923/12 | 7723 → 7724 | Sin marca |
-| ☐ | 100 | 32615/31435/7 | 5289 → 5290 | Sin marca |
+| ☐ | 100 | 32615/31435/7 | 5289 → 5290 | Archpostman · buzón 32615/31434/7 |
 | ☐ | 100 | 32673/31121/7 | 5287 → 5288 | Sin marca |
 | ☐ | 100 | 32681/31992/14 | 7723 → 7724 | Sin marca |
 | ☐ | 100 | 32693/31085/7 | 1676 → 1677 | Sin marca |
@@ -126,13 +129,13 @@ Las 110 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden 
 | ☐ | 100 | 32956/31468/6 | 8259 → 8260 | Sin marca |
 | ☐ | 100 | 32956/31481/6 | 8259 → 8260 | Sin marca |
 | ☐ | 100 | 32958/31465/7 | 8259 → 8260 | Sin marca |
-| ☐ | 100 | 32962/31487/6 | 8261 → 8262 | Sin marca |
+| ☐ | 100 | 32962/31487/6 | 8261 → 8262 | Archpostman · buzón 32962/31486/6 |
 | ☐ | 100 | 32965/31205/14 | 1676 → 1677 | Sin marca |
-| ☐ | 100 | 32971/31778/7 | 1642 → 1643 | Sin marca |
+| ☐ | 100 | 32971/31778/7 | 1642 → 1643 | Archpostman · buzón 32970/31778/7 |
 | ☐ | 100 | 32975/31148/14 | 1676 → 1677 | Sin marca |
 | ☐ | 100 | 32982/31439/3 | 6260 → 6261 | Sin marca |
 | ☐ | 100 | 32990/31547/4 | 6260 → 6261 | Sin marca |
-| ☐ | 100 | 32995/32447/7 | 5104 → 5105 | Sin marca |
+| ☐ | 100 | 32995/32447/7 | 5104 → 5105 | Archpostman · buzón 32995/32446/7 |
 | ☐ | 100 | 33034/32620/6 | 1674 → 1675 | Sin marca |
 | ☐ | 100 | 33038/32632/1 | 1674 → 1675 | Sin marca |
 | ☐ | 100 | 33046/31302/7 | 6260 → 6261 | Sin marca |
@@ -141,7 +144,8 @@ Las 110 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden 
 | ☐ | 100 | 33060/31529/10 | 7723 → 7724 | Sin marca |
 | ☐ | 100 | 33061/31529/10 | 7723 → 7724 | Sin marca |
 | ☐ | 100 | 33062/31529/10 | 7723 → 7724 | Sin marca |
-| ☐ | 100 | 33083/32185/8 | 5104 → 5105 | Sin marca |
+| ☐ | 100 | 33076/31212/7 | 11248 → 11249 | Archpostman · buzón 33075/31212/7 |
+| ☐ | 100 | 33083/32185/8 | 5104 → 5105 | Archpostman · buzón 33083/32184/8 |
 | ☐ | 100 | 33097/32531/1 | 1676 → 1677 | Sin marca |
 | ☐ | 100 | 33100/32518/7 | 1676 → 1677 | Sin marca |
 | ☐ | 100 | 33106/32532/6 | 1674 → 1675 | Sin marca |
@@ -152,7 +156,7 @@ Las 110 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden 
 | ☐ | 100 | 33184/32665/15 | 1660 → 1661 | Sin marca |
 | ☐ | 100 | 33216/31671/13 | 5113 → 5114 | Sin marca |
 | ☐ | 100 | 33247/32534/8 | 6258 → 6259 | Sin marca |
-| ☐ | 100 | 33271/31657/8 | 5104 → 5105 | Sin marca |
+| ☐ | 100 | 33271/31657/8 | 5104 → 5105 | Archpostman · buzón 33271/31656/8 |
 | ☐ | 100 | 33307/32291/7 | 5104 → 5105 | Sin marca |
 | ☐ | 100 | 33348/31412/8 | 9874 → 9875 | Sin marca |
 | ☐ | 4767 | 33061/31025/7 | 9865 → 9866 | Storage 4767 > 0 |

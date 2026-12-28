@@ -59,7 +59,7 @@ def check_map(buf,doors):
         node=b'\xfe\x05'+bytes([x%256,31900%256])+bytes.fromhex('0301000000099901fe061109fffe06a809ffff')
         assert sum(location(m.start())==(x,31900,1) for m in re.finditer(re.escape(node),buf))==1
     # These doors have a single unescaped AID and no other item attributes.
-    expected=Counter((tuple(map(int,k.split(','))),cid,aid) for k,(aid,cid,_) in doors.items())
+    expected=Counter((tuple(map(int,k.split(','))),cid,aid) for k,(aid,cid,*_) in doors.items() if aid)
     actual=Counter()
     candidates={(cid,aid) for _,cid,aid in expected}
     for match in re.finditer(rb'\xfe\x06..\x04..\xff',buf,re.S):
@@ -69,7 +69,26 @@ def check_map(buf,doors):
         record=(location(match.start()),cid,aid)
         if record in expected:
             actual[record]+=1
-    assert actual==expected and len(actual)==110
+    assert actual==expected and len(actual)==111
+    # Independent reverse check: find every quest door beside a mailbox,
+    # including doors without any action ID.
+    boxes={location(m.start()) for m in re.finditer(b'\xfe\x06\xad\x0d',buf)}
+    native=(ROOT/'data/lib/core/doors.lua').read_text('utf8').split('QuestDoorTable = {',1)[1].partition('\n}')[0]
+    types={int(n) for n in re.findall(r'(?:closedDoor|openDoor) = (\d+)',native)}
+    nodes=b'|'.join(re.escape(esc(struct.pack('<H',n))) for n in types)
+    adjacent={}
+    for m in re.finditer(b'\xfe\x06(?:'+nodes+b')',buf):
+        x,y,z=location(m.start())
+        for box in ((x+1,y,z),(x-1,y,z),(x,y+1,z),(x,y-1,z)):
+            if box not in boxes:
+                continue
+            key=f'{x},{y},{z}'
+            aid,cid,_,target=doors[key]
+            payload=struct.pack('<H',cid)+(struct.pack('<BH',4,aid) if aid else b'')
+            assert buf.startswith(b'\xfe\x06'+esc(payload)+b'\xff',m.start())
+            assert tuple(target)==box and key not in adjacent
+            adjacent[key]=target
+    assert adjacent=={k:v[3] for k,v in doors.items() if len(v)==4} and len(adjacent)==17
     actual=Counter()
     for node in re.finditer(rb'\xfe\x06[\x4a-\x51]\x03\xff',buf):
         actual[(*location(node.start()),struct.unpack('<H',node[0][2:4])[0])]+=1

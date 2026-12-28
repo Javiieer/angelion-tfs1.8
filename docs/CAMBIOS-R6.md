@@ -1,6 +1,6 @@
 # Angelion R6 para TFS 1.8
 
-[44 Lua revisados y 110 puertas](REVISION-R6.md) · [Checklist general](CHECKLIST-1.8.md) · [UID y AID](CHECK-UID-AID.md)
+[44 Lua revisados y 114 puertas](REVISION-R6.md) · [Checklist general](CHECKLIST-1.8.md) · [UID y AID](CHECK-UID-AID.md)
 
 R6 parte de 58ad2fc después de R5 y Postman M05. Solo cambia el generador del perfil XML optativo, sus pruebas y la documentación. La carpeta data activa, el motor, los mapas, el README y la base de datos quedan intactos.
 
@@ -23,6 +23,8 @@ Las coordenadas se expresan como x/y/z. Las casillas de juego permanecen abierta
 
 | Juego | Mecanismo | Origen | Resultado esperado |
 |---|---|---|---|
+| ☐ | Royal Mailbox, AID 100 | 32448/31965/10 | El buzón está en 32448/31964/10. Denegar uso y paso sin las dos marcas, incluso con storage 100 positivo. |
+| ☐ | Royal Mailbox, sin AID | 32535/31970/7 | Exigir ambas marcas para llegar a 32535/31969/7. |
 | ☐ | Koshei, AID 36205 | 33269/32446/12 | La puerta 5131 pasa a 5132 con la marca positiva del amuleto. Un segundo jugador sin marca debe regresar al intentar cruzarla abierta. |
 | ☐ | AID 100, pareja adicional | 32084/32776/11 | Abrir 5745 sin progreso. Cerrar 5746 después de salir el último ocupante. |
 | ☐ | POI, UID 51886 | 32906/32287/12 | Crear escalera en 32854/32321/11. Al salir el último ocupante retirar solo la pieza creada. |
@@ -34,7 +36,9 @@ Las coordenadas se expresan como x/y/z. Las casillas de juego permanecen abierta
 | ☐ | Paradox, AID 11003 | 32481/31904/5 | Crear caja en 32479/31900/5 y girar la palanca antes de marcar 10008. Con destino ocupado, conservar el intento. |
 | ☐ | Paradox, AID 11004 de movimiento | 32476/31900/5 | Colocar y retirar la caja. La escalera en 32478/31904/5 debe respetar cualquier pieza ajena. La palanca del piso 4 comparte AID y usa otro evento. |
 
-**Puertas.** R6 completa el vínculo de Koshei pendiente en R5. El OTBM contiene la puerta con AID 36205 y el script de puertas de Giorox comprueba ese storage. La prueba enlaza el fallo de consumo, el uso correcto sobre restos 7538 y la entrada, sin simular la muerte del jefe. No se añade otro spawn. Las [110 ubicaciones](REVISION-R6.md#puertas) se seleccionan por posición, tipo y AID, excluyendo UID y otros registros explícitos. Se aplican las reglas de Giorox a 94 puertas con AID 100 y a 16 con progreso estrictamente positivo. Las pruebas conservan los controles de Postman M05, M08 y M09 en sus ubicaciones.
+**Puertas.** R6 completa el vínculo de Koshei pendiente en R5. El OTBM contiene la puerta con AID 36205 y el script de puertas de Giorox comprueba ese storage. La prueba enlaza el fallo de consumo, el uso correcto sobre restos 7538 y la entrada, sin simular la muerte del jefe. No se añade otro spawn. Las [114 ubicaciones](REVISION-R6.md#puertas) se seleccionan por posición, tipo y AID, excluyendo UID y otros registros explícitos. Quedan 81 puertas con AID 100 de paso libre y 16 con progreso estrictamente positivo. Las pruebas conservan los controles de Postman M05, M08 y M09 en sus ubicaciones.
+
+**Buzones.** La prueba nativa de la versión b16d029 detectó que un personaje sin rango entraba en 32448/31965/10. El OTBM contiene 17 puertas de misión adyacentes a 16 buzones 3501. Catorce tienen AID 100 y tres carecen de AID. Se aplicó a las 17 el requisito de Archpostman como criterio conservador basado en la ubicación. La columna de requisito identifica cada buzón. Kevin concede Rank 5 y Door 1 al ascender tras la misión 10. Solo se leen las claves declaradas en Storage.Quest.U7_24.ThePostmanMissions. Sin ambas claves, el perfil XML bloquea el uso y el paso. Falta repetir la validación nativa con la corrección.
 
 **Ventanas.** Las 60 transformaciones de Giorox coinciden con las nativas. Se comprobaron el uso en casa propia, casa ajena, fuera de casa y el permiso de GM. El ServerID 5305 devuelve false en el original. Su ClientID 5304 es una barandilla.
 

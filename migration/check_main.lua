@@ -144,9 +144,9 @@ function p:teleportTo(dest)
     self.destination=dest
     return true
 end
-local total,public=0,0
+local total,public,postal=0,0,0
 for key,entry in pairs(r6.doors) do
-    local aid,closed,open=table.unpack(entry)
+    local aid,closed,open,mailbox=table.unpack(entry)
     if closed~=5745 then
         local x,y,z=key:match("(%d+),(%d+),(%d+)")
         local pos=Position(tonumber(x),tonumber(y),tonumber(z))
@@ -157,7 +157,7 @@ for key,entry in pairs(r6.doors) do
         for _,stage in ipairs({-1,0,1}) do
             p.destination=nil
             p.storage[aid]=stage
-            local allow=aid==100 or stage>0
+            local allow=not mailbox and (aid==100 or stage>0)
             assert(use(p,door,pos,nil,pos))
             assert(door.itemid==(allow and open or closed) and (p.destination==pos)==allow)
             door.itemid=open
@@ -165,6 +165,25 @@ for key,entry in pairs(r6.doors) do
             assert(steps[open](p,door,pos,from)==allow)
             assert((p.destination==from)==not allow)
             assert(exits[open](p,door,pos,from) and door.itemid==closed)
+        end
+        if mailbox then
+            postal=postal+1
+            -- Simulate the Crystal namespace with local test keys only.
+            local post={Rank=21,Door=22}
+            for _,case in ipairs({{nil,5,1,false},{{Rank=21},5,1,false},{{Door=22},5,1,false},
+                    {post,-1,-1,false},{post,4,1,false},{post,5,-1,false},{post,5,0,false},
+                    {post,5,2,false},{post,6,1,false},{post,5,1,true}}) do
+                Storage=case[1] and {Quest={U7_24={ThePostmanMissions=case[1]}}} or nil
+                p.storage[21],p.storage[22],p.destination=case[2],case[3],nil
+                local pass=case[4]
+                assert(use(p,door,pos,nil,pos))
+                assert((p.destination==pos)==pass and door.itemid==(pass and open or closed))
+                door.itemid=open
+                p.destination=nil
+                assert(steps[open](p,door,pos,from)==pass)
+                assert((p.destination==from)==not pass)
+                assert(exits[open](p,door,pos,from) and door.itemid==closed)
+            end
         end
         for _,field in ipairs({"busy","house","pz"}) do
             tile[field]=true
@@ -186,10 +205,12 @@ for key,entry in pairs(r6.doors) do
         assert(door.itemid==closed)
         p.blocked=false
         total=total+1
-        if aid==100 then public=public+1 end
+        Storage={}
+        if aid==100 and not mailbox then public=public+1 end
     end
 end
-assert(total==109 and public==93)
+assert(total==113 and public==80 and postal==17)
+print("OK R6: 17 mailbox doors require Archpostman rank 5 and Door 1 on use and step")
 -- No Crystal storage table is present here. Even progress in an unrelated
 -- storage must not unlock a door that belongs to the Postman handlers.
 for _,s in ipairs({{5114,32515,32248,8},{1645,32567,32023,6},{1645,32569,32023,6}}) do
@@ -199,7 +220,7 @@ for _,s in ipairs({{5114,32515,32248,8},{1645,32567,32023,6},{1645,32569,32023,6
     p.storage[100]=1
     assert(not steps[s[1]](p,door,pos,from) and p.destination==from)
 end
-print("OK R6: 109 quest doors, use, entry, closing, restrictions, rollback and Postman M05/08/09")
+print("OK R6: 113 quest doors, use, entry, closing, restrictions, rollback and Postman M05/08/09")
 
 assert(load(originalWindows,"@donor/windows.lua"))()
 assert(onUse(1,{itemid=5305})==false)

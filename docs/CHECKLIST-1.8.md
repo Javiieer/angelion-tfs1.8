@@ -23,7 +23,7 @@ El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque
 - [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.
 - [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.
 - [x] R5 con dobles de Lua. Cíclope y amuleto de Koshei, caña mecánica, cuatro equivalencias nativas, accesos de jefes, Paradox y separación de perfiles Postman.
-- [x] R6 con dobles de Lua. 110 puertas, 60 transformaciones de ventana, cuatro alimentos, una vela, /cliport, POI y Paradox.
+- [x] R6 con dobles de Lua. 114 puertas, incluidas 17 postales, 60 transformaciones de ventana, cuatro alimentos, una vela, /cliport, POI y Paradox.
 - [ ] Las verificaciones dentro del juego quedan a cargo del dueño.
 
 ## Pruebas con dobles de la API de TFS

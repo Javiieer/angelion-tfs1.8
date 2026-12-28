@@ -9,6 +9,14 @@ local function allowed(player,item,p,entry)
     if not tile or tile:getHouse() or (tile:hasFlag(TILESTATE_PROTECTIONZONE) and player:isPzLocked()) then
         return false
     end
+    -- Royal mailbox doors take precedence over the legacy AID 100 rule.
+    -- XML alone cannot prove the Archpostman promotion. Never guess key IDs.
+    if entry[4] then
+        local quest=Storage and Storage.Quest and Storage.Quest.U7_24
+        local post=quest and quest.ThePostmanMissions
+        return post and type(post.Rank)=="number" and type(post.Door)=="number"
+            and player:getStorageValue(post.Rank)==5 and player:getStorageValue(post.Door)==1
+    end
     return entry[1]==100 or player:getStorageValue(entry[1])>0
 end
 function M.use(player,item,p)

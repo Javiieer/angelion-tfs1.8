@@ -56,7 +56,7 @@ def generate(out):
         '- [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.',
         '- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.',
         '- [x] R5 con dobles de Lua. Cíclope y amuleto de Koshei, caña mecánica, cuatro equivalencias nativas, accesos de jefes, Paradox y separación de perfiles Postman.',
-        '- [x] R6 con dobles de Lua. 110 puertas, 60 transformaciones de ventana, cuatro alimentos, una vela, /cliport, POI y Paradox.',
+        '- [x] R6 con dobles de Lua. 114 puertas, incluidas 17 postales, 60 transformaciones de ventana, cuatro alimentos, una vela, /cliport, POI y Paradox.',
         '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
@@ -143,7 +143,7 @@ def generate(out):
             if (kind,n) not in seen:
                 coords=', '.join('/'.join(map(str,p))+f' ({i})' for p,i in entries)
                 if kind=='aid':
-                    count=sum(aid==int(n) for aid,_,_ in reviewed['doors'].values())
+                    count=sum(aid==int(n) for aid,*_ in reviewed['doors'].values())
                     if count:
                         if n=='42535':
                             coords+=' · [Sam y Kroox](CAMBIOS-R3.md) · pendiente en cliente'
@@ -226,12 +226,14 @@ def generate(out):
             lines.append(f"- [{mark}] {path} · {source} · {e['detail']}")
         lines.append('')
     lines+=['## Puertas','',
-            'Las 110 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. '
-            'Las 94 puertas con AID 100 no piden progreso. Las otras 16 exigen un valor positivo en el storage del mismo número. '
+            'Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. '
+            'Hay 81 puertas con AID 100 sin marca, 16 que exigen progreso positivo y 17 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. '
             'Falta verificar cada paso en el cliente.','',
             '| Juego | AID | x/y/z | Cerrada → abierta | Requisito |','|---|---:|---|---|---|']
-    for loc,(aid,closed,opened) in sorted(reviewed['doors'].items(),key=lambda r:(r[1][0],r[0])):
+    for loc,(aid,closed,opened,*mailbox) in sorted(reviewed['doors'].items(),key=lambda r:(r[1][0],r[0])):
         condition='Sin marca' if aid==100 else f'Storage {aid} > 0'
+        if mailbox:
+            condition='Archpostman · buzón '+'/'.join(map(str,mailbox[0]))
         lines.append(f"| ☐ | {aid} | {loc.replace(',','/')} | {closed} → {opened} | {condition} |")
     write(report/'REVISION-R6.md','\n'.join(lines)+'\n')
     lines = ['# NPC de Angelion', '', 'La marca acredita XML y Lua generados. '

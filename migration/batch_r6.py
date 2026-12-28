@@ -57,6 +57,30 @@ def doors(port):
     assert len(locations)==110 and sum(a==100 for a,_,_ in locations.values())==94
     assert locations['33269,32446,12']==[36205,5131,5132]
     assert locations['32084,32776,11']==[100,5745,5746]
+    # Quest doors immediately beside a 3501 mailbox. The fourth field pins
+    # the mailbox position, checked independently against the packaged OTBM.
+    # Three have no AID and 11248 is outside the donor's specialDoors list.
+    postal={
+        (32615,31435,7):(100,5289), (32448,31965,10):(100,5104),
+        (32459,31965,10):(100,5104), (32453,31975,10):(100,5113),
+        (32455,31975,10):(100,5113), (32535,31970,7):(0,1644),
+        (32423,32096,15):(100,5104), (32059,32733,13):(0,5289),
+        (33201,31064,9):(0,9874), (33076,31212,7):(100,11248),
+        (32962,31487,6):(100,8261), (33271,31657,8):(100,5104),
+        (32971,31778,7):(100,1642), (33083,32185,8):(100,5104),
+        (32995,32447,7):(100,5104), (32008,32863,5):(100,5289),
+        (32386,32951,7):(100,5289),
+    }
+    for (x,y,z),(aid,cid) in postal.items():
+        key=f'{x},{y},{z}'
+        assert (x,y,z) not in uids and aid not in claimed
+        entry=locations.setdefault(key,[aid,cid,pairs[cid]])
+        assert entry==[aid,cid,pairs[cid]]
+        if aid:
+            assert [[x,y,z],cid] in INDEX['aid'][str(aid)]
+        entry.append([x-1,y,z] if cid in (9874,11248,1642) else
+                     [32454,y,z] if cid==5113 else [x,y-1,z])
+    assert len(locations)==114
     port.output('angelion/quest_doors.lua',HEADER+'local locations='+lua_table(locations)+'\n'+
                 (LUA/'quest_doors.lua').read_text('utf8'))
     for rel in HOOKS:
@@ -141,7 +165,7 @@ def audit(port,previous):
     # no window transform and is tested separately in both Lua environments.
     port.files[WINDOWS]='Selector nativo'
     batch[WINDOWS]['detail']='60 transformaciones nativas en ambos sentidos. El ServerID 5305 devuelve false en el Lua original y la barandilla 5304 queda sin registro.'
-    batch[DOORS]['detail']='110 puertas de misión verificadas offline. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.'
+    batch[DOORS]['detail']='114 puertas verificadas offline, incluidas 17 junto a buzones. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.'
     batch[FOOD]['detail']='Cuatro alimentos y la vela usan la API de TFS. Los seis helados conservan la duración nativa. El 8040 es una armadura y queda excluido.'
     for path,row in batch.items():
         row['after']=port.files[path]
