@@ -3,9 +3,16 @@ local handlers,index,player,creatures,object,at,key,tick,pending=...
 local p=player(867)
 local from=Position(1,2,7)
 local oldTile,oldCreate=Tile,Game.createItem
+CONST_PROP_BLOCKSOLID=CONST_PROP_BLOCKSOLID or 777
 function Tile(pos)
     if pos==from then return {} end
-    return oldTile(pos)
+    local tile=oldTile(pos)
+    if not tile then return nil end
+    local view={}
+    for k,v in pairs(tile) do view[k]=v end
+    function view:getGround() return not p.missingGround and true or nil end
+    function view:hasProperty(prop) return prop==CONST_PROP_BLOCKSOLID and p.solid==true end
+    return view
 end
 function p:getItemCount(id) assert(id==2836) return self.book or 0 end
 function p:teleportTo(pos)
@@ -49,7 +56,13 @@ for n,route in pairs(questRoutes) do
         p.pos,p.blocked=start,true
         run()
         assert(p.pos==from and p.s[56123]==(route.minimum or -1))
-        p.pos,p.blocked=start,false
+        p.pos,p.blocked,p.solid=start,false,true
+        run()
+        assert(p.pos==from and p.s[56123]==(route.minimum or -1))
+        p.pos,p.solid,p.missingGround=start,false,true
+        run()
+        assert(p.pos==from and p.s[56123]==(route.minimum or -1))
+        p.pos,p.missingGround=start,false
         run()
         assert(key(p.pos)==key(at(route.dest)) and p.book==1,n)
         assert(p.s[56123]==(route.grant or route.minimum or -1))

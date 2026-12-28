@@ -20,7 +20,9 @@ return function(player,item,p,from)
         return true
     end
     local dest=Position(table.unpack(row.dest))
-    if not Tile(dest) or not player:teleportTo(dest,row.push or false,CONST_ME_NONE) then
+    local tile=Tile(dest)
+    -- Native teleport uses FLAG_NOLIMIT; explicitly refuse a solid or groundless arrival.
+    if not tile or not tile:getGround() or tile:hasProperty(CONST_PROP_BLOCKSOLID) or not player:teleportTo(dest,row.push or false,CONST_ME_NONE) then
         back()
         return true
     end
