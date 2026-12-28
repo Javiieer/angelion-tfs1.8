@@ -47,7 +47,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
-| Perfil optativo de migración R6 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
+| Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
+| Perfil optativo de migración R7 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -74,6 +75,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 
 - **The Thieves Guild:** [Carlin](https://github.com/Javiieer/angelion-tfs1.8/pull/31), [documentos](https://github.com/Javiieer/angelion-tfs1.8/pull/32), [disfraz](https://github.com/Javiieer/angelion-tfs1.8/pull/33), [Venore](https://github.com/Javiieer/angelion-tfs1.8/pull/34), [cáliz](https://github.com/Javiieer/angelion-tfs1.8/pull/35), [pez](https://github.com/Javiieer/angelion-tfs1.8/pull/36) y [recompensa final](https://github.com/Javiieer/angelion-tfs1.8/pull/37) y [utilería del teatro](https://github.com/Javiieer/angelion-tfs1.8/pull/38).
 - [Paw and Fur: tareas originales y conteos](https://github.com/Javiieer/angelion-tfs1.8/pull/39), [12 salas de jefe](https://github.com/Javiieer/angelion-tfs1.8/pull/40).
+- [R7: Inquisition, Pits of Inferno y Paradox](https://github.com/Javiieer/angelion-tfs1.8/pull/41), con accesos, recompensas y mecanismos revisados en QA.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
@@ -144,6 +146,7 @@ El perfil utiliza el sistema NPC correspondiente a su configuración; no mezcles
 | [NPC](docs/CHECK-NPC.md) | Revisión de personajes y ofertas |
 | [Scripts](docs/CHECK-SCRIPTS.md) | Inventario de los Lua de origen |
 | [Pruebas de QA](docs/PRUEBAS-1.8.md) | Decisiones y procedimientos de validación |
+| [R7: alcance y reservas](docs/CAMBIOS-R7.md) | Avances y límites del perfil optativo |
 | [Integridad de ramas](docs/INTEGRIDAD.md) | Revisiones y procedencia |
 | [Tutorial QA](qa/rook-zirella/README.md) | Preparación aislada del tutorial de Rookgaard |
 
