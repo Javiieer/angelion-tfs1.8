@@ -53,6 +53,14 @@ def check(out):
     check_r3(out, report)
     from check_r4 import check as check_r4
     check_r4(out, report)
+    from batch_r5 import HELD, PARTIAL
+    final=report['batch_r5']
+    assert len(final)==48 and sum(r['after'] in HELD for r in final.values())==40
+    assert sum(r['after'] in PARTIAL for r in final.values())==4
+    assert {r.get('selector') for r in final.values() if r.get('native')}=={'906','306','exori gran vis','exori gran frigo'}
+    r5=LuaRuntime()
+    r5.globals().source=lambda path: (out/path if (out/path).is_file() else ROOT/path).read_text('utf8')
+    r5.execute((ROOT/'migration/check_r5.lua').read_text('utf8'),name='check_r5.lua')
     print('OK', len(rows), 'generated bindings, 40 reused from PRs 7/9/10, 24 from PR 1')
 
 

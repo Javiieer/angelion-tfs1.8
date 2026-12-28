@@ -79,11 +79,11 @@ def reserve(port):
         return true
     end
 end"""
-        if 9901<=n<=9904:
-            sid,count=[(2151,32),(2152,100),(2184,1),(2091,1)][n-9901]
-            reward=dict(key=9000,item=port.ids[sid],count=count,allowZero=True)
-            if n==9904: reward['aid']=6969
-            row['reason']='El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.'
+        if rel=='paradox_actions/paradox_reward.lua':
+            # XML AIDs are not an ordering for Lua UIDs. Never infer a prize from the AID.
+            assert 9901<=n<=9904
+            module='-- No verified UID on any of the four chests.\nreturn function() return false end'
+            row['reason']='AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.'
         if rel=='quests/fanfare_quest.lua':
             reward=dict(key=50984,item=port.ids[2092],count=1,aid=3520)
         if module:

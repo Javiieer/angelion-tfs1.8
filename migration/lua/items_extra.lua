@@ -62,7 +62,12 @@ function M.azerusdeath(creature)
     return true
 end
 function M.blade(player,item,_,target)
-    if isTarget(target,6028) and player:getStorageValue(36205)==-1 and item:remove(1) then
+    -- The registered TFS monster leaves 7538. 6028 belongs to ordinary liches.
+    if not target or not target:isItem() or target:getId()~=7538
+        or item:getId()~=c(8266) or item:getTopParent()~=player then return false end
+    local p=target:getPosition()
+    if p.z~=12 or p.x<33264 or p.x>33278 or p.y<32402 or p.y>32417 then return false end
+    if player:getStorageValue(36205)==-1 and item:remove(1) then
         player:setStorageValue(36205,1)
         player:say("At last I have it back, my precious amulet.",TALKTYPE_MONSTER_SAY)
     end

@@ -108,6 +108,9 @@ class Port:
                 duration = int(equipped.find("./attribute[@key='duration']").get('value')) * 1000
                 self.bootmaker = HEADER + f'local worn,repaired,duration={worn},{repaired},{duration}\n' + (LUA/'bootmaker.lua').read_text('utf8')
             return self.bootmaker
+        if name.lower()=='data/npc/scripts/a sweaty cyclops.lua':
+            assert all(marker in code for marker in ('3212','24*60*60','52180','52186','2152,50','8266,1'))
+            return HEADER+(LUA/'cyclops.lua').read_text('utf8')
         if name == 'data/npc/scripts/Sam.lua':
             return HEADER+(LUA/'sam.lua').read_text('utf8')
         if name == 'data/npc/scripts/Kroox.lua':
@@ -728,7 +731,9 @@ end"""
         migrate(self)
         reserve(self)
         finish(self)
-        write(self.destination/'report.json', json.dumps(dict(batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
+        from batch_r5 import audit
+        batch_r5=audit(self)
+        write(self.destination/'report.json', json.dumps(dict(batch_r5=batch_r5,batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
               missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
         print(collections.Counter(self.files.values()).most_common(14))
         print('NPC XML', sum(v.startswith('data/') for v in self.npcs.values()), 'missing', self.missing)

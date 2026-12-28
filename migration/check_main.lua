@@ -98,4 +98,20 @@ pen.fail=true
 assert(not ids[127].onUse(p,pen,nil,contract) and contract.itemid==129)
 pen.fail=false
 assert(ids[127].onUse(p,pen,nil,contract) and contract.itemid==128)
+-- With the XML profile, the Crystal quest table is absent. Keep its handlers out.
+Storage={}
+ids,positions={},{}
+for _,name in ipairs({"waldo_corpse","santa_letterbag"}) do
+    dofile("data/scripts/actions/quests/angelion_"..name..".lua")
+end
+assert(next(ids)==nil and next(positions)==nil)
+dofile("data/scripts/actions/others/doors.lua")
+for _,s in ipairs({{5113,32515,32248,8},{1644,32567,32023,6}}) do
+    local pos=Position(s[2],s[3],s[4])
+    local door=item(s[1],pos)
+    p.destination=nil
+    ids[s[1]].onUse(p,door,pos,nil,pos)
+    assert(not p.destination and door.itemid==s[1])
+end
+print("OK R5: XML profile without Crystal Postman storages")
 print("OK integration: Postman gates, rewards and ownership, Sam, both keys and contract rollback")
