@@ -1,0 +1,101 @@
+-- Run the generated key/quest doors together with main's actual item handlers.
+local function noop() end
+Storage={Quest={U7_24={ThePostmanMissions={Mission08=8,Mission09=9}},
+    U8_1={WhatAFoolishQuest={Questline=29,Contract=1}}}}
+function Position(x,y,z)
+    return {x=x,y=y,z=z,sendMagicEffect=noop,sendSingleSoundEffect=noop}
+end
+function table.contains(t,n)
+    for _,v in ipairs(t) do if v==n then return true end end
+    return false
+end
+function ItemType() return {setPersistentTransformFamily=function() return true end} end
+local ids,positions={},{}
+function Action()
+    local obj={}
+    local function bind(reg,key)
+        assert(not reg[key] or reg[key]==obj,"overlapping action "..key)
+        reg[key]=obj
+    end
+    function obj:id(...) for _,id in ipairs({...}) do bind(ids,id) end end
+    function obj:position(p) bind(positions,table.concat({p.x,p.y,p.z},",")) end
+    function obj:register() return true end
+    return obj
+end
+dofile("data/lib/core/doors.lua")
+dofile("data/scripts/actions/others/doors.lua")
+for _,name in ipairs({"waldo_corpse","santa_letterbag","foolish_contract"}) do
+    dofile("data/scripts/actions/quests/angelion_"..name..".lua")
+end
+local p={storage={},sendTextMessage=noop,say=noop,getGroup=function() return {getAccess=noop} end}
+function p:getPosition() return Position(1,1,7) end
+function p:getStorageValue(k) return self.storage[k] or -1 end
+function p:setStorageValue(k,v) self.storage[k]=v end
+function p:addItem(id,n,drop)
+    assert(not drop and n==1)
+    if not self.full then self.gift=id return true end
+end
+function p:getItemCount() return self.count or 0 end
+function p:teleportTo(pos) self.destination=pos return true end
+local function item(id,pos)
+    return {itemid=id,actionid=0,owner=p,getTopParent=function(self) return self.owner end,
+        getPosition=function() return pos end,getId=function(self) return self.itemid end,
+        isItem=function() return true end,transform=function(self,n) self.itemid=n end,
+        remove=function(self) return not self.fail end}
+end
+for _,s in ipairs({{5113,32515,32248,8,8,3},{1644,32567,32023,6,9,4}}) do
+    local pos=Position(s[2],s[3],s[4])
+    for _,stage in ipairs({-1,0,1,s[6],s[6]+1}) do
+        local door=item(s[1],pos)
+        p.destination=nil
+        p.storage[s[5]]=stage
+        assert(ids[s[1]].onUse(p,door,pos,nil,pos))
+        local pass=stage>=1 and stage<=s[6]
+        assert((p.destination==pos)==pass and door.itemid==s[1]+(pass and 1 or 0))
+    end
+end
+local mine=Position(32455,31967,14)
+local gate=item(1644,mine)
+gate.actionid=42535
+ids[1644].onUse(p,gate,mine,nil,mine)
+assert(gate.itemid==1644)
+p.storage[42535]=1
+ids[1644].onUse(p,gate,mine,nil,mine)
+assert(gate.itemid==1645)
+for _,n in ipairs({9113,9172}) do
+    local key,door=item(n),item(6799,mine)
+    door.actionid=3520
+    ids[n].onUse(p,key,nil,door)
+    assert(door.itemid==6799)
+    key.actionid=3520
+    ids[n].onUse(p,key,nil,door)
+    assert(door.itemid==6796)
+end
+for _,s in ipairs({{"32514,32248,8",4240,8,3219},{"32567,32024,6",2472,9,3217}}) do
+    local use=positions[s[1]].onUse
+    local obj=item(s[2])
+    p.gift=nil
+    p.storage[s[3]]=1
+    assert(not use(p,item(999)) and not p.gift)
+    p.full=true
+    assert(use(p,obj) and not p.gift and p.storage[s[3]]==1)
+    p.full=false
+    assert(use(p,obj) and p.gift==s[4] and p.storage[s[3]]==2)
+    p.gift=nil
+    assert(use(p,obj) and not p.gift)
+end
+local mail,target=item(3217),item(3221,Position(31948,31711,6))
+mail.owner=nil
+assert(not ids[3217].onUse(p,mail,nil,target) and mail.itemid==3217)
+mail.owner=p
+assert(ids[3217].onUse(p,mail,nil,target) and mail.itemid==2859 and p.storage[9]==3)
+local pen,contract=item(127),item(129)
+p.storage[29],p.storage[1]=29,1
+contract.owner=nil
+assert(not ids[127].onUse(p,pen,nil,contract))
+contract.owner=p
+pen.fail=true
+assert(not ids[127].onUse(p,pen,nil,contract) and contract.itemid==129)
+pen.fail=false
+assert(ids[127].onUse(p,pen,nil,contract) and contract.itemid==128)
+print("OK integration: Postman gates, rewards and ownership, Sam, both keys and contract rollback")

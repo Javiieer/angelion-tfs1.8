@@ -99,10 +99,15 @@ function M.rail(player,item,p)
     return true
 end
 function M.door(player,item,p)
-    if item:getActionId()~=0 or item:getUniqueId()<=65535 or p.x==CONTAINER_POSITION then return false end
+    local id=item:getId()
+    local entrance=id==6800 or id==6802
+    if (not entrance and item:getActionId()~=0) or item:getUniqueId()<=65535 or p.x==CONTAINER_POSITION then return false end
     local t=Tile(p)
     if not t or t:getHouse() or t:getCreatureCount()>0 or t:hasFlag(TILESTATE_PROTECTIONZONE) and player:isPzLocked() then return false end
-    item:transform(item:getId()==5745 and 5746 or 5745)
+    -- The old map also contains open entrances outside the native door table.
+    -- Close only. Reopening a locked entrance remains the native key handler's job.
+    if entrance then return item:transform(id-1) end
+    item:transform(id==5745 and 5746 or 5745)
     return true
 end
 function M.close(_,item,p)

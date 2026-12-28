@@ -75,16 +75,14 @@ for _, name in ipairs({'doPlayerAddItem', 'doPlayerRemoveItem', 'getPlayerItemCo
     local fn = assert(_G[name], name)
     api[name] = function(uid, id, ...) return fn(uid, client(id), ...) end
 end
-for _, name in ipairs({'isKnight','isPaladin','isSorcerer','isDruid'}) do
-    api[name] = function(cid)
-        local player = Player(cid)
-        return player and player[name](player)
-    end
+local legacyLib = dofile('data/angelion/legacy.lua')
+for name,fn in pairs(legacyLib) do
+    if name~="scope" then api[name]=fn end
 end
 setmetatable(api, {__index = _G})
 Angelion18 = {
     client = client,
-    environment = function() return setmetatable({}, {__index = api}) end,
+    environment = function() return legacyLib.scope(api) end,
     thing = function(obj) return legacy(pushThing(obj)) end,
     tasks = dofile('data/angelion/tasks.lua')
 }

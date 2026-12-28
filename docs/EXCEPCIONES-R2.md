@@ -1,4 +1,4 @@
-# Excepciones de Angelion R2
+# Excepciones de Angelion tras R3
 
 ## Registros de ítem sin activar
 
@@ -12,12 +12,8 @@
 | Use | 3744 | 5024 | decreaseItemId | Conflicto de catálogo entre 5024 y 2116 |
 | Use | 5305 | 5304 | data/actions/scripts/other/windows.lua | 5304 es barandilla de piedra |
 | Use | 5747 | 5747 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
-| Use | 6800 | 6800 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
-| Use | 6802 | 6802 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
 | Use | 9183 | 8267 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
 | Use | 9184 | 8268 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
-| Use | 10032 | 9113 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
-| Use | 10091 | 9172 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
 | Use | 10486 | 9569 | data/actions/scripts/other/doors.lua | No es puerta estándar en el catálogo nuevo |
 
 ## XML sin posición de activación en este mapa
@@ -87,7 +83,7 @@
 
 ## Referencias nativas
 
-El campo native de report.json identifica la fuente del motor cuando se encontró el selector. Los registros de equipamiento y campos internos requieren revisar la implementación de C++ por separado.
+El campo native de report.json identifica la fuente del motor cuando se encontró el selector. Los 346 registros de equipo y campos, incluidos los diez conflictos, se detallan en [Movimientos R3](MOVIMIENTOS-R3.md).
 
 - 3172 · data/spells/scripts/attack/poison field.lua → data/scripts/spells/runes/poison_field_rune.lua
 - 3173 · data/spells/scripts/attack/poison bomb.lua → data/scripts/spells/runes/poison_bomb_rune.lua

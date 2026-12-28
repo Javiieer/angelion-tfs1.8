@@ -90,6 +90,22 @@ class Port:
         if name.endswith(('/Azerus.lua','/Palimuth.lua')):
             code = re.sub(r'function doCreatureSayWithDelay.*?(?=function creatureSayCallback)', '', code,flags=re.S)
             code = re.sub(r'doNPCTalkALot\((msgs1?),(\d+)\)',r'npcHandler:say(\1,cid,false,true,\2)',code)
+        if name.endswith(('/Aldo.lua','/bootmaker.lua')):
+            if not hasattr(self, 'bootmaker'):
+                catalog = ET.parse(self.target/'items/items.xml')
+                worn, repaired = self.ids[10021], self.ids[6132]
+                base = catalog.find(f"./item[@id='{repaired}']")
+                active = base.find("./attribute[@key='transformequipto']").get('value')
+                equipped = catalog.find(f"./item[@id='{active}']")
+                assert int(equipped.find("./attribute[@key='decayTo']").get('value')) == worn
+                duration = int(equipped.find("./attribute[@key='duration']").get('value')) * 1000
+                self.bootmaker = HEADER + f'local worn,repaired,duration={worn},{repaired},{duration}\n' + (LUA/'bootmaker.lua').read_text('utf8')
+            return self.bootmaker
+        if name == 'data/npc/scripts/Sam.lua':
+            return HEADER+(LUA/'sam.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Kroox.lua':
+            code=code.replace('msgcontains(msg, "Sam send me")',
+                '(msgcontains(msg:lower(), "sam send me") or msgcontains(msg:lower(), "sam sent me"))')
         if name.endswith('/cityguard.lua'):
             return HEADER+(LUA/'cityguard.lua').read_text('utf8')
         if name.endswith('/ruby.lua'):
@@ -228,6 +244,8 @@ npcHandler:addModule(FocusModule:new())"""
             try:
                 doc = ET.fromstring(self.source(path))
                 rel = re.sub('^data/npc/scripts/', '', doc.get('script', '').replace('\\','/'), flags=re.I)
+                if stem in ('Sam','Rose') and rel.lower()=='default.lua':
+                    rel = stem+'.lua'
                 key = self.names.get('data/npc/scripts/'+rel.lower())
                 if key not in scripts:
                     raise ValueError(self.files.get(key, 'Sin script '+rel))
@@ -503,6 +521,10 @@ end"""
         from lupa.lua55 import LuaSyntaxError
         registrations = ["local bind = dofile('data/angelion/bind.lua')",
                          "local grant = dofile('data/angelion/rewards.lua')"]
+        # The old data.lua only sourced arena.lua. Load the generated arena exactly once.
+        if self.source('data/lib/data.lua').strip() != 'dofile(getDataDir() .. "lib/arena.lua")':
+            raise ValueError('Unexpected data/lib/data.lua initializer')
+        self.files['data/lib/data.lua']='Arena'
         arena = self.source('data/lib/arena.lua')
         names = {int(k): v for k,v in re.findall(r'''arena_monsters\[(\d+)\] = ['"](.+?)['"]\s*(?:--.*)?$''', arena, re.M)}
         if len(names) != 30:
@@ -635,7 +657,7 @@ end"""
         from extra import items
         compare(self)
         items(self)
-        for name in ('bridge', 'bind', 'rewards', 'bosses'):
+        for name in ('bridge', 'bind', 'rewards', 'bosses', 'legacy', 'legacy_data'):
             self.output('angelion/'+name+'.lua', HEADER+(LUA/(name+'.lua')).read_text('utf8'))
         self.output('angelion/items.lua', HEADER+'return '+lua_table(self.ids))
         lib = (self.target/'lib/lib.lua').read_text('utf8')
@@ -692,7 +714,7 @@ end"""
         install(self)
         from reserve import reserve
         reserve(self)
-        write(self.destination/'report.json', json.dumps(dict(native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
+        write(self.destination/'report.json', json.dumps(dict(aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
               missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
         print(collections.Counter(self.files.values()).most_common(14))
         print('NPC XML', sum(v.startswith('data/') for v in self.npcs.values()), 'missing', self.missing)

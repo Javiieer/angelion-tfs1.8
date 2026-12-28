@@ -236,8 +236,38 @@ local function deliver(player,obj,key)
     player:sendCancelMessage("You do not have enough room or capacity.")
     return false
 end
+-- TFS keeps only the first duplicate UID. AID 2000 still routes both map containers.
+local splitChests={
+    ["32130,32066,12"]={2473,3483,"fishing-rod"},
+    ["32174,32149,11"]={4240,3300,"katana"}
+}
 function M.chest(player,item)
     local k=item:getUniqueId()
+    local p=item:getPosition()
+    local split=splitChests[table.concat({p.x,p.y,p.z},",")]
+    if split then
+        if item:getActionId()~=2000 or (k>0 and k<=65535 and k~=64111) or
+            item:getId()~=split[1] or not item:isContainer() or item:getSize()~=1 then return false end
+        local original=item:getItem(0)
+        if not original or original:getId()~=split[2] then return false end
+        local progress=player:kv():scoped("angelion-chests")
+        if player:getStorageValue(64111)>0 or progress:get(split[3]) then
+            player:sendTextMessage(MESSAGE_INFO_DESCR,"It is empty.")
+            return true
+        end
+        local copy=original:clone()
+        if not copy then return false end
+        if not progress:set(split[3],true) then copy:remove() return false end
+        if player:addItemEx(copy,false)~=RETURNVALUE_NOERROR then
+            progress:remove(split[3])
+            copy:remove()
+            player:sendCancelMessage("You do not have enough room or capacity.")
+        else
+            player:sendTextMessage(MESSAGE_INFO_DESCR,"You have found a reward.")
+        end
+        return true
+    end
+    if k==64111 then return false end
     if k<1 or k>65535 or not item:isContainer() then return false end
     if player:getStorageValue(k)>0 then
         player:sendTextMessage(MESSAGE_INFO_DESCR,"It is empty.")

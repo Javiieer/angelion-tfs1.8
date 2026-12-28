@@ -1,5 +1,51 @@
 """Compile dormant handlers outside data. The XML alone is insufficient to activate a missing map UID."""
-from angelion import HEADER,write,lua_table
+import re
+from angelion import HEADER,write,lua_table,LUA
+
+
+def module_with(template, **spec):
+    return 'local spec='+lua_table(spec)+'\n'+(LUA/('reserve_'+template+'.lua')).read_text('utf8')
+
+
+def position(code, variable):
+    match = re.search(r'local\s+'+variable+r'\s*=\s*\{\s*x\s*=\s*(\d+),\s*y\s*=\s*(\d+),\s*z\s*=\s*(\d+)',code)
+    if not match:
+        raise ValueError(variable)
+    return list(map(int,match.groups()))
+
+
+def pending(port, rel, code, n):
+    if rel.startswith('dcq/teleport_tower'):
+        assert f'item.actionid == {n}' in code and 'pearlId = 5022' in code
+        return module_with('travel',id=n,cost=port.ids[5022],destination=position(code,'pos'))
+    if rel.startswith('task/'):
+        corrected = {'the nexious spawn':'The Noxious Spawn','tiquandas revenge':'Tiquandas Revenge'}
+        name = re.search(r'boss\s*=\s*"([^"]+)"',code)[1]
+        boss = corrected.get(name,name.title())
+        definition = list((port.target/'monsters').rglob(boss.lower().replace(' ','_')+'.lua'))
+        if len(definition)!=1 or '"'+boss+'"' not in definition[0].read_text('utf8'):
+            raise ValueError('Boss definition not found: '+boss)
+        required,used = re.findall(r'getPlayerStorageValue\s*\(cid,\s*(\d+)\)',code)[:2]
+        spawn = re.search(r'bosspos\s*=\s*\{\s*(\{[^}]+\})',code)[1]
+        return module_with('boss',id=n,name=boss,required=int(required),used=int(used),
+                           spawn=position('local p='+spawn,'p'),destination=position(code,'thais'),
+                           exit=position(code,'thaiss'))
+    if rel=='holyicon.lua':
+        return module_with('travel',id=n,uid=True,cost=port.ids[10305],storage=35735,
+                           destination=position(code,'newPosition'))
+    if rel=='rokbridge.lua':
+        from angelion import ROOT
+        import json
+        towns=json.loads((ROOT/'docs/map-structure.json').read_text('utf8'))['towns']
+        town,=[i for i,name,_ in towns if name=='Rookgaard']
+        return module_with('travel',id=n,uid=True,town=town)
+    if rel in ('banuta.lua','pythius.lua'):
+        banuta=rel=='banuta.lua'
+        return module_with('travel',id=n,effect=20 if banuta else 17,
+                           destination=position(code,'hss' if banuta else 'tam'))
+    if rel in ('other/skrot_poidrzwi.lua','other/czerwone drzwi.lua','other/yalahar drzwi.lua'):
+        return module_with('door',id=n,poi=n==61133)
+
 
 
 def reserve(port):
@@ -12,7 +58,7 @@ def reserve(port):
         code=port.source(path)
         n,kind=row['number'],row['kind']
         reward=port.reward(rel,n,code) if kind=='Use' else None
-        module=None
+        module=pending(port,rel,code,n)
         if rel=='quests/poirewards.lua' and n==10560:
             row['reason']='El Lua de POI no tiene rama para 10560'
             continue
@@ -101,15 +147,7 @@ end"""
     return true
 end"""
         elif rel in ('quests/lastdoor.lua','poilast.lua'):
-            action=('if tile:getUniqueId()~=5999 or tile:getId()~=Angelion18.client(1223) then return false end\n    tile:transform(Angelion18.client(1224))'
-                    if rel=='quests/lastdoor.lua' else 'player:setStorageValue(83422,1)')
-            module="""return function(player,tile)
-    for mark=10001,10008 do
-        if player:getStorageValue(mark)~=1 then return true end
-    end
-    """+action+"""
-    return true
-end"""
+            module=module_with('door',poi=True,uid=rel=='quests/lastdoor.lua',finish=rel=='poilast.lua')
         elif rel=='default.lua':
             module="""return function(player,item,_,target,p)
     local kind=item:getType():getWeaponType()
