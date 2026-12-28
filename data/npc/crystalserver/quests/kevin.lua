@@ -81,7 +81,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local topic = npcHandler:getTopic(playerId)
-	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 11) or topic == 13 or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
+	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 11) or topic == 13 or topic == 14 or topic == 15 or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
 		npcHandler:setTopic(playerId, 0)
 	end
 
@@ -266,14 +266,26 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You don't have it...", npc, creature)
 			end
 		elseif npcHandler:getTopic(playerId) == 14 then
-			npcHandler:say("I grant you the title of postman. You are now a full member of our guild. Here have your own officers hat and wear it with pride.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 2)
-			player:addItem(3576, 1)
-			npcHandler:setTopic(playerId, 15)
-		elseif npcHandler:getTopic(playerId) == 15 then
-			npcHandler:say("Since I am convinced I can trust you, this time you must deliver a valuable present to Dermot on Fibula. Do NOT open it!!! You will find the present behind the door here on the lower right side of this room.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05, 1)
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04) == 2 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 1 then
+				if player:addItem(3576, 1, false) then
+					npcHandler:say("I grant you the title of postman. You are now a full member of our guild. Here have your own officers hat and wear it with pride.", npc, creature)
+					player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 2)
+					npcHandler:setTopic(playerId, 15)
+				else
+					npcHandler:say("You do not have enough room to carry your officer's hat.", npc, creature)
+				end
+			end
+		elseif npcHandler:getTopic(playerId) == 15 then
+			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04) == 2 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 2 then
+				if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05) < 1 then
+					npcHandler:say("Since I am convinced I can trust you, this time you must deliver a valuable present to Dermot on Fibula. Do NOT open it!!! You will find the present behind the door here on the lower right side of this room.", npc, creature)
+					player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05, 1)
+				else
+					npcHandler:say("First you need to complete your current mission.", npc, creature)
+				end
+			end
 		elseif npcHandler:getTopic(playerId) == 16 then
 			npcHandler:say("Ok. We need a new set of uniforms, and only the best will do for us. Please travel to Venore and negotiate with Hugo Chief acontract for new uniforms.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission05, 4)
