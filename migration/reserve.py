@@ -79,11 +79,11 @@ def reserve(port):
         return true
     end
 end"""
-        if 9901<=n<=9904:
-            sid,count=[(2151,32),(2152,100),(2184,1),(2091,1)][n-9901]
-            reward=dict(key=9000,item=port.ids[sid],count=count,allowZero=True)
-            if n==9904: reward['aid']=6969
-            row['reason']='El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.'
+        if rel=='paradox_actions/paradox_reward.lua':
+            # XML AIDs are not an ordering for Lua UIDs. Never infer a prize from the AID.
+            assert 9901<=n<=9904
+            module='-- No verified UID on any of the four chests.\nreturn function() return false end'
+            row['reason']='AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.'
         if rel=='quests/fanfare_quest.lua':
             reward=dict(key=50984,item=port.ids[2092],count=1,aid=3520)
         if module:
@@ -248,8 +248,7 @@ return function(player,rod,_,target,p)
         result=chance>0.83 and 7158 or chance>0.7 and 2669 or chance>0.5 and 7159 or 2667
     elseif not mechanical and chance>0.7 then result=2667 end
     if result then
-        if not player:removeItem(bait,1) then return true end
-        if not player:addItemExact(c(result),1) then player:addItem(bait,1) return true end
+        if not player:exchangeItemsExact(bait,1,c(result),1) then return true end
         if target:transform(c(id+(id==7236 and 1 or 6))) then target:decay() end
     elseif math.random(100)<=10 then player:removeItem(bait,1) end
     player:addSkillTries(SKILL_FISHING,result and 2 or 1)

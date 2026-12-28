@@ -1,4 +1,4 @@
-# Excepciones de Angelion tras R4
+# Excepciones de Angelion tras R5
 
 ## Registros de ítem sin activar
 
@@ -18,10 +18,10 @@
 - [ ] AID 4212 · Use · data/actions/scripts/training_room.lua · reserve/Use/aid-4212.lua
 - [ ] AID 4213 · Use · data/actions/scripts/training_room.lua · reserve/Use/aid-4213.lua
 - [ ] AID 60034 · Use · data/actions/scripts/piano.lua · reserve/Use/aid-60034.lua
-- [ ] AID 9901 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
-- [ ] AID 9902 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
-- [ ] AID 9903 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
-- [ ] AID 9904 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
+- [ ] AID 9901 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
+- [ ] AID 9902 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
+- [ ] AID 9903 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
+- [ ] AID 9904 · Use · data/actions/scripts/paradox_actions/paradox_reward.lua · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
 - [ ] UID 10560 · Use · data/actions/scripts/quests/poirewards.lua · El Lua de POI no tiene rama para 10560
 - [ ] UID 57346 · Use · data/actions/scripts/quests/fanfare_quest.lua · reserve/Use/uid-57346.lua
 - [ ] UID 30015 · Use · data/actions/scripts/quests/annihilator.lua · reserve/Use/uid-30015.lua

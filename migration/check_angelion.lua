@@ -289,6 +289,24 @@ for _,s in ipairs({{62375,32886,32632,11},{62376,32892,32632,11},{62377,32858,32
     assert(walker.pos.x==s[2] and walker.pos.y==s[3] and walker.pos.z==s[4])
 end
 print('OK R4: three Banuta routes, failed boss entry and single-use permits')
+-- Old boss flags are not interchangeable with the UID-based access tokens.
+for _,s in ipairs({{14505,16693,16694},{14506,16730,16733}}) do
+    local actor=player(81)
+    local row=index['StepIn'..s[1]]
+    local before=serial
+    actor.s[s[2]]=1
+    invoke(row,actor)
+    assert(serial==before and not actor.s[s[1]] and not actor.s[s[3]])
+    actor.s[s[1]]=1
+    occupied=true
+    invoke(row,actor)
+    assert(serial==before and actor.s[s[1]]==1)
+    occupied=false
+    invoke(row,actor)
+    invoke(row,actor)
+    assert(serial==before+1 and actor.s[s[1]]==2 and not actor.s[s[3]])
+end
+print('OK R5: no implicit access for Demodras or Tiquandas Revenge')
 local team, monsters, busy = {}, {}, false
 function Game.getSpectators() return busy and {p} or {} end
 function Monster(id) return monsters[id] end

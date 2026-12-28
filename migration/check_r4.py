@@ -67,12 +67,14 @@ def check(out,report):
     native=json.loads((ROOT/'docs/registry-1.8.json').read_text('utf8'))['use']
     assert not set(map(str,(8040,5304,5747,8267,8268,9569))).intersection(native)
     assert sum(bool(e.get('coveredBy')) for e in report['events'])==7
-    counts=Counter(report['files'][p] for p in batch)
+    def original(path):
+        return report['batch_r5'].get(path,{}).get('before',report['files'][path])
+    counts=Counter(original(p) for p in batch)
     assert counts['Compilado sin anclaje']==23 and counts['Anclaje recuperado']==2 and counts['Compilado sin XML']==17
     assert counts['Sin XML activo']==4 and counts['Parcial']==1 and counts['Biblioteca sin código']==6
     assert all((out/e['reserve']).is_file() for e in report['events'] if e.get('reserve'))
     for path in batch:
-        status=report['files'][path]
+        status=original(path)
         assert (out/'reserve'/path).is_file()==(status in {'Sin XML activo','Compilado sin XML'}),path
     shop=(out/'reserve/data/npc/scripts/Sell/food.lua').read_text('utf8')
     assert "{'grape'}, 3592," in shop and "{'strawberry'}, 3591," in shop

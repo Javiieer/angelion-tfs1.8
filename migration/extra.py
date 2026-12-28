@@ -19,7 +19,7 @@ def items(port):
             grouped[row['file'],row['kind']].append(row)
     DIRECT.update({'enchanting':'enchant','railbymock':'rail','soils':'soil','out':'documents',
                    'doors':'door','closingdoor':'close'})
-    BRIDGE.update({'mechanical_fishing','squeezings','marked','yakchal'})
+    BRIDGE.update({'squeezings','marked','yakchal'})
     bindings={}
     snippets=[]
     snacks={}
@@ -74,10 +74,20 @@ def items(port):
                     param=re.search(r'CONDITION_PARAM_(?!TICKS)([A-Z_]+),\s*(\d+)',code)
                     value=[param[1],int(param[2])]
                 snacks[row['client']]=value
+        elif label=='mechanical_fishing':
+            # Keep the original ordered loot list and weights. The unregistered
+            # fishin2g variant has different rules and must not own this rod.
+            assert [r['client'] for r in targets]==[9306]
+            assert 'find_anything = 40' in code and 'difficulty = 30' in code
+            def ids(pattern):
+                return [port.ids[int(sid)] for sid in re.findall(r'\d+',re.search(pattern,code)[1])]
+            water=ids(r'waterIds = \{([^}]+)\}')
+            loot=ids(r'\[10499\] = \{([^}]+)\}')
+            assert len(water)==19 and len(loot)==18
+            snippets.append('local mechanical=(function()\nlocal waters='+lua_table({n:True for n in water})+
+                            '\nlocal loot='+lua_table(loot)+'\n'+(LUA/'mechanical.lua').read_text('utf8')+'\nend)()')
+            fn='mechanical'
         elif label in BRIDGE:
-            if label=='mechanical_fishing':
-                code='local ITEM_NAIL,ITEM_MECHANICAL_FISH=8309,10224\n'+code.replace('getConfigValue("rateSkill")','1')
-                code=code.replace('/ 10','// 10').replace('if(not isInArray(config.waterIds','if items[itemEx.itemid] then return true end\n if(not isInArray(config.waterIds')
             if label=='marked':
                 code=code.replace('isInRange(getCreaturePosition(cid),','Position(getCreaturePosition(cid)):isInRange(')
                 code=code.replace('doSetItemOutfit(cid, 12245, -1)','doSetItemOutfit(cid, Angelion18.client(12245), -1)')
