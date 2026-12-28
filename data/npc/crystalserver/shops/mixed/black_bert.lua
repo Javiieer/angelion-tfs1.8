@@ -155,8 +155,14 @@ npcConfig.shop = {
 	{ itemname = "xodet's first wand", clientid = 9187, buy = 5000 },
 }
 
+local function canTrade(player)
+	local quest = Storage.Quest.U8_2.TheThievesGuildQuest
+	return player:getStorageValue(quest.Questline) == 9 and player:getStorageValue(quest.Mission08) == 3 and player:getStorageValue(quest.Door) == 1
+end
+
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
+	if not canTrade(player) then return end
 	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
 end
 -- On sell npc shop message
@@ -192,6 +198,16 @@ end
 npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
+
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	if not canTrade(player) then
+		npcHandler:say("Dorian hasn't given you access to our trade yet.", npc, creature)
+		return false
+	end
+	return true
+end
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
 npcHandler:setMessage(MESSAGE_GREET, "Hi there, |PLAYERNAME|! You look like you are eager to {trade}!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME|")
