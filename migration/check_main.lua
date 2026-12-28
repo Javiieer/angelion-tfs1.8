@@ -209,8 +209,8 @@ for key,entry in pairs(r6.doors) do
         if aid==100 and not mailbox then public=public+1 end
     end
 end
-assert(total==113 and public==80 and postal==17)
-print("OK R6: 17 mailbox doors require Archpostman rank 5 and Door 1 on use and step")
+assert(total==113 and public==77 and postal==20)
+print("OK R6: 20 mailbox doors require Archpostman rank 5 and Door 1 on use and step")
 -- No Crystal storage table is present here. Even progress in an unrelated
 -- storage must not unlock a door that belongs to the Postman handlers.
 for _,s in ipairs({{5114,32515,32248,8},{1645,32567,32023,6},{1645,32569,32023,6}}) do

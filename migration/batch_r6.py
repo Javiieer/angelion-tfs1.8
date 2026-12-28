@@ -80,6 +80,15 @@ def doors(port):
             assert [[x,y,z],cid] in INDEX['aid'][str(aid)]
         entry.append([x-1,y,z] if cid in (9874,11248,1642) else
                      [32454,y,z] if cid==5113 else [x,y-1,z])
+    # Only these three 3508 boxes match both a published Royal Mailbox
+    # location and an adjacent, identified quest door in the original map.
+    for key,cid,box in (
+        ('32148,31122,11',7049,[32147,31122,11]),
+        ('32101,31264,7',7040,[32101,31263,7]),
+        ('31921,32652,8',5122,[31921,32651,8]),
+    ):
+        assert locations[key]==[100,cid,pairs[cid]]
+        locations[key].append(box)
     assert len(locations)==114
     port.output('angelion/quest_doors.lua',HEADER+'local locations='+lua_table(locations)+'\n'+
                 (LUA/'quest_doors.lua').read_text('utf8'))
@@ -165,7 +174,7 @@ def audit(port,previous):
     # no window transform and is tested separately in both Lua environments.
     port.files[WINDOWS]='Selector nativo'
     batch[WINDOWS]['detail']='60 transformaciones nativas en ambos sentidos. El ServerID 5305 devuelve false en el Lua original y la barandilla 5304 queda sin registro.'
-    batch[DOORS]['detail']='114 puertas verificadas offline, incluidas 17 junto a buzones. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.'
+    batch[DOORS]['detail']='114 puertas verificadas offline, incluidas 20 junto a buzones. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.'
     batch[FOOD]['detail']='Cuatro alimentos y la vela usan la API de TFS. Los seis helados conservan la duración nativa. El 8040 es una armadura y queda excluido.'
     for path,row in batch.items():
         row['after']=port.files[path]

@@ -70,9 +70,12 @@ def check_map(buf,doors):
         if record in expected:
             actual[record]+=1
     assert actual==expected and len(actual)==111
-    # Independent reverse check: find every quest door beside a mailbox,
+    # Independent reverse check: find every quest door beside a 3501 mailbox,
     # including doors without any action ID.
     boxes={location(m.start()) for m in re.finditer(b'\xfe\x06\xad\x0d',buf)}
+    verified={(32147,31122,11),(32101,31263,7),(31921,32651,8)}
+    assert verified<={location(m.start()) for m in re.finditer(b'\xfe\x06\xb4\x0d\xff',buf)}
+    boxes.update(verified)
     native=(ROOT/'data/lib/core/doors.lua').read_text('utf8').split('QuestDoorTable = {',1)[1].partition('\n}')[0]
     types={int(n) for n in re.findall(r'(?:closedDoor|openDoor) = (\d+)',native)}
     nodes=b'|'.join(re.escape(esc(struct.pack('<H',n))) for n in types)
@@ -88,7 +91,7 @@ def check_map(buf,doors):
             assert buf.startswith(b'\xfe\x06'+esc(payload)+b'\xff',m.start())
             assert tuple(target)==box and key not in adjacent
             adjacent[key]=target
-    assert adjacent=={k:v[3] for k,v in doors.items() if len(v)==4} and len(adjacent)==17
+    assert adjacent=={k:v[3] for k,v in doors.items() if len(v)==4} and len(adjacent)==20
     actual=Counter()
     for node in re.finditer(rb'\xfe\x06[\x4a-\x51]\x03\xff',buf):
         actual[(*location(node.start()),struct.unpack('<H',node[0][2:4])[0])]+=1

@@ -9,7 +9,7 @@ Partimos de 40 reservas y cuatro parciales. Las casillas indican cobertura offli
 ## Parciales (3)
 
 - [ ] data/actions/scripts/foods/food.lua · Selectores válidos · Cuatro alimentos y la vela usan la API de TFS. Los seis helados conservan la duración nativa. El 8040 es una armadura y queda excluido.
-- [ ] data/actions/scripts/other/doors.lua · Selectores válidos · 114 puertas verificadas offline, incluidas 17 junto a buzones. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.
+- [ ] data/actions/scripts/other/doors.lua · Selectores válidos · 114 puertas verificadas offline, incluidas 20 junto a buzones. Quedan fuera 5747 (tierra), 8267 y 8268 (muros) y 9569 (ventana). Otras categorías conservan su lógica nativa.
 - [ ] data/talkactions/scripts/gamemaster.lua · Parcial · /cliport ya es nativo. /squelch requiere un filtro anterior al envío de mensajes privados en C++.
 
 ## En reserva (40)
@@ -57,21 +57,21 @@ Partimos de 40 reservas y cuatro parciales. Las casillas indican cobertura offli
 
 ## Puertas
 
-Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. Hay 81 puertas con AID 100 sin marca, 16 que exigen progreso positivo y 17 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. Falta verificar cada paso en el cliente.
+Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. Hay 78 puertas con AID 100 sin marca, 16 que exigen progreso positivo y 20 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. Falta verificar cada paso en el cliente.
 
 | Juego | AID | x/y/z | Cerrada → abierta | Requisito |
 |---|---:|---|---|---|
 | ☐ | 0 | 32059/32733/13 | 5289 → 5290 | Archpostman · buzón 32059/32732/13 |
 | ☐ | 0 | 32535/31970/7 | 1644 → 1645 | Archpostman · buzón 32535/31969/7 |
 | ☐ | 0 | 33201/31064/9 | 9874 → 9875 | Archpostman · buzón 33200/31064/9 |
-| ☐ | 100 | 31921/32652/8 | 5122 → 5123 | Sin marca |
+| ☐ | 100 | 31921/32652/8 | 5122 → 5123 | Archpostman · buzón 31921/32651/8 |
 | ☐ | 100 | 31934/32838/7 | 5287 → 5288 | Sin marca |
 | ☐ | 100 | 31978/32856/3 | 5287 → 5288 | Sin marca |
 | ☐ | 100 | 32008/32863/5 | 5289 → 5290 | Archpostman · buzón 32008/32862/5 |
 | ☐ | 100 | 32084/32776/11 | 5745 → 5746 | Sin marca |
-| ☐ | 100 | 32101/31264/7 | 7040 → 7041 | Sin marca |
+| ☐ | 100 | 32101/31264/7 | 7040 → 7041 | Archpostman · buzón 32101/31263/7 |
 | ☐ | 100 | 32134/31095/6 | 7040 → 7041 | Sin marca |
-| ☐ | 100 | 32148/31122/11 | 7049 → 7050 | Sin marca |
+| ☐ | 100 | 32148/31122/11 | 7049 → 7050 | Archpostman · buzón 32147/31122/11 |
 | ☐ | 100 | 32169/31933/7 | 1644 → 1645 | Sin marca |
 | ☐ | 100 | 32171/31936/7 | 1642 → 1643 | Sin marca |
 | ☐ | 100 | 32223/31872/14 | 5104 → 5105 | Sin marca |
