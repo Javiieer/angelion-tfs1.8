@@ -1,0 +1,50 @@
+# Angelion R4 para TFS 1.8
+
+El lote parte de `bea9559` del PR #14 y revisa los 83 Lua en reserva y los 25 clasificados como otros en R3. Solo cambia el perfil de QA que genera la migración. El mapa y la base de datos siguen intactos.
+
+[Revisión de cada archivo y las 91 máquinas](REVISION-R4.md) · [Total por grupo](CHECKLIST-1.8.md) · [UID y AID](CHECK-UID-AID.md) · [Excepciones](EXCEPCIONES-R2.md)
+
+## Resultado de los 108 archivos
+
+| Resultado | Archivos | Alcance |
+|---|---:|---|
+| Adaptados en el perfil | 13 | Siete bibliotecas, cuatro comandos, la máquina y el puente de Rookgaard. |
+| Cubiertos por TFS | 17 | Cinco bibliotecas de NpcSystem, el arranque y once variantes nativas. |
+| Cubiertos por otro script del perfil | 17 | Ciudadanías, misiones, herramientas, NPC y comandos con otro registro. |
+| En reserva | 51 | 30 sin anclaje en el mapa, 17 sin registro XML y cuatro variantes de NPC sin XML activo. |
+| Parciales | 4 | Comida, puertas, ventanas y comandos de GM. |
+| Sin código | 6 | Archivos vacíos o con comentarios. |
+
+El total adaptado pasa de 917 a **930 de 1.219**. Los 34 cubiertos por otro registro se cuentan aparte. Su comportamiento puede diferir del original. Por ejemplo, FirstItems sigue entregando el equipo de TFS y la varita conserva las probabilidades de TFS. Los 51 archivos en reserva y los 51 selectores sin ubicación son dos recuentos distintos. Hay fuentes con varios selectores y otras sin ninguno.
+
+## Pruebas manuales pendientes
+
+Las siguientes comprobaciones corresponden al perfil generado. Las posiciones usan x/y/z.
+
+- [ ] **Rookgaard** en 32098/32204/8 y 32104/32204/8. Alternar las palancas de los extremos y comprobar la sincronización de los tres tramos desde 32099/32205/8 hasta 32101/32205/8. Con un jugador o un objeto en el puente debe rechazar el cambio sin moverlos. El mapa carece del AID 1133. El manejador de palancas usa ambas posiciones.
+- [ ] **Máquina de viaje** en 33268/31830/10 y 33269/31830/10. Con 19 puntos en el storage 65102 debe conservar el saldo. Con 20 debe descontarlos solo tras un viaje correcto. Repetir con vocaciones básicas y promovidas.
+- [ ] **Máquinas decorativas** en 32628/31149/8 y 32628/31150/8. Accionar las dos mitades en ambos sentidos, comprobar las imágenes y confirmar que no haya viaje ni descuento. La orientación se dedujo de las parejas presentes en el mapa.
+- [ ] **Hoz** 3293 sobre caña madura 5463. Debe producir un manojo 5466 y dejar la planta 5462 en recuperación. Un segundo uso inmediato no debe producir otro manojo.
+- [ ] **Comandos**. Comparar `!pvp` y `!pvp info`, verificar la tasa de aparición en `!serverinfo` y consultar el tiempo y jugadores con `!uptime`. Probar `/notations` con permisos de administración y con un usuario normal.
+
+## Límites y decisiones
+
+Las bibliotecas cubren las funciones usadas por el perfil. El entorno de Angelion contiene las áreas de combate y los identificadores originales. Las clases de diálogo y tienda siguen siendo las del motor.
+
+`/notations` es de solo lectura y conserva los requisitos de cuenta y grupo de administración. Busca el personaje o la cuenta en el mundo actual. Lee hasta 20 entradas recientes en KV, bajo `angelion-notes`, mundo, cuenta e índice. El contador de cuenta es `latest`. Cada índice contiene `active` booleano, `comment`, `author`, `reason` y `added` en segundos Unix. El comando requiere notas ya cargadas. No importa datos ni crea tablas. En un solo mundo puede consultar la tabla antigua de anotaciones si existe y falta el contador KV.
+
+Se excluyeron seis usos sobre una armadura, una barandilla, un montículo, dos muros y una ventana. Queda otra pareja de IDs en conflicto por separado. `/cliport` usa el comando nativo. `/squelch` sigue pendiente porque el motor entrega los mensajes privados antes del callback de Lua.
+
+El mecanismo alternativo de lava necesitaría dos palancas. La primera posición ya corresponde a Infernatil y falta la segunda. Los módulos de Koshei, lava, los dos maestros de addons, las tiendas alternativas y ocho hechizos permanecen fuera de `data`. Las variantes de los maestros usan storages diferentes a los de los NPC activos. No se añadieron palabras de hechizo, premios, ciudades ni puntos de aparición sin registro.
+
+## Verificación offline
+
+El verificador coteja las piezas y el puente con el OTBM empaquetado, compila los Lua y ejecuta pruebas con dobles. Simula casillas ocupadas, fallos y reversión, el cobro del viaje, datos de administración ficticios, confirmaciones por jugador, capacidad insuficiente, recompensas repetidas y temporizadores. Comprueba la carga de callbacks de reserva sin registrarlos. Estas pruebas no validan una partida.
+
+Desde la raíz, con Lupa 2.9 y un directorio de salida nuevo, se puede repetir la comprobación.
+
+```powershell
+python migration/angelion.py --target data --output out/r4
+python migration/check_angelion.py out/r4
+python -m unittest discover -s migration -p 'test_*.py'
+```

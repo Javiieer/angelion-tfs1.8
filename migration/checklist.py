@@ -7,8 +7,8 @@ import sys
 from angelion import ROOT, STAGE, INDEX, write
 from check_angelion import check
 
-PORTED = {'Biblioteca adaptada','NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
-NATIVE={'Selector nativo','Palabras distintas','Motor C++','Programación del motor'}
+PORTED = {'Por posición','Biblioteca adaptada','NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
+NATIVE={'Variante nativa','Biblioteca nativa','Selector nativo','Palabras distintas','Motor C++','Programación del motor'}
 RESERVE={'Compilado sin anclaje','Compilado sin XML','Sin XML activo'}
 PREVIOUS = {'Lote previo','QA previo','Paquete QA'}
 
@@ -35,23 +35,24 @@ def generate(out):
     grouped['Total'] = Counter(files.values())
     summary = ['# Checklist de Angelion en TFS 1.8 / 8.60', '',
         'El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. '
-        '«Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Plantillas» agrupa copias equivalentes a un script activo. «Reserva» queda fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. '
+        '«Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Compartidos» agrupa plantillas y variantes cubiertas por otro registro. «Reserva» queda fuera de data sin activación. «Otros» incluye seis archivos sin lógica y cuatro parciales, tres de ellos con selectores excluidos por catálogo. '
         'Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.', '',
-        '| Grupo | Originales | Adaptados | De ellos, previos | Motor | Plantillas | Reserva | Otros |',
+        '| Grupo | Originales | Adaptados | De ellos, previos | Motor | Compartidos | Reserva | Otros |',
         '|---|---:|---:|---:|---:|---:|---:|---:|']
     for group, counter in sorted(grouped.items(), key=lambda p: (p[0]=='Total',p[0])):
         done = sum(counter[k] for k in PORTED)
         previous = sum(counter[k] for k in PREVIOUS)
         native=sum(counter[k] for k in NATIVE)
-        shared=counter['Plantilla compartida']
+        shared=counter['Plantilla compartida']+counter['Variante cubierta']
         reserve=sum(counter[k] for k in RESERVE)
         summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {native} | {shared} | {reserve} | {counter.total()-done-native-reserve-shared} |')
     summary += ['', '[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · '
         '[Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · '
-        '[Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
+        '[Revisión de 108 Lua de R4](REVISION-R4.md) · [Pruebas y coordenadas de R4](CAMBIOS-R4.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
         '- [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.',
         '- [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.',
         '- [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.',
+        '- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei y lava.',
         '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
@@ -84,7 +85,7 @@ def generate(out):
         summary.append(f"- [ ] {mission['name']} · storage {mission['storageid']} · {mission['startvalue']} a {mission['endvalue']}")
     summary += ['', '## Pendientes prioritarios', '',
         '- [ ] Validar los dos cofres 64111 en el cliente. Faltan los UID 10300 a 10303 y 64115 en el mapa.',
-        '- [ ] Resolver los 11 selectores de uso y los 10 conflictos de equipo y campos. Verificar la creación de campos fuera del combate.',
+        '- [ ] Quedan 7 selectores de uso excluidos o retenidos y 10 conflictos de equipo y campos. Verificar la creación de campos fuera del combate.',
         '- [ ] Validar en el cliente los mecanismos de R2. AID 6462 conserva el anillo mientras falten los árboles.',
         '- [ ] Verificar la paridad de los registros nativos y los cambios de permisos, economía y palabras de hechizo.',
         '- [ ] Revisar los mods XML AntiBot y First Items por separado. No forman parte de los 1,219 Lua.']
@@ -144,12 +145,32 @@ def generate(out):
         by_file[r['file']].add(r['status'])
     for name, status in sorted(files.items()):
         extra = ''
-        if name in data['aliases']:
+        if name in data['batch_r4']:
+            extra=' · [R4](REVISION-R4.md)'
+        elif name in data['aliases']:
             extra=' · '+data['aliases'][name]
         elif status not in PORTED and name in by_file:
             extra = ' · '+', '.join(sorted(by_file[name]))
         lines.append(f"- [{'x' if status in PORTED else ' '}] `{name}` · {status}{extra}")
     write(report/'CHECK-SCRIPTS.md','\n'.join(lines))
+    lines = ['# Revisión de los 108 Lua de R4','',
+             'Se parte de los 83 archivos de reserva y los 25 restantes de R3. Cada fila corresponde a una fuente. '
+             'Las variantes comparten una función con otro registro y pueden tener diferencias de comportamiento. '
+             'Las cifras y [pruebas con coordenadas](CAMBIOS-R4.md) distinguen el código activo en QA de los módulos de reserva.', '']
+    for status in sorted({files[p] for p in data['batch_r4']}):
+        group=sorted(p for p in data['batch_r4'] if files[p]==status)
+        lines += [f'## {status} ({len(group)})','']
+        for path in group:
+            lines.append(f"- `{path}` · {data['batch_r4'][path]}")
+        lines.append('')
+    lines += ['## Máquinas del mapa', '',
+              'Las coordenadas indican la primera pieza de cada pareja. La segunda está al este o al sur según la orientación.', '',
+              '| x/y/z | Orientación | ClientID iniciales | Viaje |','|---|---|---|---|']
+    for x,y,z,cid in json.loads((ROOT/'migration/machines.json').read_text('utf8')):
+        direction='Sur' if cid in (844,848) else 'Este'
+        travel='Por vocación' if (x,y,z)==(33268,31830,10) else 'Sin viaje'
+        lines.append(f'| {x}/{y}/{z} | {direction} | {cid} y {cid+1} | {travel} |')
+    write(report/'REVISION-R4.md','\n'.join(lines))
     lines = ['# NPC de Angelion', '', 'La marca acredita XML y Lua generados. '
              'El perfil usa NpcSystem de TFS y el cargador XML. No acredita el diálogo ni cada compra o venta.', '']
     for name, value in sorted(data['npcs'].items()):
@@ -159,7 +180,7 @@ def generate(out):
     for npc, direction, reason, offer in data['offers']:
         lines.append(f"- [ ] {npc} · {direction} · {reason} · {', '.join(offer)}")
     write(report/'CHECK-NPC.md','\n'.join(lines))
-    lines=['# Excepciones de Angelion tras R3','',
+    lines=['# Excepciones de Angelion tras R4','',
            '## Registros de ítem sin activar','',
            '| Evento | ServerID | ClientID | Archivo | Motivo |','|---|---:|---:|---|---|']
     for row in data['events']:
@@ -172,7 +193,7 @@ def generate(out):
             lines.append(f"- [ ] {row['selector'].upper()} {row['number']} · {row['kind']} · {row['file']} · {description}")
     lines+=['','## Fuentes que requieren decisión o carecen de registro','']
     for path,status in sorted(files.items()):
-        if status not in PORTED|NATIVE|RESERVE|{'Biblioteca sin código','Biblioteca heredada','Plantilla compartida'}:
+        if status not in PORTED|NATIVE|RESERVE|{'Biblioteca sin código','Biblioteca heredada','Plantilla compartida','Variante cubierta'}:
             lines.append(f'- [ ] {path} · {status}')
     lines+=['','## Referencias nativas','',
         'El campo native de report.json identifica la fuente del motor cuando se encontró el selector. '

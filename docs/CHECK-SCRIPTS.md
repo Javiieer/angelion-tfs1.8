@@ -2,7 +2,7 @@
 
 La marca indica adaptación incluida en el lote. Los registros por tipo de ítem pendientes de cotejo se detallan en report.json. El nombre de la carpeta se conserva aunque el script ahora use una tabla o un evento común.
 
-- [ ] `data/actions/lib/actions.lua` · Biblioteca heredada
+- [x] `data/actions/lib/actions.lua` · Biblioteca adaptada · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/Island of Destiny/druid/magehat.lua` · Lote previo
 - [x] `data/actions/scripts/Island of Destiny/druid/magicianrobe.lua` · Lote previo
 - [x] `data/actions/scripts/Island of Destiny/druid/spellbook.lua` · Lote previo
@@ -32,18 +32,18 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/dcq/switch5.lua` · RevScript
 - [x] `data/actions/scripts/dcq/tictac.lua` · RevScript
 - [x] `data/actions/scripts/dcq/tictac_switch.lua` · RevScript
-- [ ] `data/actions/scripts/dcq/tp.lua` · Compilado sin XML
-- [ ] `data/actions/scripts/default.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/dcq/tp.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/actions/scripts/default.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/doc.lua` · RevScript
 - [x] `data/actions/scripts/door.lua` · RevScript
 - [x] `data/actions/scripts/druid.lua` · Registrado por ítem
 - [x] `data/actions/scripts/egg.lua` · Registrado por ítem
 - [ ] `data/actions/scripts/food.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/foods/Copy of veggie_casserole.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/foods/Copy of veggie_casserole.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/foods/blessed_steak.lua` · Registrado por ítem
 - [x] `data/actions/scripts/foods/carrot_cake.lua` · Registrado por ítem
 - [x] `data/actions/scripts/foods/filled_jalapeno_peppers.lua` · Registrado por ítem
-- [ ] `data/actions/scripts/foods/food.lua` · Parcial · 8040 es velvet mantle, no comida, RevScript por ítem, Selector nativo
+- [ ] `data/actions/scripts/foods/food.lua` · Selectores válidos · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/foods/fried_tropical_terrorbird.lua` · Registrado por ítem
 - [x] `data/actions/scripts/foods/hydra_tongue_salad.lua` · Registrado por ítem
 - [x] `data/actions/scripts/foods/northern_fishburger.lua` · Registrado por ítem
@@ -59,7 +59,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/actions/scripts/liquids/demonic_blood.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/liquids/mastermind_potion.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/liquids/potions.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/machine.lua` · Parcial · Componente lateral sin operación definida, RevScript por ítem
+- [x] `data/actions/scripts/machine.lua` · Registrado por ítem · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/marked.lua` · Registrado por ítem
 - [x] `data/actions/scripts/other/BazirMirror.lua` · RevScript
 - [x] `data/actions/scripts/other/BazirMirror1.lua` · RevScript
@@ -68,7 +68,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/other/KosheiSunWatch.lua` · RevScript
 - [ ] `data/actions/scripts/other/KosheiTorchStatue.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/other/LargeSeashell.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/other/LavaLever.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/other/LavaLever.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/other/Oillever.lua` · RevScript
 - [x] `data/actions/scripts/other/ab.lua` · RevScript
 - [x] `data/actions/scripts/other/banuta.lua` · RevScript
@@ -79,20 +79,20 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/actions/scripts/other/claw.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/constructionkits.lua` · Registrado por ítem
 - [x] `data/actions/scripts/other/createbread.lua` · Registrado por ítem
-- [ ] `data/actions/scripts/other/czerwone drzwi.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/other/czerwone drzwi.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/other/darkshield.lua` · RevScript
 - [x] `data/actions/scripts/other/darkshield_teleport.lua` · RevScript
 - [x] `data/actions/scripts/other/decayto.lua` · Registrado por ítem
 - [x] `data/actions/scripts/other/destroy.lua` · Registrado por ítem
 - [ ] `data/actions/scripts/other/dice.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/other/dolls.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/other/doors.lua` · Parcial · Ampliación nativa, No es puerta estándar en el catálogo nuevo, RevScript por ítem, Selector nativo
+- [ ] `data/actions/scripts/other/doors.lua` · Selectores válidos · [R4](REVISION-R4.md)
 - [ ] `data/actions/scripts/other/draw_well.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/enchanting.lua` · Registrado por ítem
 - [ ] `data/actions/scripts/other/fireworksrocket.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/other/furniturebeds.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/ghostship.lua` · Lote previo
-- [ ] `data/actions/scripts/other/grave.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/grave.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/other/inq1.lua` · RevScript
 - [x] `data/actions/scripts/other/inq2.lua` · RevScript
 - [x] `data/actions/scripts/other/inq3.lua` · RevScript
@@ -104,7 +104,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/other/nexus.lua` · Registrado por ítem
 - [x] `data/actions/scripts/other/orcedron.lua` · RevScript
 - [ ] `data/actions/scripts/other/partyhat.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/other/partytrumpet.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/partytrumpet.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [ ] `data/actions/scripts/other/piggybank.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/poba1.lua` · RevScript
 - [x] `data/actions/scripts/other/poba2.lua` · RevScript
@@ -113,17 +113,17 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/other/poi_stone.lua` · RevScript
 - [x] `data/actions/scripts/other/poi_stone2.lua` · RevScript
 - [x] `data/actions/scripts/other/poilever.lua` · RevScript
-- [ ] `data/actions/scripts/other/present.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/present.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/actions/scripts/other/pumpkinhead.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/other/rats.lua` · Compilado sin anclaje · Sin anclaje
+- [x] `data/actions/scripts/other/rats.lua` · Por posición · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/other/senja.lua` · RevScript
-- [ ] `data/actions/scripts/other/skrot_poidrzwi.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/other/skrot_poidrzwi.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/other/smallbridge1.lua` · RevScript
 - [x] `data/actions/scripts/other/spellbook.lua` · Registrado por ítem
-- [ ] `data/actions/scripts/other/spellwand.lua` · Compilado sin XML
-- [ ] `data/actions/scripts/other/spideregg.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/spellwand.lua` · Variante nativa · [R4](REVISION-R4.md)
+- [ ] `data/actions/scripts/other/spideregg.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/other/stalagmite.lua` · RevScript
-- [ ] `data/actions/scripts/other/stuffeddragon.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/stuffeddragon.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [ ] `data/actions/scripts/other/surprisebag.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/switch_venore.lua` · RevScript
 - [x] `data/actions/scripts/other/teleport.lua` · Registrado por ítem
@@ -134,8 +134,8 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/other/wallpaladin.lua` · RevScript
 - [x] `data/actions/scripts/other/wallsorcerer.lua` · RevScript
 - [x] `data/actions/scripts/other/watch.lua` · Registrado por ítem
-- [ ] `data/actions/scripts/other/windows.lua` · Parcial · 5304 es barandilla de piedra, Selector nativo
-- [ ] `data/actions/scripts/other/yalahar drzwi.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/other/windows.lua` · Selectores válidos · [R4](REVISION-R4.md)
+- [ ] `data/actions/scripts/other/yalahar drzwi.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/other/yalahar_brama.lua` · RevScript
 - [x] `data/actions/scripts/out.lua` · Registrado por ítem
 - [x] `data/actions/scripts/paradox_actions/key.lua` · RevScript
@@ -143,7 +143,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/paradox_actions/paradox_lvl2.lua` · RevScript
 - [x] `data/actions/scripts/paradox_actions/paradox_lvl4.lua` · RevScript
 - [x] `data/actions/scripts/paradox_actions/paradox_lvl5.lua` · RevScript
-- [ ] `data/actions/scripts/paradox_actions/paradox_reward.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/paradox_actions/paradox_reward.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/piano.lua` · Registrado por ítem
 - [x] `data/actions/scripts/quests/BananaPalm.lua` · Lote previo
 - [x] `data/actions/scripts/quests/Copy of annihilator.lua` · RevScript
@@ -175,26 +175,26 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/quests/dhq.lua` · RevScript
 - [x] `data/actions/scripts/quests/doublet.lua` · Lote previo
 - [x] `data/actions/scripts/quests/dwarven_ring.lua` · RevScript
-- [ ] `data/actions/scripts/quests/edron.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/quests/edron.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/elven_amulet.lua` · RevScript
 - [x] `data/actions/scripts/quests/explorer.lua` · RevScript
 - [x] `data/actions/scripts/quests/fanfare.lua` · RevScript
-- [ ] `data/actions/scripts/quests/fanfare_quest.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/quests/fanfare_quest.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/fibula.lua` · RevScript
 - [x] `data/actions/scripts/quests/fire_axe.lua` · Lote previo
 - [x] `data/actions/scripts/quests/goroma_dead_body.lua` · RevScript
 - [x] `data/actions/scripts/quests/gshole2.lua` · RevScript
-- [ ] `data/actions/scripts/quests/honeyFlowerRook.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/quests/honeyFlowerRook.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/inqchests.lua` · RevScript
 - [x] `data/actions/scripts/quests/inqlever.lua` · RevScript
 - [x] `data/actions/scripts/quests/iron_helmet.lua` · RevScript
-- [ ] `data/actions/scripts/quests/key.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/quests/key.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/knight_axe.lua` · RevScript
 - [x] `data/actions/scripts/quests/koshei.lua` · Registrado por ítem
-- [ ] `data/actions/scripts/quests/lastdoor.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/quests/lastdoor.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/lever.lua` · RevScript
-- [ ] `data/actions/scripts/quests/lighthouse.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/actions/scripts/quests/lighthouse2.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/quests/lighthouse.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/actions/scripts/quests/lighthouse2.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/mummy.lua` · RevScript
 - [x] `data/actions/scripts/quests/necro_quest.lua` · RevScript
 - [x] `data/actions/scripts/quests/orcshaman.lua` · RevScript
@@ -210,7 +210,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/quests/thecount.lua` · RevScript
 - [x] `data/actions/scripts/quests/tower_shield.lua` · RevScript
 - [x] `data/actions/scripts/quests/triangle_tower.lua` · RevScript
-- [ ] `data/actions/scripts/quests/verse.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/quests/verse.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/quests/vocation_quest.lua` · RevScript
 - [x] `data/actions/scripts/quests/warlock.lua` · RevScript
 - [x] `data/actions/scripts/quests/warrior_helmet.lua` · RevScript
@@ -244,7 +244,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/actions/scripts/tools/blessed_wooden_stake.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/tools/ceremonial_ankh.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/tools/firebug.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/tools/fishin2g.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/tools/fishin2g.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/actions/scripts/tools/fishing.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/tools/machete.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/tools/mechanical_fishing.lua` · Registrado por ítem
@@ -254,8 +254,8 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/actions/scripts/tools/rustremover.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/tools/scythe.lua` · Selector nativo · Selector nativo
 - [ ] `data/actions/scripts/tools/shovel.lua` · Selector nativo · Selector nativo
-- [ ] `data/actions/scripts/tools/sickle.lua` · Compilado sin XML
-- [ ] `data/actions/scripts/tools/skinning.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/tools/sickle.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/actions/scripts/tools/skinning.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [x] `data/actions/scripts/tools/squeezings.lua` · Registrado por ítem
 - [ ] `data/actions/scripts/tools/waterpipe.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/training_room.lua` · Paquete QA
@@ -267,13 +267,13 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/weddingOutfitBox.lua` · Registrado por ítem
 - [x] `data/actions/scripts/zaolever.lua` · RevScript
 - [x] `data/actions/scripts/zaoquest.lua` · RevScript
-- [ ] `data/creaturescripts/lib/creaturescripts.lua` · Biblioteca sin código
+- [ ] `data/creaturescripts/lib/creaturescripts.lua` · Biblioteca sin código · [R4](REVISION-R4.md)
 - [x] `data/creaturescripts/scripts/Inquisition.lua` · Portales
 - [x] `data/creaturescripts/scripts/PythiusTheRotten.lua` · Evento
 - [x] `data/creaturescripts/scripts/advancesave.lua` · Evento
 - [x] `data/creaturescripts/scripts/arenakill.lua` · Arena
-- [ ] `data/creaturescripts/scripts/enter.lua` · Compilado sin XML
-- [ ] `data/creaturescripts/scripts/firstitems.lua` · Compilado sin XML
+- [ ] `data/creaturescripts/scripts/enter.lua` · Compilado sin XML · [R4](REVISION-R4.md)
+- [ ] `data/creaturescripts/scripts/firstitems.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [ ] `data/creaturescripts/scripts/guildmotd.lua` · Motor C++
 - [ ] `data/creaturescripts/scripts/idle.lua` · Motor C++
 - [x] `data/creaturescripts/scripts/killinginthenameof.lua` · Cacerías
@@ -281,17 +281,17 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/creaturescripts/scripts/mail.lua` · Motor C++
 - [x] `data/creaturescripts/scripts/reportbug.lua` · Evento
 - [ ] `data/creaturescripts/scripts/skullcheck.lua` · Motor C++
-- [ ] `data/globalevents/lib/globalevents.lua` · Biblioteca sin código
+- [ ] `data/globalevents/lib/globalevents.lua` · Biblioteca sin código · [R4](REVISION-R4.md)
 - [x] `data/globalevents/scripts/ZzaionRaid.lua` · Evento
 - [x] `data/globalevents/scripts/autobroadcast.lua` · QA previo
 - [ ] `data/globalevents/scripts/clean.lua` · Programación del motor
 - [x] `data/globalevents/scripts/napis.lua` · Evento
 - [x] `data/globalevents/scripts/raidSystem.lua` · Evento
-- [ ] `data/globalevents/scripts/record.lua` · Compilado sin XML
+- [ ] `data/globalevents/scripts/record.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [ ] `data/globalevents/scripts/save.lua` · Programación del motor
-- [ ] `data/globalevents/scripts/start.lua` · Sin registro XML
-- [ ] `data/globalevents/scripts/uptime.lua` · Compilado sin XML
-- [ ] `data/lib/000-constant.lua` · Biblioteca heredada
+- [ ] `data/globalevents/scripts/start.lua` · Programación del motor · [R4](REVISION-R4.md)
+- [x] `data/globalevents/scripts/uptime.lua` · Comando · [R4](REVISION-R4.md)
+- [x] `data/lib/000-constant.lua` · Biblioteca adaptada · [R4](REVISION-R4.md)
 - [x] `data/lib/001-class.lua` · Biblioteca adaptada
 - [x] `data/lib/002-wait.lua` · Biblioteca adaptada
 - [x] `data/lib/004-database.lua` · Biblioteca adaptada
@@ -301,17 +301,17 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/lib/032-position.lua` · Biblioteca adaptada
 - [x] `data/lib/033-ip.lua` · Biblioteca adaptada
 - [x] `data/lib/034-exhaustion.lua` · Biblioteca adaptada
-- [ ] `data/lib/050-function.lua` · Biblioteca heredada
+- [x] `data/lib/050-function.lua` · Biblioteca adaptada · [R4](REVISION-R4.md)
 - [x] `data/lib/051-storages.lua` · Biblioteca adaptada
-- [ ] `data/lib/100-compat.lua` · Biblioteca heredada
+- [x] `data/lib/100-compat.lua` · Biblioteca adaptada · [R4](REVISION-R4.md)
 - [x] `data/lib/101-war.lua` · Biblioteca adaptada
 - [x] `data/lib/arena.lua` · Arena
 - [x] `data/lib/data.lua` · Arena
-- [ ] `data/movements/lib/movements.lua` · Biblioteca sin código
-- [ ] `data/movements/scripts/1.lua` · Compilado sin XML
-- [ ] `data/movements/scripts/2.lua` · Compilado sin XML
-- [ ] `data/movements/scripts/3.lua` · Compilado sin XML
-- [ ] `data/movements/scripts/4.lua` · Compilado sin XML
+- [ ] `data/movements/lib/movements.lua` · Biblioteca sin código · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/1.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/2.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/3.lua` · Variante cubierta · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/4.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/DruidIslandTP.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Ab Dendriel_Citizen.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Ankrahmun_Citizen.lua` · RevScript
@@ -327,11 +327,11 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/Hometown/Thais_Citizen.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Venore_Citizen.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Yalahar_Citizen.lua` · RevScript
-- [ ] `data/movements/scripts/Koshei the Deathless.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/Koshei the Deathless.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/Kosheis secret reset.lua` · RevScript
 - [x] `data/movements/scripts/ManInTheCaveMovement.lua` · RevScript
 - [x] `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Enterance.lua` · RevScript
-- [ ] `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Exit.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Exit.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/SorcererGuildThaisTile.lua` · RevScript
 - [x] `data/movements/scripts/SummonOverlord.lua` · Registrado por ítem
 - [x] `data/movements/scripts/TerraAmuletReset.lua` · RevScript
@@ -351,12 +351,12 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/alters/energy.lua` · RevScript
 - [x] `data/movements/scripts/alters/fire.lua` · RevScript
 - [x] `data/movements/scripts/alters/ice.lua` · RevScript
-- [ ] `data/movements/scripts/alterstp.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/alterstp.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/arenagoblet.lua` · RevScript
 - [x] `data/movements/scripts/arenaroom.lua` · RevScript
 - [x] `data/movements/scripts/azerusarmy.lua` · Lote previo
 - [x] `data/movements/scripts/azerusdeath.lua` · Registrado por ítem
-- [ ] `data/movements/scripts/banuta.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/banuta.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/banuta1.lua` · RevScript
 - [x] `data/movements/scripts/banuta2.lua` · RevScript
 - [x] `data/movements/scripts/banuta3.lua` · RevScript
@@ -380,15 +380,15 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/dcq/go2.lua` · RevScript
 - [x] `data/movements/scripts/dcq/teleporciki.lua` · RevScript
 - [x] `data/movements/scripts/dcq/teleport.lua` · RevScript
-- [ ] `data/movements/scripts/dcq/teleport_tower.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower1.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower2.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower3.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower4.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower5.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower6.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower7.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower8.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower1.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower2.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower3.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower4.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower5.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower6.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower7.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/dcq/teleport_tower8.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [ ] `data/movements/scripts/decay.lua` · Selector nativo · Selector nativo
 - [x] `data/movements/scripts/desert_escape.lua` · RevScript
 - [x] `data/movements/scripts/dh.lua` · RevScript
@@ -403,12 +403,12 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/fibula.lua` · RevScript
 - [x] `data/movements/scripts/fibula_back.lua` · RevScript
 - [ ] `data/movements/scripts/firewalker.lua` · Motor C++ · Motor C++
-- [ ] `data/movements/scripts/holyicon.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/holyicon.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/inq.lua` · RevScript
 - [x] `data/movements/scripts/leavearena.lua` · RevScript
 - [x] `data/movements/scripts/mapmarks.lua` · RevScript
 - [x] `data/movements/scripts/merge.lua` · RevScript
-- [ ] `data/movements/scripts/paradox_movements/paradox_box.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/paradox_movements/paradox_box.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/paradox_movements/paradox_deadtree.lua` · RevScript
 - [x] `data/movements/scripts/paradox_movements/paradox_entrance.lua` · RevScript
 - [x] `data/movements/scripts/paradox_movements/paradox_exit.lua` · RevScript
@@ -439,11 +439,11 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/pitsofinferno/tpmiddle1.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/tpmiddle2.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/tpmiddle3.lua` · RevScript
-- [ ] `data/movements/scripts/poilast.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/poilast.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/premium.lua` · Paquete QA
-- [ ] `data/movements/scripts/pythius.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/pythius1.lua` · Compilado sin XML
-- [ ] `data/movements/scripts/rokbridge.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/pythius.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/pythius1.lua` · Compilado sin XML · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/rokbridge.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/rook_leveltile.lua` · RevScript
 - [x] `data/movements/scripts/script.lua` · RevScript
 - [x] `data/movements/scripts/senja.lua` · RevScript
@@ -451,17 +451,17 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/stair.lua` · Lote previo
 - [x] `data/movements/scripts/sunken.lua` · RevScript
 - [x] `data/movements/scripts/swimming.lua` · Registrado por ítem
-- [ ] `data/movements/scripts/task/demodras.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/task/fox.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/task/necropharus.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/task/nexious.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/task/pirate.lua` · Compilado sin anclaje · Sin anclaje
-- [ ] `data/movements/scripts/task/revange.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/task/demodras.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/fox.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/necropharus.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/nexious.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/pirate.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
+- [ ] `data/movements/scripts/task/revange.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/tasks.lua` · RevScript
 - [x] `data/movements/scripts/teleports.lua` · RevScript
 - [ ] `data/movements/scripts/tiles.lua` · Selector nativo · Selector nativo
 - [x] `data/movements/scripts/tomb.lua` · RevScript
-- [ ] `data/movements/scripts/trainingmonk.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/trainingmonk.lua` · Compilado sin anclaje · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/trap.lua` · Registrado por ítem
 - [x] `data/movements/scripts/trawa.lua` · Registrado por ítem
 - [x] `data/movements/scripts/treiners.lua` · Paquete QA
@@ -475,15 +475,15 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/whitepearl_back.lua` · RevScript
 - [x] `data/movements/scripts/yalahar.lua` · RevScript
 - [x] `data/movements/scripts/yalaharr.lua` · RevScript
-- [ ] `data/movements/scripts/yellowpillow.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/yellowpillow.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [x] `data/movements/scripts/zolw1.lua` · RevScript
-- [ ] `data/npc/lib/npc.lua` · Biblioteca heredada
-- [ ] `data/npc/lib/npcsystem/keywordhandler.lua` · Biblioteca heredada
-- [ ] `data/npc/lib/npcsystem/main.lua` · Biblioteca heredada
-- [ ] `data/npc/lib/npcsystem/modules.lua` · Biblioteca heredada
-- [ ] `data/npc/lib/npcsystem/npchandler.lua` · Biblioteca heredada
-- [ ] `data/npc/lib/npcsystem/npcsystem.lua` · Biblioteca heredada
-- [ ] `data/npc/lib/npcsystem/queue.lua` · Biblioteca heredada
+- [x] `data/npc/lib/npc.lua` · Biblioteca adaptada · [R4](REVISION-R4.md)
+- [ ] `data/npc/lib/npcsystem/keywordhandler.lua` · Biblioteca nativa · [R4](REVISION-R4.md)
+- [ ] `data/npc/lib/npcsystem/main.lua` · Biblioteca nativa · [R4](REVISION-R4.md)
+- [ ] `data/npc/lib/npcsystem/modules.lua` · Biblioteca nativa · [R4](REVISION-R4.md)
+- [ ] `data/npc/lib/npcsystem/npchandler.lua` · Biblioteca nativa · [R4](REVISION-R4.md)
+- [ ] `data/npc/lib/npcsystem/npcsystem.lua` · Biblioteca nativa · [R4](REVISION-R4.md)
+- [x] `data/npc/lib/npcsystem/queue.lua` · Biblioteca adaptada · [R4](REVISION-R4.md)
 - [x] `data/npc/scripts/A Dead Bureaucrat 1.lua` · NPC XML
 - [x] `data/npc/scripts/A Dead Bureaucrat 2.lua` · NPC XML
 - [x] `data/npc/scripts/A Dead Bureaucrat 3.lua` · NPC XML
@@ -920,8 +920,8 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Scott.lua` · NPC XML
 - [x] `data/npc/scripts/Sebastian Nargor.lua` · NPC XML
 - [x] `data/npc/scripts/Sebastian.lua` · NPC XML
-- [ ] `data/npc/scripts/Sell/food.lua` · Sin XML activo
-- [ ] `data/npc/scripts/Sell/tools.lua` · Sin XML activo
+- [ ] `data/npc/scripts/Sell/food.lua` · Sin XML activo · [R4](REVISION-R4.md)
+- [ ] `data/npc/scripts/Sell/tools.lua` · Sin XML activo · [R4](REVISION-R4.md)
 - [x] `data/npc/scripts/Serafin.lua` · NPC XML
 - [x] `data/npc/scripts/Seymour.lua` · NPC XML
 - [x] `data/npc/scripts/Shalmar.lua` · NPC XML
@@ -959,9 +959,9 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Tezila.lua` · NPC XML
 - [x] `data/npc/scripts/Thanita.lua` · NPC XML
 - [x] `data/npc/scripts/The Blind Prophet.lua` · NPC XML
-- [ ] `data/npc/scripts/The Bone Master.lua` · Sin XML activo
+- [ ] `data/npc/scripts/The Bone Master.lua` · Sin XML activo · [R4](REVISION-R4.md)
 - [x] `data/npc/scripts/The Crone.lua` · NPC XML
-- [ ] `data/npc/scripts/The Dream Master.lua` · Sin XML activo
+- [ ] `data/npc/scripts/The Dream Master.lua` · Sin XML activo · [R4](REVISION-R4.md)
 - [x] `data/npc/scripts/The Oracle.lua` · NPC XML
 - [x] `data/npc/scripts/The Orc King.lua` · NPC XML
 - [x] `data/npc/scripts/The Queen Of The Banshees.lua` · NPC XML
@@ -1039,7 +1039,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/bless.lua` · NPC XML
 - [x] `data/npc/scripts/blindorc.lua` · NPC XML
 - [x] `data/npc/scripts/bone.lua` · NPC XML
-- [ ] `data/npc/scripts/bootmaker.lua` · Sin XML activo
+- [ ] `data/npc/scripts/bootmaker.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/npc/scripts/budrik.lua` · NPC XML
 - [x] `data/npc/scripts/cityguard.lua` · NPC XML
 - [x] `data/npc/scripts/default.lua` · NPC XML
@@ -1058,7 +1058,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/lugri.lua` · NPC XML
 - [x] `data/npc/scripts/miles.lua` · NPC XML
 - [x] `data/npc/scripts/npc/cockroachlegs.lua` · NPC XML
-- [ ] `data/npc/scripts/oracle.lua` · Sin XML activo
+- [ ] `data/npc/scripts/oracle.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/npc/scripts/promotion.lua` · NPC XML
 - [x] `data/npc/scripts/raymondstriker.lua` · NPC XML
 - [x] `data/npc/scripts/ruby.lua` · NPC XML
@@ -1068,13 +1068,13 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/unna.lua` · NPC XML
 - [x] `data/npc/scripts/walter.lua` · NPC XML
 - [x] `data/npc/scripts/zaoarena.lua` · NPC XML
-- [ ] `data/raids/lib/raids.lua` · Biblioteca sin código
-- [ ] `data/raids/scripts/raidevent.lua` · Compilado sin XML
-- [ ] `data/spells/lib/spells.lua` · Biblioteca heredada
-- [ ] `data/spells/scripts/attack/apocalypse.lua` · Compilado sin XML
+- [ ] `data/raids/lib/raids.lua` · Biblioteca sin código · [R4](REVISION-R4.md)
+- [ ] `data/raids/scripts/raidevent.lua` · Compilado sin XML · [R4](REVISION-R4.md)
+- [x] `data/spells/lib/spells.lua` · Biblioteca adaptada · [R4](REVISION-R4.md)
+- [ ] `data/spells/scripts/attack/apocalypse.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/spells/scripts/attack/avalanche.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/berserk.lua` · Selector nativo
-- [ ] `data/spells/scripts/attack/combustion.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/combustion.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/spells/scripts/attack/death strike.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/divine caldera.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/divine missile.lua` · Selector nativo
@@ -1104,7 +1104,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/spells/scripts/attack/ice wave.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/icicle.lua` · Selector nativo
 - [x] `data/spells/scripts/attack/light magic missile.lua` · Hechizo
-- [ ] `data/spells/scripts/attack/manadepleter.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/manadepleter.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/spells/scripts/attack/poison bomb.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/poison field.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/poison wall.lua` · Selector nativo
@@ -1112,9 +1112,9 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/spells/scripts/attack/soul fire.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/stalagmite.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/stone shower.lua` · Selector nativo
-- [ ] `data/spells/scripts/attack/strong death strike.lua` · Compilado sin XML
-- [ ] `data/spells/scripts/attack/strong energy strike.lua` · Compilado sin XML
-- [ ] `data/spells/scripts/attack/strong ice strike.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/strong death strike.lua` · Compilado sin XML · [R4](REVISION-R4.md)
+- [ ] `data/spells/scripts/attack/strong energy strike.lua` · Compilado sin XML · [R4](REVISION-R4.md)
+- [ ] `data/spells/scripts/attack/strong ice strike.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/spells/scripts/attack/sudden death.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/terra strike.lua` · Selector nativo
 - [ ] `data/spells/scripts/attack/terra wave.lua` · Selector nativo
@@ -1145,12 +1145,12 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/spells/scripts/support/conjure food.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/desintegrate rune.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/destroy field rune.lua` · Selector nativo
-- [ ] `data/spells/scripts/support/drunk.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/support/drunk.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/spells/scripts/support/great light.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/haste.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/invisible.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/light.lua` · Selector nativo
-- [ ] `data/spells/scripts/support/magic prison.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/support/magic prison.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/spells/scripts/support/magic rope.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/magic shield.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/magic wall rune.lua` · Selector nativo
@@ -1161,12 +1161,12 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/spells/scripts/support/swift foot.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/ultimate light.lua` · Selector nativo
 - [ ] `data/spells/scripts/support/wild growth rune.lua` · Selector nativo
-- [ ] `data/talkactions/lib/talkactions.lua` · Biblioteca sin código
+- [ ] `data/talkactions/lib/talkactions.lua` · Biblioteca sin código · [R4](REVISION-R4.md)
 - [x] `data/talkactions/scripts/addondoll.lua` · Comando
 - [x] `data/talkactions/scripts/animatedtext.lua` · Comando GM
 - [x] `data/talkactions/scripts/animationeffect.lua` · Comando GM
 - [x] `data/talkactions/scripts/aol.lua` · Comando
-- [ ] `data/talkactions/scripts/bantime.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/bantime.lua` · Compilado sin XML · [R4](REVISION-R4.md)
 - [ ] `data/talkactions/scripts/bless.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/broadcast.lua` · Selector nativo
 - [x] `data/talkactions/scripts/broadcastclass.lua` · Comando GM
@@ -1176,9 +1176,9 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/talkactions/scripts/createitem.lua` · Selector nativo
 - [x] `data/talkactions/scripts/creature.lua` · Comando
 - [ ] `data/talkactions/scripts/frags.lua` · Selector nativo
-- [ ] `data/talkactions/scripts/gamemaster.lua` · Parcial
+- [ ] `data/talkactions/scripts/gamemaster.lua` · Parcial · [R4](REVISION-R4.md)
 - [x] `data/talkactions/scripts/gethouse.lua` · Comando GM
-- [ ] `data/talkactions/scripts/highscores.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/highscores.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [ ] `data/talkactions/scripts/kick.lua` · Selector nativo
 - [x] `data/talkactions/scripts/leavehouse.lua` · Comando
 - [x] `data/talkactions/scripts/magiceffect.lua` · Comando GM
@@ -1187,25 +1187,25 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/talkactions/scripts/money.lua` · QA previo
 - [x] `data/talkactions/scripts/multicheck.lua` · Comando GM
 - [x] `data/talkactions/scripts/newtype.lua` · Comando GM
-- [ ] `data/talkactions/scripts/notations.lua` · Requiere tabla bans de 0.4
+- [x] `data/talkactions/scripts/notations.lua` · Comando GM · [R4](REVISION-R4.md)
 - [ ] `data/talkactions/scripts/online.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/owner.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/playerinfo.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/position.lua` · Selector nativo
 - [x] `data/talkactions/scripts/pvp.lua` · QA previo
-- [ ] `data/talkactions/scripts/pvpinfo.lua` · Compilado sin XML
+- [x] `data/talkactions/scripts/pvpinfo.lua` · Comando · [R4](REVISION-R4.md)
 - [ ] `data/talkactions/scripts/raid.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/ranking.lua` · Selector nativo
-- [ ] `data/talkactions/scripts/ranks.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/ranks.lua` · Variante nativa · [R4](REVISION-R4.md)
 - [ ] `data/talkactions/scripts/reload.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/remove.lua` · Selector nativo
 - [x] `data/talkactions/scripts/reports.lua` · Comando GM
 - [x] `data/talkactions/scripts/save.lua` · Comando GM
 - [ ] `data/talkactions/scripts/serverinfo.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/shutdown.lua` · Selector nativo
-- [ ] `data/talkactions/scripts/spell.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/spell.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [x] `data/talkactions/scripts/spells.lua` · QA previo
-- [ ] `data/talkactions/scripts/spellsinfo.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/spellsinfo.lua` · Variante cubierta · [R4](REVISION-R4.md)
 - [ ] `data/talkactions/scripts/summon.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/teleportfloor.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/teleporthere.lua` · Selector nativo
@@ -1216,8 +1216,8 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/talkactions/scripts/teleporttown.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/unban.lua` · Selector nativo
 - [ ] `data/talkactions/scripts/uptime.lua` · Selector nativo
-- [ ] `data/talkactions/scripts/vipinfo.lua` · Compilado sin XML
-- [ ] `data/weapons/lib/weapons.lua` · Biblioteca sin código
+- [x] `data/talkactions/scripts/vipinfo.lua` · Comando · [R4](REVISION-R4.md)
+- [ ] `data/weapons/lib/weapons.lua` · Biblioteca sin código · [R4](REVISION-R4.md)
 - [ ] `data/weapons/scripts/burst_arrow.lua` · Selector nativo
 - [ ] `data/weapons/scripts/poison_arrow.lua` · Selector nativo
 - [ ] `data/weapons/scripts/viper_star.lua` · Selector nativo

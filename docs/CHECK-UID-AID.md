@@ -472,7 +472,7 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **1004** · StepIn · `inq.lua` · RevScript · temporal · 33235/31734/11 (8859)
 - [x] **1005** · StepIn · `inq.lua` · RevScript · temporal · 33200/31704/11 (8859)
 - [x] **1006** · StepIn · `inq.lua` · RevScript · temporal · 33107/31735/11 (8859)
-- [ ] **1133** · Use · `other/rats.lua` · Sin anclaje · módulo en reserva
+- [x] **1133** · Use · `other/rats.lua` · Por posición · AID ausente. Palancas 2772/2773 por posición · 32098/32204/8 (2773), 32104/32204/8 (2773)
 - [x] **1391** · StepIn · `yalahar.lua` · RevScript · 32861/31060/9 (775)
 - [x] **1392** · StepIn · `yalahar.lua` · RevScript · 32856/31056/9 (775)
 - [x] **1393** · StepIn · `yalahar.lua` · RevScript · 32893/31046/9 (775)

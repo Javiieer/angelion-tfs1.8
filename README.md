@@ -27,6 +27,8 @@ El [estado de la migración](docs/ESTADO.md) distingue mapa convertido de gamepl
 
 La [revisión R2](docs/CAMBIOS-R2.md) documenta los cambios desde el primer lote, los paquetes reutilizados y las [175 comprobaciones manuales](docs/RUTA-DOT.md).
 
+La [revisión R4](docs/CAMBIOS-R4.md) detalla [los 108 Lua revisados y las coordenadas de 91 máquinas](docs/REVISION-R4.md). Las pruebas dentro del juego quedan pendientes.
+
 La [revisión R3](docs/CAMBIOS-R3.md) incluye diálogos, bibliotecas, cofres, accesos y el [desglose de 346 movimientos](docs/MOVIMIENTOS-R3.md).
 
 El [checklist de migración](docs/CHECKLIST-1.8.md) distingue los registros adaptados, los que pasaron pruebas de callback y las pruebas pendientes en partida. Incluye [UID y AID](docs/CHECK-UID-AID.md), [NPC](docs/CHECK-NPC.md) y [los 1,219 archivos Lua originales](docs/CHECK-SCRIPTS.md).

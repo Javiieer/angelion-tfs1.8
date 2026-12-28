@@ -205,7 +205,7 @@ def finish(port):
         if status=='Compilado sin anclaje':
             rows=[e for e in port.events if e['file']==path and e.get('reserve')]
             assert rows
-            message='Sin activar · '+', '.join(e['selector'].upper()+' '+str(e['number']) for e in rows)
+            message='Sin activar · '+', '.join(f"{e['kind']} {e['selector'].upper()} {e['number']}" for e in rows)
             if path.endswith('LavaLever.lua'):
                 message+=' · En 32915/32215/15 ya está Infernatil 10286 y falta la segunda palanca.'
             elif path.endswith('PythiusTheRotten_Exit.lua'):
