@@ -57,7 +57,19 @@ end
 
 local function doPlayerRemoveBones(creature)
 	local player = Player(creature)
-	return player:removeItem(3115, player:getItemCount(3115)) and player:removeItem(3116, player:getItemCount(3116))
+	local small = math.min(player:getItemCount(3115), 20)
+	local big = 20 - small
+	if player:getItemCount(3116) < big then
+		return false
+	end
+	if small > 0 and not player:removeItem(3115, small) then
+		return false
+	end
+	if big > 0 and not player:removeItem(3116, big) then
+		if small > 0 then player:addItem(3115, small, false) end
+		return false
+	end
+	return true
 end
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -69,7 +81,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local topic = npcHandler:getTopic(playerId)
-	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 10) or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
+	if (((tonumber(topic) or 0) >= 1 and (tonumber(topic) or 0) <= 11) or topic == 13 or topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
 		npcHandler:setTopic(playerId, 0)
 	end
 
@@ -237,13 +249,15 @@ local function creatureSayCallback(npc, creature, type, message)
 				end
 			end
 		elseif npcHandler:getTopic(playerId) == 11 then
-			npcHandler:say("Ok, listen: we have some serious trouble with agressive dogs lately. We have accumulated some bones as a sort of pacifier but we need more. Collect 20 bones like the one in my room to the left and report here.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03, 3)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04, 1)
 			npcHandler:setTopic(playerId, 0)
+			local mission03 = player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03)
+			if (mission03 == 2 or mission03 == 3) and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04) < 1 then
+				npcHandler:say("Ok, listen: we have some serious trouble with agressive dogs lately. We have accumulated some bones as a sort of pacifier but we need more. Collect 20 bones like the one in my room to the left and report here.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission03, 3)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04, 1)
+			end
 		elseif npcHandler:getTopic(playerId) == 13 then
-			if getPlayerBones(creature) >= 20 then
-				doPlayerRemoveBones(creature)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04) == 1 and getPlayerBones(creature) >= 20 and doPlayerRemoveBones(creature) then
 				npcHandler:say("You have collected all the 20 bones needed. Excellent! Now let's talk about further missions if you are interested.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission04, 2)
 				npcHandler:setTopic(playerId, 0)
