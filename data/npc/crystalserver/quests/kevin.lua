@@ -68,6 +68,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local topic = npcHandler:getTopic(playerId)
+	if (topic == 21 or topic == 22) and not string.lower(message):match("^%s*yes%s*$") then
+		npcHandler:setTopic(playerId, 0)
+	end
+
 	if MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) < 1 then
 			npcHandler:say("You are not a member of our guild yet! We have high standards for our members. To rise in our guild is a difficult but rewarding task. Are you interested in joining?", npc, creature)
