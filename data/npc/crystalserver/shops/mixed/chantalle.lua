@@ -59,34 +59,32 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "key") then
-		local missionStorage = player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06)
-
-		-- method 1: amulet side quest
-		if missionStorage == 1 then
-			if player:getItemCount(7939) > 0 then
-				npcHandler:say("Oh what a beautiful piece of jewellery! How did you know how much I wanted that? However, you know what I want and I know you want the key to the living room. There's our deal.", npc, creature)
-				player:addItem(7934, 1)
-				player:removeItem(7939, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06, 2)
-			else
-				local headItem = player:getSlotItem(CONST_SLOT_HEAD)
-				local isPostman = player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5
-				local hasOfficerHat = headItem and headItem.itemid == 3576
-
-				if not (isPostman and hasOfficerHat and player:getSex() == PLAYERSEX_MALE) then
-					npcHandler:say("Are you insane?! I'd never misuse the trust placed upon me and hand you Master Loveless' key! I'm not as bribeable as Herbert.", npc, creature)
-				end
+		local quest = Storage.Quest.U8_2.TheThievesGuildQuest
+		if player:getStorageValue(quest.Questline) ~= 6 or player:getStorageValue(quest.Mission06) ~= 1 then return true end
+		local headItem = player:getSlotItem(CONST_SLOT_HEAD)
+		local officer = headItem and headItem.itemid == 3576 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5 and player:getSex() == PLAYERSEX_MALE
+		local necklace = player:getItemCount(7939) > 0
+		if not officer and not necklace then
+			npcHandler:say("Are you insane?! I'd never misuse the trust placed upon me and hand you Master Loveless' key! I'm not as bribeable as Herbert.", npc, creature)
+			return true
+		end
+		-- One key and one route. Prefer the earned Postman route if both are available.
+		if player:getItemCount(7934) == 0 then
+			local key = player:addItem(7934, 1, false)
+			if not key then
+				npcHandler:say("You don't have enough room to carry the key.", npc, creature)
+				return true
+			end
+			if not officer and not player:removeItem(7939, 1) then
+				key:remove()
+				return true
 			end
 		end
-
-		-- method 2: using officer hat
-		if missionStorage == 1 then
-			local headItem = player:getSlotItem(CONST_SLOT_HEAD)
-			if headItem and headItem.itemid == 3576 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5 and player:getSex() == PLAYERSEX_MALE then
-				player:addItem(7934, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06, 2)
-				npcHandler:say("Oh my! You look so great in your uniform! You archpostmen are not only daring but also handsome. Here take it, that's the key you wanted. Just promise to visit me now and then!", npc, creature)
-			end
+		player:setStorageValue(quest.Mission06, 2)
+		if officer then
+			npcHandler:say("Oh my! You look so great in your uniform! You archpostmen are not only daring but also handsome. Here take it, that's the key you wanted. Just promise to visit me now and then!", npc, creature)
+		else
+			npcHandler:say("Oh what a beautiful piece of jewellery! How did you know how much I wanted that? However, you know what I want and I know you want the key to the living room. There's our deal.", npc, creature)
 		end
 	end
 	return true
