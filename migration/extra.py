@@ -3,10 +3,10 @@ from collections import defaultdict
 from pathlib import Path
 import re
 
-DIRECT={'destroy':'destroy','rozjebka':'destroy','stamina':'stamina','weddingoutfitbox':'wedding',
+DIRECT={'egg':'egg','destroy':'destroy','rozjebka':'destroy','stamina':'stamina','weddingoutfitbox':'wedding',
         'koshei':'blade','machine':'machine','snow':'snow','trawa':'grass','azerusdeath':'azerusdeath',
         'walkback':'walkback','dough':'dough','createbread':'bread','teleport':'climb'}
-BRIDGE={'egg','hydrawater','piano','nexus','bigboil','druid','makerum','lotery','decayto','music','food'}
+BRIDGE={'hydrawater','piano','nexus','bigboil','druid','makerum','lotery','decayto','music','food'}
 EXTEND={'watch':('watch.lua','action'),'spellbook':('spellbook.lua','spellbook'),
         'containers':('fluids.lua','action'),'drown':('drowning.lua',None)}
 

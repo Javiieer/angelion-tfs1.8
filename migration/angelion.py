@@ -433,6 +433,9 @@ npcHandler:addModule(FocusModule:new())"""
             return (LUA / 'katanaquestdoor.lua').read_text('utf8').rstrip()
         if rel == 'pitsofinferno/blightwalkertile.lua' and kind in ('StepIn', 'StepOut'):
             return 'return Angelion18.blightwalker.'+kind.lower()
+        if rel=='banutashortcut.lua' and kind=='StepIn':
+            from recovered import shortcut
+            return shortcut(code)
         special = mech.special(rel,kind,code)
         if special:
             return special
@@ -541,7 +544,8 @@ end"""
                     lua_table(loc)+'\n'+(LUA/'arena.lua').read_text('utf8'))
         registrations.append("Angelion18.arenaStep = dofile('data/angelion/arena.lua')")
         self.files['data/lib/arena.lua'] = self.files['data/creaturescripts/scripts/arenakill.lua'] = 'Arena'
-        for name, config in [('mechanisms',dict(bridges=mech.BRIDGES,gates=mech.GATES,walls=mech.WALLS,portals=mech.PORTALS,puzzles=mech.PUZZLES)),
+        from recovered import lighthouse_config
+        for name, config in [('mechanisms',dict(lighthouse=lighthouse_config(),bridges=mech.BRIDGES,gates=mech.GATES,walls=mech.WALLS,portals=mech.PORTALS,puzzles=mech.PUZZLES)),
                              ('waves',dict(waves=mech.waves(self)))]:
             source = ''.join('local '+k+' = '+lua_table(v)+'\n' for k,v in config.items())
             self.output('angelion/'+name+'.lua', HEADER+source+(LUA/(name+'.lua')).read_text('utf8'))

@@ -244,6 +244,23 @@ local splitChests={
 function M.chest(player,item)
     local k=item:getUniqueId()
     local p=item:getPosition()
+    -- AID 2000 owns both Lighthouse chests. Respect saves from either script.
+    for uid,entry in pairs(lighthouse) do
+        local pos=entry[1]
+        local here=p.x==pos[1] and p.y==pos[2] and p.z==pos[3]
+        if here or k==uid then
+            if not here or k~=uid or item:getActionId()~=2000 or item:getId()~=2472
+                or not item:isContainer() or item:getSize()~=1 then return false end
+            local original=item:getItem(0)
+            if not original or original:getId()~=entry[2] then return false end
+            if player:getStorageValue(k)>0 or player:getStorageValue(entry[3])~=-1 then
+                player:sendTextMessage(MESSAGE_INFO_DESCR,"It is empty.")
+                return true
+            end
+            if deliver(player,original:clone(),k) then player:setStorageValue(entry[3],1) end
+            return true
+        end
+    end
     local split=splitChests[table.concat({p.x,p.y,p.z},",")]
     if split then
         if item:getActionId()~=2000 or (k>0 and k<=65535 and k~=64111) or

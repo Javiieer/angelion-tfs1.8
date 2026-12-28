@@ -86,6 +86,27 @@ assert(use(player,other,Position(10,10,7)) and other.id==2773)
 open()
 
 local extra=dofile("data/angelion/items_extra.lua")
+for _,piece in ipairs({{32887,32633,2084},{32887,32634,2086},{32888,32633,2085},{32888,32634,2087}}) do
+    local egg,target=object(9606),object(piece[3])
+    player.storage[62378]=nil
+    function egg:getTopParent() return self.owner end
+    function egg:remove(n) assert(n==1) self.taken=not self.fail return self.taken end
+    function target:getPosition() return Position(piece[1],piece[2],self.z) end
+    target.aid,target.z=62378,11
+    assert(not extra.egg(player,egg,nil,target))
+    egg.owner=player
+    target.z=10
+    assert(not extra.egg(player,egg,nil,target))
+    target.z,target.aid=11,0
+    assert(not extra.egg(player,egg,nil,target) and not egg.taken)
+    target.aid,egg.fail=62378,true
+    assert(not extra.egg(player,egg,nil,target) and not player.storage[62378])
+    egg.fail=false
+    assert(extra.egg(player,egg,nil,target) and egg.taken and player.storage[62378]==1)
+    egg.taken=false
+    assert(extra.egg(player,egg,nil,target) and not egg.taken)
+end
+print("OK R4 Banuta altar: ownership, all four pieces, failed consumption and replay")
 assert(#pairsToTest==91)
 for _,s in ipairs(pairsToTest) do
     local x,y,z,id=table.unpack(s)

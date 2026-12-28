@@ -211,17 +211,51 @@ for n,t in ipairs(Angelion18.tasks) do
     assert(p.money==money+(t.money or 0) and p.exp==exp+(t.experience or 0))
     if t.boss then
         local row=index['StepIn'..t.boss]
+        local stranger=player(77)
+        local created=serial
+        invoke(row,stranger)
         occupied=true
         invoke(row,p)
-        assert(p.s[t.boss+100]==1)
+        assert(serial==created and not stranger.s[t.boss+100] and p.s[t.boss+100]==1)
         occupied=false
+        local create,teleport=Game.createMonster,p.teleportTo
+        local removed=false
+        Game.createMonster=function() return {remove=function() removed=true end} end
+        p.teleportTo=function(_,_,forced) return forced==true end
         invoke(row,p)
-        assert(p.s[t.boss+100]==2)
+        assert(removed and p.s[t.boss+100]==1)
+        Game.createMonster,p.teleportTo=create,teleport
+        invoke(row,p)
+        invoke(row,p)
+        assert(p.s[t.boss+100]==2 and serial==created+1)
     end
 end
 assert(p.s[65535]==1 and p.s[14503]==1 and p.s[14501]==p.s[32150])
 print('OK',count,'rewards, 30 tasks, 3 arena levels, towns')
 
+for _,s in ipairs({{62375,32886,32632,11},{62376,32892,32632,11},{62377,32858,32666,9}}) do
+    local row=index['StepIn'..s[1]]
+    local walker=player(44)
+    local from=walker.pos
+    invoke(row,walker)
+    assert(walker.pos==from)
+    walker.s[62378]=1
+    invoke(row,walker,true)
+    assert(walker.pos==from)
+    local step=walker.teleportTo
+    local bounced=false
+    function walker:teleportTo(to,forced)
+        if not forced then return false end
+        bounced=to==from
+        return true
+    end
+    invoke(row,walker)
+    assert(bounced and walker.s[62378]==1)
+    walker.teleportTo=step
+    invoke(row,walker)
+    assert(walker.pos.x==s[2] and walker.pos.y==s[3] and walker.pos.z==s[4])
+end
+print('OK R4: three Banuta routes, failed boss entry and single-use permits')
 local team, monsters, busy = {}, {}, false
 function Game.getSpectators() return busy and {p} or {} end
 function Monster(id) return monsters[id] end

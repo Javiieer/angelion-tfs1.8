@@ -50,7 +50,7 @@ end
 local count=0
 for id in pairs(requested) do assert(seen[id],id) count=count+1 end
 for id in pairs(seen) do assert(requested[id],id) end
-assert(not seen.use8040 and not seen.use5304 and not seen.use8267)
+for _,id in ipairs({8040,5304,5747,8267,8268,9569}) do assert(not seen['use'..id]) end
 for _,id in ipairs({2118,2119,2123,2124}) do
     assert(not seen['stepin'..id], 'Firewalker fields are registered by the native item catalog')
 end

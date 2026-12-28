@@ -62,11 +62,13 @@ def migrate(port):
         events=[e for e in port.events if e['file']==path and e['selector']=='id']
         held=[e for e in events if not e.get('installed') and not e.get('native')]
         assert {e['client'] for e in held}==set(invalid)
+        definitions=port.source(path)
+        if suffix=='other/doors.lua':
+            definitions+='\n'+port.source('data/lib/000-constant.lua')
         for e in held:
+            assert not re.search(r'(?<!\d)'+str(e['number'])+r'(?!\d)',definitions), e
             cid=e['client']
             assert names[cid]==invalid[cid]
-            if cid==8040:
-                assert '[8868]' not in port.source(path)
             e['status']='Excluido por catálogo · '+invalid[cid]
         record(path,'Selectores válidos','Usos compatibles. Excluidos '+', '.join(f'{k} ({v})' for k,v in invalid.items())+'.')
 
@@ -219,4 +221,6 @@ def finish(port):
         else:
             continue
         port.batch_r4[path]=message
+    from recovered import reconcile
+    reconcile(port)
     assert len(port.batch_r4)==108, len(port.batch_r4)

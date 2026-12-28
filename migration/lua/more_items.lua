@@ -1,6 +1,22 @@
 local function gemIndex(list,sid)
     for i,value in ipairs(list) do if value==sid then return i end end
 end
+local altar={
+    ["32887,32633,11"]=2084, ["32887,32634,11"]=2086,
+    ["32888,32633,11"]=2085, ["32888,32634,11"]=2087
+}
+function M.egg(player,item,_,target)
+    if item:getId()~=9606 or item:getTopParent()~=player or not target or not target:isItem()
+        or target:getActionId()~=62378 then return false end
+    local pos=target:getPosition()
+    if altar[table.concat({pos.x,pos.y,pos.z},",")]~=target:getId() then return false end
+    if player:getStorageValue(62378)==1 then return true end
+    if not item:remove(1) then return false end
+    player:setStorageValue(62378,1)
+    pos:sendMagicEffect(CONST_ME_WATERSPLASH)
+    return true
+end
+
 function M.enchant(player,item,_,target,p)
     if not target or not target:isItem() then return false end
     local gem,base=Angelion18.thing(item).itemid,Angelion18.thing(target).itemid
