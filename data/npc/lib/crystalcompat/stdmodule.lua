@@ -160,7 +160,10 @@ function CrystalStdModule.travel(...)
 				end
 				local destinationPos = Position(destination)
 				local position = player:getPosition()
-				player:teleportTo(destinationPos)
+				local travelled = player:teleportTo(destinationPos)
+				if travelled and node and node.action then
+					node.action(player)
+				end
 
 				position:sendMagicEffect(CONST_ME_TELEPORT)
 				destinationPos:sendMagicEffect(CONST_ME_TELEPORT)
