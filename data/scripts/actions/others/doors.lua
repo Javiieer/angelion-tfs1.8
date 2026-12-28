@@ -238,6 +238,23 @@ for _, value in ipairs(QuestDoorTable) do
 	end
 end
 
+-- Royal mailbox entrances confirmed by the classic map and quest references.
+local royalPostmanDoors = {
+	["32448,31965,10"] = {5104, 100},
+	["32459,31965,10"] = {5104, 100},
+	["32453,31975,10"] = {5113, 100},
+	["32455,31975,10"] = {5113, 100},
+	["32423,32096,15"] = {5104, 100},
+	["32995,32447,7"] = {5104, 100},
+	["32008,32863,5"] = {5289, 100},
+	["32386,32951,7"] = {5289, 100},
+	["32535,31970,7"] = {1644, 0},
+}
+local function isRoyalPostmanDoor(item, pos)
+	local entry = royalPostmanDoors[string.format("%d,%d,%d", pos.x, pos.y, pos.z)]
+	return entry and item.itemid == entry[1] and item.actionid == entry[2] or false
+end
+
 local questDoor = Action()
 function questDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	for _, value in ipairs(QuestDoorTable) do
@@ -250,7 +267,9 @@ function questDoor.onUse(player, item, fromPosition, target, toPosition, isHotke
 			local santaStage = isSantaDoor and postman and player:getStorageValue(postman.Mission09) or -1
 			local isPresentDoor = item.itemid == 1644 and position.x == 32569 and position.y == 32023 and position.z == 6
 			local presentStage = isPresentDoor and postman and player:getStorageValue(postman.Mission05) or -1
-			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or (not isWaldoDoor and not isSantaDoor and not isPresentDoor and item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess())) then
+			local isRoyalDoor = isRoyalPostmanDoor(item, position)
+			local royalAllowed = isRoyalDoor and postman and player:getStorageValue(postman.Rank) == 5 and player:getStorageValue(postman.Door) == 1
+			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or royalAllowed or (not isWaldoDoor and not isSantaDoor and not isPresentDoor and not isRoyalDoor and item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess())) then
 				item:transform(value.openDoor)
 				item:getPosition():sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR, player)
 				player:teleportTo(toPosition, true, CONST_ME_NONE)
