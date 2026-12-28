@@ -37,6 +37,11 @@ return function(player, lever)
         if not Tile(dest) then return reject('The destination is missing.') end
         team[i] = {member=member,origin=origin,dest=dest}
     end
+    local gate = Tile(Position(33225,31659,13))
+    local closed = Angelion18.client(5108)
+    local door = gate and (gate:getItemById(closed) or gate:getItemById(Angelion18.client(5109))
+        or gate:getItemById(Angelion18.client(5107)))
+    if not door then return reject('The quest gate is missing.') end
     for _, point in ipairs(spots) do
         local spawn = Position(point[1],point[2],13)
         local tile = Tile(spawn)
@@ -64,9 +69,16 @@ return function(player, lever)
             return reject('The destination is blocked.')
         end
     end
-    local gate = Tile(Position(33225,31659,13))
-    local door = gate and gate:getItemById(Angelion18.client(5109))
-    if door then door:transform(Angelion18.client(5108)) end
+    -- The donor closes the open gate for each new team. The preserved OTBM instead
+    -- starts with its locked variant; prepare the same closed, usable door in both cases.
+    if door:getId() ~= closed then
+        door:transform(closed)
+        if not gate:getItemById(closed) then
+            cleanup()
+            for _, entry in ipairs(team) do entry.member:teleportTo(entry.origin, true) end
+            return reject('Could not prepare the quest gate.')
+        end
+    end
     lever:transform(2773)
     return true
 end
