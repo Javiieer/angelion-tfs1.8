@@ -148,15 +148,7 @@ npcHandler:addModule(FocusModule:new())"""
         if name.endswith('/Demonguard.lua'):
             return HEADER + (LUA/'demonguard.lua').read_text('utf8')
         if name.endswith('/unna.lua'):
-            code = code.replace('doPlayerRemoveItem(cid, skull_id, 1)\n', 'if not doPlayerRemoveItem(cid, skull_id, 1) then return true end\n')
-            code = re.sub(r'local skull = doCreateItemEx.*?doPlayerAddItemEx\(cid, skull\)', '''
-            local skull = Game.createItem(Angelion18.client(skull_id), 1)
-            if not skull then return true end
-            skull:setActionId(24151)
-            if Player(cid):addItemEx(skull, false) ~= RETURNVALUE_NOERROR then
-                skull:remove()
-                return true
-            end''', code, flags=re.S)
+            return HEADER + (LUA/'lazaran.lua').read_text('utf8')
         if Path(name).stem in ('Pompan','Esrik','Cael','Swolt','Arkulius'):
             if name.endswith('/Pompan.lua'):
                 code = code.replace('itemsList[#itemsList] =', 'itemsList[#itemsList + 1] =')
