@@ -451,6 +451,7 @@ local config = {
 		},
 		yes = true,
 		checkStorage = Storage.Quest.U8_1.WhatAFoolishQuest.Contract,
+		checkStorageValue = 2,
 		updateStorages = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 5 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 30 },
@@ -689,7 +690,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			local targetValue = value[playerId]
 			if targetValue.checkStorage then
-				if player:getStorageValue(targetValue.checkStorage) ~= 1 then
+				if player:getStorageValue(targetValue.checkStorage) ~= (targetValue.checkStorageValue or 1) then
 					npcHandler:say(targetValue.text[2], npc, creature)
 					npcHandler:setTopic(playerId, 0)
 					return true
