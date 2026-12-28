@@ -104,14 +104,23 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local thieves = Storage.Quest.U8_2.TheThievesGuildQuest
+	local guildActive = player:getStorageValue(thieves.Questline) == 4
+	local stage = player:getStorageValue(thieves.Mission04)
+	local hasOasis = player:getStorageValue(thieves.RewardOasis) == 1
+	local pending = npcHandler:getTopic(playerId)
+	local confirmed = string.lower(message):match("^%s*yes%s*$") ~= nil
+	if pending == 1 and not confirmed then
+		npcHandler:setTopic(playerId, 0)
+	end
 	if MsgContains(message, "documents") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) == 2 then
+		if guildActive and stage == 2 then
 			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04, 3)
 			npcHandler:say({
 				"You need some forged documents? But I will only forge something for a friend. ...",
 				"The nomads at the northern oasis killed someone dear to me. Go and kill at least one of them, then we talk about your document.",
 			}, npc, creature)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.RewardOasis) == 1 then
+		elseif hasOasis then
 			npcHandler:say("The slayer of my enemies is my friend! For a mere 1000 gold I will create the documents you need. Are you interested?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
@@ -131,14 +140,29 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 5)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			if player:removeMoneyBank(1000) then
-				player:addItem(7866, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04, 5)
-				npcHandler:say("And here they are! Now forget where you got them from.", npc, creature)
-			else
-				npcHandler:say("You don't have enough money.", npc, creature)
-			end
 			npcHandler:setTopic(playerId, 0)
+			if not confirmed or not hasOasis then
+				return true
+			end
+			if player:getMoney() + player:getBankBalance() < 1000 then
+				npcHandler:say("You don't have enough money.", npc, creature)
+				return true
+			end
+			local document = player:addItem(7866, 1, false)
+			if not document then
+				npcHandler:say("You don't have enough room to carry the documents.", npc, creature)
+				return true
+			end
+			if not player:removeMoneyBank(1000) then
+				document:remove()
+				npcHandler:say("You don't have enough money.", npc, creature)
+				return true
+			end
+			-- Keep the independent document sale without altering unrelated guild progress.
+			if guildActive and stage == 3 then
+				player:setStorageValue(thieves.Mission04, 5)
+			end
+			npcHandler:say("And here they are! Now forget where you got them from.", npc, creature)
 		elseif npcHandler:getTopic(playerId) == 2 then
 			npcHandler:say({
 				"Of course you do! Go hunt down the thieves and bring back the stuff they have stolen from me. ...",
