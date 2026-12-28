@@ -71,20 +71,44 @@ keywordHandler:addFarewellKeyword({ "bye" }, { npcHandler = npcHandler, text = "
 keywordHandler:addAliasKeyword({ "farewell" })
 
 -- Rats
-local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, StdModule.say, { npcHandler = npcHandler }, function(player, data)
-	npcHandler.rats[player.uid] = data[1]
-	return data[1] and data[1] > 0 and data[1] < 0xFFFFFFFF
-end, function(player)
-	npcHandler:say(string.format("Have you brought %d dead rats to me to pick up your reward?", npcHandler.rats[player.uid]), player.uid)
+local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, function(cid, message)
+	local player = Player(cid)
+	if not player or not npcHandler:isFocused(cid) then return false end
+	local count = tonumber(message:lower():match("^%s*(%d+)%s+dead%s+rats?%s*$"))
+	if math.type(count) ~= "integer" or count < 1 or count > 0xFFFFFFFF then
+		return false
+	end
+	npcHandler.rats[cid] = count
+	npcHandler:say(string.format("Have you brought %d dead rats to me to pick up your reward?", count), cid)
+	return true
+end, { npcHandler = npcHandler })
+ratsKeyword:addChildKeyword({ "yes" }, function(cid)
+	local player = Player(cid)
+	if not player or not npcHandler:isFocused(cid) then return false end
+	local count = npcHandler.rats[cid]
+	npcHandler.rats[cid] = nil
+	local message
+	if not count or player:getItemCount(3994) < count or not player:removeItem(3994, count) then
+		message = "HEY! You don't have so many!"
+	else
+		player:addMoney(2 * count)
+		message = "Thank you! Here is your reward."
+	end
+	npcHandler:resetNpc(cid)
+	npcHandler:say(message, cid)
+	return true
+end, { npcHandler = npcHandler })
+ratsKeyword:addChildKeyword({ "" }, function(cid)
+	npcHandler.rats[cid] = nil
+	npcHandler:resetNpc(cid)
+	npcHandler:say("Go and find some rats to kill!", cid)
+	return true
+end, { npcHandler = npcHandler })
+
+npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, function(cid)
+	npcHandler.rats[cid] = nil
+	return true
 end)
-ratsKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you! Here is your reward.", reset = true }, function(player)
-	return player:getItemCount(3994) >= npcHandler.rats[player.uid]
-end, function(player)
-	player:removeItem(3994, npcHandler.rats[player.uid])
-	player:addMoney(2 * npcHandler.rats[player.uid])
-end)
-ratsKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have so many!", reset = true })
-ratsKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Go and find some rats to kill!", reset = true })
 
 local ratKeyword = keywordHandler:addKeyword({ "dead", "rat" }, StdModule.say, { npcHandler = npcHandler, text = "Have you brought a dead rat to me to pick up your reward?" })
 ratKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you! Here is your reward.", reset = true }, function(player)
