@@ -59,6 +59,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Children of the Revolution | 🟡 Cuatro oleadas cronometradas, dos participantes, exclusión de un no participante, portal y limpieza comprobados; recorrido completo pendiente |
 | Pythius the Rotten | 🟡 Apertura, entrada, rechazo por nivel/progreso/ocupación y jefe único comprobados; traslado de objetos y salida pendientes |
 | Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
+| What a Foolish Quest: The Count y Pirate Ghost | 🟡 Ofrendas, rechazos, invocaciones, consumo y muro temporal comprobados por tramos; recorrido completo pendiente |
+| Lord of the Elements | 🟠 Mecanismo pendiente de validación; disposición del mapa no transitable, reservada para revisión de mapeo |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
