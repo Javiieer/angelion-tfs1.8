@@ -61,6 +61,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
 | What a Foolish Quest: The Count y Pirate Ghost | 🟡 Ofrendas, rechazos, invocaciones, consumo y muro temporal comprobados por tramos; recorrido completo pendiente |
 | Lord of the Elements | 🟠 Mecanismo pendiente de validación; disposición del mapa no transitable, reservada para revisión de mapeo |
+| Banuta: atajo de The Many | ✅ Desbloqueo mediante huevo, consumo único, rechazo sin permiso y tres accesos comprobados por tramos |
+| Koshei: páginas originales | 🟡 Tres textos íntegros, entrega única y capacidad comprobados; puzzle del reloj pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
