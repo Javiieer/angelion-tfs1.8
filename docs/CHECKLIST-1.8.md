@@ -30,6 +30,7 @@ El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque
 
 Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. La partida en Astra, el guardado y la reconexión se comprueban por separado.
 
+- [x] [R8 · Brotherhood y Nightmare](CAMBIOS-R8.md). Dos maestros, dos puertas, seis palancas y tres documentos sin compartir progreso con las cacerías.
 - [x] Recompensas por UID y AID. Sin espacio, reintento, rechazo de posición errónea y segundo uso. Las elecciones compartidas cierran las demás opciones.
 - [x] Isla del Destino. Las tres armas de caballero comparten 61904 y respetan el 61905 antiguo.
 - [x] Pits of Inferno. Los siete tronos registran el avance en KV y el portal de Pumin exige 356 = 2.

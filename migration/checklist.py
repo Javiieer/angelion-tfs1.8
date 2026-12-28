@@ -61,6 +61,7 @@ def generate(out):
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
         'La partida en Astra, el guardado y la reconexión se comprueban por separado.', '',
+        '- [x] [R8 · Brotherhood y Nightmare](CAMBIOS-R8.md). Dos maestros, dos puertas, seis palancas y tres documentos sin compartir progreso con las cacerías.',
         '- [x] Recompensas por UID y AID. Sin espacio, reintento, rechazo de posición errónea y segundo uso. '
         'Las elecciones compartidas cierran las demás opciones.',
         '- [x] Isla del Destino. Las tres armas de caballero comparten 61904 y respetan el 61905 antiguo.',
@@ -227,11 +228,13 @@ def generate(out):
         lines.append('')
     lines+=['## Puertas','',
             'Las 114 posiciones del OTBM se probaron con dobles. Los ID de tipo corresponden al cliente 8.60. '
-            'Hay 78 puertas con AID 100 sin marca, 16 que exigen progreso positivo y 20 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. '
+            'Hay 78 puertas con AID 100 sin marca, 14 que exigen progreso positivo, dos que exigen rango 4 de su orden y 20 junto a buzones que requieren Rank 5 y Door 1. Sin la tabla de Postman se deniega el acceso postal. '
             'Falta verificar cada paso en el cliente.','',
             '| Juego | AID | x/y/z | Cerrada → abierta | Requisito |','|---|---:|---|---|---|']
     for loc,(aid,closed,opened,*mailbox) in sorted(reviewed['doors'].items(),key=lambda r:(r[1][0],r[0])):
         condition='Sin marca' if aid==100 else f'Storage {aid} > 0'
+        if aid in (15005,15006):
+            condition='[Rango 4 de '+('Nightmare' if aid==15005 else 'Brotherhood')+'](CAMBIOS-R8.md)'
         if mailbox:
             condition='Archpostman · buzón '+'/'.join(map(str,mailbox[0]))
         lines.append(f"| ☐ | {aid} | {loc.replace(',','/')} | {closed} → {opened} | {condition} |")
