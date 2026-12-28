@@ -1,0 +1,521 @@
+-- Coordinates and item types come from the Angelion map. All delays retain only plain data.
+local M, active = {}, {}
+local cid = Angelion18.client
+local function pos(p) return Position(p[1],p[2],p[3]) end
+local function coords(p) return {p.x,p.y,p.z} end
+local function at(p, sid)
+    local t = Tile(pos(p))
+    return t and t:getItemById(cid(sid or p[4]))
+end
+local function create(p, sid)
+    if Tile(pos(p)) then return Game.createItem(cid(sid or p[4]),1,pos(p)) end
+end
+local function put(p,sid) return at(p,sid) or create(p,sid) end
+local function free(p)
+    local t = Tile(pos(p))
+    return t and t:getCreatureCount() == 0
+end
+local function match(list)
+    local items = {}
+    for i,p in ipairs(list) do
+        items[i] = at(p) or (p[5] and at(p,p[5]))
+        if not items[i] then return end
+    end
+    return items
+end
+local function consume(items)
+    for _,v in ipairs(items) do v:remove(1) end
+end
+local function close(n,session)
+    if active[n] ~= session then return end
+    local list = walls[n][2]
+    for _,p in ipairs(list) do
+        if not free(p) then addEvent(close,1000,n,session) return end
+    end
+    for _,p in ipairs(list) do
+        if not put(p) then addEvent(close,1000,n,session) return end
+    end
+    active[n] = nil
+    if n == 56222 then
+        local lever = put(session.origin,1945)
+        if lever then lever:setActionId(n) end
+        put(session.origin,1492)
+    elseif session.origin then
+        local lever = at(session.origin,1946)
+        if lever and lever:getUniqueId()==n then lever:transform(cid(1945)) end
+    end
+end
+local function open(n,objects,lever,origin)
+    if active[n] then return false end
+    local found = match(walls[n][2])
+    if not found then return false end
+    local session = {origin=origin}
+    active[n] = session
+    consume(found)
+    consume(objects)
+    if lever then
+        if n==56222 then lever:remove() else lever:transform(cid(1946)) end
+    end
+    addEvent(close,walls[n][1]*1000,n,session)
+    return true
+end
+function M.wall(player,item,p)
+    local n = item:getActionId()==56222 and 56222 or item:getUniqueId()
+    if item:getId()==cid(1946) then
+        if n==8889 and active[n] then close(n,active[n])
+        elseif not active[n] then item:transform(cid(1945)) end
+        return true
+    end
+    local offer = n==8889 and at({32594,32214,9},2166)
+    if (n==8889 and not offer) or not open(n,{offer or nil},item,coords(p)) then
+        player:sendCancelMessage("There is something missing.")
+    end
+    return true
+end
+function M.drop(moved,tile,p)
+    local n,id = tile:getActionId(),moved:getId()
+    if (n==6413 and id==cid(1774)) or (n==6462 and (id==cid(6300) or id==cid(6301))) then
+        if open(n,{moved}) then p:sendMagicEffect(2) end
+    end
+    return true
+end
+function M.merge(moved,_,p)
+    local all,found = {},false
+    for sid=2335,2341 do
+        local part = at(coords(p),sid)
+        if not part then return true end
+        if moved:getId()==cid(sid) then found=true end
+        all[#all+1]=part
+    end
+    if found and create(coords(p),2342) then
+        consume(all)
+        p:sendMagicEffect(CONST_ME_FIREAREA)
+    end
+    return true
+end
+local mosaic = {{32874,32263,14},{32875,32263,14},{32874,32264,14},{32875,32264,14}}
+local function floorPieces(base)
+    local pieces = {}
+    for i,p in ipairs(mosaic) do
+        pieces[i] = at(p,base+i)
+        if not pieces[i] then return end
+    end
+    return pieces
+end
+function M.puzzle(player,item)
+    if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
+    local spec=puzzles[item:getActionId()]
+    local n,parts=spec[1],match(spec[2])
+    local p=portals[n]
+    if not parts or at(p,1387) or not free(p) then return true end
+    local rock,tiles=at(p,1355),floorPieces(3728)
+    if n==2223 and (not rock or not tiles) then return true end
+    local tp=create(p,1387)
+    if not tp then return true end
+    tp:setActionId(n)
+    if n==2223 then
+        rock:remove()
+        for i,t in ipairs(tiles) do t:transform(cid(3732+i)) end
+    end
+    consume(parts)
+    item:transform(cid(1946))
+    return true
+end
+function M.cross(player,item)
+    local n=item:getActionId()
+    local dest=n==2222 and Position(32875,32274,14) or Position(32920,32296,13)
+    if Tile(dest) and player:teleportTo(dest) then
+        item:remove()
+        dest:sendMagicEffect(12)
+        if n==2223 then
+            put(portals[n],1355)
+            for i,t in ipairs(floorPieces(3732) or {}) do t:transform(cid(3728+i)) end
+        end
+    end
+    return true
+end
+local entrance={32614,32482,9}
+function M.cathedral(player,item)
+    if at(entrance,1387) then return true end
+    if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
+    item:transform(cid(1946))
+    for n=6551,6556 do
+        local switch=Item(n)
+        if not switch or switch:getId()~=cid(1946) then return true end
+    end
+    local tp=create(entrance,1387)
+    if not tp then item:transform(cid(1945)) return true end
+    tp:setDestination(Position(32614,32483,9))
+    addEvent(function()
+        local current=at(entrance,1387)
+        if current and current:getDestination()==Position(32614,32483,9) then current:remove() end
+        for n=6551,6556 do
+            local switch=Item(n)
+            if switch and switch:getId()==cid(1946) then switch:transform(cid(1945)) end
+        end
+    end,600000)
+    return true
+end
+local glass, south = {32739,32392,14}, {32739,32393,14}
+function M.tapestry(_,item)
+    if not at(south,6434) and create(south,6434) then item:remove() end
+    return true
+end
+function M.mirror(player)
+    local cloth=at(south,6434)
+    if cloth and not at(glass,6434) and player:teleportTo(Position(32712,32392,13)) then
+        local cover=create(glass,6434)
+        if cover then cover:setActionId(39511) cloth:remove() end
+    end
+    return true
+end
+local function revert(p,sid,replacement)
+    local obj=at(p,sid)
+    if not obj then return end
+    if not free(p) then addEvent(revert,1000,p,sid,replacement) return end
+    if replacement then obj:transform(cid(replacement)) else obj:remove() end
+end
+function M.bush()
+    local p={32478,31902,7}
+    local rock=at(p,1304)
+    if rock and at({32478,31906,7},2782) then
+        rock:transform(cid(1385))
+        addEvent(revert,45000,p,1385,1304)
+    end
+    return true
+end
+function M.food(_,item)
+    if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
+    local parts=match({{32478,31903,3,2628},{32479,31903,3,2634}})
+    local p={32479,31904,3}
+    if parts and not at(p,1386) and create(p,1386) then
+        consume(parts)
+        item:transform(cid(1946))
+        addEvent(revert,45000,p,1386)
+    end
+    return true
+end
+function M.box(moved,_,p)
+    if moved:getId()~=cid(1739) then return true end
+    local ladder={32478,31904,5}
+    if at(coords(p),1739) then put(ladder,1386)
+    else
+        local obj=at(ladder,1386)
+        if obj then obj:remove() end
+    end
+    return true
+end
+local stone,handle={32849,32282,10},{32850,32268,10}
+function M.stone()
+    if free(stone) and put(stone,1304) then
+        local lever=at(handle,1946)
+        if lever and lever:getActionId()==42880 then lever:transform(cid(1945)) end
+    end
+    return true
+end
+function M.openStone(_,item)
+    if item:getId()==cid(1946) then return M.stone() end
+    local obj=at(stone,1304)
+    if obj and obj:remove() then item:transform(cid(1946)) end
+    return true
+end
+function M.poi(player)
+    local p={32826,32274,11}
+    if player:teleportTo(Position(32826,32273,12)) and free(p) and not at(p,1285) and create(p,1285) then
+        addEvent(revert,5000,p,1285)
+    end
+    return true
+end
+local function deliver(player,obj,key)
+    if obj and player:addItemEx(obj,false)==RETURNVALUE_NOERROR then
+        player:setStorageValue(key,1)
+        player:sendTextMessage(MESSAGE_INFO_DESCR,"You have found a reward.")
+        return true
+    end
+    if obj then obj:remove() end
+    player:sendCancelMessage("You do not have enough room or capacity.")
+    return false
+end
+function M.chest(player,item)
+    local k=item:getUniqueId()
+    if k<1 or k>65535 or not item:isContainer() then return false end
+    if player:getStorageValue(k)>0 then
+        player:sendTextMessage(MESSAGE_INFO_DESCR,"It is empty.")
+        return true
+    end
+    local count=item:getSize()
+    if count==0 then return false end
+    local prize
+    if count==1 then prize=item:getItem(0):clone()
+    else
+        prize=Game.createItem(cid(count>8 and 1988 or 1987),1)
+        for i=0,count-1 do
+            if prize:addItemEx(item:getItem(i):clone())~=RETURNVALUE_NOERROR then
+                prize:remove()
+                return false
+            end
+        end
+    end
+    deliver(player,prize,k)
+    return true
+end
+function M.key(player)
+    if player:getStorageValue(10004)==-1 then
+        local key=Game.createItem(cid(2089),1)
+        key:setActionId(3899)
+        deliver(player,key,10004)
+    end
+    return true
+end
+function M.pages(player,pages)
+    if player:getStorageValue(14050)==-1 then
+        local bag=Game.createItem(cid(1987),1)
+        for _,text in ipairs(pages) do
+            bag:addItem(cid(1951),1):setAttribute(ITEM_ATTRIBUTE_TEXT,text)
+        end
+        deliver(player,bag,14050)
+    end
+    return true
+end
+local nextParch=0
+function M.parch(player)
+    if player:getStorageValue(60999)<1 and os.time()>=nextParch then
+        local bag=Game.createItem(cid(1987),1)
+        for _,sid in ipairs({2165,2151,2230,2229,1951}) do bag:addItem(cid(sid),sid==2151 and 2 or 1) end
+        if deliver(player,bag,60999) then
+            nextParch=os.time()+1800
+            for _,x in ipairs({33060,33066}) do
+                for _,y in ipairs({31623,31627}) do Game.createMonster("Demon",Position(x,y,15),true) end
+            end
+        end
+    end
+    return true
+end
+function M.addon(player)
+    if player:getStorageValue(4767)==-1 then
+        player:addOutfit(335)
+        player:addOutfit(336)
+        player:setStorageValue(4767,1)
+    end
+    return true
+end
+function M.count(player)
+    if player:getStorageValue(1889)~=22 then return true end
+    local objects=match({{32777,31982,9,2199},{32779,31977,9,2199},{32781,31982,9,2199}})
+    if not objects then player:sendCancelMessage("Place the three amulets on the altars.") return true end
+    local p=Position(32780,31980,9)
+    for _,mob in ipairs(Game.getSpectators(p,false,false,5,5,5,5)) do
+        if mob:getName()=="The Count" then return true end
+    end
+    if Game.createMonster("The Count",p,true) then consume(objects) end
+    return true
+end
+function M.pirate(player,item,p)
+    local stonePos={32256,32790,7}
+    if player:getStorageValue(1889)==26 and p.x==CONTAINER_POSITION and item:getId()==cid(2006)
+       and free(stonePos) and not at(stonePos,1304) then
+        local ghost=Game.createMonster("Pirate Ghost",Position(32257,32791,7),true)
+        if ghost then
+            if not create(stonePos,1304) then ghost:remove() return true end
+            item:remove(1)
+            player:setStorageValue(1889,27)
+            addEvent(revert,20000,stonePos,1304)
+        end
+    else player:sendCancelMessage("Hold the quest vial and check your mission.") end
+    return true
+end
+function M.cave(player)
+    for _,mob in ipairs(Game.getSpectators(Position(32133,31147,2),false,false,4,4,4,4)) do
+        if mob:isMonster() and mob:getName():lower()=="man in the cave" then
+            player:teleportTo(Position(32131,31148,2))
+            break
+        end
+    end
+    return true
+end
+local function cushion(x,y)
+    for sid=1686,1689 do
+        local obj=at({x,y,9},sid)
+        if obj then return obj,sid end
+    end
+end
+local pillowExit={32826,32347,9}
+function M.rotate(_,item,p)
+    local row=item:getActionId()==5400
+    local pieces,ids={},{}
+    for i=0,5 do
+        pieces[i],ids[i]=cushion(row and 32818+i or p.x,row and p.y or 32334+i)
+        if not pieces[i] then return true end
+    end
+    local tp=at(pillowExit,1387)
+    if tp and tp:getActionId()==5408 then tp:remove() end
+    for i=0,5 do pieces[i]:transform(cid(ids[(i+5)%6])) end
+    item:transform(cid(425))
+    for x=0,5 do
+        for y=0,5 do
+            local _,sid=cushion(32818+x,32334+y)
+            if sid~=1686+2*(x//3)+y//3 then return true end
+        end
+    end
+    if not at(pillowExit,1387) then
+        local exit=create(pillowExit,1387)
+        if exit then exit:setDestination(Position(32764,32273,14)) exit:setActionId(5408) end
+    end
+    return true
+end
+function M.reset(_,item)
+    if item:getActionId()~=5408 then item:transform(cid(426)) return true end
+    item:remove()
+    local ids={}
+    for i=0,35 do table.insert(ids,1686+i%4) end
+    for x=32818,32823 do
+        for y=32334,32339 do
+            local piece=cushion(x,y)
+            if piece then piece:transform(cid(table.remove(ids,math.random(#ids)))) end
+        end
+    end
+    return true
+end
+function M.elements(player,item)
+    if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
+    local team={}
+    local places={{33268,31830,11,"isSorcerer"},{33268,31838,11,"isDruid"},
+                  {33272,31834,11,"isPaladin"},{33264,31834,11,"isKnight"}}
+    local gifts=match({{33268,31829,11,8304},{33268,31839,11,8305},{33273,31834,11,8300},{33263,31834,11,8306}})
+    local dest={{33263,31831,12},{33272,31831,12},{33263,31840,12},{33272,31840,12}}
+    local center=Position(33267,31835,12)
+    if not gifts or #Game.getSpectators(center,false,false,6,6,6,6)>0 then return true end
+    for i,p in ipairs(places) do
+        local member=Tile(pos(p)) and Tile(pos(p)):getTopCreature()
+        if not member or not member:isPlayer() or not member[p[4]](member) or not free(dest[i]) then return true end
+        team[i]=member
+    end
+    local boss=Game.createMonster("Lord of the Elements",center)
+    if not boss then return true end
+    for i,member in ipairs(team) do
+        if not member:teleportTo(pos(dest[i])) then
+            for j=1,i-1 do team[j]:teleportTo(pos(places[j])) end
+            boss:remove()
+            return true
+        end
+    end
+    consume(gifts)
+    item:transform(cid(1946))
+    return true
+end
+function M.gate(player,item)
+    local n=item:getUniqueId()
+    if not gates[n] then n=item:getActionId() end
+    local group=gates[n]
+    if item:getId()==cid(1945) then
+        local pieces=match(group)
+        if not pieces then player:sendCancelMessage("The mechanism is blocked.") return true end
+        consume(pieces)
+        item:transform(cid(1946))
+    elseif n~=56267 and n~=13310 then
+        for _,p in ipairs(group) do
+            if not free(p) then player:sendCancelMessage("The passage is occupied.") return true end
+        end
+        for _,p in ipairs(group) do if not put(p) then return true end end
+        item:transform(cid(1945))
+    end
+    return true
+end
+function M.portal(_,item)
+    local dhq=item:getUniqueId()==45221
+    local p=dhq and {33316,31591,15} or {32233,32276,9}
+    local to=dhq and Position(33328,31592,14) or Position(32225,32275,10)
+    local rock={33314,31592,15,1355}
+    local tp=at(p,1387)
+    if item:getId()==cid(1945) then
+        if tp or not free(p) or (dhq and not at(rock)) then return true end
+        tp=create(p,1387)
+        if tp then
+            tp:setDestination(to)
+            if dhq then at(rock):remove() end
+            item:transform(cid(1946))
+        end
+    elseif tp and tp:getDestination()==to and (not dhq or (free(rock) and put(rock))) then
+        tp:remove()
+        item:transform(cid(1945))
+    end
+    return true
+end
+function M.bridge(_,item)
+    local uid=item:getUniqueId()
+    local n=bridges[uid] and uid or item:getActionId()
+    local before,after,cells,decor=table.unpack(bridges[n])
+    local opening=item:getId()==cid(1945)
+    if n==8933 and (not opening or not at({32800,32339,11},2016)) then return true end
+    local parts=match(decor)
+    if opening and not parts then return true end
+    local floors={}
+    for i,p in ipairs(cells) do
+        if not free(p) then return true end
+        floors[i]=Tile(pos(p)):getGround()
+        if not floors[i] or floors[i]:getId()~=cid(opening and before or after) then return true end
+    end
+    if opening then consume(parts) end
+    for _,ground in ipairs(floors) do ground:transform(cid(opening and after or before)) end
+    if not opening then for _,p in ipairs(decor) do put(p) end end
+    item:transform(cid(opening and 1946 or 1945))
+    return true
+end
+function M.seals(player,item,points)
+    if item:getId()==cid(1945) then
+        for i=1,15 do
+            if not at(points[i],1946) then player:sendCancelMessage("Check the fifteen switches.") return true end
+        end
+        local a,b=at(points[16],1304),at(points[17],1304)
+        if a and b then consume({a,b}) item:transform(cid(1946)) end
+    elseif free(points[16]) and free(points[17]) and put(points[16],1304) and put(points[17],1304) then
+        item:transform(cid(1945))
+    end
+    return true
+end
+function M.riddle(_,item)
+    local food=item:getActionId()==11004
+    local goal=food and {32478,31904,4} or {32476,31904,6}
+    local ladder=at(goal,1386)
+    if item:getId()==cid(1946) then
+        if ladder then ladder:remove() end
+        item:transform(cid(1945))
+    elseif not ladder then
+        local sequence=food and {2682,2676,2679,2674,2681,2678} or {1946,1946,1945,1945,1946,1945}
+        local objects={}
+        for i,sid in ipairs(sequence) do
+            objects[i]=at({32475+i,31900,goal[3]},sid)
+            if not objects[i] then return true end
+        end
+        if create(goal,1386) then
+            if food then consume(objects) end
+            item:transform(cid(1946))
+        end
+    end
+    return true
+end
+function M.voc(_,item)
+    if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
+    local stands={{32673,32093,8,"isKnight"},{32673,32085,8,"isPaladin"},
+                  {32669,32089,8,"isDruid"},{32677,32089,8,"isSorcerer"}}
+    local offers=match({{32673,32094,8,2376},{32673,32083,8,2455},{32667,32089,8,2674},{32679,32089,8,2175}})
+    if not offers then return true end
+    local dest={{32671,32069,8},{32672,32069,8},{32671,32070,8},{32672,32070,8}}
+    local team={}
+    for i,p in ipairs(stands) do
+        local member=Tile(pos(p)) and Tile(pos(p)):getTopCreature()
+        if not member or not member:isPlayer() or member:getLevel()<20 or not member[p[4]](member)
+            or not free(dest[i]) then return true end
+        team[i]=member
+    end
+    for i,member in ipairs(team) do
+        if not member:teleportTo(pos(dest[i])) then
+            for j=1,i-1 do team[j]:teleportTo(pos(stands[j])) end
+            return true
+        end
+    end
+    consume(offers)
+    item:transform(cid(1946))
+    return true
+end
+return M

@@ -18,8 +18,10 @@ def check(out):
         assert (out/'data/npc/scripts'/script).is_file()
     for npc in ET.parse(ROOT/'artifacts/spawn.xml').iter('npc'):
         assert (out/'data/npc'/(npc.get('name')+'.xml')).is_file(), npc.get('name')
+    from previous_qa import check as check_previous
+    check_previous(out, report['events'])
     compiler = LuaRuntime()
-    for path in (out/'data').rglob('*.lua'):
+    for path in list((out/'data').rglob('*.lua'))+list((out/'reserve').rglob('*.lua')):
         compiler.compile(path.read_text('utf8'), name=path.name)
     stage = STAGE.parents[1]
     prev = runpy.run_path(str(stage/'test_actions_stage.py'))
@@ -33,11 +35,21 @@ def check(out):
     assert len(rows) == len({(r['kind'],r['selector'],r['number']) for r in rows})
     towns = json.loads((ROOT/'docs/map-structure.json').read_text('utf8'))['towns']
     runtime = LuaRuntime()
-    runtime.globals().load_source = lambda path: (out/path).read_text('utf8')
+    from mechanisms import WALLS, PUZZLES, PORTALS, GATES, BRIDGES
+    runtime.globals().load_source = lambda path: ((ROOT/'migration' if path=='check_mechanisms.lua' else out)/path).read_text('utf8')
+    runtime.globals().testTiles = runtime.table_from(json.loads((ROOT/'docs/tiles-qa.json').read_text('utf8')),recursive=True)
+    runtime.execute('testBridges='+lua_table(BRIDGES)+'\ntestGates='+lua_table(GATES)+'\ntestWalls='+lua_table(WALLS)+'\ntestPuzzles='+lua_table(PUZZLES)+'\ntestPortals='+lua_table(PORTALS))
     runtime.execute("function dofile(path) return assert(load(load_source(path),'@'..path))() end")
     runtime.execute('entries='+lua_table(rows)+'\ntowns='+lua_table({k:p for k, _, p in towns}))
     runtime.execute((ROOT/'migration/check_angelion.lua').read_text('utf8'))
-    print('OK',len(rows),'new registrations')
+    itemkeys={r['kind'].lower()+str(r['client']):True for r in report['events'] if r['status']=='RevScript por ítem'}
+    native = json.loads((ROOT/'docs/registry-1.8.json').read_text('utf8'))
+    for event in report['events']:
+        if event['status'] == 'RevScript por ítem':
+            kind = event['kind'].lower()
+            assert str(event['client']) not in native.get(kind, {}), event
+    runtime.execute((ROOT/'migration/check_extra.lua').read_text('utf8'),runtime.table_from(itemkeys))
+    print('OK', len(rows), 'generated bindings, 40 reused from PRs 7/9/10, 24 from PR 1')
 
 
 if __name__ == '__main__':

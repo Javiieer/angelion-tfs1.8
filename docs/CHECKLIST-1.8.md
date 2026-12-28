@@ -1,22 +1,26 @@
 # Checklist de Angelion en TFS 1.8 / 8.60
 
-El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. La columna «Adaptados» incluye los lotes previos integrados. «Pendientes» incluye los parciales y las fuentes sin registro. Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.
+El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. «Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Reserva» compila fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.
 
-| Grupo | Originales | Adaptados | De ellos, previos | Pendientes |
-|---|---:|---:|---:|---:|
-| actions | 265 | 137 | 22 | 128 |
-| creaturescripts | 14 | 3 | 0 | 11 |
-| globalevents | 10 | 1 | 1 | 9 |
-| lib | 16 | 1 | 0 | 15 |
-| movements | 170 | 106 | 2 | 64 |
-| npc | 591 | 531 | 0 | 60 |
-| raids | 2 | 0 | 0 | 2 |
-| spells | 91 | 0 | 0 | 91 |
-| talkactions | 56 | 3 | 3 | 53 |
-| weapons | 4 | 0 | 0 | 4 |
-| Total | 1219 | 782 | 28 | 437 |
+| Grupo | Originales | Adaptados | De ellos, previos | Motor | Reserva | Otros |
+|---|---:|---:|---:|---:|---:|---:|
+| actions | 265 | 198 | 32 | 36 | 26 | 5 |
+| creaturescripts | 14 | 7 | 0 | 4 | 2 | 1 |
+| globalevents | 10 | 4 | 1 | 2 | 2 | 2 |
+| lib | 16 | 1 | 0 | 0 | 0 | 15 |
+| movements | 170 | 135 | 7 | 3 | 31 | 1 |
+| npc | 591 | 537 | 0 | 0 | 47 | 7 |
+| raids | 2 | 0 | 0 | 0 | 1 | 1 |
+| spells | 91 | 2 | 0 | 80 | 8 | 1 |
+| talkactions | 56 | 20 | 3 | 26 | 7 | 3 |
+| weapons | 4 | 0 | 0 | 3 | 0 | 1 |
+| Total | 1219 | 904 | 43 | 154 | 124 | 37 |
 
-[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [Arranque, decisiones y límites](PRUEBAS-1.8.md)
+[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)
+
+- [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.
+- [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.
+- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.
 
 ## Pruebas con dobles de la API de TFS
 
@@ -24,7 +28,7 @@ Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. La p
 
 - [x] Recompensas por UID y AID. Sin espacio, reintento, rechazo de posición errónea y segundo uso. Las elecciones compartidas cierran las demás opciones.
 - [x] Isla del Destino. Las tres armas de caballero comparten 61904 y respetan el 61905 antiguo.
-- [x] Pits of Inferno. Los siete tronos marcan su storage y el portal de Pumin exige 356 = 2.
+- [x] Pits of Inferno. Los siete tronos registran el avance en KV y el portal de Pumin exige 356 = 2.
 - [x] Arena de Svargrond. Tres niveles, diez encuentros cada uno y rechazo de una muerte ajena.
 - [x] Annihilator. Entrada de cuatro jugadores de nivel 100, seis demonios, bloqueo de sala ocupada y reinicio.
 - [x] Lazaran. La entrega del cráneo avanza 17935 de 2 a 3 solo si cabe.
@@ -100,7 +104,7 @@ El inicio usa 14503. Los puntos se reflejan en 14501 y el rango en 14502. El XML
 ## Pendientes prioritarios
 
 - [ ] Resolver el UID 64111 duplicado y los UID 10300 a 10303 y 64115 ausentes en el mapa.
-- [ ] Revisar los selectores de ítem contra las acciones y movimientos nativos antes de sustituirlos.
-- [ ] Completar Azerus, los interruptores de Demon Helmet y Dreamer’s Challenge, el mecanismo de cofres generales y los temporizadores que aún no tienen callback.
-- [ ] Comparar hechizos, armas, raids, comandos, eventos y bibliotecas del donante con sus implementaciones nativas.
+- [ ] Revisar los 15 selectores de ítem retenidos, los 278 registros de equipo y los 68 de campos.
+- [ ] Validar en el cliente los mecanismos de R2. AID 6462 conserva el anillo mientras falten los árboles.
+- [ ] Verificar la paridad de los registros nativos y los cambios de permisos, economía y palabras de hechizo.
 - [ ] Revisar los mods XML AntiBot y First Items por separado. No forman parte de los 1,219 Lua.

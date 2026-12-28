@@ -6,7 +6,8 @@ for sid, cid in pairs(ids) do
 end
 
 local function client(sid)
-    return assert(ids[sid], 'Angelion: unmapped ServerID ' .. tostring(sid))
+    assert(ids[sid], 'Angelion: unmapped ServerID ' .. tostring(sid))
+    return ids[sid]
 end
 
 local function legacy(thing)
@@ -39,9 +40,7 @@ end
 local api = {
     openAngelionShop = openOffers,
     doSendAnimatedText = function(pos, amount, color)
-        for _, player in ipairs(Game.getSpectators(Position(pos), false, true)) do
-            player:sendTextMessage(MESSAGE_DAMAGE_OTHERS, tostring(amount), pos, amount, color)
-        end
+        Game.sendAnimatedText(tostring(amount),Position(pos),color)
     end,
     doPlayerSetStorageValue = setPlayerStorageValue,
     getPlayerStandageValue = getPlayerStorageValue,

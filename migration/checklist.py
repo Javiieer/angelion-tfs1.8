@@ -7,8 +7,10 @@ import sys
 from angelion import ROOT, STAGE, INDEX, write
 from check_angelion import check
 
-PORTED = {'NPC XML','RevScript','Lote previo','QA previo','Cacerías','Arena','Portales'}
-PREVIOUS = {'Lote previo','QA previo'}
+PORTED = {'NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
+NATIVE={'Selector nativo','Palabras distintas','Motor C++','Programación del motor'}
+RESERVE={'Compilado sin anclaje','Compilado sin XML','Sin XML activo'}
+PREVIOUS = {'Lote previo','QA previo','Paquete QA'}
 
 
 def generate(out):
@@ -18,30 +20,44 @@ def generate(out):
     stage = json.loads((STAGE.parents[1]/'actions-stage2-evidence.json').read_text('utf8'))
     old = {r['uid']: r for r in stage['rewards']}
     files = data['files']
+    from route import produce
+    from types import SimpleNamespace
+    # Load donor sources directly from the packaged zip. The item map is from the same checked build.
+    import zipfile
+    from angelion import decode
+    with zipfile.ZipFile(ROOT/'artifacts/datapack-original.zip') as archive:
+        from lupa.lua55 import LuaRuntime
+        ids=LuaRuntime().execute((out/'data/angelion/items.lua').read_text('utf8'))
+        produce(SimpleNamespace(events=data['events'],ids=ids,source=lambda name:decode(archive.read(name))))
     grouped = defaultdict(Counter)
     for path, status in files.items():
         grouped[path.split('/')[1]][status] += 1
     grouped['Total'] = Counter(files.values())
     summary = ['# Checklist de Angelion en TFS 1.8 / 8.60', '',
         'El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque tenga varios selectores. '
-        'La columna «Adaptados» incluye los lotes previos integrados. «Pendientes» incluye los parciales y las fuentes sin registro. '
+        '«Adaptados» incluye los lotes previos. «Motor» identifica registros o funciones nativas con paridad jugable pendiente. «Reserva» compila fuera de data sin activación. «Otros» incluye bibliotecas, faltantes y conflictos. '
         'Un archivo adaptado puede conservar llamadas de compatibilidad de Mateuzkl.', '',
-        '| Grupo | Originales | Adaptados | De ellos, previos | Pendientes |',
-        '|---|---:|---:|---:|---:|']
+        '| Grupo | Originales | Adaptados | De ellos, previos | Motor | Reserva | Otros |',
+        '|---|---:|---:|---:|---:|---:|---:|']
     for group, counter in sorted(grouped.items(), key=lambda p: (p[0]=='Total',p[0])):
         done = sum(counter[k] for k in PORTED)
         previous = sum(counter[k] for k in PREVIOUS)
-        summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {counter.total()-done} |')
+        native=sum(counter[k] for k in NATIVE)
+        reserve=sum(counter[k] for k in RESERVE)
+        summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {native} | {reserve} | {counter.total()-done-native-reserve} |')
     summary += ['', '[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · '
         '[Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · '
-        '[Arranque, decisiones y límites](PRUEBAS-1.8.md)', '',
+        '[Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
+        '- [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.',
+        '- [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.',
+        '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
         'La partida en Astra, el guardado y la reconexión se comprueban por separado.', '',
         '- [x] Recompensas por UID y AID. Sin espacio, reintento, rechazo de posición errónea y segundo uso. '
         'Las elecciones compartidas cierran las demás opciones.',
         '- [x] Isla del Destino. Las tres armas de caballero comparten 61904 y respetan el 61905 antiguo.',
-        '- [x] Pits of Inferno. Los siete tronos marcan su storage y el portal de Pumin exige 356 = 2.',
+        '- [x] Pits of Inferno. Los siete tronos registran el avance en KV y el portal de Pumin exige 356 = 2.',
         '- [x] Arena de Svargrond. Tres niveles, diez encuentros cada uno y rechazo de una muerte ajena.',
         '- [x] Annihilator. Entrada de cuatro jugadores de nivel 100, seis demonios, bloqueo de sala ocupada y reinicio.',
         '- [x] Lazaran. La entrega del cráneo avanza 17935 de 2 a 3 solo si cabe.',
@@ -66,14 +82,14 @@ def generate(out):
         summary.append(f"- [ ] {mission['name']} · storage {mission['storageid']} · {mission['startvalue']} a {mission['endvalue']}")
     summary += ['', '## Pendientes prioritarios', '',
         '- [ ] Resolver el UID 64111 duplicado y los UID 10300 a 10303 y 64115 ausentes en el mapa.',
-        '- [ ] Revisar los selectores de ítem contra las acciones y movimientos nativos antes de sustituirlos.',
-        '- [ ] Completar Azerus, los interruptores de Demon Helmet y Dreamer’s Challenge, el mecanismo de cofres generales y los temporizadores que aún no tienen callback.',
-        '- [ ] Comparar hechizos, armas, raids, comandos, eventos y bibliotecas del donante con sus implementaciones nativas.',
+        '- [ ] Revisar los 15 selectores de ítem retenidos, los 278 registros de equipo y los 68 de campos.',
+        '- [ ] Validar en el cliente los mecanismos de R2. AID 6462 conserva el anillo mientras falten los árboles.',
+        '- [ ] Verificar la paridad de los registros nativos y los cambios de permisos, economía y palabras de hechizo.',
         '- [ ] Revisar los mods XML AntiBot y First Items por separado. No forman parte de los 1,219 Lua.']
     write(report/'CHECKLIST-1.8.md','\n'.join(summary))
     lines = ['# UID y AID de Angelion', '',
         'La marca indica un registro adaptado. «Simulado» señala una prueba de callback concreta. '
-        'Los puntos indican x/y/z y ClientID del objeto. Los portales temporales aparecen solo al matar al jefe. '
+        'Los puntos indican x/y/z y ClientID del objeto. Los portales dinámicos dependen de un jefe, una secuencia o un objeto. '
         'El índice de mapa se conserva en [angelion-map.json](angelion-map.json).', '']
     by_file = defaultdict(set)
     seen = set()
@@ -86,6 +102,8 @@ def generate(out):
             seen.add((kind,str(n)))
             by_file[r['file']].add(r['status'])
             status = r['status']
+            if 'pr' in r:
+                status += f" · PR #{r['pr']}"
             if 'reward' in r:
                 prize = r['reward']
                 status += f" · simulado · storage {prize['key']} · premio {prize['item']} × {prize['count']}"
@@ -99,6 +117,9 @@ def generate(out):
             if r.get('dynamic'):
                 status += ' · temporal'
             coords = ', '.join('/'.join(map(str,p))+f' ({i})' for p,i in r['anchors'])
+            if n==24151: coords='Inventario del jugador (10159)'
+            if r.get('reserve'): status+=' · módulo en reserva'
+            if r.get('reason'): status+=' · '+r['reason']
             path = r['file'].split('/scripts/')[-1]
             lines.append(f"- [{'x' if done else ' '}] **{n}** · {r['kind']} · `{path}` · {status} · {coords}".rstrip(' ·'))
         lines += ['', '### '+kind.upper()+' sin registro explícito en Actions o Movements', '',
@@ -123,12 +144,34 @@ def generate(out):
     lines = ['# NPC de Angelion', '', 'La marca acredita XML y Lua generados. '
              'El perfil usa NpcSystem de TFS y el cargador XML. No acredita el diálogo ni cada compra o venta.', '']
     for name, value in sorted(data['npcs'].items()):
-        lines.append(f"- [{'x' if value.startswith('data/') else ' '}] {name} · {value}")
+        lines.append(f"- [{'x' if value.startswith('data/') else ' '}] {name} · {value.rstrip()}")
     lines += ['', '## Ofertas no activadas', '', 'Se conserva la primera oferta válida por producto, dirección y subtipo. '
               'Se excluyen las recompras por encima del precio del mismo vendedor y los ítems fuera del catálogo.', '']
     for npc, direction, reason, offer in data['offers']:
         lines.append(f"- [ ] {npc} · {direction} · {reason} · {', '.join(offer)}")
     write(report/'CHECK-NPC.md','\n'.join(lines))
+    lines=['# Excepciones de Angelion R2','',
+           '## Registros de ítem sin activar','',
+           '| Evento | ServerID | ClientID | Archivo | Motivo |','|---|---:|---:|---|---|']
+    for row in data['events']:
+        if row['selector']=='id' and not row.get('installed') and not row.get('native') and not row['status'].startswith('Revisar '):
+            lines.append(f"| {row['kind']} | {row['number']} | {row['client']} | {row['file']} | {row['status']} |")
+    lines+=['','## XML sin posición de activación en este mapa','']
+    for row in data['events']:
+        if row['status']=='Sin anclaje':
+            description=row.get('reason',row.get('reserve','Sin módulo'))
+            lines.append(f"- [ ] {row['selector'].upper()} {row['number']} · {row['kind']} · {row['file']} · {description}")
+    lines+=['','## Fuentes que requieren decisión o carecen de registro','']
+    for path,status in sorted(files.items()):
+        if status not in PORTED|NATIVE|RESERVE|{'Biblioteca sin código','Biblioteca heredada'}:
+            lines.append(f'- [ ] {path} · {status}')
+    lines+=['','## Referencias nativas','',
+        'El campo native de report.json identifica la fuente del motor cuando se encontró el selector. '
+        'Los registros de equipamiento y campos internos requieren revisar la implementación de C++ por separado.','']
+    for row in data['native']:
+        installed=row.get('installed') or row.get('native') or 'Sin equivalencia'
+        lines.append(f"- {row['value']} · {row['file']} → {installed}")
+    write(report/'EXCEPCIONES-R2.md','\n'.join(lines))
 
 
 if __name__=='__main__':

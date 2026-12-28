@@ -2,7 +2,7 @@
 
 La marca indica adaptación incluida en el lote. Los registros por tipo de ítem pendientes de cotejo se detallan en report.json. El nombre de la carpeta se conserva aunque el script ahora use una tabla o un evento común.
 
-- [ ] `data/actions/lib/actions.lua` · Pendiente
+- [ ] `data/actions/lib/actions.lua` · Biblioteca heredada
 - [x] `data/actions/scripts/Island of Destiny/druid/magehat.lua` · Lote previo
 - [x] `data/actions/scripts/Island of Destiny/druid/magicianrobe.lua` · Lote previo
 - [x] `data/actions/scripts/Island of Destiny/druid/spellbook.lua` · Lote previo
@@ -20,92 +20,92 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/Island of Destiny/sorcerer/magicianrobe.lua` · Lote previo
 - [x] `data/actions/scripts/Island of Destiny/sorcerer/spellbook.lua` · Lote previo
 - [x] `data/actions/scripts/Island of Destiny/sorcerer/weapon.lua` · Lote previo
-- [ ] `data/actions/scripts/addon.lua` · Pendiente · Revisar dependencia doPlayerAddOutfit
-- [x] `data/actions/scripts/bearroom.lua` · RevScript
+- [x] `data/actions/scripts/addon.lua` · RevScript
+- [x] `data/actions/scripts/bearroom.lua` · Paquete QA
 - [x] `data/actions/scripts/bookcase.lua` · RevScript
-- [ ] `data/actions/scripts/crate.lua` · Pendiente · Cotejar registro nativo por ítem
+- [ ] `data/actions/scripts/crate.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/dcq/pillars.lua` · RevScript
-- [ ] `data/actions/scripts/dcq/switch1.lua` · Pendiente · Revisar dependencia addEvent, createWall
-- [ ] `data/actions/scripts/dcq/switch2.lua` · Pendiente · Revisar dependencia addEvent, createWall
-- [ ] `data/actions/scripts/dcq/switch3.lua` · Pendiente · Revisar dependencia addEvent, createWall
-- [ ] `data/actions/scripts/dcq/switch4.lua` · Pendiente · Revisar dependencia addEvent, createWall
-- [ ] `data/actions/scripts/dcq/switch5.lua` · Pendiente · Revisar dependencia doItemSetAttribute
+- [x] `data/actions/scripts/dcq/switch1.lua` · RevScript
+- [x] `data/actions/scripts/dcq/switch2.lua` · RevScript
+- [x] `data/actions/scripts/dcq/switch3.lua` · RevScript
+- [x] `data/actions/scripts/dcq/switch4.lua` · RevScript
+- [x] `data/actions/scripts/dcq/switch5.lua` · RevScript
 - [x] `data/actions/scripts/dcq/tictac.lua` · RevScript
-- [ ] `data/actions/scripts/dcq/tictac_switch.lua` · Pendiente · Revisar dependencia doItemSetAttribute
-- [ ] `data/actions/scripts/dcq/tp.lua` · Pendiente
-- [ ] `data/actions/scripts/default.lua` · Pendiente
+- [x] `data/actions/scripts/dcq/tictac_switch.lua` · RevScript
+- [ ] `data/actions/scripts/dcq/tp.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/default.lua` · Compilado sin XML
 - [x] `data/actions/scripts/doc.lua` · RevScript
 - [x] `data/actions/scripts/door.lua` · RevScript
-- [ ] `data/actions/scripts/druid.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/egg.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/food.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/Copy of veggie_casserole.lua` · Pendiente
-- [ ] `data/actions/scripts/foods/blessed_steak.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/carrot_cake.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/filled_jalapeno_peppers.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/food.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/fried_tropical_terrorbird.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/hydra_tongue_salad.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/northern_fishburger.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/roasted_dragon_wings.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/rotworm_stew.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/foods/veggie_casserole.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/hydrawater.lua` · Pendiente · Cotejar registro nativo por ítem
-- [x] `data/actions/scripts/katanaquestdoor.lua` · RevScript
-- [ ] `data/actions/scripts/liquids/antidote_potion.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/liquids/berserk_potion.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/liquids/bullseye_potion.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/liquids/containers.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/liquids/demonic_blood.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/liquids/mastermind_potion.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/liquids/potions.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/machine.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/marked.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/actions/scripts/druid.lua` · Registrado por ítem
+- [x] `data/actions/scripts/egg.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/food.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/foods/Copy of veggie_casserole.lua` · Compilado sin XML
+- [x] `data/actions/scripts/foods/blessed_steak.lua` · Registrado por ítem
+- [x] `data/actions/scripts/foods/carrot_cake.lua` · Registrado por ítem
+- [x] `data/actions/scripts/foods/filled_jalapeno_peppers.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/foods/food.lua` · Parcial · 8040 es velvet mantle, no comida, RevScript por ítem, Selector nativo
+- [x] `data/actions/scripts/foods/fried_tropical_terrorbird.lua` · Registrado por ítem
+- [x] `data/actions/scripts/foods/hydra_tongue_salad.lua` · Registrado por ítem
+- [x] `data/actions/scripts/foods/northern_fishburger.lua` · Registrado por ítem
+- [x] `data/actions/scripts/foods/roasted_dragon_wings.lua` · Registrado por ítem
+- [x] `data/actions/scripts/foods/rotworm_stew.lua` · Registrado por ítem
+- [x] `data/actions/scripts/foods/veggie_casserole.lua` · Registrado por ítem
+- [x] `data/actions/scripts/hydrawater.lua` · Registrado por ítem
+- [x] `data/actions/scripts/katanaquestdoor.lua` · Paquete QA
+- [ ] `data/actions/scripts/liquids/antidote_potion.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/liquids/berserk_potion.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/liquids/bullseye_potion.lua` · Selector nativo · Selector nativo
+- [x] `data/actions/scripts/liquids/containers.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/liquids/demonic_blood.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/liquids/mastermind_potion.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/liquids/potions.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/machine.lua` · Parcial · Componente lateral sin operación definida, RevScript por ítem
+- [x] `data/actions/scripts/marked.lua` · Registrado por ítem
 - [x] `data/actions/scripts/other/BazirMirror.lua` · RevScript
-- [ ] `data/actions/scripts/other/BazirMirror1.lua` · Pendiente · Revisar dependencia doSetItemActionId
+- [x] `data/actions/scripts/other/BazirMirror1.lua` · RevScript
 - [x] `data/actions/scripts/other/InfernatilLever.lua` · RevScript
-- [ ] `data/actions/scripts/other/KosheiParchment.lua` · Pendiente · Revisar dependencia doAddContainerItem, doPlayerAddItem, doSetItemText
+- [x] `data/actions/scripts/other/KosheiParchment.lua` · RevScript
 - [x] `data/actions/scripts/other/KosheiSunWatch.lua` · RevScript
-- [ ] `data/actions/scripts/other/KosheiTorchStatue.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/LargeSeashell.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/LavaLever.lua` · Pendiente · Sin anclaje
+- [ ] `data/actions/scripts/other/KosheiTorchStatue.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/LargeSeashell.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/LavaLever.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/actions/scripts/other/Oillever.lua` · RevScript
 - [x] `data/actions/scripts/other/ab.lua` · RevScript
 - [x] `data/actions/scripts/other/banuta.lua` · RevScript
 - [x] `data/actions/scripts/other/behe_lever.lua` · RevScript
-- [ ] `data/actions/scripts/other/blueberrybush.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/catedra_switches.lua` · Pendiente · Revisar dependencia addEvent, autoRemoveTeleport, getBooleanFromString
-- [ ] `data/actions/scripts/other/changegold.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/claw.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/constructionkits.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/createbread.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/czerwone drzwi.lua` · Pendiente · Sin anclaje
+- [ ] `data/actions/scripts/other/blueberrybush.lua` · Selector nativo · Selector nativo
+- [x] `data/actions/scripts/other/catedra_switches.lua` · RevScript
+- [ ] `data/actions/scripts/other/changegold.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/claw.lua` · Selector nativo · Selector nativo
+- [x] `data/actions/scripts/other/constructionkits.lua` · Registrado por ítem
+- [x] `data/actions/scripts/other/createbread.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/other/czerwone drzwi.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/actions/scripts/other/darkshield.lua` · RevScript
 - [x] `data/actions/scripts/other/darkshield_teleport.lua` · RevScript
-- [ ] `data/actions/scripts/other/decayto.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/destroy.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/dice.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/dolls.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/doors.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/draw_well.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/enchanting.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/fireworksrocket.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/furniturebeds.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/actions/scripts/other/decayto.lua` · Registrado por ítem
+- [x] `data/actions/scripts/other/destroy.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/other/dice.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/dolls.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/doors.lua` · Parcial · No es puerta estándar en el catálogo nuevo, RevScript por ítem, Selector nativo
+- [ ] `data/actions/scripts/other/draw_well.lua` · Selector nativo · Selector nativo
+- [x] `data/actions/scripts/other/enchanting.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/other/fireworksrocket.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/furniturebeds.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/ghostship.lua` · Lote previo
-- [ ] `data/actions/scripts/other/grave.lua` · Pendiente
+- [ ] `data/actions/scripts/other/grave.lua` · Compilado sin XML
 - [x] `data/actions/scripts/other/inq1.lua` · RevScript
 - [x] `data/actions/scripts/other/inq2.lua` · RevScript
 - [x] `data/actions/scripts/other/inq3.lua` · RevScript
 - [x] `data/actions/scripts/other/inq4.lua` · RevScript
 - [x] `data/actions/scripts/other/iron_helmet.lua` · RevScript
-- [ ] `data/actions/scripts/other/lotery.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/makerum.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/music.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/nexus.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/actions/scripts/other/lotery.lua` · Registrado por ítem
+- [x] `data/actions/scripts/other/makerum.lua` · Registrado por ítem
+- [x] `data/actions/scripts/other/music.lua` · Registrado por ítem
+- [x] `data/actions/scripts/other/nexus.lua` · Registrado por ítem
 - [x] `data/actions/scripts/other/orcedron.lua` · RevScript
-- [ ] `data/actions/scripts/other/partyhat.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/partytrumpet.lua` · Pendiente
-- [ ] `data/actions/scripts/other/piggybank.lua` · Pendiente · Cotejar registro nativo por ítem
+- [ ] `data/actions/scripts/other/partyhat.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/partytrumpet.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/piggybank.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/poba1.lua` · RevScript
 - [x] `data/actions/scripts/other/poba2.lua` · RevScript
 - [x] `data/actions/scripts/other/poba3.lua` · RevScript
@@ -113,60 +113,60 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/other/poi_stone.lua` · RevScript
 - [x] `data/actions/scripts/other/poi_stone2.lua` · RevScript
 - [x] `data/actions/scripts/other/poilever.lua` · RevScript
-- [ ] `data/actions/scripts/other/present.lua` · Pendiente
-- [ ] `data/actions/scripts/other/pumpkinhead.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/rats.lua` · Pendiente · Sin anclaje
-- [ ] `data/actions/scripts/other/senja.lua` · Pendiente · Revisar dependencia addEvent, doSetItemActionId, reCreate
-- [ ] `data/actions/scripts/other/skrot_poidrzwi.lua` · Pendiente · Sin anclaje
+- [ ] `data/actions/scripts/other/present.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/pumpkinhead.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/other/rats.lua` · Compilado sin anclaje · Sin anclaje
+- [x] `data/actions/scripts/other/senja.lua` · RevScript
+- [ ] `data/actions/scripts/other/skrot_poidrzwi.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/actions/scripts/other/smallbridge1.lua` · RevScript
-- [ ] `data/actions/scripts/other/spellbook.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/spellwand.lua` · Pendiente
-- [ ] `data/actions/scripts/other/spideregg.lua` · Pendiente
+- [x] `data/actions/scripts/other/spellbook.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/other/spellwand.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/spideregg.lua` · Compilado sin XML
 - [x] `data/actions/scripts/other/stalagmite.lua` · RevScript
-- [ ] `data/actions/scripts/other/stuffeddragon.lua` · Pendiente
-- [ ] `data/actions/scripts/other/surprisebag.lua` · Pendiente · Cotejar registro nativo por ítem
+- [ ] `data/actions/scripts/other/stuffeddragon.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/other/surprisebag.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/switch_venore.lua` · RevScript
-- [ ] `data/actions/scripts/other/teleport.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/trap.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/actions/scripts/other/teleport.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/other/trap.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/other/triangle_tower.lua` · RevScript
 - [x] `data/actions/scripts/other/walldruid.lua` · RevScript
 - [x] `data/actions/scripts/other/wallknight.lua` · RevScript
 - [x] `data/actions/scripts/other/wallpaladin.lua` · RevScript
 - [x] `data/actions/scripts/other/wallsorcerer.lua` · RevScript
-- [ ] `data/actions/scripts/other/watch.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/windows.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/other/yalahar drzwi.lua` · Pendiente · Sin anclaje
+- [x] `data/actions/scripts/other/watch.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/other/windows.lua` · Parcial · 5304 es barandilla de piedra, Selector nativo
+- [ ] `data/actions/scripts/other/yalahar drzwi.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/actions/scripts/other/yalahar_brama.lua` · RevScript
-- [ ] `data/actions/scripts/out.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/paradox_actions/key.lua` · Pendiente · Revisar dependencia doItemSetAttribute, doPlayerAddItem
+- [x] `data/actions/scripts/out.lua` · Registrado por ítem
+- [x] `data/actions/scripts/paradox_actions/key.lua` · RevScript
 - [x] `data/actions/scripts/paradox_actions/paradox_box.lua` · RevScript
 - [x] `data/actions/scripts/paradox_actions/paradox_lvl2.lua` · RevScript
 - [x] `data/actions/scripts/paradox_actions/paradox_lvl4.lua` · RevScript
-- [ ] `data/actions/scripts/paradox_actions/paradox_lvl5.lua` · Pendiente · Revisar dependencia ChangeBack, addEvent
-- [ ] `data/actions/scripts/paradox_actions/paradox_reward.lua` · Pendiente · Sin anclaje
-- [ ] `data/actions/scripts/piano.lua` · Parcial · Cotejar registro nativo por ítem, RevScript, Sin anclaje
+- [x] `data/actions/scripts/paradox_actions/paradox_lvl5.lua` · RevScript
+- [ ] `data/actions/scripts/paradox_actions/paradox_reward.lua` · Compilado sin anclaje · Sin anclaje
+- [x] `data/actions/scripts/piano.lua` · Registrado por ítem
 - [x] `data/actions/scripts/quests/BananaPalm.lua` · Lote previo
 - [x] `data/actions/scripts/quests/Copy of annihilator.lua` · RevScript
-- [x] `data/actions/scripts/quests/HoneyFlower.lua` · RevScript
+- [x] `data/actions/scripts/quests/HoneyFlower.lua` · Paquete QA
 - [x] `data/actions/scripts/quests/SmallAxe_SkeletonRook.lua` · Lote previo
-- [ ] `data/actions/scripts/quests/TerraAmuletCocoons.lua` · Pendiente · Cotejar registro nativo por ítem
+- [ ] `data/actions/scripts/quests/TerraAmuletCocoons.lua` · Selector nativo · Selector nativo
 - [x] `data/actions/scripts/quests/ancienttemple.lua` · RevScript
 - [x] `data/actions/scripts/quests/annihilator.lua` · RevScript
 - [x] `data/actions/scripts/quests/arenadoors.lua` · RevScript
 - [x] `data/actions/scripts/quests/arenareward.lua` · RevScript
-- [ ] `data/actions/scripts/quests/azerus.lua` · Pendiente · Revisar dependencia FifthWave, FirstWave, FourthWave, Glllobe, SecondWave, SevenWave, SixthWave, ThirdWave, ThirdWave1, addEvent, createWall, createWalll, doItemSetAttribute, doRemoveCreature, doSummonCreature, function, getMonstersfromArea, isMonster, mapArea, Sin anclaje
+- [x] `data/actions/scripts/quests/azerus.lua` · RevScript
 - [x] `data/actions/scripts/quests/azeruschest.lua` · RevScript
-- [ ] `data/actions/scripts/quests/banshee.lua` · Pendiente · Revisar dependencia addEvent, createWall
+- [x] `data/actions/scripts/quests/banshee.lua` · RevScript
 - [x] `data/actions/scripts/quests/banshee1.lua` · RevScript
 - [x] `data/actions/scripts/quests/battleaxe.lua` · RevScript
-- [ ] `data/actions/scripts/quests/bigboil.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/actions/scripts/quests/bigboil.lua` · Registrado por ítem
 - [x] `data/actions/scripts/quests/bk.lua` · RevScript
 - [x] `data/actions/scripts/quests/bkkey.lua` · RevScript
 - [x] `data/actions/scripts/quests/blood_herb.lua` · Lote previo
 - [x] `data/actions/scripts/quests/book1.lua` · RevScript
 - [x] `data/actions/scripts/quests/book2.lua` · RevScript
 - [x] `data/actions/scripts/quests/bookpoi.lua` · RevScript
-- [ ] `data/actions/scripts/quests/bsword.lua` · Pendiente · Revisar dependencia addEvent, stopEvent
+- [x] `data/actions/scripts/quests/bsword.lua` · RevScript
 - [x] `data/actions/scripts/quests/crusader.lua` · RevScript
 - [x] `data/actions/scripts/quests/darkarmor.lua` · RevScript
 - [x] `data/actions/scripts/quests/dcq_dead.lua` · RevScript
@@ -175,53 +175,53 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/quests/dhq.lua` · RevScript
 - [x] `data/actions/scripts/quests/doublet.lua` · Lote previo
 - [x] `data/actions/scripts/quests/dwarven_ring.lua` · RevScript
-- [ ] `data/actions/scripts/quests/edron.lua` · Pendiente
+- [ ] `data/actions/scripts/quests/edron.lua` · Compilado sin XML
 - [x] `data/actions/scripts/quests/elven_amulet.lua` · RevScript
 - [x] `data/actions/scripts/quests/explorer.lua` · RevScript
 - [x] `data/actions/scripts/quests/fanfare.lua` · RevScript
-- [ ] `data/actions/scripts/quests/fanfare_quest.lua` · Pendiente · Sin anclaje
+- [ ] `data/actions/scripts/quests/fanfare_quest.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/actions/scripts/quests/fibula.lua` · RevScript
 - [x] `data/actions/scripts/quests/fire_axe.lua` · Lote previo
 - [x] `data/actions/scripts/quests/goroma_dead_body.lua` · RevScript
 - [x] `data/actions/scripts/quests/gshole2.lua` · RevScript
-- [ ] `data/actions/scripts/quests/honeyFlowerRook.lua` · Pendiente
+- [ ] `data/actions/scripts/quests/honeyFlowerRook.lua` · Compilado sin XML
 - [x] `data/actions/scripts/quests/inqchests.lua` · RevScript
 - [x] `data/actions/scripts/quests/inqlever.lua` · RevScript
 - [x] `data/actions/scripts/quests/iron_helmet.lua` · RevScript
-- [ ] `data/actions/scripts/quests/key.lua` · Pendiente
+- [ ] `data/actions/scripts/quests/key.lua` · Compilado sin XML
 - [x] `data/actions/scripts/quests/knight_axe.lua` · RevScript
-- [ ] `data/actions/scripts/quests/koshei.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/quests/lastdoor.lua` · Pendiente
-- [ ] `data/actions/scripts/quests/lever.lua` · Pendiente · Revisar dependencia doSummonCreature
-- [ ] `data/actions/scripts/quests/lighthouse.lua` · Pendiente · Sin anclaje
-- [ ] `data/actions/scripts/quests/lighthouse2.lua` · Pendiente · Sin anclaje
+- [x] `data/actions/scripts/quests/koshei.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/quests/lastdoor.lua` · Compilado sin XML
+- [x] `data/actions/scripts/quests/lever.lua` · RevScript
+- [ ] `data/actions/scripts/quests/lighthouse.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/actions/scripts/quests/lighthouse2.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/actions/scripts/quests/mummy.lua` · RevScript
 - [x] `data/actions/scripts/quests/necro_quest.lua` · RevScript
 - [x] `data/actions/scripts/quests/orcshaman.lua` · RevScript
 - [x] `data/actions/scripts/quests/orctreasure.lua` · RevScript
 - [x] `data/actions/scripts/quests/orctreasure2.lua` · RevScript
-- [ ] `data/actions/scripts/quests/parch.lua` · Pendiente · Revisar dependencia addEvent, doAddContainerItem, doPlayerAddItem, doSummonCreature, getGlobalStorageValue, setGlobalStorageValue
-- [ ] `data/actions/scripts/quests/pirateghost.lua` · Pendiente · Revisar dependencia Eliminar, addEvent, doSummonCreature
+- [x] `data/actions/scripts/quests/parch.lua` · RevScript
+- [x] `data/actions/scripts/quests/pirateghost.lua` · RevScript
 - [x] `data/actions/scripts/quests/poi_skeleton.lua` · RevScript
 - [x] `data/actions/scripts/quests/poirewards.lua` · RevScript
 - [x] `data/actions/scripts/quests/scalearmor.lua` · RevScript
 - [x] `data/actions/scripts/quests/spike_sword.lua` · RevScript
-- [ ] `data/actions/scripts/quests/system.lua` · Pendiente · Revisar dependencia doAddContainerItemEx, doCopyItem, doCreateItemEx, doPlayerAddExp, doPlayerAddItemEx, getContainerItem, getContainerSize, getItemDescriptions, getItemWeight, isContainer, isItemRune, isItemStackable, print
-- [ ] `data/actions/scripts/quests/thecount.lua` · Pendiente · Revisar dependencia doCreateMonster
+- [x] `data/actions/scripts/quests/system.lua` · RevScript
+- [x] `data/actions/scripts/quests/thecount.lua` · RevScript
 - [x] `data/actions/scripts/quests/tower_shield.lua` · RevScript
 - [x] `data/actions/scripts/quests/triangle_tower.lua` · RevScript
-- [ ] `data/actions/scripts/quests/verse.lua` · Pendiente
+- [ ] `data/actions/scripts/quests/verse.lua` · Compilado sin XML
 - [x] `data/actions/scripts/quests/vocation_quest.lua` · RevScript
 - [x] `data/actions/scripts/quests/warlock.lua` · RevScript
 - [x] `data/actions/scripts/quests/warrior_helmet.lua` · RevScript
 - [x] `data/actions/scripts/quests/waterfall_quest.lua` · RevScript
 - [x] `data/actions/scripts/quests/winter_rope.lua` · RevScript
-- [ ] `data/actions/scripts/quests/yakchal.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/railbymock.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/rozjebka.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/script.lua` · Pendiente · Revisar dependencia Wave1, Wave2, Wave3, Wave4, Wave5, Wave6, Wave7, addEvent, doCreateMonster, doPlayerSendDefaultCancel, getCreatureMaster, getCreaturesInRange
-- [ ] `data/actions/scripts/soils.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/stamina.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/actions/scripts/quests/yakchal.lua` · Registrado por ítem
+- [x] `data/actions/scripts/railbymock.lua` · Registrado por ítem
+- [x] `data/actions/scripts/rozjebka.lua` · Registrado por ítem
+- [x] `data/actions/scripts/script.lua` · RevScript
+- [x] `data/actions/scripts/soils.lua` · Registrado por ítem
+- [x] `data/actions/scripts/stamina.lua` · Registrado por ítem
 - [x] `data/actions/scripts/starting/armor.lua` · RevScript
 - [x] `data/actions/scripts/starting/arrows.lua` · RevScript
 - [x] `data/actions/scripts/starting/axe.lua` · RevScript
@@ -237,81 +237,81 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/actions/scripts/starting/shield.lua` · RevScript
 - [x] `data/actions/scripts/starting/sword.lua` · RevScript
 - [x] `data/actions/scripts/starting/wand.lua` · RevScript
-- [x] `data/actions/scripts/tarena/bug.lua` · RevScript
-- [x] `data/actions/scripts/tarena/spider.lua` · RevScript
-- [x] `data/actions/scripts/tarena/troll.lua` · RevScript
-- [x] `data/actions/scripts/tarena/wolf.lua` · RevScript
-- [ ] `data/actions/scripts/tools/blessed_wooden_stake.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/ceremonial_ankh.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/firebug.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/fishin2g.lua` · Pendiente
-- [ ] `data/actions/scripts/tools/fishing.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/machete.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/mechanical_fishing.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/obsidian_knife.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/pick.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/rope.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/rustremover.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/scythe.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/shovel.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/sickle.lua` · Pendiente
-- [ ] `data/actions/scripts/tools/skinning.lua` · Pendiente
-- [ ] `data/actions/scripts/tools/squeezings.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/actions/scripts/tools/waterpipe.lua` · Pendiente · Cotejar registro nativo por ítem
-- [x] `data/actions/scripts/training_room.lua` · RevScript
-- [x] `data/actions/scripts/trainwall.lua` · RevScript
+- [x] `data/actions/scripts/tarena/bug.lua` · Paquete QA
+- [x] `data/actions/scripts/tarena/spider.lua` · Paquete QA
+- [x] `data/actions/scripts/tarena/troll.lua` · Paquete QA
+- [x] `data/actions/scripts/tarena/wolf.lua` · Paquete QA
+- [ ] `data/actions/scripts/tools/blessed_wooden_stake.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/ceremonial_ankh.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/firebug.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/fishin2g.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/tools/fishing.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/machete.lua` · Selector nativo · Selector nativo
+- [x] `data/actions/scripts/tools/mechanical_fishing.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/tools/obsidian_knife.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/pick.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/rope.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/rustremover.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/scythe.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/shovel.lua` · Selector nativo · Selector nativo
+- [ ] `data/actions/scripts/tools/sickle.lua` · Compilado sin XML
+- [ ] `data/actions/scripts/tools/skinning.lua` · Compilado sin XML
+- [x] `data/actions/scripts/tools/squeezings.lua` · Registrado por ítem
+- [ ] `data/actions/scripts/tools/waterpipe.lua` · Selector nativo · Selector nativo
+- [x] `data/actions/scripts/training_room.lua` · Paquete QA
+- [x] `data/actions/scripts/trainwall.lua` · Paquete QA
 - [x] `data/actions/scripts/unna/bones.lua` · RevScript
 - [x] `data/actions/scripts/unna/cryst.lua` · RevScript
-- [ ] `data/actions/scripts/unna/skull.lua` · Pendiente · Sin anclaje
-- [x] `data/actions/scripts/vocdoor.lua` · RevScript
-- [ ] `data/actions/scripts/weddingOutfitBox.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/actions/scripts/unna/skull.lua` · RevScript
+- [x] `data/actions/scripts/vocdoor.lua` · Paquete QA
+- [x] `data/actions/scripts/weddingOutfitBox.lua` · Registrado por ítem
 - [x] `data/actions/scripts/zaolever.lua` · RevScript
 - [x] `data/actions/scripts/zaoquest.lua` · RevScript
-- [ ] `data/creaturescripts/lib/creaturescripts.lua` · Pendiente
+- [ ] `data/creaturescripts/lib/creaturescripts.lua` · Biblioteca sin código
 - [x] `data/creaturescripts/scripts/Inquisition.lua` · Portales
-- [ ] `data/creaturescripts/scripts/PythiusTheRotten.lua` · Pendiente
-- [ ] `data/creaturescripts/scripts/advancesave.lua` · Pendiente
+- [x] `data/creaturescripts/scripts/PythiusTheRotten.lua` · Evento
+- [x] `data/creaturescripts/scripts/advancesave.lua` · Evento
 - [x] `data/creaturescripts/scripts/arenakill.lua` · Arena
-- [ ] `data/creaturescripts/scripts/enter.lua` · Pendiente
-- [ ] `data/creaturescripts/scripts/firstitems.lua` · Pendiente
-- [ ] `data/creaturescripts/scripts/guildmotd.lua` · Pendiente
-- [ ] `data/creaturescripts/scripts/idle.lua` · Pendiente
+- [ ] `data/creaturescripts/scripts/enter.lua` · Compilado sin XML
+- [ ] `data/creaturescripts/scripts/firstitems.lua` · Compilado sin XML
+- [ ] `data/creaturescripts/scripts/guildmotd.lua` · Motor C++
+- [ ] `data/creaturescripts/scripts/idle.lua` · Motor C++
 - [x] `data/creaturescripts/scripts/killinginthenameof.lua` · Cacerías
-- [ ] `data/creaturescripts/scripts/login.lua` · Pendiente
-- [ ] `data/creaturescripts/scripts/mail.lua` · Pendiente
-- [ ] `data/creaturescripts/scripts/reportbug.lua` · Pendiente
-- [ ] `data/creaturescripts/scripts/skullcheck.lua` · Pendiente
-- [ ] `data/globalevents/lib/globalevents.lua` · Pendiente
-- [ ] `data/globalevents/scripts/ZzaionRaid.lua` · Pendiente
+- [x] `data/creaturescripts/scripts/login.lua` · Evento
+- [ ] `data/creaturescripts/scripts/mail.lua` · Motor C++
+- [x] `data/creaturescripts/scripts/reportbug.lua` · Evento
+- [ ] `data/creaturescripts/scripts/skullcheck.lua` · Motor C++
+- [ ] `data/globalevents/lib/globalevents.lua` · Biblioteca sin código
+- [x] `data/globalevents/scripts/ZzaionRaid.lua` · Evento
 - [x] `data/globalevents/scripts/autobroadcast.lua` · QA previo
-- [ ] `data/globalevents/scripts/clean.lua` · Pendiente
-- [ ] `data/globalevents/scripts/napis.lua` · Pendiente
-- [ ] `data/globalevents/scripts/raidSystem.lua` · Pendiente
-- [ ] `data/globalevents/scripts/record.lua` · Pendiente
-- [ ] `data/globalevents/scripts/save.lua` · Pendiente
-- [ ] `data/globalevents/scripts/start.lua` · Pendiente
-- [ ] `data/globalevents/scripts/uptime.lua` · Pendiente
-- [ ] `data/lib/000-constant.lua` · Pendiente
-- [ ] `data/lib/001-class.lua` · Pendiente
-- [ ] `data/lib/002-wait.lua` · Pendiente
-- [ ] `data/lib/004-database.lua` · Pendiente
-- [ ] `data/lib/011-string.lua` · Pendiente
-- [ ] `data/lib/012-table.lua` · Pendiente
-- [ ] `data/lib/031-vocations.lua` · Pendiente
-- [ ] `data/lib/032-position.lua` · Pendiente
-- [ ] `data/lib/033-ip.lua` · Pendiente
-- [ ] `data/lib/034-exhaustion.lua` · Pendiente
-- [ ] `data/lib/050-function.lua` · Pendiente
-- [ ] `data/lib/051-storages.lua` · Pendiente
-- [ ] `data/lib/100-compat.lua` · Pendiente
-- [ ] `data/lib/101-war.lua` · Pendiente
+- [ ] `data/globalevents/scripts/clean.lua` · Programación del motor
+- [x] `data/globalevents/scripts/napis.lua` · Evento
+- [x] `data/globalevents/scripts/raidSystem.lua` · Evento
+- [ ] `data/globalevents/scripts/record.lua` · Compilado sin XML
+- [ ] `data/globalevents/scripts/save.lua` · Programación del motor
+- [ ] `data/globalevents/scripts/start.lua` · Sin registro XML
+- [ ] `data/globalevents/scripts/uptime.lua` · Compilado sin XML
+- [ ] `data/lib/000-constant.lua` · Biblioteca heredada
+- [ ] `data/lib/001-class.lua` · Biblioteca heredada
+- [ ] `data/lib/002-wait.lua` · Biblioteca heredada
+- [ ] `data/lib/004-database.lua` · Biblioteca heredada
+- [ ] `data/lib/011-string.lua` · Biblioteca heredada
+- [ ] `data/lib/012-table.lua` · Biblioteca heredada
+- [ ] `data/lib/031-vocations.lua` · Biblioteca heredada
+- [ ] `data/lib/032-position.lua` · Biblioteca heredada
+- [ ] `data/lib/033-ip.lua` · Biblioteca heredada
+- [ ] `data/lib/034-exhaustion.lua` · Biblioteca heredada
+- [ ] `data/lib/050-function.lua` · Biblioteca heredada
+- [ ] `data/lib/051-storages.lua` · Biblioteca heredada
+- [ ] `data/lib/100-compat.lua` · Biblioteca heredada
+- [ ] `data/lib/101-war.lua` · Biblioteca heredada
 - [x] `data/lib/arena.lua` · Arena
-- [ ] `data/lib/data.lua` · Pendiente
-- [ ] `data/movements/lib/movements.lua` · Pendiente
-- [ ] `data/movements/scripts/1.lua` · Pendiente
-- [ ] `data/movements/scripts/2.lua` · Pendiente
-- [ ] `data/movements/scripts/3.lua` · Pendiente
-- [ ] `data/movements/scripts/4.lua` · Pendiente
+- [ ] `data/lib/data.lua` · Biblioteca heredada
+- [ ] `data/movements/lib/movements.lua` · Biblioteca sin código
+- [ ] `data/movements/scripts/1.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/2.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/3.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/4.lua` · Compilado sin XML
 - [x] `data/movements/scripts/DruidIslandTP.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Ab Dendriel_Citizen.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Ankrahmun_Citizen.lua` · RevScript
@@ -327,13 +327,13 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/Hometown/Thais_Citizen.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Venore_Citizen.lua` · RevScript
 - [x] `data/movements/scripts/Hometown/Yalahar_Citizen.lua` · RevScript
-- [ ] `data/movements/scripts/Koshei the Deathless.lua` · Pendiente · Sin anclaje
+- [ ] `data/movements/scripts/Koshei the Deathless.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/movements/scripts/Kosheis secret reset.lua` · RevScript
-- [ ] `data/movements/scripts/ManInTheCaveMovement.lua` · Pendiente · Revisar dependencia checkArea, getSpectators, isMonster
-- [ ] `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Enterance.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Exit.lua` · Pendiente · Sin anclaje
+- [x] `data/movements/scripts/ManInTheCaveMovement.lua` · RevScript
+- [x] `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Enterance.lua` · RevScript
+- [ ] `data/movements/scripts/PythiusTheRotten/PythiusTheRotten_Exit.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/movements/scripts/SorcererGuildThaisTile.lua` · RevScript
-- [ ] `data/movements/scripts/SummonOverlord.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/movements/scripts/SummonOverlord.lua` · Registrado por ítem
 - [x] `data/movements/scripts/TerraAmuletReset.lua` · RevScript
 - [x] `data/movements/scripts/alters/alterstpab.lua` · RevScript
 - [x] `data/movements/scripts/alters/alterstpankrahmun.lua` · RevScript
@@ -351,12 +351,12 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/alters/energy.lua` · RevScript
 - [x] `data/movements/scripts/alters/fire.lua` · RevScript
 - [x] `data/movements/scripts/alters/ice.lua` · RevScript
-- [ ] `data/movements/scripts/alterstp.lua` · Pendiente
+- [ ] `data/movements/scripts/alterstp.lua` · Compilado sin XML
 - [x] `data/movements/scripts/arenagoblet.lua` · RevScript
 - [x] `data/movements/scripts/arenaroom.lua` · RevScript
 - [x] `data/movements/scripts/azerusarmy.lua` · Lote previo
-- [ ] `data/movements/scripts/azerusdeath.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/movements/scripts/banuta.lua` · Pendiente · Sin anclaje
+- [x] `data/movements/scripts/azerusdeath.lua` · Registrado por ítem
+- [ ] `data/movements/scripts/banuta.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/movements/scripts/banuta1.lua` · RevScript
 - [x] `data/movements/scripts/banuta2.lua` · RevScript
 - [x] `data/movements/scripts/banuta3.lua` · RevScript
@@ -364,62 +364,62 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/banutashortcut.lua` · RevScript
 - [x] `data/movements/scripts/bk.lua` · RevScript
 - [x] `data/movements/scripts/bk2.lua` · RevScript
-- [ ] `data/movements/scripts/bsword.lua` · Pendiente · Revisar firma de evento
+- [x] `data/movements/scripts/bsword.lua` · RevScript
 - [x] `data/movements/scripts/calassa.lua` · RevScript
 - [x] `data/movements/scripts/childrenrev.lua` · RevScript
-- [ ] `data/movements/scripts/childrenrev2.lua` · Pendiente · Revisar dependencia First, Fourth, Second, Teleport, Third, addEvent, doItemSetAttribute, doSummonCreature, getSpectators
-- [ ] `data/movements/scripts/citizen.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/movements/scripts/closingdoor.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/movements/scripts/childrenrev2.lua` · RevScript
+- [ ] `data/movements/scripts/citizen.lua` · Selector nativo · Selector nativo
+- [x] `data/movements/scripts/closingdoor.lua` · Registrado por ítem
 - [x] `data/movements/scripts/dark_shield.lua` · RevScript
 - [x] `data/movements/scripts/darkshield_back.lua` · RevScript
 - [x] `data/movements/scripts/dcq/carrot.lua` · RevScript
 - [x] `data/movements/scripts/dcq/carrot_back.lua` · RevScript
-- [ ] `data/movements/scripts/dcq/d-ring.lua` · Pendiente · Revisar firma de evento
+- [x] `data/movements/scripts/dcq/d-ring.lua` · RevScript
 - [x] `data/movements/scripts/dcq/go.lua` · RevScript
-- [ ] `data/movements/scripts/dcq/go1.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/go2.lua` · Pendiente · Sin anclaje
+- [x] `data/movements/scripts/dcq/go1.lua` · RevScript
+- [x] `data/movements/scripts/dcq/go2.lua` · RevScript
 - [x] `data/movements/scripts/dcq/teleporciki.lua` · RevScript
 - [x] `data/movements/scripts/dcq/teleport.lua` · RevScript
-- [ ] `data/movements/scripts/dcq/teleport_tower.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower1.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower2.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower3.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower4.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower5.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower6.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower7.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/dcq/teleport_tower8.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/decay.lua` · Pendiente · Cotejar registro nativo por ítem
+- [ ] `data/movements/scripts/dcq/teleport_tower.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower1.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower2.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower3.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower4.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower5.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower6.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower7.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/dcq/teleport_tower8.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/decay.lua` · Selector nativo · Selector nativo
 - [x] `data/movements/scripts/desert_escape.lua` · RevScript
 - [x] `data/movements/scripts/dh.lua` · RevScript
 - [x] `data/movements/scripts/dhback.lua` · RevScript
 - [x] `data/movements/scripts/didarenalevel.lua` · RevScript
-- [ ] `data/movements/scripts/dough.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/movements/scripts/dough.lua` · Registrado por ítem
 - [x] `data/movements/scripts/dragonlord.lua` · RevScript
-- [ ] `data/movements/scripts/drown.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/movements/scripts/drown.lua` · Registrado por ítem
 - [x] `data/movements/scripts/elvanir.lua` · RevScript
 - [x] `data/movements/scripts/exit_demona.lua` · RevScript
 - [x] `data/movements/scripts/explorer.lua` · RevScript
 - [x] `data/movements/scripts/fibula.lua` · RevScript
 - [x] `data/movements/scripts/fibula_back.lua` · RevScript
-- [ ] `data/movements/scripts/firewalker.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/movements/scripts/holyicon.lua` · Pendiente · Sin anclaje
+- [x] `data/movements/scripts/firewalker.lua` · Registrado por ítem
+- [ ] `data/movements/scripts/holyicon.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/movements/scripts/inq.lua` · RevScript
 - [x] `data/movements/scripts/leavearena.lua` · RevScript
-- [ ] `data/movements/scripts/mapmarks.lua` · Pendiente · Revisar dependencia f_addMark
-- [ ] `data/movements/scripts/merge.lua` · Pendiente · Revisar firma de evento
-- [ ] `data/movements/scripts/paradox_movements/paradox_box.lua` · Pendiente
+- [x] `data/movements/scripts/mapmarks.lua` · RevScript
+- [x] `data/movements/scripts/merge.lua` · RevScript
+- [ ] `data/movements/scripts/paradox_movements/paradox_box.lua` · Compilado sin XML
 - [x] `data/movements/scripts/paradox_movements/paradox_deadtree.lua` · RevScript
 - [x] `data/movements/scripts/paradox_movements/paradox_entrance.lua` · RevScript
 - [x] `data/movements/scripts/paradox_movements/paradox_exit.lua` · RevScript
-- [ ] `data/movements/scripts/paradox_movements/paradox_lvl1.lua` · Pendiente · Revisar dependencia ChangeBack, addEvent
-- [ ] `data/movements/scripts/paradox_movements/paradox_lvl3.lua` · Pendiente · Revisar firma de evento
+- [x] `data/movements/scripts/paradox_movements/paradox_lvl1.lua` · RevScript
+- [x] `data/movements/scripts/paradox_movements/paradox_lvl3.lua` · RevScript
 - [x] `data/movements/scripts/paradox_movements/paradox_questroom.lua` · RevScript
 - [x] `data/movements/scripts/parchment.lua` · RevScript
-- [ ] `data/movements/scripts/pillow.lua` · Pendiente · Revisar dependencia checkPillows, comparePos, doItemSetAttribute, resetPuzzle, shuffleTable, Sin anclaje
+- [x] `data/movements/scripts/pillow.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/MagicWallEntrance.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/MagicWallExit.lua` · RevScript
-- [x] `data/movements/scripts/pitsofinferno/PuminThronePortal.lua` · RevScript
+- [x] `data/movements/scripts/pitsofinferno/PuminThronePortal.lua` · Paquete QA
 - [x] `data/movements/scripts/pitsofinferno/blightwalkerTile.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/firedruid.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/firedruidall.lua` · RevScript
@@ -430,60 +430,60 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/movements/scripts/pitsofinferno/firesorcerer.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/firesorcererall.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/poi_explosion.lua` · RevScript
-- [ ] `data/movements/scripts/pitsofinferno/poi_glowny.lua` · Pendiente · Revisar dependencia addEvent, findItem, reCreate, tileChecker
+- [x] `data/movements/scripts/pitsofinferno/poi_glowny.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/poi_ladder.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/poi_teles.lua` · RevScript
-- [ ] `data/movements/scripts/pitsofinferno/sqmpoi.lua` · Pendiente · Revisar dependencia doSetItemActionId
+- [x] `data/movements/scripts/pitsofinferno/sqmpoi.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/teleports.lua` · RevScript
-- [x] `data/movements/scripts/pitsofinferno/thrones.lua` · RevScript
+- [x] `data/movements/scripts/pitsofinferno/thrones.lua` · Paquete QA
 - [x] `data/movements/scripts/pitsofinferno/tpmiddle1.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/tpmiddle2.lua` · RevScript
 - [x] `data/movements/scripts/pitsofinferno/tpmiddle3.lua` · RevScript
-- [ ] `data/movements/scripts/poilast.lua` · Pendiente
-- [x] `data/movements/scripts/premium.lua` · RevScript
-- [ ] `data/movements/scripts/pythius.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/pythius1.lua` · Pendiente
-- [ ] `data/movements/scripts/rokbridge.lua` · Pendiente · Sin anclaje
+- [ ] `data/movements/scripts/poilast.lua` · Compilado sin XML
+- [x] `data/movements/scripts/premium.lua` · Paquete QA
+- [ ] `data/movements/scripts/pythius.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/pythius1.lua` · Compilado sin XML
+- [ ] `data/movements/scripts/rokbridge.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/movements/scripts/rook_leveltile.lua` · RevScript
 - [x] `data/movements/scripts/script.lua` · RevScript
 - [x] `data/movements/scripts/senja.lua` · RevScript
-- [ ] `data/movements/scripts/snow.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/movements/scripts/snow.lua` · Registrado por ítem
 - [x] `data/movements/scripts/stair.lua` · Lote previo
 - [x] `data/movements/scripts/sunken.lua` · RevScript
-- [ ] `data/movements/scripts/swimming.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/movements/scripts/task/demodras.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/task/fox.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/task/necropharus.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/task/nexious.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/task/pirate.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/task/revange.lua` · Pendiente · Sin anclaje
+- [x] `data/movements/scripts/swimming.lua` · Registrado por ítem
+- [ ] `data/movements/scripts/task/demodras.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/task/fox.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/task/necropharus.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/task/nexious.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/task/pirate.lua` · Compilado sin anclaje · Sin anclaje
+- [ ] `data/movements/scripts/task/revange.lua` · Compilado sin anclaje · Sin anclaje
 - [x] `data/movements/scripts/tasks.lua` · RevScript
 - [x] `data/movements/scripts/teleports.lua` · RevScript
-- [ ] `data/movements/scripts/tiles.lua` · Pendiente · Cotejar registro nativo por ítem
+- [ ] `data/movements/scripts/tiles.lua` · Selector nativo · Selector nativo
 - [x] `data/movements/scripts/tomb.lua` · RevScript
-- [ ] `data/movements/scripts/trainingmonk.lua` · Pendiente · Sin anclaje
-- [ ] `data/movements/scripts/trap.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/movements/scripts/trawa.lua` · Pendiente · Cotejar registro nativo por ítem
-- [ ] `data/movements/scripts/treiners.lua` · Pendiente · Revisar dependencia doRemoveCreature, doSummonCreature
-- [ ] `data/movements/scripts/treinersxd.lua` · Pendiente · Revisar dependencia doRemoveCreature, doSummonCreature
-- [ ] `data/movements/scripts/trollsabotage.lua` · Pendiente · Revisar dependencia doPlayerSay, getCreatureSpeed
-- [ ] `data/movements/scripts/unna.lua` · Pendiente · Revisar dependencia addEvent, doComparePositions
+- [ ] `data/movements/scripts/trainingmonk.lua` · Compilado sin anclaje · Sin anclaje
+- [x] `data/movements/scripts/trap.lua` · Registrado por ítem
+- [x] `data/movements/scripts/trawa.lua` · Registrado por ítem
+- [x] `data/movements/scripts/treiners.lua` · Paquete QA
+- [x] `data/movements/scripts/treinersxd.lua` · Paquete QA
+- [x] `data/movements/scripts/trollsabotage.lua` · RevScript
+- [x] `data/movements/scripts/unna.lua` · RevScript
 - [x] `data/movements/scripts/vengoth.lua` · RevScript
 - [x] `data/movements/scripts/venore.lua` · RevScript
-- [ ] `data/movements/scripts/walkback.lua` · Pendiente · Cotejar registro nativo por ítem
+- [x] `data/movements/scripts/walkback.lua` · Registrado por ítem
 - [x] `data/movements/scripts/whitepearl.lua` · RevScript
 - [x] `data/movements/scripts/whitepearl_back.lua` · RevScript
 - [x] `data/movements/scripts/yalahar.lua` · RevScript
 - [x] `data/movements/scripts/yalaharr.lua` · RevScript
-- [ ] `data/movements/scripts/yellowpillow.lua` · Pendiente
+- [ ] `data/movements/scripts/yellowpillow.lua` · Compilado sin XML
 - [x] `data/movements/scripts/zolw1.lua` · RevScript
-- [ ] `data/npc/lib/npc.lua` · Pendiente
-- [ ] `data/npc/lib/npcsystem/keywordhandler.lua` · Pendiente
-- [ ] `data/npc/lib/npcsystem/main.lua` · Pendiente
-- [ ] `data/npc/lib/npcsystem/modules.lua` · Pendiente
-- [ ] `data/npc/lib/npcsystem/npchandler.lua` · Pendiente
-- [ ] `data/npc/lib/npcsystem/npcsystem.lua` · Pendiente
-- [ ] `data/npc/lib/npcsystem/queue.lua` · Pendiente
+- [ ] `data/npc/lib/npc.lua` · Biblioteca heredada
+- [ ] `data/npc/lib/npcsystem/keywordhandler.lua` · Biblioteca heredada
+- [ ] `data/npc/lib/npcsystem/main.lua` · Biblioteca heredada
+- [ ] `data/npc/lib/npcsystem/modules.lua` · Biblioteca heredada
+- [ ] `data/npc/lib/npcsystem/npchandler.lua` · Biblioteca heredada
+- [ ] `data/npc/lib/npcsystem/npcsystem.lua` · Biblioteca heredada
+- [ ] `data/npc/lib/npcsystem/queue.lua` · Biblioteca heredada
 - [x] `data/npc/scripts/A Dead Bureaucrat 1.lua` · NPC XML
 - [x] `data/npc/scripts/A Dead Bureaucrat 2.lua` · NPC XML
 - [x] `data/npc/scripts/A Dead Bureaucrat 3.lua` · NPC XML
@@ -532,7 +532,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Asrak.lua` · NPC XML
 - [x] `data/npc/scripts/Atrad.lua` · NPC XML
 - [x] `data/npc/scripts/Avar Tar.lua` · NPC XML
-- [ ] `data/npc/scripts/Azerus.lua` · Revisar API especial, SQL o tienda personalizada
+- [x] `data/npc/scripts/Azerus.lua` · NPC XML
 - [x] `data/npc/scripts/Azil.lua` · NPC XML
 - [x] `data/npc/scripts/Baa'Leal.lua` · NPC XML
 - [x] `data/npc/scripts/Baltim.lua` · NPC XML
@@ -864,7 +864,7 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Ormuhn.lua` · NPC XML
 - [x] `data/npc/scripts/Oswald.lua` · NPC XML
 - [x] `data/npc/scripts/Padreia.lua` · NPC XML
-- [ ] `data/npc/scripts/Palimuth.lua` · Revisar API especial, SQL o tienda personalizada
+- [x] `data/npc/scripts/Palimuth.lua` · NPC XML
 - [x] `data/npc/scripts/Paolo.lua` · NPC XML
 - [x] `data/npc/scripts/Parlan.lua` · NPC XML
 - [x] `data/npc/scripts/Partos.lua` · NPC XML
@@ -1034,17 +1034,17 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [x] `data/npc/scripts/Zumtah.lua` · NPC XML
 - [x] `data/npc/scripts/a fluffy squirrel.lua` · NPC XML
 - [x] `data/npc/scripts/addoner.lua` · NPC XML
-- [ ] `data/npc/scripts/addons.lua` · Revisar API especial, SQL o tienda personalizada
+- [x] `data/npc/scripts/addons.lua` · NPC XML
 - [x] `data/npc/scripts/bank.lua` · NPC XML
 - [x] `data/npc/scripts/bless.lua` · NPC XML
 - [x] `data/npc/scripts/blindorc.lua` · NPC XML
 - [x] `data/npc/scripts/bone.lua` · NPC XML
 - [ ] `data/npc/scripts/bootmaker.lua` · Sin XML activo
 - [x] `data/npc/scripts/budrik.lua` · NPC XML
-- [ ] `data/npc/scripts/cityguard.lua` · Revisar API especial, SQL o tienda personalizada
+- [x] `data/npc/scripts/cityguard.lua` · NPC XML
 - [x] `data/npc/scripts/default.lua` · NPC XML
 - [x] `data/npc/scripts/dream.lua` · NPC XML
-- [ ] `data/npc/scripts/example82.lua` · Revisar API especial, SQL o tienda personalizada
+- [x] `data/npc/scripts/example82.lua` · NPC XML
 - [x] `data/npc/scripts/furniture.lua` · NPC XML
 - [x] `data/npc/scripts/healer.lua` · NPC XML
 - [x] `data/npc/scripts/ioddruid.lua` · NPC XML
@@ -1061,163 +1061,163 @@ La marca indica adaptación incluida en el lote. Los registros por tipo de ítem
 - [ ] `data/npc/scripts/oracle.lua` · Sin XML activo
 - [x] `data/npc/scripts/promotion.lua` · NPC XML
 - [x] `data/npc/scripts/raymondstriker.lua` · NPC XML
-- [ ] `data/npc/scripts/ruby.lua` · Revisar protocolo NPC personalizado
+- [x] `data/npc/scripts/ruby.lua` · NPC XML
 - [x] `data/npc/scripts/runes.lua` · NPC XML
 - [x] `data/npc/scripts/tim.lua` · NPC XML
 - [x] `data/npc/scripts/ulala.lua` · NPC XML
 - [x] `data/npc/scripts/unna.lua` · NPC XML
 - [x] `data/npc/scripts/walter.lua` · NPC XML
 - [x] `data/npc/scripts/zaoarena.lua` · NPC XML
-- [ ] `data/raids/lib/raids.lua` · Pendiente
-- [ ] `data/raids/scripts/raidevent.lua` · Pendiente
-- [ ] `data/spells/lib/spells.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/apocalypse.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/avalanche.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/berserk.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/combustion.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/death strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/divine caldera.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/divine missile.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/energy beam.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/energy bomb.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/energy field.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/energy strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/energy wall.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/energy wave.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/eternal winter.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/ethereal spear.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/explosion.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/fierce berserk.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/fire bomb.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/fire field.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/fire wall.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/fire wave.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/fireball.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/flame strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/great energy beam.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/great fireball.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/groundshaker.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/heavy magic missile.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/hells core.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/holy missile.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/ice strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/ice wave.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/icicle.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/light magic missile.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/manadepleter.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/poison bomb.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/poison field.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/poison wall.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/rage of the skies.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/soul fire.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/stalagmite.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/stone shower.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/strong death strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/strong energy strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/strong ice strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/sudden death.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/terra strike.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/terra wave.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/thunderstorm.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/whirlwind throw.lua` · Pendiente
-- [ ] `data/spells/scripts/attack/wrath of nature.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/antidote rune.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/antidote.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/divine healing.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/heal friend.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/intense healing rune.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/intense healing.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/light healing.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/mass healing.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/ultimate healing rune.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/ultimate healing.lua` · Pendiente
-- [ ] `data/spells/scripts/healing/wound cleasing.lua` · Pendiente
-- [ ] `data/spells/scripts/party/enchant.lua` · Pendiente
-- [ ] `data/spells/scripts/party/heal.lua` · Pendiente
-- [ ] `data/spells/scripts/party/protect.lua` · Pendiente
-- [ ] `data/spells/scripts/party/train.lua` · Pendiente
-- [ ] `data/spells/scripts/summon/animate dead rune.lua` · Pendiente
-- [ ] `data/spells/scripts/summon/undead legion.lua` · Pendiente
-- [ ] `data/spells/scripts/support/blood rage.lua` · Pendiente
-- [ ] `data/spells/scripts/support/cancel invisibility.lua` · Pendiente
-- [ ] `data/spells/scripts/support/challenge.lua` · Pendiente
-- [ ] `data/spells/scripts/support/charge.lua` · Pendiente
-- [ ] `data/spells/scripts/support/conjure food.lua` · Pendiente
-- [ ] `data/spells/scripts/support/desintegrate rune.lua` · Pendiente
-- [ ] `data/spells/scripts/support/destroy field rune.lua` · Pendiente
-- [ ] `data/spells/scripts/support/drunk.lua` · Pendiente
-- [ ] `data/spells/scripts/support/great light.lua` · Pendiente
-- [ ] `data/spells/scripts/support/haste.lua` · Pendiente
-- [ ] `data/spells/scripts/support/invisible.lua` · Pendiente
-- [ ] `data/spells/scripts/support/light.lua` · Pendiente
-- [ ] `data/spells/scripts/support/magic prison.lua` · Pendiente
-- [ ] `data/spells/scripts/support/magic rope.lua` · Pendiente
-- [ ] `data/spells/scripts/support/magic shield.lua` · Pendiente
-- [ ] `data/spells/scripts/support/magic wall rune.lua` · Pendiente
-- [ ] `data/spells/scripts/support/paralyze rune.lua` · Pendiente
-- [ ] `data/spells/scripts/support/protector.lua` · Pendiente
-- [ ] `data/spells/scripts/support/sharpshooter.lua` · Pendiente
-- [ ] `data/spells/scripts/support/strong haste.lua` · Pendiente
-- [ ] `data/spells/scripts/support/swift foot.lua` · Pendiente
-- [ ] `data/spells/scripts/support/ultimate light.lua` · Pendiente
-- [ ] `data/spells/scripts/support/wild growth rune.lua` · Pendiente
-- [ ] `data/talkactions/lib/talkactions.lua` · Pendiente
-- [ ] `data/talkactions/scripts/addondoll.lua` · Pendiente
-- [ ] `data/talkactions/scripts/animatedtext.lua` · Pendiente
-- [ ] `data/talkactions/scripts/animationeffect.lua` · Pendiente
-- [ ] `data/talkactions/scripts/aol.lua` · Pendiente
-- [ ] `data/talkactions/scripts/bantime.lua` · Pendiente
-- [ ] `data/talkactions/scripts/bless.lua` · Pendiente
-- [ ] `data/talkactions/scripts/broadcast.lua` · Pendiente
-- [ ] `data/talkactions/scripts/broadcastclass.lua` · Pendiente
-- [ ] `data/talkactions/scripts/changender.lua` · Pendiente
-- [ ] `data/talkactions/scripts/clean.lua` · Pendiente
-- [ ] `data/talkactions/scripts/closeopen.lua` · Pendiente
-- [ ] `data/talkactions/scripts/createitem.lua` · Pendiente
-- [ ] `data/talkactions/scripts/creature.lua` · Pendiente
-- [ ] `data/talkactions/scripts/frags.lua` · Pendiente
-- [ ] `data/talkactions/scripts/gamemaster.lua` · Pendiente
-- [ ] `data/talkactions/scripts/gethouse.lua` · Pendiente
-- [ ] `data/talkactions/scripts/highscores.lua` · Pendiente
-- [ ] `data/talkactions/scripts/kick.lua` · Pendiente
-- [ ] `data/talkactions/scripts/leavehouse.lua` · Pendiente
-- [ ] `data/talkactions/scripts/magiceffect.lua` · Pendiente
-- [ ] `data/talkactions/scripts/masskick.lua` · Pendiente
-- [ ] `data/talkactions/scripts/mode.lua` · Pendiente
+- [ ] `data/raids/lib/raids.lua` · Biblioteca sin código
+- [ ] `data/raids/scripts/raidevent.lua` · Compilado sin XML
+- [ ] `data/spells/lib/spells.lua` · Biblioteca heredada
+- [ ] `data/spells/scripts/attack/apocalypse.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/avalanche.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/berserk.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/combustion.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/death strike.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/divine caldera.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/divine missile.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/energy beam.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/energy bomb.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/energy field.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/energy strike.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/energy wall.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/energy wave.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/eternal winter.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/ethereal spear.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/explosion.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/fierce berserk.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/fire bomb.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/fire field.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/fire wall.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/fire wave.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/fireball.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/flame strike.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/great energy beam.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/great fireball.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/groundshaker.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/heavy magic missile.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/hells core.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/holy missile.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/ice strike.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/ice wave.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/icicle.lua` · Selector nativo
+- [x] `data/spells/scripts/attack/light magic missile.lua` · Hechizo
+- [ ] `data/spells/scripts/attack/manadepleter.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/poison bomb.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/poison field.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/poison wall.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/rage of the skies.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/soul fire.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/stalagmite.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/stone shower.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/strong death strike.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/strong energy strike.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/strong ice strike.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/attack/sudden death.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/terra strike.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/terra wave.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/thunderstorm.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/whirlwind throw.lua` · Selector nativo
+- [ ] `data/spells/scripts/attack/wrath of nature.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/antidote rune.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/antidote.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/divine healing.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/heal friend.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/intense healing rune.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/intense healing.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/light healing.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/mass healing.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/ultimate healing rune.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/ultimate healing.lua` · Selector nativo
+- [ ] `data/spells/scripts/healing/wound cleasing.lua` · Selector nativo
+- [ ] `data/spells/scripts/party/enchant.lua` · Selector nativo
+- [ ] `data/spells/scripts/party/heal.lua` · Selector nativo
+- [ ] `data/spells/scripts/party/protect.lua` · Selector nativo
+- [ ] `data/spells/scripts/party/train.lua` · Selector nativo
+- [ ] `data/spells/scripts/summon/animate dead rune.lua` · Selector nativo
+- [x] `data/spells/scripts/summon/undead legion.lua` · Hechizo
+- [ ] `data/spells/scripts/support/blood rage.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/cancel invisibility.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/challenge.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/charge.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/conjure food.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/desintegrate rune.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/destroy field rune.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/drunk.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/support/great light.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/haste.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/invisible.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/light.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/magic prison.lua` · Compilado sin XML
+- [ ] `data/spells/scripts/support/magic rope.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/magic shield.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/magic wall rune.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/paralyze rune.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/protector.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/sharpshooter.lua` · Palabras distintas
+- [ ] `data/spells/scripts/support/strong haste.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/swift foot.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/ultimate light.lua` · Selector nativo
+- [ ] `data/spells/scripts/support/wild growth rune.lua` · Selector nativo
+- [ ] `data/talkactions/lib/talkactions.lua` · Biblioteca sin código
+- [x] `data/talkactions/scripts/addondoll.lua` · Comando
+- [x] `data/talkactions/scripts/animatedtext.lua` · Comando GM
+- [x] `data/talkactions/scripts/animationeffect.lua` · Comando GM
+- [x] `data/talkactions/scripts/aol.lua` · Comando
+- [ ] `data/talkactions/scripts/bantime.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/bless.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/broadcast.lua` · Selector nativo
+- [x] `data/talkactions/scripts/broadcastclass.lua` · Comando GM
+- [x] `data/talkactions/scripts/changender.lua` · Comando
+- [ ] `data/talkactions/scripts/clean.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/closeopen.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/createitem.lua` · Selector nativo
+- [x] `data/talkactions/scripts/creature.lua` · Comando
+- [ ] `data/talkactions/scripts/frags.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/gamemaster.lua` · Parcial
+- [x] `data/talkactions/scripts/gethouse.lua` · Comando GM
+- [ ] `data/talkactions/scripts/highscores.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/kick.lua` · Selector nativo
+- [x] `data/talkactions/scripts/leavehouse.lua` · Comando
+- [x] `data/talkactions/scripts/magiceffect.lua` · Comando GM
+- [x] `data/talkactions/scripts/masskick.lua` · Comando GM
+- [x] `data/talkactions/scripts/mode.lua` · Comando GM
 - [x] `data/talkactions/scripts/money.lua` · QA previo
-- [ ] `data/talkactions/scripts/multicheck.lua` · Pendiente
-- [ ] `data/talkactions/scripts/newtype.lua` · Pendiente
-- [ ] `data/talkactions/scripts/notations.lua` · Pendiente
-- [ ] `data/talkactions/scripts/online.lua` · Pendiente
-- [ ] `data/talkactions/scripts/owner.lua` · Pendiente
-- [ ] `data/talkactions/scripts/playerinfo.lua` · Pendiente
-- [ ] `data/talkactions/scripts/position.lua` · Pendiente
+- [x] `data/talkactions/scripts/multicheck.lua` · Comando GM
+- [x] `data/talkactions/scripts/newtype.lua` · Comando GM
+- [ ] `data/talkactions/scripts/notations.lua` · Requiere tabla bans de 0.4
+- [ ] `data/talkactions/scripts/online.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/owner.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/playerinfo.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/position.lua` · Selector nativo
 - [x] `data/talkactions/scripts/pvp.lua` · QA previo
-- [ ] `data/talkactions/scripts/pvpinfo.lua` · Pendiente
-- [ ] `data/talkactions/scripts/raid.lua` · Pendiente
-- [ ] `data/talkactions/scripts/ranking.lua` · Pendiente
-- [ ] `data/talkactions/scripts/ranks.lua` · Pendiente
-- [ ] `data/talkactions/scripts/reload.lua` · Pendiente
-- [ ] `data/talkactions/scripts/remove.lua` · Pendiente
-- [ ] `data/talkactions/scripts/reports.lua` · Pendiente
-- [ ] `data/talkactions/scripts/save.lua` · Pendiente
-- [ ] `data/talkactions/scripts/serverinfo.lua` · Pendiente
-- [ ] `data/talkactions/scripts/shutdown.lua` · Pendiente
-- [ ] `data/talkactions/scripts/spell.lua` · Pendiente
+- [ ] `data/talkactions/scripts/pvpinfo.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/raid.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/ranking.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/ranks.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/reload.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/remove.lua` · Selector nativo
+- [x] `data/talkactions/scripts/reports.lua` · Comando GM
+- [x] `data/talkactions/scripts/save.lua` · Comando GM
+- [ ] `data/talkactions/scripts/serverinfo.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/shutdown.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/spell.lua` · Compilado sin XML
 - [x] `data/talkactions/scripts/spells.lua` · QA previo
-- [ ] `data/talkactions/scripts/spellsinfo.lua` · Pendiente
-- [ ] `data/talkactions/scripts/summon.lua` · Pendiente
-- [ ] `data/talkactions/scripts/teleportfloor.lua` · Pendiente
-- [ ] `data/talkactions/scripts/teleporthere.lua` · Pendiente
-- [ ] `data/talkactions/scripts/teleportmaster.lua` · Pendiente
-- [ ] `data/talkactions/scripts/teleportsend.lua` · Pendiente
-- [ ] `data/talkactions/scripts/teleporttiles.lua` · Pendiente
-- [ ] `data/talkactions/scripts/teleportto.lua` · Pendiente
-- [ ] `data/talkactions/scripts/teleporttown.lua` · Pendiente
-- [ ] `data/talkactions/scripts/unban.lua` · Pendiente
-- [ ] `data/talkactions/scripts/uptime.lua` · Pendiente
-- [ ] `data/talkactions/scripts/vipinfo.lua` · Pendiente
-- [ ] `data/weapons/lib/weapons.lua` · Pendiente
-- [ ] `data/weapons/scripts/burst_arrow.lua` · Pendiente
-- [ ] `data/weapons/scripts/poison_arrow.lua` · Pendiente
-- [ ] `data/weapons/scripts/viper_star.lua` · Pendiente
+- [ ] `data/talkactions/scripts/spellsinfo.lua` · Compilado sin XML
+- [ ] `data/talkactions/scripts/summon.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/teleportfloor.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/teleporthere.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/teleportmaster.lua` · Selector nativo
+- [x] `data/talkactions/scripts/teleportsend.lua` · Comando GM
+- [ ] `data/talkactions/scripts/teleporttiles.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/teleportto.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/teleporttown.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/unban.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/uptime.lua` · Selector nativo
+- [ ] `data/talkactions/scripts/vipinfo.lua` · Compilado sin XML
+- [ ] `data/weapons/lib/weapons.lua` · Biblioteca sin código
+- [ ] `data/weapons/scripts/burst_arrow.lua` · Selector nativo
+- [ ] `data/weapons/scripts/poison_arrow.lua` · Selector nativo
+- [ ] `data/weapons/scripts/viper_star.lua` · Selector nativo
