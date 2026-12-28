@@ -58,8 +58,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local thieves = Storage.Quest.U8_2.TheThievesGuildQuest
+	local active = player:getStorageValue(thieves.Questline) == 6 and player:getStorageValue(thieves.Mission06) == 1
+	local pending = npcHandler:getTopic(playerId)
+	local confirmed = string.lower(message):match("^%s*yes%s*$") ~= nil
+	if pending == 1 and not confirmed then
+		npcHandler:setTopic(playerId, 0)
+	end
 	if MsgContains(message, "precious necklace") then
-		if player:getItemCount(7940) > 0 then
+		if active and player:getItemCount(7940) > 0 and player:getItemCount(7939) == 0 then
 			npcHandler:say("Oh, so you want to buy that rare and precious necklace for 5000 gold?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
@@ -68,12 +75,27 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 2)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			if player:removeMoneyBank(5000) then
-				player:removeItem(7940, 1)
-				player:addItem(7939, 1)
-				npcHandler:say("Here it is. A friend of mine will be quite sad about that sale but business is business.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
+			npcHandler:setTopic(playerId, 0)
+			if not confirmed or not active or player:getItemCount(7940) < 1 or player:getItemCount(7939) > 0 then return true end
+			if player:getMoney() + player:getBankBalance() < 5000 then
+				npcHandler:say("You don't have enough money.", npc, creature)
+				return true
 			end
+			local necklace = player:addItem(7939, 1, false)
+			if not necklace then
+				npcHandler:say("You don't have enough room to carry the necklace.", npc, creature)
+				return true
+			end
+			if not player:removeItem(7940, 1) then
+				necklace:remove()
+				return true
+			end
+			if not player:removeMoneyBank(5000) then
+				necklace:remove()
+				player:addItem(7940, 1, false)
+				return true
+			end
+			npcHandler:say("Here it is. A friend of mine will be quite sad about that sale but business is business.", npc, creature)
 		elseif npcHandler:getTopic(playerId) == 2 then
 			if not player:removeItem(123, 1) then
 				npcHandler:say("There is no mouse here! Stop talking foolish things about serious issues!", npc, creature)
@@ -103,7 +125,6 @@ npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 npcConfig.shop = {
 	{ itemName = "bounty talisman", clientId = 51978, buy = 5000 },
 	{ itemName = "golden amulet", clientId = 3013, buy = 6600 },
-	{ itemName = "precious necklace", clientId = 7939, buy = 5000 },
 	{ itemName = "ruby necklace", clientId = 3016, buy = 3560 },
 	{ itemName = "wedding ring", clientId = 3004, buy = 990, sell = 100 },
 }
