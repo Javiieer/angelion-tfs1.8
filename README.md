@@ -55,6 +55,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
 | Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; Azerus y Palimuth aparecen y dialogan en perfil optativo; reconstrucción histórica y recorrido natural pendientes |
+| Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -92,6 +93,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Arena de Svargrond: puertas y accesos](https://github.com/Javiieer/angelion-tfs1.8/pull/46), pago, rangos, 30 combates, recompensas y trofeos comprobados por tramos.
 
 - [Yalahar: etapa final de Azerus](https://github.com/Javiieer/angelion-tfs1.8/pull/47), progreso de ambas facciones tras el marcador del ejército y persistencia comprobados.
+
+- [Yalahar: perfil optativo de apariciones NPC](https://github.com/Javiieer/angelion-tfs1.8/pull/48), con restauración reproducible de Azerus y Palimuth, referencia provisional y mapa original intacto.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
