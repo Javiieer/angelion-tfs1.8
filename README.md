@@ -45,6 +45,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Blessed Stake y What a Foolish Quest | 🟡 Tramos y recompensas verificados |
 | The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
+| The Thieves Guild | 🟡 Misiones 1–4 verificadas por tramos (Thais, Carlin, Ankrahmun y Venore); misión 5 en revisión |
 | Perfil optativo de migración R6 | ✅ Generación, regresión Lua y casos nativos seleccionados verificados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
