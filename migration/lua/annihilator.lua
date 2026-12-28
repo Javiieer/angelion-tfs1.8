@@ -1,6 +1,9 @@
+-- Angelion / Giorox (GPL-3.0), adapted for Mateuzkl TFS 1.8 8.60
 -- UID 5000. Only clean up monsters spawned by this lever.
 local demons = {}
-local spots = {{33220,31657},{33222,31657},{33219,31661},{33221,31661},{33223,31659},{33224,31659}}
+-- Four original spawn centers contain solid coal basins in the preserved map.
+-- Prefer the adjacent open tile in each original lane; never reserve a team destination.
+local spots = {{33219,31657},{33221,31657},{33220,31661},{33222,31661},{33223,31659},{33224,31659}}
 local function cleanup()
     for _, id in ipairs(demons) do
         local monster = Monster(id)
@@ -36,12 +39,24 @@ return function(player, lever)
         team[i] = {member=member,origin=origin,dest=dest}
     end
     for _, point in ipairs(spots) do
-        local monster = Game.createMonster('Demon', Position(point[1],point[2],13))
+        local spawn = Position(point[1],point[2],13)
+        local tile = Tile(spawn)
+        if not tile or tile:hasProperty(CONST_PROP_BLOCKSOLID) or tile:getTopCreature() then
+            cleanup()
+            return reject('Could not prepare the encounter.')
+        end
+        local monster = Game.createMonster('Demon', spawn)
         if not monster then
             cleanup()
             return reject('Could not prepare the encounter.')
         end
         demons[#demons+1] = monster:getId()
+        -- The engine may otherwise randomly relocate a monster onto a team destination.
+        local actual = monster:getPosition()
+        if actual.x ~= spawn.x or actual.y ~= spawn.y or actual.z ~= spawn.z then
+            cleanup()
+            return reject('Could not prepare the encounter.')
+        end
     end
     for i, entry in ipairs(team) do
         if not entry.member:teleportTo(entry.dest, false) then
