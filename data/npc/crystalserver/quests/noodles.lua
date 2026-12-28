@@ -63,40 +63,26 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "banana skin") then
-		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 7 then
-			if player:getItemCount(3104) > 0 then
-				npcHandler:say("<sniff><sniff>", npc, creature)
-				npcHandler:setTopic(playerId, 1)
-			end
+	local mission = Storage.Quest.U7_24.ThePostmanMissions.Mission06
+	local stage = player:getStorageValue(mission)
+	local topic = npcHandler:getTopic(playerId)
+	local msg = string.lower(message):match("^%s*(.-)%s*$")
+	local question = msg:gsub("%?%s*$", "")
+	local askLike = question == "like" or question == "do you like that" or question == "do you like it"
+	local samples = { [1] = {3104, 7, "Woof!"}, [2] = {3105, 8, "Woof!"}, [3] = {3120, 9, "Meeep! Grrrrr! <spits>"} }
+	npcHandler:setTopic(playerId, 0)
+	if askLike then
+		local sample = samples[topic]
+		if sample and stage == sample[2] and player:getItemCount(sample[1]) > 0 then
+			npcHandler:say(sample[3], npc, creature)
+			player:setStorageValue(mission, stage + 1)
 		end
-	elseif MsgContains(message, "dirty fur") then
-		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 8 then
-			if player:getItemCount(3105) > 0 then
-				npcHandler:say("<sniff><sniff>", npc, creature)
-				npcHandler:setTopic(playerId, 2)
-			end
-		end
-	elseif MsgContains(message, "mouldy cheese") then
-		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 9 then
-			if player:getItemCount(3120) > 0 then
-				npcHandler:say("<sniff><sniff>", npc, creature)
-				npcHandler:setTopic(playerId, 3)
-			end
-		end
-	elseif MsgContains(message, "like") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Woof!", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 8)
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("Woof!", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 9)
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 3 then
-			npcHandler:say("Meeep! Grrrrr! <spits>", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 10)
-			npcHandler:setTopic(playerId, 0)
+	else
+		local nextTopic = MsgContains(message, "banana skin") and 1 or MsgContains(message, "dirty fur") and 2 or MsgContains(message, "mouldy cheese") and 3
+		local sample = nextTopic and samples[nextTopic]
+		if sample and stage == sample[2] and player:getItemCount(sample[1]) > 0 then
+			npcHandler:say("<sniff><sniff>", npc, creature)
+			npcHandler:setTopic(playerId, nextTopic)
 		end
 	end
 	return true
