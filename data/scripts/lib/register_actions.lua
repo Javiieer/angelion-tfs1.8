@@ -246,7 +246,9 @@ function onUseCrowbar(player, item, fromPosition, target, toPosition, isHotkey)
 		local pos = target:getPosition()
 		if pos.x == 32013 and pos.y == 31562 and pos.z == 4 then
 			if item:getTopParent() ~= player then return false end
-			local mission = Storage.Quest.U7_24.ThePostmanMissions.Mission02
+			local postman = Storage and Storage.Quest and Storage.Quest.U7_24 and Storage.Quest.U7_24.ThePostmanMissions
+			if not postman then return false end
+			local mission = postman.Mission02
 			if player:getStorageValue(mission) == 1 then
 				player:setStorageValue(mission, 2)
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have repaired the mailbox.")
