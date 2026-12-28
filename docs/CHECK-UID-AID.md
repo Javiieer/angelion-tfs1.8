@@ -612,10 +612,10 @@ Estos objetos pueden usar un script por tipo de ítem, otra API del motor o dato
 - [x] **9882** · StepIn · `pitsofinferno/firedruidall.lua` · RevScript · 32838/32327/11 (2137), 32839/32327/11 (2137), 32840/32327/11 (2137), 32838/32328/11 (2137)
 - [x] **9883** · StepIn · `pitsofinferno/firepaladinall.lua` · RevScript · 32838/32338/11 (2137), 32838/32339/11 (2137), 32839/32339/11 (2137), 32840/32339/11 (2137)
 - [x] **9884** · StepIn · `pitsofinferno/firesorcererall.lua` · RevScript · 32827/32345/11 (2137), 32828/32345/11 (2137), 32829/32345/11 (2137), 32830/32345/11 (2137)
-- [ ] **9901** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
-- [ ] **9902** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
-- [ ] **9903** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
-- [ ] **9904** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · El Lua usa 5045–5048 y el XML usa 9901–9904. Conservar el orden, sin activar.
+- [ ] **9901** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
+- [ ] **9902** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
+- [ ] **9903** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
+- [ ] **9904** · Use · `paradox_actions/paradox_reward.lua` · Sin anclaje · módulo en reserva · AID 9901–9904 sin UID 5045–5048 verificable. Sin asignación de premios.
 - [x] **9933** · StepIn · `dh.lua` · RevScript · 33278/31592/11 (1949)
 - [x] **9934** · StepIn · `dhback.lua` · RevScript · 33286/31589/12 (1949)
 - [x] **10201** · StepIn · `pitsofinferno/MagicWallEntrance.lua` · RevScript · 32791/32330/10 (599)

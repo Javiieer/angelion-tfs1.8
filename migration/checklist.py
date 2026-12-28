@@ -48,11 +48,13 @@ def generate(out):
         summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {native} | {shared} | {reserve} | {counter.total()-done-native-reserve-shared} |')
     summary += ['', '[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · '
         '[Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · '
+        '[Revisión de 48 Lua de R5](REVISION-R5.md) · [Pruebas y coordenadas de R5](CAMBIOS-R5.md) · '
         '[Revisión de 108 Lua de R4](REVISION-R4.md) · [Pruebas y coordenadas de R4](CAMBIOS-R4.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
         '- [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.',
         '- [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.',
         '- [x] R3 con dobles de Lua. Sam, Kroox, Rose, Aldo, cofres 64111, llaves, entradas y módulos en reserva. Verificación del contenido de tres cofres en el OTBM.',
         '- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.',
+        '- [x] R5 con dobles de Lua. Cíclope y amuleto de Koshei, caña mecánica, cuatro equivalencias nativas, accesos de jefes, Paradox y separación de perfiles Postman.',
         '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
@@ -150,7 +152,9 @@ def generate(out):
         by_file[r['file']].add(r['status'])
     for name, status in sorted(files.items()):
         extra = ''
-        if name in data['batch_r4']:
+        if name in data['batch_r5']:
+            extra=' · [R5](REVISION-R5.md)'
+        elif name in data['batch_r4']:
             extra=' · [R4](REVISION-R4.md)'
         elif name in data['aliases']:
             extra=' · '+data['aliases'][name]
@@ -162,8 +166,10 @@ def generate(out):
              'Se parte de los 83 archivos de reserva y los 25 restantes de R3. Cada fila corresponde a una fuente. '
              'Las variantes comparten una función con otro registro y pueden tener diferencias de comportamiento. '
              'Las cifras y [pruebas con coordenadas](CAMBIOS-R4.md) distinguen el código activo en QA de los módulos de reserva.', '']
-    for status in sorted({files[p] for p in data['batch_r4']}):
-        group=sorted(p for p in data['batch_r4'] if files[p]==status)
+    def initial(p):
+        return data['batch_r5'].get(p,{}).get('before',files[p])
+    for status in sorted({initial(p) for p in data['batch_r4']}):
+        group=sorted(p for p in data['batch_r4'] if initial(p)==status)
         lines += [f'## {status} ({len(group)})','']
         for path in group:
             lines.append(f"- `{path}` · {data['batch_r4'][path]}")
@@ -176,6 +182,19 @@ def generate(out):
         travel='Por vocación' if (x,y,z)==(33268,31830,10) else 'Sin viaje'
         lines.append(f'| {x}/{y}/{z} | {direction} | {cid} y {cid+1} | {travel} |')
     write(report/'REVISION-R4.md','\n'.join(lines))
+    from batch_r5 import HELD, PARTIAL
+    lines=['# Revisión de los 48 Lua de R5','',
+           'Inventario a partir de 44 archivos en reserva y cuatro parciales de R4. '
+           'Se cuenta cada fuente una vez. La selección de TFS se valida contra sus registros y sus callbacks. '
+           'Los módulos históricos se conservan fuera de data. [Escenarios y pruebas](CAMBIOS-R5.md).','']
+    for title,states in [('Cubiertos por TFS',{'Variante nativa'}),('Parciales',PARTIAL),('En reserva',HELD)]:
+        group=sorted((p,e) for p,e in data['batch_r5'].items() if e['after'] in states)
+        lines += [f'## {title} ({len(group)})','']
+        for path,e in group:
+            owner=' · '+e['native'] if 'native' in e else ''
+            lines.append(f"- [{ 'x' if owner else ' ' }] {path} · {e['detail']}{owner}")
+        lines.append('')
+    write(report/'REVISION-R5.md','\n'.join(lines).rstrip()+'\n')
     lines = ['# NPC de Angelion', '', 'La marca acredita XML y Lua generados. '
              'El perfil usa NpcSystem de TFS y el cargador XML. No acredita el diálogo ni cada compra o venta.', '']
     for name, value in sorted(data['npcs'].items()):
@@ -185,7 +204,7 @@ def generate(out):
     for npc, direction, reason, offer in data['offers']:
         lines.append(f"- [ ] {npc} · {direction} · {reason} · {', '.join(offer)}")
     write(report/'CHECK-NPC.md','\n'.join(lines))
-    lines=['# Excepciones de Angelion tras R4','',
+    lines=['# Excepciones de Angelion tras R5','',
            '## Registros de ítem sin activar','',
            '| Evento | ServerID | ClientID | Archivo | Motivo |','|---|---:|---:|---|---|']
     for row in data['events']:
