@@ -345,6 +345,15 @@ p.blocked=false
 gate(p,door,pos)
 eq(door.id,1645)
 eq(p.pos,pos)
+-- These distinct orphan callbacks require an eighth flag that has no source.
+local last=item(Angelion18.client(1223),0)
+last.uid=5999
+assert(reserve("data/actions/scripts/quests/lastdoor")(p,last,pos)==false)
+eq(last.id,Angelion18.client(1223))
+local before=p:getStorageValue(83422)
+assert(reserve("data/movements/scripts/poilast")(p,last,pos)==false)
+eq(p:getStorageValue(83422),before)
+print("OK R6: seven thrones cannot open UID 5999 or write 83422")
 print("OK R3: legacy helpers, Sam/Kroox, Rose, UID 64111, DCQ, Rookgaard, six task bosses, Holy Icon and POI")
 
 local actions={}

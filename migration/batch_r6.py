@@ -1,7 +1,9 @@
 """Use the donor's registered item definitions and the original OTBM index only."""
 import re
+import xml.etree.ElementTree as ET
+from collections import Counter
 
-from angelion import HEADER, INDEX, LUA, lua_table
+from angelion import HEADER, INDEX, LUA, lua_table, source_name
 from batch_r5 import HELD, PARTIAL
 
 USE='scripts/actions/others/doors.lua'
@@ -63,10 +65,70 @@ def doors(port):
     return locations
 
 
+def check_reserve(port,batch):
+    held={p:e for p,e in batch.items() if e['before'] in HELD}
+    assert Counter(e['before'] for e in held.values())=={
+        'Compilado sin anclaje':23,'Compilado sin XML':13,'Sin XML activo':4}
+    # Include nested raid scripts and NPC root nodes. Resolve full relative
+    # paths so Sell/food.lua is not counted as the consumables callback.
+    references=set()
+    groups={p.split('/')[1] for p in held}
+    for path in port.names:
+        parts=path.split('/')
+        if not (path.endswith('.xml') and len(parts)>=3 and parts[0]=='data' and parts[1] in groups):
+            continue
+        prefix=f'data/{parts[1]}/scripts/'
+        for node in ET.fromstring(port.source(path)).iter():
+            rel=source_name(node)
+            if rel:
+                rel=rel.lower().replace('\\','/').removeprefix(prefix).removeprefix('scripts/')
+                references.add(prefix+rel)
+    for path,row in held.items():
+        events=[e for e in port.events if e['file']==path]
+        if row['before']=='Compilado sin anclaje':
+            assert path.lower() in references and events,path
+            for e in events:
+                assert e['status']=='Sin anclaje' and not e['anchors'] and not e.get('installed')
+                assert str(e['number']) not in INDEX[e['selector']],path
+                assert (port.destination/e['reserve']).is_file()
+            row['source']=', '.join(f"{e['kind']} {e['selector'].upper()} {e['number']}" for e in events)
+            row['detail']=re.sub(r'^Sin activar · .*? · ','',row['detail'])
+        else:
+            assert path.lower() not in references and not events,path
+            assert (port.destination/'reserve'/path).is_file(),path
+            row['source']='Sin XML'
+    # Literal references are evidence of a consumer, not proof of a grant.
+    # R5 separately checks the parsed task table for indirect boss permits.
+    found={k:set() for k in (10006,83422,14505,14506,16693,16730)}
+    for path in port.files:
+        for k in re.findall(r'\b(10006|83422|14505|14506|16693|16730)\b',port.source(path)):
+            found[int(k)].add(path.lower())
+    last='data/actions/scripts/quests/lastdoor.lua'
+    finish='data/movements/scripts/poilast.lua'
+    assert found[10006]=={last,finish} and found[83422]=={finish}
+    assert '5999' not in INDEX['uid'] and 'item.uid == 5999' in port.source(last)
+    for path in (last,finish):
+        assert [int(x) for x in re.findall(r'getPlayerStandageValue\(cid,(\d+)\)',port.source(path))]==list(range(10001,10009))
+        held[path]['detail']+=' Ningún otro Lua menciona 10006. El módulo rechaza el acceso incluso con los siete tronos.'
+    shortcut=port.source('data/actions/scripts/other/skrot_poidrzwi.lua')
+    assert re.findall(r'local storage\d = (\d+)',shortcut)==['10001','10002','10003','10004','10005','10007','10008']
+    for uid,old,name in [(14505,16693,'revange'),(14506,16730,'demodras')]:
+        path='data/movements/scripts/task/'+name+'.lua'
+        assert found[uid]=={'data/movements/scripts/tasks.lua'} and found[old]=={path}
+        held[path]['detail']+=' Ninguna de las 30 tareas concede este UID.'
+    for npc in ('Palimuth','Azerus'):
+        code=port.source(f'data/npc/scripts/{npc}.lua')
+        assert all(f'setPlayerStorageValue(cid, {k},' in code for k in (102500,58266))
+    held['data/actions/scripts/other/yalahar drzwi.lua']['detail']=(
+        'Palimuth y Azerus escriben 102500 y 58266. La puerta exige 102500 y falta el AID físico 58266.')
+    held['data/creaturescripts/scripts/enter.lua']['detail']='Anuncio de conexión del personal sin registro Login.'
+
+
 def audit(port,previous):
     batch={path:dict(before=entry['after'],detail=entry['detail'])
            for path,entry in previous.items() if entry['after'] in HELD|PARTIAL}
     assert len(batch)==44
+    check_reserve(port,batch)
     source=port.source(WINDOWS)
     pairs={int(k):int(v) for k,v in re.findall(r'\[(\d+)\]\s*=\s*(\d+)',source)}
     selectors={r['number']:r for r in port.events if r['file']==WINDOWS}
