@@ -275,9 +275,12 @@ function questDoor.onUse(player, item, fromPosition, target, toPosition, isHotke
 			local santaStage = isSantaDoor and postman and player:getStorageValue(postman.Mission09) or -1
 			local isPresentDoor = item.itemid == 1644 and position.x == 32569 and position.y == 32023 and position.z == 6
 			local presentStage = isPresentDoor and postman and player:getStorageValue(postman.Mission05) or -1
+			local isGobletDoor = item.itemid == 1698 and position.x == 32550 and position.y == 32652 and position.z == 10
+			local thieves = Storage and Storage.Quest and Storage.Quest.U8_2 and Storage.Quest.U8_2.TheThievesGuildQuest
+			local gobletAllowed = isGobletDoor and thieves and player:getStorageValue(thieves.Questline) >= 5 and player:getStorageValue(thieves.Mission05) >= 1
 			local isRoyalDoor = isRoyalPostmanDoor(item, position)
 			local royalAllowed = isRoyalDoor and postman and player:getStorageValue(postman.Rank) == 5 and player:getStorageValue(postman.Door) == 1
-			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or royalAllowed or (not isWaldoDoor and not isSantaDoor and not isPresentDoor and not isRoyalDoor and item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess())) then
+			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or royalAllowed or gobletAllowed or (not isWaldoDoor and not isSantaDoor and not isPresentDoor and not isRoyalDoor and not isGobletDoor and item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess())) then
 				item:transform(value.openDoor)
 				item:getPosition():sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR, player)
 				player:teleportTo(toPosition, true, CONST_ME_NONE)
