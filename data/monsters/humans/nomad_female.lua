@@ -121,4 +121,7 @@ monster.immunities = {
 	{ type = "bleed", condition = false },
 }
 
+monster.events = monster.events or {}
+table.insert(monster.events, "AngelionThievesNomadDeath")
+
 mType:register(monster)

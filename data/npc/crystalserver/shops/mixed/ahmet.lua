@@ -108,6 +108,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	local guildActive = player:getStorageValue(thieves.Questline) == 4
 	local stage = player:getStorageValue(thieves.Mission04)
 	local hasOasis = player:getStorageValue(thieves.RewardOasis) == 1
+	local hasNomad = guildActive and stage == 4
+	local canPurchase = hasOasis or hasNomad
 	local pending = npcHandler:getTopic(playerId)
 	local confirmed = string.lower(message):match("^%s*yes%s*$") ~= nil
 	if pending == 1 and not confirmed then
@@ -120,7 +122,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"You need some forged documents? But I will only forge something for a friend. ...",
 				"The nomads at the northern oasis killed someone dear to me. Go and kill at least one of them, then we talk about your document.",
 			}, npc, creature)
-		elseif hasOasis then
+		elseif canPurchase then
 			npcHandler:say("The slayer of my enemies is my friend! For a mere 1000 gold I will create the documents you need. Are you interested?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
@@ -141,7 +143,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
 			npcHandler:setTopic(playerId, 0)
-			if not confirmed or not hasOasis then
+			if not confirmed or not canPurchase then
 				return true
 			end
 			if player:getMoney() + player:getBankBalance() < 1000 then
@@ -159,7 +161,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				return true
 			end
 			-- Keep the independent document sale without altering unrelated guild progress.
-			if guildActive and stage == 3 then
+			if guildActive and (stage == 3 or stage == 4) then
 				player:setStorageValue(thieves.Mission04, 5)
 			end
 			npcHandler:say("And here they are! Now forget where you got them from.", npc, creature)
