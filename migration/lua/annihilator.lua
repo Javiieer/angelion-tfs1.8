@@ -1,4 +1,3 @@
--- Angelion / Giorox (GPL-3.0), adapted for Mateuzkl TFS 1.8 8.60
 -- UID 5000. Only clean up monsters spawned by this lever.
 local demons = {}
 -- Four original spawn centers contain solid coal basins in the preserved map.
