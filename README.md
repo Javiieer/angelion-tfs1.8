@@ -54,6 +54,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Annihilator Quest | ✅ Desde la palanca: equipo de cuatro jugadores, combate del pasillo, cuatro opciones excluyentes, salida por el portal, reinicio y persistencia comprobados en QA; llegada natural y balance pendientes |
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
+| Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; ubicación de NPCs y recorrido natural pendientes |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -89,6 +90,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Annihilator: acceso a recompensas](https://github.com/Javiieer/angelion-tfs1.8/pull/45), combate del pasillo, paso a la cámara y selección de premios verificados por tramos.
 
 - [Arena de Svargrond: puertas y accesos](https://github.com/Javiieer/angelion-tfs1.8/pull/46), pago, rangos, 30 combates, recompensas y trofeos comprobados por tramos.
+
+- [Yalahar: etapa final de Azerus](https://github.com/Javiieer/angelion-tfs1.8/pull/47), progreso de ambas facciones tras el marcador del ejército y persistencia comprobados.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
