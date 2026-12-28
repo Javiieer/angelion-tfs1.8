@@ -14,6 +14,23 @@ for index, value in ipairs(LevelDoorTable) do
     end
 end
 
+-- Royal mailbox entrances confirmed by the classic map and quest references.
+local royalPostmanDoors = {
+	["32448,31965,10"] = {5105, 100},
+	["32459,31965,10"] = {5105, 100},
+	["32453,31975,10"] = {5114, 100},
+	["32455,31975,10"] = {5114, 100},
+	["32423,32096,15"] = {5105, 100},
+	["32995,32447,7"] = {5105, 100},
+	["32008,32863,5"] = {5290, 100},
+	["32386,32951,7"] = {5290, 100},
+	["32535,31970,7"] = {1645, 0},
+}
+local function isRoyalPostmanDoor(item, pos)
+	local entry = royalPostmanDoors[string.format("%d,%d,%d", pos.x, pos.y, pos.z)]
+	return entry and item.itemid == entry[1] and item.actionid == entry[2] or false
+end
+
 function closingDoor.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
 	if not player then
@@ -29,7 +46,9 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 			local santaStage = isSantaDoor and postman and player:getStorageValue(postman.Mission09) or -1
 			local isPresentDoor = item.itemid == 1645 and position.x == 32569 and position.y == 32023 and position.z == 6
 			local presentStage = isPresentDoor and postman and player:getStorageValue(postman.Mission05) or -1
-			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or (not isWaldoDoor and not isSantaDoor and not isPresentDoor and player:getStorageValue(item.actionid) ~= -1) then
+			local isRoyalDoor = isRoyalPostmanDoor(item, position)
+			local royalAllowed = isRoyalDoor and postman and player:getStorageValue(postman.Rank) == 5 and player:getStorageValue(postman.Door) == 1
+			if (isWaldoDoor and waldoStage >= 1 and waldoStage <= 3) or (isSantaDoor and santaStage >= 1 and santaStage <= 4) or (isPresentDoor and presentStage >= 1 and presentStage <= 4) or royalAllowed or (not isWaldoDoor and not isSantaDoor and not isPresentDoor and not isRoyalDoor and player:getStorageValue(item.actionid) ~= -1) then
 				return true
 			else
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")
