@@ -54,3 +54,9 @@ python migration/angelion.py --target data --output out/r3
 python migration/check_angelion.py out/r3
 python -m unittest discover -s migration -p 'test_*.py'
 ```
+
+## Integración con el perfil de main
+
+La base comprobada es `b02aacc0057b8e109ee76aff8188748df480f4fe`. El README y los árboles de data, qa, src y artifacts se mantienen idénticos a esa base. Se compararon los 39 archivos de data modificados desde `7fbebd0` con la salida generada. El único solapamiento es `scripts/actions/others/doors.lua`, que recibe las llaves 9113 y 9172 antes del registro. El verificador exige que se conserve el resto del archivo.
+
+La comprobación habitual del perfil ejecuta también `migration/test_seymour.lua` y `migration/check_main.lua`. Esta última carga las puertas generadas y las acciones de main con dobles de Lua. Comprueba los límites de las misiones de Waldo y Santa, la puerta de Sam, llaves incorrectas y correctas, falta de espacio, reintentos, propiedad de la carta y reversión del contrato de Bozo. El perfil de NPC XML de Angelion se genera por separado. Estas pruebas no validan los recorridos de Crystal en partida.

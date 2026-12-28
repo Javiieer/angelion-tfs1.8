@@ -1,0 +1,7 @@
+  <!-- Reconstructed QA placements; not donor-authored historical spawns. -->
+  <spawn centerx="32036" centery="32278" centerz="7" radius="2">
+    <monster name="Cockroach" x="-2" y="-2" z="7" spawntime="120"/>
+    <monster name="Cockroach" x="-2" y="0" z="7" spawntime="120"/>
+    <monster name="Cockroach" x="1" y="-2" z="7" spawntime="120"/>
+    <monster name="Cockroach" x="1" y="0" z="7" spawntime="120"/>
+  </spawn>

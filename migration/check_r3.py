@@ -47,6 +47,23 @@ def check(out, report):
     vm.globals().source = lambda rel: (out/rel).read_text('utf8')
     vm.execute("function dofile(rel) return assert(load(source(rel),'@'..rel))() end")
     vm.execute((ROOT/'migration/check_r3.lua').read_text('utf8'), name='check_r3.lua')
+    # Of the 39 data changes in main through b02aacc, only doors.lua may be extended.
+    doors='data/scripts/actions/others/doors.lua'
+    original=(ROOT/doors).read_text('utf8')
+    extended=(out/doors).read_text('utf8')
+    assert original.count('keyDoor:register()')==1
+    assert extended.strip()==original.replace('keyDoor:register()', 'keyDoor:id(9113, 9172)\nkeyDoor:register()').strip()
+    for action in ('foolish_contract','waldo_corpse','santa_letterbag'):
+        assert not (out/f'data/scripts/actions/quests/angelion_{action}.lua').exists()
+    assert not any(e.get('installed') and e.get('client') in (127,3217) and e['kind']=='Use'
+                   for e in report['events'])
+    integration=LuaRuntime()
+    integration.globals().source=lambda path: ((out/path) if (out/path).is_file() else (ROOT/path)).read_text('utf8')
+    integration.execute("function dofile(path) return assert(load(source(path),'@'..path))() end")
+    integration.execute((ROOT/'migration/check_main.lua').read_text('utf8'),name='check_main.lua')
+    seymour=LuaRuntime()
+    seymour.globals().arg=seymour.table_from([(out/'data/npc/scripts/angelion/Seymour.lua').as_posix()])
+    seymour.execute((ROOT/'migration/test_seymour.lua').read_text('utf8'),name='test_seymour.lua')
     for name, module in [('blightwalker_bridge','blightwalker_bridge'),('pythius_restore','pythius')]:
         test = LuaRuntime()
         test.globals().arg = test.table_from([(out/'data/angelion'/f'{module}.lua').as_posix()])

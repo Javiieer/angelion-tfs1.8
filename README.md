@@ -1,41 +1,150 @@
-# Angelion Global Server · TFS 1.8 / 8.60
+<div align="center">
 
-Servidor Angelion original de Giorox, sobre el motor TFS 1.8 de Mateuz. Esta rama reúne el código del motor y los datos necesarios para preparar el servidor desde un solo checkout. No es Angelion OTZ.
+<img src="docs/assets/angelion-banner.svg" alt="Angelion Global Server — TFS 1.8 / Tibia 8.60" width="100%">
 
-| Ruta | Contenido |
-| --- | --- |
-| `src/`, `cmake/`, `vc18/`, `vcpkg*.json` | Fuentes de Mateuz y proyectos de compilación para Linux/WSL y Windows |
-| `data/` | Datos del motor, catálogo ClientID y diario original de Angelion |
-| `artifacts/` | Mapa ClientID comprimido, spawns, casas y datapack original sin activar |
-| `schema.sql` | Esquema MySQL/MariaDB de la revisión fijada; no contiene jugadores del servidor |
-| `migration/` | Materialización del mundo y herramientas para reproducir la migración |
-| `docs/`, `licenses/` | Guías, revisión del estado y licencias de cada origen |
+**Una experiencia clásica, reconstruida para TFS 1.8.**
 
-## Preparar y arrancar localmente
+`Tibia 8.60` · `TFS 1.8` · `Windows / Linux` · `QA activa`
 
-1. Desde la raíz, ejecuta `python3 migration/install_world.py` (Windows: `py -3 migration/install_world.py`). Comprueba hashes antes de instalar y nunca sustituye mapas distintos.
-2. Sigue la [guía local de compilación y arranque](docs/ARRANQUE-LOCAL.md): compila el motor, importa el esquema en una base QA separada y usa la plantilla de configuración local.
-3. Arranca desde la raíz del servidor y conecta Astra 8.60 a `127.0.0.1:17171`. Valida el mapa cargado en consola, registra un personaje QA y prueba paso/relog antes de probar quests.
+[Introducción](#-sobre-angelion) · [Instalación](#-puesta-en-marcha) · [Estado](#-estado-de-la-migración) · [Documentación](#-documentación)
 
-El [estado de la migración](docs/ESTADO.md) distingue mapa convertido de gameplay verificado. Los lotes de scripts se publican mediante PR y no se activan por copiar todo el XML/Lua legado.
+</div>
 
-[Revisiones fijadas](upstream.json) · [Integridad entre ramas](docs/INTEGRIDAD.md) · [README original del motor](README.mateuz.md)
+---
 
-## Migración de scripts a TFS 1.8
+## 🛡️ Sobre Angelion
 
-**Solo QA:** el lote no se activa por defecto ni combina sus NPC XML con Crystal. No usar en un servidor activo; falta jugar con el mapa completo en Astra.
+**Angelion Global Server** es una adaptación del mapa y datapack original de Giorox al motor TFS 1.8 de Mateuz. El objetivo es conservar la experiencia clásica de Tibia 8.60: sus ciudades, misiones, criaturas, economía y progresión, combinándola con un entorno de desarrollo organizado y pruebas reproducibles.
 
-La [revisión R2](docs/CAMBIOS-R2.md) documenta los cambios desde el primer lote, los paquetes reutilizados y las [175 comprobaciones manuales](docs/RUTA-DOT.md).
+Este repositorio reúne las fuentes del motor, los datos del juego y las herramientas de migración en un solo lugar. **Es un proyecto independiente de Angelion OTZ.**
 
-La [revisión R4](docs/CAMBIOS-R4.md) detalla [los 108 Lua revisados y las coordenadas de 91 máquinas](docs/REVISION-R4.md). Las pruebas dentro del juego quedan pendientes.
+> [!IMPORTANT]
+> El servidor se encuentra en fase de migración y validación. Los casos aprobados en QA no equivalen a una versión de producción ni a que todas las misiones estén completas.
 
-La [revisión R3](docs/CAMBIOS-R3.md) incluye diálogos, bibliotecas, cofres, accesos y el [desglose de 346 movimientos](docs/MOVIMIENTOS-R3.md).
+## 🌍 El mundo
 
-El [checklist de migración](docs/CHECKLIST-1.8.md) distingue los registros adaptados, los que pasaron pruebas de callback y las pruebas pendientes en partida. Incluye [UID y AID](docs/CHECK-UID-AID.md), [NPC](docs/CHECK-NPC.md) y [los 1,219 archivos Lua originales](docs/CHECK-SCRIPTS.md).
+| Elemento | Base original convertida |
+| :--- | ---: |
+| Casillas del mapa | 9,493,855 |
+| Casas | 1,021 |
+| Ciudades registradas | 16 |
+| Colocaciones de criaturas | 40,014 |
+| Colocaciones de NPC | 596 |
 
-Para crear una instancia nueva con los scripts adaptados, instala Lupa 2.9 y ejecuta el perfil de QA. Este perfil usa NpcSystem de TFS en modo XML y reserva los registros del mapa Angelion. Consulta las [pruebas y decisiones de R2](docs/CAMBIOS-R2.md) antes de usarlo.
+Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa convertido conserva sus referencias, spawns y datos de casas; cada interacción jugable necesita validación independiente.
 
-```sh
+## ⚔️ Estado de la migración
+
+**Última actualización: 28 de diciembre de 2026**
+
+| Área | Estado de QA |
+| :--- | :--- |
+| Arranque, login y reconexión | ✅ Verificado en entorno aislado |
+| Rookgaard → Isla del Destino → Thais | ✅ Recorrido continuo de prueba con personaje QA |
+| NPC, tiendas, banco y promoción | ✅ Casos específicos verificados |
+| Blessed Stake y What a Foolish Quest | 🟡 Tramos y recompensas verificados |
+| The Postman Missions | 🟡 Misiones 1–2 y 7–10 verificadas por tramos; 3–6 y beneficios restantes en revisión |
+| Resto del datapack | 🔄 Migración y pruebas en curso |
+
+### Integraciones recientes
+
+- [Tutorial de Santiago y Zirella](https://github.com/Javiieer/angelion-tfs1.8/pull/15): perfil optativo de QA, con mapa y acciones reproducibles.
+- [Salida clásica de Rookgaard](https://github.com/Javiieer/angelion-tfs1.8/pull/16), [banco](https://github.com/Javiieer/angelion-tfs1.8/pull/17) y [saludos de NPC](https://github.com/Javiieer/angelion-tfs1.8/pull/18).
+- [Promociones](https://github.com/Javiieer/angelion-tfs1.8/pull/20) y [firma de contrato de Bozo](https://github.com/Javiieer/angelion-tfs1.8/pull/21).
+- [Mediciones de Lokur y Kroox](https://github.com/Javiieer/angelion-tfs1.8/pull/22), [interacciones y viajes del Postman](https://github.com/Javiieer/angelion-tfs1.8/pull/23).
+
+Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
+
+## 🚀 Puesta en marcha
+
+### 1. Obtener el repositorio y preparar el mundo
+
+**Requisitos:** Git, Python 3.11 o posterior, compilador C++ compatible con el motor y MySQL/MariaDB.
+
+```bash
+git clone https://github.com/Javiieer/angelion-tfs1.8.git
+cd angelion-tfs1.8
+python3 migration/install_world.py
+```
+
+En Windows, puedes utilizar `py -3 migration/install_world.py` en lugar de `python3`. El materializador comprueba los hashes de los artefactos y no sustituye mapas diferentes.
+
+### 2. Compilar el servidor
+
+| Sistema | Instrucciones |
+| :--- | :--- |
+| **Windows x64** | Visual Studio, C++ y vcpkg. Abre `vc18/theforgottenserver.sln` y compila en Release/x64. |
+| **Linux / WSL** | Sigue los pasos de CMake y dependencias de la revisión fijada del motor. |
+
+Consulta la [guía de compilación y arranque](docs/ARRANQUE-LOCAL.md) y el [README original del motor](README.mateuz.md#compilation) para los requisitos exactos.
+
+### 3. Configurar una instancia de prueba
+
+1. Crea una base **nueva y exclusiva de QA** e importa `schema.sql`.
+2. Copia `config.angelion-qa.lua.dist` a `config.lua` y adapta los parámetros locales.
+3. Arranca desde la raíz del servidor. El cliente 8.60 puede conectarse a `127.0.0.1:17171` (juego en `17172`).
+4. Crea una cuenta de prueba y verifica login, movimiento, recompensas y reconexión.
+
+> [!TIP]
+> No utilices datos de jugadores reales ni una configuración de producción para validar la migración.
+
+### Perfil optativo de migración
+
+Si necesitas preparar otra instancia con los lotes de Lua adaptados, usa una carpeta de salida nueva y consulta primero las [decisiones y pruebas del perfil](docs/PRUEBAS-1.8.md).
+
+```bash
 python -m pip install lupa==2.9
 python migration/prepare.py --output out/qa-nueva --angelion-scripts
 ```
+
+El perfil utiliza el sistema NPC correspondiente a su configuración; no mezcles NPC XML y Crystal sin validar la compatibilidad.
+
+## 📁 Organización del proyecto
+
+| Directorio | Propósito |
+| :--- | :--- |
+| `src/`, `cmake/`, `vc18/` | Fuentes y proyectos de compilación del motor |
+| `data/` | Datapack: NPC, criaturas, acciones, misiones y catálogo ClientID |
+| `artifacts/` | Mapa comprimido, spawns, casas y fuentes del datapack original |
+| `migration/` | Materialización del mapa y adaptación reproducible |
+| `qa/` | Perfiles y pruebas de integración optativos |
+| `docs/`, `licenses/` | Documentación, auditorías y atribuciones |
+| `schema.sql` | Esquema MySQL/MariaDB sin datos de jugadores |
+
+## 📖 Documentación
+
+| Recurso | Qué contiene |
+| :--- | :--- |
+| [Arranque local](docs/ARRANQUE-LOCAL.md) | Compilación, base de datos, configuración y login |
+| [Estado de la base](docs/ESTADO.md) | Auditoría inicial del mapa y límites conocidos |
+| [Checklist de migración](docs/CHECKLIST-1.8.md) | Inventario y revisión de los scripts originales |
+| [UID y AID](docs/CHECK-UID-AID.md) | Selectores y referencias del mapa |
+| [NPC](docs/CHECK-NPC.md) | Revisión de personajes y ofertas |
+| [Scripts](docs/CHECK-SCRIPTS.md) | Inventario de los Lua de origen |
+| [Pruebas de QA](docs/PRUEBAS-1.8.md) | Decisiones y procedimientos de validación |
+| [Integridad de ramas](docs/INTEGRIDAD.md) | Revisiones y procedencia |
+| [Tutorial QA](qa/rook-zirella/README.md) | Preparación aislada del tutorial de Rookgaard |
+
+## 🧪 Filosofía de desarrollo
+
+- Mantener la jugabilidad clásica y restaurar las funciones originales.
+- Comprobar cada reparación con personajes de QA, incluyendo casos válidos, rechazos y persistencia.
+- Diferenciar una prueba aislada de un recorrido continuo y una integración de un despliegue.
+- Versionar cambios por lotes, sin incorporar indiscriminadamente archivos legados.
+
+## 🤝 Créditos y licencias
+
+- **Angelion Global original:** [Giorox / AngelionOT-Repo](https://github.com/Giorox/AngelionOT-Repo).
+- **Motor TFS 1.8, protocolo 8.60:** [Mateuzkl / Forgotten Server Downgrade](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60).
+- **Adaptación y mantenimiento:** [Javiieer](https://github.com/Javiieer).
+
+Consulta las [revisiones fijadas de origen](upstream.json) y las licencias conservadas en `licenses/`. Se respetan las atribuciones de los proyectos originales.
+
+---
+
+<div align="center">
+
+**ANGELION GLOBAL SERVER**  
+_El espíritu de Tibia 8.60, misión a misión._
+
+</div>

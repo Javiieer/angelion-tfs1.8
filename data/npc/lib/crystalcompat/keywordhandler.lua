@@ -39,7 +39,9 @@ if KeywordNode then
 			end
 		end
 
-		if self.action then
+		-- Travel actions (quest progress) belong to a successful paid trip, not the quote/failed attempt.
+		local deferredTravelAction = StdModule and self.callback == StdModule.travel
+		if self.action and not deferredTravelAction then
 			local player = Player(cid)
 			if player then
 				self.action(player)

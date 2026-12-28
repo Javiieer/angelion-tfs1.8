@@ -60,6 +60,7 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 local configMarks = {
+	{ mark = "bank", position = Position(32342, 32228, 7), markId = MAPMARK_DOLLAR, description = "Bank" },
 	{ mark = "shops", position = Position(32367, 32197, 7), markId = MAPMARK_BAG, description = "Shops" },
 	{ mark = "depot", position = Position(32321, 32212, 7), markId = MAPMARK_LOCK, description = "Depot" },
 	{ mark = "temple", position = Position(32369, 32241, 7), markId = MAPMARK_TEMPLE, description = "Temple" },
@@ -73,7 +74,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "map", "marks" }, message) then
+	if table.contains({ "map", "mark", "marks" }, message:lower()) then
 		npcHandler:say("Would you like me to mark locations like - for example - the depot, bank and shops on your map?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 then

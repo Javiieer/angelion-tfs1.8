@@ -79,6 +79,8 @@ if Modules == nil then
                 npcHandler:say(
                     "I am sorry, but I can only promote you once you have reached level " ..
                         parameters.level .. ".", cid)
+            elseif not promotion then
+                npcHandler:say("You cannot be promoted in your current vocation.", cid)
             elseif not player:removeTotalMoney(parameters.cost) then
                 npcHandler:say("You do not have enough money!", cid)
             else

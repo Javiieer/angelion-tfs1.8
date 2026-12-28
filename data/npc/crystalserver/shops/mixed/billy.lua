@@ -132,13 +132,27 @@ keywordHandler:addAliasKeyword({ "zerbrus" })
 
 -- Health Potion Quest
 local panKeyword = keywordHandler:addKeyword({ "pan" }, StdModule.say, { npcHandler = npcHandler, text = "Have you found a pan for me?" })
-panKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "A pan! At last! Take this in case you eat something my cousin has cooked.", reset = true }, function(player)
-	return player:getItemCount(3466) > 0
-end, function(player)
-	player:removeItem(3466, 1)
-	player:addItem(7876, 1)
-end)
-panKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Hey! You don't have one!", reset = true })
+panKeyword:addChildKeyword({ "yes" }, function(cid)
+	local player = Player(cid)
+	if not player or not npcHandler:isFocused(cid) then return false end
+	local message
+	if player:getItemCount(3466) < 1 then
+		message = "Hey! You don't have one!"
+	else
+		local reward = player:addItem(7876, 1, false)
+		if not reward then
+			message = "Make room for the potion first. Keep your pan for now."
+		elseif not player:removeItem(3466, 1) then
+			reward:remove()
+			message = "I couldn't make the exchange. Try again."
+		else
+			message = "A pan! At last! Take this in case you eat something my cousin has cooked."
+		end
+	end
+	npcHandler:resetNpc(cid)
+	npcHandler:say(message, cid)
+	return true
+end, { npcHandler = npcHandler })
 panKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Then go and look for one!", reset = true })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "HOW RUDE!")

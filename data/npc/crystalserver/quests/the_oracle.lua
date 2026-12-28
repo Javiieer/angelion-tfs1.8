@@ -45,129 +45,67 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-local vocation = {}
-local town = {}
-local config = {
-	towns = {
-		["venore"] = TOWNS_LIST.VENORE,
-		["thais"] = TOWNS_LIST.THAIS,
-		["carlin"] = TOWNS_LIST.CARLIN,
-	},
-	vocations = {
-		["sorcerer"] = {
-			text = "A SORCERER! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
-			vocationId = VOCATION.ID.SORCERER,
-		},
-		["druid"] = {
-			text = "A DRUID! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
-			vocationId = VOCATION.ID.DRUID,
-		},
-		["paladin"] = {
-			text = "A PALADIN! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
-			vocationId = VOCATION.ID.PALADIN,
-		},
-		["knight"] = {
-			text = "A KNIGHT! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
-			vocationId = VOCATION.ID.KNIGHT,
-		},
-		["monk"] = {
-			text = "A MONK! ARE YOU SURE? THIS DECISION IS IRREVERSIBLE!",
-			vocationId = VOCATION.ID.MONK,
-		},
-	},
-}
+-- Angelion 8.60 donor progression: the Oracle sends rookies to the Island
+-- of Destiny, where the four vocation masters handle the profession choice.
+local function eligible(player)
+    local rook = Town("Rookgaard")
+    return rook and player:getTown():getId() == rook:getId()
+        and player:getLevel() >= 8 and player:getLevel() <= 9
+        and player:getVocation():getId() == 0
+end
 
 local function greetCallback(npc, creature)
-	local playerId = creature:getId()
-	local player = Player(creature)
-	local level = player:getLevel()
-	local minLevelLeaveRook = configManager.getNumber(configKeys.MIN_LEVEL_LEAVE_ROOK)
-	local maxLevelLeaveRook = configManager.getNumber(configKeys.MAX_LEVEL_LEAVE_ROOK)
-
-	if level < minLevelLeaveRook then
-		npcHandler:say("CHILD! COME BACK WHEN YOU HAVE GROWN UP!", npc, creature)
-		npcHandler:resetNpc(creature)
-		return false
-	elseif level > maxLevelLeaveRook then
-		npcHandler:say(player:getName() .. ", I CAN'T LET YOU LEAVE - YOU ARE TOO STRONG ALREADY! \z
-		YOU CAN ONLY LEAVE WITH LEVEL " .. (maxLevelLeaveRook - 1) .. " OR LOWER.", npc, creature)
-		npcHandler:resetNpc(creature)
-		return false
-	elseif player:getVocation():getId() > VOCATION.ID.NONE then
-		npcHandler:say("YOU ALREADY HAVE A VOCATION!", npc, creature)
-		npcHandler:resetNpc(creature)
-		return false
-	else
-		npcHandler:setMessage(MESSAGE_GREET, player:getName() .. ", ARE YOU PREPARED TO FACE YOUR DESTINY?")
-	end
-	return true
+    local player = Player(creature)
+    if player:getLevel() < 8 then
+        npcHandler:say("CHILD! COME BACK WHEN YOU HAVE GROWN UP!", npc, creature)
+    elseif player:getLevel() > 9 then
+        npcHandler:say("YOU CAN ONLY LEAVE WITH LEVEL 9 OR LOWER.", npc, creature)
+    elseif not eligible(player) then
+        npcHandler:say("YOU CANNOT LEAVE ROOKGAARD AGAIN!", npc, creature)
+    else
+        return true
+    end
+    return false
 end
 
 local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if npcHandler:getTopic(playerId) == 0 then
-		if MsgContains(message, "yes") then
-			npcHandler:say("IN WHICH TOWN DO YOU WANT TO LIVE: {CARLIN}, {THAIS}, OR {VENORE}?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		end
-	elseif npcHandler:getTopic(playerId) == 1 then
-		local cityTable = config.towns[message:lower()]
-		if cityTable then
-			town[playerId] = cityTable
-			npcHandler:say("IN " .. string.upper(message) .. "! AND WHAT PROFESSION HAVE YOU CHOSEN: \z
-			{KNIGHT}, {PALADIN}, {SORCERER}, {DRUID} OR {MONK}?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		else
-			npcHandler:say("IN WHICH TOWN DO YOU WANT TO LIVE: {CARLIN}, {THAIS}, OR {VENORE}?", npc, creature)
-		end
-	elseif npcHandler:getTopic(playerId) == 2 then
-		local vocationTable = config.vocations[message:lower()]
-		if vocationTable then
-			npcHandler:say(vocationTable.text, npc, creature)
-			npcHandler:setTopic(playerId, 3)
-			vocation[playerId] = vocationTable.vocationId
-		else
-			npcHandler:say("{KNIGHT}, {PALADIN}, {SORCERER}, {DRUID}, OR {MONK}?", npc, creature)
-		end
-	elseif npcHandler:getTopic(playerId) == 3 then
-		if MsgContains(message, "yes") then
-			npcHandler:say("SO BE IT!", npc, creature)
-			player:setVocation(Vocation(vocation[playerId]))
-			player:setTown(Town(town[playerId]))
-			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-			player:teleportTo(Town(town[playerId]):getTemplePosition())
-			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-		else
-			npcHandler:say("THEN WHAT? {KNIGHT}, {PALADIN}, {SORCERER}, {DRUID} OR {MONK}?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		end
-	end
-	return true
+    local player = Player(creature)
+    local id = player:getId()
+    if not npcHandler:checkInteraction(npc, creature) then return false end
+    if not eligible(player) then
+        npcHandler:setTopic(id, 0)
+        return false
+    end
+    local text = message:lower():match("^%s*(.-)%s*$")
+    local topic = npcHandler:getTopic(id)
+    if topic == 0 and text == "yes" then
+        npcHandler:say("I WILL BRING YOU TO THE ISLAND OF DESTINY AND YOU WILL BE UNABLE TO RETURN HERE! ARE YOU SURE?", npc, creature)
+        npcHandler:setTopic(id, 1)
+    elseif topic == 1 and text == "yes" then
+        local island = Town("Island of Destiny")
+        local destination = island and island:getTemplePosition()
+        local tile = destination and Tile(destination)
+        if not tile or not tile:getGround() or tile:hasProperty(CONST_PROP_BLOCKSOLID) then
+            npcHandler:say("THE PATH IS NOT READY. TRY AGAIN LATER.", npc, creature)
+            return true
+        end
+        if not player:teleportTo(destination) then
+            npcHandler:say("THE PATH IS BLOCKED. TRY AGAIN LATER.", npc, creature)
+            return true
+        end
+        player:setTown(island)
+        npcHandler:setTopic(id, 0)
+        player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Welcome to the Island of Destiny. Walk north to meet the four vocation masters.")
+    elseif text == "no" then
+        npcHandler:setTopic(id, 0)
+        npcHandler:say("COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!", npc, creature)
+    end
+    return true
 end
 
-local function onAddFocus(npc, player)
-	local playerId = player:getId()
-	town[playerId] = 0
-	vocation[playerId] = 0
-end
-
-local function onReleaseFocus(npc, player)
-	local playerId = player:getId()
-	town[playerId] = nil
-	vocation[playerId] = nil
-end
-
-npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
+npcHandler:setMessage(MESSAGE_GREET, "|PLAYERNAME|, ARE YOU PREPARED TO FACE YOUR DESTINY?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!")
 
