@@ -69,7 +69,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local topic = npcHandler:getTopic(playerId)
-	if (topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26) and not string.lower(message):match("^%s*yes%s*$") then
+	if (topic == 21 or topic == 22 or topic == 23 or topic == 24 or topic == 25 or topic == 26 or topic == 27) and not string.lower(message):match("^%s*yes%s*$") then
 		npcHandler:setTopic(playerId, 0)
 	end
 
@@ -307,11 +307,13 @@ local function creatureSayCallback(npc, creature, type, message)
 				end
 			end
 		elseif npcHandler:getTopic(playerId) == 27 then
-			npcHandler:say("I grant you the title of Archpostman. You are a legend in our guild. As privilege of your newly aquired status you are allowed to make use of certain mailboxes in dangerous areas. Just look out for them and you'll see.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 5)
-			player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Door, 1)
-			player:addAchievement("Archpostman")
 			npcHandler:setTopic(playerId, 0)
+			if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission10) == 3 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 4 then
+				npcHandler:say("I grant you the title of Archpostman. You are a legend in our guild. As privilege of your newly aquired status you are allowed to make use of certain mailboxes in dangerous areas. Just look out for them and you'll see.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank, 5)
+				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Door, 1)
+				player:addAchievement("Archpostman")
+			end
 		elseif npcHandler:getTopic(playerId) == 28 then
 			npcHandler:say("Your eagerness is a virtue, young one, but first let's talk about advancement", npc, creature)
 			npcHandler:setTopic(playerId, 0)
