@@ -1,6 +1,6 @@
 -- Run against the generated event dispatcher and real baseline map contents.
 local env = ...
-local handlers,index,player,tiles,walls,puzzles,portals=table.unpack(env)
+local handlers,index,player,tiles,walls,puzzles,portals,creatures=table.unpack(env)
 local cid=Angelion18.client
 local pending,world,occupied={}, {}, {}
 local function key(p) return p.x..','..p.y..','..p.z end
@@ -28,6 +28,7 @@ local function object(id,p,uid,aid)
     function obj:getUniqueId() return self.uid end
     function obj:getActionId() return self.aid end
     function obj:setActionId(a) self.aid=a return true end
+    function obj:setAttribute(k,v) self[k]=v return true end
     function obj:setCustomAttribute(k,v) self[k]=v return true end
     function obj:getCustomAttribute(k) return self[k] end
     function obj:transform(i) self.id=i return true end
@@ -43,6 +44,9 @@ function Tile(p)
     local tile={items={}}
     world[k]=tile
     for _,id in ipairs(assert(tiles[k],k)) do object(id,p) end
+    function tile:getTopDownItem()
+        for i=#self.items,2,-1 do if not self.items[i].gone then return self.items[i] end end
+    end
     function tile:getGround() return self.items[1] end
     function tile:getCreatureCount() return occupied[k] and 1 or 0 end
     function tile:getItemById(id)
@@ -223,6 +227,78 @@ do
     end
     print("OK R6: POI stairs, six effects, three portals, Paradox key, crate and ladder ownership")
 end
+assert(load(load_source("check_routes.lua"),"@check_routes.lua"))(handlers,index,player,creatures,object,at,key,tick,pending)
+do
+    local run,lever=trigger("Use",11002)
+    local goal={32476,31904,6}
+    run()
+    assert(not get(goal,1386))
+    for _,x in ipairs({32478,32479,32481}) do
+        get({x,31900,6},1946):transform(cid(1945))
+    end
+    run()
+    assert(get(goal,1386) and lever.id==2773)
+    occupied[key(at(goal))]=true
+    run()
+    assert(get(goal,1386) and lever.id==2773)
+    occupied[key(at(goal))]=nil
+    run()
+    assert(not get(goal,1386) and lever.id==2772)
+    run()
+    get(goal,1386):remove()
+    local foreign=put(goal,1386)
+    run()
+    assert(not foreign.gone)
+end
+for _,spec in ipairs({
+    {11004,{32478,31904,4},32476,31900,{2682,2676,2679,2674,2681,2678}},
+    {11005,{32479,31904,3},32478,31903,{2628,2634}}
+}) do
+    local aid,goal,x,y,food=table.unpack(spec)
+    local run,lever=trigger("Use",aid)
+    local spots={}
+    for i,sid in ipairs(food) do
+        spots[i]={x+i-1,y,goal[3],sid}
+        run()
+        assert(not get(goal,1386) and lever.id==2772)
+        put(spots[i])
+    end
+    local cover=put(spots[1],2160)
+    run()
+    assert(not cover.gone and not get(goal,1386))
+    cover:remove()
+    local last=get(spots[#food])
+    last.aid=100
+    run()
+    assert(not get(goal,1386))
+    last.aid=0
+    local transform=lever.transform
+    lever.transform=function() return false end
+    run()
+    assert(not get(goal,1386))
+    lever.transform=transform
+    local remove=last.remove
+    last.remove=function() return false end
+    run()
+    assert(lever.id==2772 and not get(goal,1386))
+    for _,spot in ipairs(spots) do assert(get(spot)) end
+    last.remove=remove
+    run()
+    assert(get(goal,1386) and lever.id==2773)
+    for _,spot in ipairs(spots) do assert(not get(spot)) end
+    run()
+    if aid==11005 then
+        tick(45000) -- failed attempt must not remove the next cycle
+        assert(get(goal,1386))
+        occupied[key(at(goal))]=true
+        tick(45000)
+        assert(get(goal,1386))
+        occupied[key(at(goal))]=nil
+        tick(1000)
+    end
+    assert(lever.id==2772 and not get(goal,1386))
+end
+print("OK R7: Paradox switch pattern, both food levers, rollback, occupied and foreign ladders")
 trigger('StepIn',13003)()
 assert(get({32478,31902,7},1385))
 tick(45000)

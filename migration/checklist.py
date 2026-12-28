@@ -48,6 +48,7 @@ def generate(out):
         summary.append(f'| {group} | {counter.total()} | {done} | {previous} | {native} | {shared} | {reserve} | {counter.total()-done-native-reserve-shared} |')
     summary += ['', '[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · '
         '[Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · '
+        '[R7 · rutas y verificaciones](CAMBIOS-R7.md) · [60 orígenes y destinos](RUTAS-R7.md) · '
         '[Revisión de 44 Lua de R6](REVISION-R6.md) · [Pruebas y coordenadas de R6](CAMBIOS-R6.md) · '
         '[Revisión de 48 Lua de R5](REVISION-R5.md) · [Pruebas y coordenadas de R5](CAMBIOS-R5.md) · '
         '[Revisión de 108 Lua de R4](REVISION-R4.md) · [Pruebas y coordenadas de R4](CAMBIOS-R4.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)', '',
@@ -57,6 +58,7 @@ def generate(out):
         '- [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.',
         '- [x] R5 con dobles de Lua. Cíclope y amuleto de Koshei, caña mecánica, cuatro equivalencias nativas, accesos de jefes, Paradox y separación de perfiles Postman.',
         '- [x] R6 con dobles de Lua. 114 puertas, incluidas 20 postales, 60 transformaciones de ventana, cuatro alimentos, una vela, /cliport, POI y Paradox.',
+        '- [x] R7 con dobles de Lua. 42 registros de movimiento, seis portales de Inquisition, palanca 6076 y tres mecanismos de Paradox.',
         '- [ ] Las verificaciones dentro del juego quedan a cargo del dueño.', '',
         '## Pruebas con dobles de la API de TFS', '',
         'Las casillas marcadas acreditan solo el comportamiento descrito en Lua 5.5. '
@@ -130,6 +132,10 @@ def generate(out):
                     ('uid',51886,'StepOut'),('uid',14551,'StepIn'),('aid',16772,'StepIn'),
                     ('aid',16773,'StepIn'),('aid',16774,'StepIn')}:
                 status+=' · simulado · [R6](CAMBIOS-R6.md)'
+            route=data['quest_routes'].get(str(n))
+            if (r['kind']=='StepIn' and route and kind==route['selector']) or (
+                    r['kind']=='Use' and ((kind=='aid' and n in (11002,11004,11005)) or (kind=='uid' and n==6076))):
+                status+=' · simulado · [R7](CAMBIOS-R7.md)'
             if r.get('dynamic'):
                 status += ' · temporal'
             coords = ', '.join('/'.join(map(str,p))+f' ({i})' for p,i in r['anchors'])
@@ -163,6 +169,26 @@ def generate(out):
                 lines.append(f"- [ ] {n} · {coords}"+(' · duplicado' if kind=='uid' and len(entries)>1 else ''))
         lines.append('')
     write(report/'CHECK-UID-AID.md','\n'.join(lines))
+    lines=['# R7 · Rutas de Angelion 8.60','',
+           'Los 42 registros de movimiento cubren 60 orígenes. Se probaron con dobles. '
+           'Las casillas registran la revisión pendiente en el juego. [Alcance y reservas](CAMBIOS-R7.md).','',
+           '| Juego | Registro | x/y/z de origen | ClientID | x/y/z de llegada | Regla |',
+           '|---|---|---|---:|---|---|']
+    for key,route in sorted(data['quest_routes'].items(),key=lambda pair:int(pair[0])):
+        row,=[r for r in data['events'] if r['kind']=='StepIn' and r['number']==int(key)
+              and r['selector']==route['selector']]
+        rule='Paso'
+        if 'grant' in route:
+            rule=('Temporal 120 s · ' if route.get('temporary') else '')+f"Elevar 56123 a {route['grant']} si es menor"
+        if 'minimum' in route:
+            rule=f"56123 ≥ {route['minimum']}"
+        if 'book' in route:
+            rule='Portar Holy Tible 2836'
+        for p,cid in row['anchors']:
+            start='/'.join(map(str,p))
+            end='/'.join(map(str,route['dest']))
+            lines.append(f"| ☐ | {row['selector'].upper()} {key} | {start} | {cid} | {end} | {rule} |")
+    write(report/'RUTAS-R7.md','\n'.join(lines)+'\n')
     lines = ['# Archivos Lua de Giorox', '', 'La marca indica adaptación incluida en el lote. '
              'Los registros por tipo de ítem pendientes de cotejo se detallan en report.json. '
              'El nombre de la carpeta se conserva aunque el script ahora use una tabla o un evento común.', '']
@@ -248,7 +274,7 @@ def generate(out):
     for npc, direction, reason, offer in data['offers']:
         lines.append(f"- [ ] {npc} · {direction} · {reason} · {', '.join(offer)}")
     write(report/'CHECK-NPC.md','\n'.join(lines))
-    lines=['# Excepciones de Angelion tras R6','',
+    lines=['# Excepciones de Angelion tras R7','',
            '## Registros de ítem sin activar','',
            '| Evento | ServerID | ClientID | Archivo | Motivo |','|---|---:|---:|---|---|']
     for row in data['events']:

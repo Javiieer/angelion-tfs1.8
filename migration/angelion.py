@@ -444,6 +444,9 @@ npcHandler:addModule(FocusModule:new())"""
         if rel=='banutashortcut.lua' and kind=='StepIn':
             from recovered import shortcut
             return shortcut(code)
+        from quest_routes import FILES
+        if kind=='StepIn' and rel in FILES:
+            return 'return Angelion18.questRoute'
         special = mech.special(rel,kind,code)
         if special:
             return special
@@ -568,6 +571,9 @@ end"""
         registrations.append("Angelion18.blightwalker = dofile('data/angelion/blightwalker_bridge.lua')")
         registrations += ["Angelion18.mech = dofile('data/angelion/mechanisms.lua')",
                           "Angelion18.waves = dofile('data/angelion/waves.lua')","local callbacks = {}"]
+        from quest_routes import install as install_routes
+        self.routes,portals=install_routes(self)
+        registrations.append("Angelion18.questRoute = dofile('data/angelion/quest_routes.lua')")
         handlers = {}
         from previous_qa import install
         previous = install(self)
@@ -589,9 +595,7 @@ end"""
                     dynamic = rel == 'inq.lua' and 1001 <= n <= 1006
                     if dynamic:
                         # These AIDs are created on boss death. AID 1001 is also used by 350 unrelated items.
-                        portals = [(33157,31725), (33123,31689), (33194,31768),
-                                   (33235,31734), (33200,31704), (33107,31735)]
-                        anchors = [[[*portals[n-1001], 11], int(self.convert(9773))]]
+                        anchors = [[portals[n], self.ids[9773]]]
                     if n==60126 and selector=='aid' and rel.lower().endswith('pythiustherotten_enterance.lua'):
                         dynamic=True
                         anchors=[[[32551,31376,15],self.ids[1387]]]
@@ -742,7 +746,7 @@ end"""
         batch_r5=audit(self)
         from batch_r6 import audit as audit_r6
         batch_r6=audit_r6(self,batch_r5)
-        write(self.destination/'report.json', json.dumps(dict(batch_r6=batch_r6,batch_r5=batch_r5,batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
+        write(self.destination/'report.json', json.dumps(dict(quest_routes=self.routes,batch_r6=batch_r6,batch_r5=batch_r5,batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
               missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
         print(collections.Counter(self.files.values()).most_common(14))
         print('NPC XML', sum(v.startswith('data/') for v in self.npcs.values()), 'missing', self.missing)

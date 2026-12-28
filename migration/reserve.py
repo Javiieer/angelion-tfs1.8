@@ -79,6 +79,10 @@ def reserve(port):
         return true
     end
 end"""
+        if rel=='pitsofinferno/teleports.lua':
+            assert n in (28821,28822,28826)
+            module='-- No matching source tile in Angelion.\nreturn function() return false end'
+            row['reason']='El Lua define el destino, pero falta la casilla de origen con este AID.'
         if rel=='paradox_actions/paradox_reward.lua':
             # XML AIDs are not an ordering for Lua UIDs. Never infer a prize from the AID.
             assert 9901<=n<=9904

@@ -184,17 +184,6 @@ function M.bush()
     end
     return true
 end
-function M.food(_,item)
-    if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
-    local parts=match({{32478,31903,3,2628},{32479,31903,3,2634}})
-    local p={32479,31904,3}
-    if parts and not at(p,1386) and create(p,1386) then
-        consume(parts)
-        item:transform(cid(1946))
-        addEvent(revert,45000,p,1386)
-    end
-    return true
-end
 -- The old plate flags 1013 and 1014 also belong to Demon Oak. No reward is
 -- implied here: the unmarked chests and the two old prize lists disagree.
 local paradoxPlates={[11006]=32477,[11007]=32478,[11008]=32479,[11009]=32480}
@@ -577,24 +566,64 @@ function M.seals(player,item,points)
     end
     return true
 end
+-- Giorox Paradox levels 2, 4 and 5. Keep the movement plate with the
+-- same AID on floor 5 separate from the food lever on floor 4.
+local riddles={
+    [11002]={goal={32476,31904,6},x=32476,y=31900,items={1946,1946,1945,1945,1946,1945}},
+    [11004]={goal={32478,31904,4},x=32476,y=31900,items={2682,2676,2679,2674,2681,2678},effect=12},
+    [11005]={goal={32479,31904,3},x=32478,y=31903,items={2628,2634},effect=36,timed=true}
+}
+local cycle=0
+local function expireLadder(goal,token)
+    local obj=at(goal,1386)
+    if not obj or obj:getCustomAttribute(marker)~=token then return end
+    if not free(goal) then addEvent(expireLadder,1000,goal,token) return end
+    obj:remove()
+end
 function M.riddle(_,item)
-    local food=item:getActionId()==11004
-    local goal=food and {32478,31904,4} or {32476,31904,6}
-    local ladder=at(goal,1386)
+    local aid=item:getActionId()
+    local spec=riddles[aid]
+    local goal=spec.goal
     if item:getId()==cid(1946) then
-        if ladder then ladder:remove() end
+        if not spec.timed and (not free(goal) or not removeLadder(goal,1386,aid)) then return true end
         item:transform(cid(1945))
-    elseif not ladder then
-        local sequence=food and {2682,2676,2679,2674,2681,2678} or {1946,1946,1945,1945,1946,1945}
-        local objects={}
-        for i,sid in ipairs(sequence) do
-            objects[i]=at({32475+i,31900,goal[3]},sid)
-            if not objects[i] then return true end
+        return true
+    end
+    if item:getId()~=cid(1945) or not free(goal) or at(goal,1386) then return true end
+    local items,places={},{}
+    for i,sid in ipairs(spec.items) do
+        local point=Position(spec.x+i-1,spec.y,goal[3])
+        local tile=Tile(point)
+        if not tile then return true end
+        local obj
+        if spec.effect then obj=tile:getTopDownItem() else obj=tile:getItemById(cid(sid)) end
+        if not obj or obj:getId()~=cid(sid) then return true end
+        if spec.effect then
+            local uid=obj:getUniqueId()
+            if tile:getCreatureCount()>0 or obj:getActionId()~=0 or (uid>0 and uid<=65535) then return true end
         end
-        if create(goal,1386) then
-            if food then consume(objects) end
-            item:transform(cid(1946))
+        items[i],places[i]=obj,point
+    end
+    cycle=cycle+1
+    local token=spec.timed and ("11005-"..cycle) or aid
+    local ladder=makeLadder(goal,1386,token)
+    if not ladder then return true end
+    if not item:transform(cid(1946)) or item:getId()~=cid(1946) then ladder:remove() return true end
+    if spec.timed and not addEvent(expireLadder,45000,goal,token) then
+        ladder:remove()
+        item:transform(cid(1945))
+        return true
+    end
+    if spec.effect then
+        for i,obj in ipairs(items) do
+            if not obj:remove(1) then
+                ladder:remove()
+                item:transform(cid(1945))
+                for j=1,i-1 do Game.createItem(cid(spec.items[j]),1,places[j]) end
+                return true
+            end
         end
+        for _,point in ipairs(places) do point:sendMagicEffect(spec.effect) end
     end
     return true
 end

@@ -16,7 +16,7 @@ El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque
 | weapons | 4 | 0 | 0 | 3 | 0 | 0 | 1 |
 | Total | 1219 | 932 | 43 | 177 | 61 | 40 | 9 |
 
-[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [Revisión de 44 Lua de R6](REVISION-R6.md) · [Pruebas y coordenadas de R6](CAMBIOS-R6.md) · [Revisión de 48 Lua de R5](REVISION-R5.md) · [Pruebas y coordenadas de R5](CAMBIOS-R5.md) · [Revisión de 108 Lua de R4](REVISION-R4.md) · [Pruebas y coordenadas de R4](CAMBIOS-R4.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)
+[UID y AID con coordenadas, premios y storages](CHECK-UID-AID.md) · [Todos los Lua](CHECK-SCRIPTS.md) · [NPC y ofertas](CHECK-NPC.md) · [R7 · rutas y verificaciones](CAMBIOS-R7.md) · [60 orígenes y destinos](RUTAS-R7.md) · [Revisión de 44 Lua de R6](REVISION-R6.md) · [Pruebas y coordenadas de R6](CAMBIOS-R6.md) · [Revisión de 48 Lua de R5](REVISION-R5.md) · [Pruebas y coordenadas de R5](CAMBIOS-R5.md) · [Revisión de 108 Lua de R4](REVISION-R4.md) · [Pruebas y coordenadas de R4](CAMBIOS-R4.md) · [Cambios y pruebas R3](CAMBIOS-R3.md) · [Equipo y campos](MOVIMIENTOS-R3.md) · [Verificación offline R2](CAMBIOS-R2.md) · [Lista con coordenadas](RUTA-DOT.md) · [Excepciones](EXCEPCIONES-R2.md)
 
 - [x] Dobles de Lua. Nueve mecanismos temporizados, 18 controles de barreras, seis palancas de muros del PR #10 y cinco cambios de suelo.
 - [x] Dobles de Lua. Portales de DCQ, entrada de Pythius, Paradox, piedra de POI, espejo de Bazir y controles de acceso a comandos.
@@ -24,6 +24,7 @@ El conteo usa archivos Lua de Giorox. Cada archivo se cuenta una sola vez aunque
 - [x] R4 con dobles de Lua. Puente de Rookgaard, 91 máquinas, caña, comandos, cola de NPC, dos variantes de addons, ocho hechizos, Koshei, lava, Lighthouse, Banuta, doce placas de Paradox y permisos de jefe.
 - [x] R5 con dobles de Lua. Cíclope y amuleto de Koshei, caña mecánica, cuatro equivalencias nativas, accesos de jefes, Paradox y separación de perfiles Postman.
 - [x] R6 con dobles de Lua. 114 puertas, incluidas 20 postales, 60 transformaciones de ventana, cuatro alimentos, una vela, /cliport, POI y Paradox.
+- [x] R7 con dobles de Lua. 42 registros de movimiento, seis portales de Inquisition, palanca 6076 y tres mecanismos de Paradox.
 - [ ] Las verificaciones dentro del juego quedan a cargo del dueño.
 
 ## Pruebas con dobles de la API de TFS
