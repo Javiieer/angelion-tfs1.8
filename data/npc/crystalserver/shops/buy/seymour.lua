@@ -98,12 +98,30 @@ ratKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, tex
 
 -- Quest
 local boxKeyword = keywordHandler:addKeyword({ "box" }, StdModule.say, { npcHandler = npcHandler, text = "Do you have a suitable present box for me?" })
-boxKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "THANK YOU! Here is a helmet that will serve you well.", reset = true }, function(player)
-	return player:getItemCount(2856) > 0
-end, function(player)
-	player:removeItem(2856, 1)
-	player:addItem(3374, 1)
-end)
+boxKeyword:addChildKeyword({ "yes" }, function(cid)
+	local player = Player(cid)
+	if not player or not npcHandler:isFocused(cid) then return false end
+	local message
+	local box = player:getItemById(2856, true)
+	if not box then
+		message = "HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!"
+	elseif box:isContainer() and box:getSize() > 0 then
+		message = "Please empty your present box before the exchange."
+	else
+		local reward = player:addItem(3374, 1, false)
+		if not reward then
+			message = "Make room for the helmet first. Keep your present box for now."
+		elseif not box:remove() then
+			reward:remove()
+			message = "I couldn't make the exchange. Try again."
+		else
+			message = "THANK YOU! Here is a helmet that will serve you well."
+		end
+	end
+	npcHandler:resetNpc(cid)
+	npcHandler:say(message, cid)
+	return true
+end, { npcHandler = npcHandler })
 boxKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!", reset = true })
 
 keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I would like to send our king a little present but I do not have a suitable box. If you find a nice box, please bring it to me." }, function(player)
