@@ -1,0 +1,130 @@
+local _ENV = Angelion18.environment()
+local keywordHandler = KeywordHandler:new()
+local npcHandler = NpcHandler:new(keywordHandler)
+NpcSystem.parseParameters(npcHandler)
+local talkState = {}
+local storage = 72372
+local products = {Angelion18.client(11109), Angelion18.client(5876), Angelion18.client(5878)}
+local crest = Angelion18.client(11111)
+function onCreatureAppear(cid) npcHandler:onCreatureAppear(cid) end
+function onCreatureDisappear(cid) npcHandler:onCreatureDisappear(cid) end
+function onCreatureSay(cid, type, msg) npcHandler:onCreatureSay(cid, type, msg) end
+function onThink() npcHandler:onThink() end
+
+local function clear(cid)
+    talkState[cid] = nil
+    return true
+end
+
+-- Reserve one exact, non-stackable reward in inventory before consuming any
+-- input. If space is tight, ask for room rather than dropping it on the map.
+-- The input ledger restores exact stock stack counts on a failed native debit.
+local function deliver(player)
+    local before, beforeCrest = {}, player:getItemCount(crest)
+    for _, id in ipairs(products) do
+        before[id] = player:getItemCount(id)
+        if before[id] < 5 then
+            return false, "You don't have the neccessary items"
+        end
+    end
+    local reward = Game.createItem(crest, 1)
+    if not reward then return false, "You do not have enough room or capacity." end
+    if player:addItemEx(reward, false) ~= RETURNVALUE_NOERROR then
+        reward:remove()
+        return false, "You do not have enough room or capacity."
+    end
+    local function rollback()
+        local restored = reward:remove()
+        for _, id in ipairs(products) do
+            local missing = before[id] - player:getItemCount(id)
+            if missing > 0 then player:addItemExact(id, missing) end
+            restored = restored and player:getItemCount(id) == before[id]
+        end
+        assert(restored and player:getItemCount(crest) == beforeCrest, "Ulala: exact rollback failed")
+    end
+    if player:getItemCount(crest) ~= beforeCrest + 1 then
+        rollback()
+        return false, "You do not have enough room or capacity."
+    end
+    for _, id in ipairs(products) do
+        if not player:removeItem(id, 5) or player:getItemCount(id) ~= before[id] - 5 then
+            rollback()
+            return false, "You don't have the neccessary items"
+        end
+    end
+    -- Stage2 and XP belong only to a completed, inventory-only delivery.
+    player:setStorageValue(storage, 2)
+    if player:getStorageValue(storage) ~= 2 then
+        rollback()
+        return false, "Please try again."
+    end
+    if not player:addExperience(10000) then
+        player:setStorageValue(storage, 1)
+        rollback()
+        return false, "Please try again."
+    end
+    return true
+end
+
+local function creatureSayCallback(cid, type, msg)
+    if not npcHandler:isFocused(cid) then return false end
+    local player = Player(cid)
+    if not player or not player:isPlayer() then return false end
+    local stage = player:getStorageValue(storage)
+    local word = msg:lower():match("^%s*(.-)%s*$")
+    if word == "quest" then
+        clear(cid)
+        npcHandler:say("I need to get my hands on some creature products, would you help?", cid)
+    elseif word == "mission" then
+        clear(cid)
+        if stage == -1 then
+            npcHandler:say({"Oh I am in need of {5 orc tooth}, {5 lizard leather} and {5 minotaur leather}, please bring me these products as fast as possible and Ill reward you somehow. ...", "Would you help me out, please?"}, cid)
+            talkState[cid] = 1
+        elseif stage == 1 then
+            npcHandler:say("Bring me 5 orc tooth, 5 lizard leather and 5 minotaur leather. Say {products} when you are ready.", cid)
+        elseif stage == 2 then
+            npcHandler:say("Thank you, you have already brought me the products.", cid)
+        end
+    elseif word == "products" or word == "creature products" or word == "orc tooth" or word == "lizard leather" or word == "minotaur leather" then
+        clear(cid)
+        if stage == 1 then
+            npcHandler:say("Have you brought all 5 orc tooth, 5 lizard leather and 5 minotaur leather?", cid)
+            talkState[cid] = 2
+        elseif stage == 2 then
+            npcHandler:say("Thank you, you have already brought me the products.", cid)
+        else
+            npcHandler:say("Talk to me about your {mission} first.", cid)
+        end
+    elseif word == "yes" then
+        local pending = talkState[cid]
+        clear(cid)
+        if pending == 1 and stage == -1 then
+            player:setStorageValue(storage, 1)
+            npcHandler:say("Thank you, please hurry up and get me them!", cid)
+        elseif pending == 2 and stage == 1 then
+            local ok, message = deliver(player)
+            if ok then
+                npcHandler:say("Thank you for bringing me the products, here take this crest to show that you have proven yourself a worthy dryad.)", cid)
+            else
+                npcHandler:say(message, cid)
+            end
+        end
+    elseif word == "no" then
+        clear(cid)
+        npcHandler:say("Then not.", cid)
+    else
+        clear(cid)
+        -- Unrelated conversation is never an implicitly confirmed delivery.
+    end
+    return true
+end
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:setCallback(CALLBACK_GREET, clear)
+npcHandler:setCallback(CALLBACK_FAREWELL, clear)
+npcHandler:setCallback(CALLBACK_CREATURE_DISAPPEAR, clear)
+npcHandler:addModule(FocusModule:new())
+_G.onCreatureAppear = onCreatureAppear
+_G.onCreatureDisappear = onCreatureDisappear
+_G.onCreatureSay = onCreatureSay
+_G.onThink = onThink
