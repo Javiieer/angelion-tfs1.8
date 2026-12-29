@@ -66,6 +66,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Banuta: atajo de The Many | ✅ Desbloqueo mediante huevo, consumo único, rechazo sin permiso y tres accesos y cuatro portales profundos comprobados por tramos |
 | Koshei: páginas y reloj solar | 🟡 Tres páginas íntegras, capacidad, combinación de estatuas, apertura/repetición y reinicio comprobados por tramos; recorrido continuo pendiente |
 | Zao: transportes de palanca | ✅ Cuatro traslados, plataforma vacía y ocupada comprobados con jugadores de QA; recorrido natural pendiente |
+| Zao: elevador de misión | ✅ Ida y vuelta reales con el mismo personaje de QA; posición guardada |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -160,6 +161,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Dreamer's Challenge: rompecabezas elemental](https://github.com/Javiieer/angelion-tfs1.8/pull/69), reconoce la runa de fuego y restaura el mecanismo tras cruzar.
 - [Cathedral: seis palancas y cierre automático](https://github.com/Javiieer/angelion-tfs1.8/pull/50), restaura la apertura del portal y su cierre después del tiempo previsto.
 - [Piano y cuatro versos](https://github.com/Javiieer/angelion-tfs1.8/pull/70), repara la lectura de versos y el acceso cuando se completan.
+- [Zao: elevador de ida y vuelta](https://github.com/Javiieer/angelion-tfs1.8/pull/71), restaura ambos controles y sus destinos originales.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
