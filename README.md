@@ -58,7 +58,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
 | Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; Azerus y Palimuth aparecen y dialogan en perfil optativo; reconstrucción histórica y recorrido natural pendientes |
 | Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
-| Children of the Revolution | 🟡 Cuatro oleadas cronometradas, portal y limpieza; diálogos de Zalamon, cancelación y recompensa segura comprobados por tramos; recorrido completo pendiente |
+| Children of the Revolution | 🟡 Cuatro oleadas, portal, inicio, librero y confirmación real de Zalamon, cancelación y premio seguro comprobados por tramos; recorrido completo pendiente |
 | Pythius the Rotten | 🟡 Apertura, entrada, rechazo por nivel/progreso/ocupación y jefe único comprobados; traslado de objetos y salida pendientes |
 | Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
 | What a Foolish Quest: The Count y Pirate Ghost | 🟡 Ofrendas, rechazos, invocaciones, consumo y muro temporal comprobados por tramos; recorrido completo pendiente |
@@ -68,7 +68,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Zao: transportes de palanca | ✅ Cuatro traslados, plataforma vacía y ocupada comprobados con jugadores de QA; recorrido natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
-| Unnatural Selection: danza | ✅ 16 pasos, señales, reinicio y restricciones de progreso comprobados; recorrido completo pendiente |
+| Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
 | Bright Sword / Oil Lever / puente AB | 🟡 Ofrenda, aceite y apertura/cierre de mecanismos comprobados por tramos; temporizador y recorrido pendientes |
 | Fibula y Ancient Temple | ✅ Llaves obtenidas, rechazo de llave incorrecta, apertura, cierre y bloqueo comprobados por tramos |
 | Black Knight | 🟡 Llave, puerta, Crown Shield y Crown Armor comprobados por tramos; recorrido y combate pendientes |
@@ -84,7 +84,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ceiron: addon Druid | ✅ Atuendo clásico, materiales, premium, cancelación y persistencia comprobados |
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
-| Dreamer's Challenge | 🟡 Generador de fichas, reinicio y repetición comprobados; rompecabezas posteriores pendientes |
+| Dreamer's Challenge | 🟡 Generador y primer rompecabezas: nueve fichas, rechazo de combinación incompleta, portal y tránsito comprobados; resto pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -153,6 +153,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Zalamon: diálogo y recompensa segura](https://github.com/Javiieer/angelion-tfs1.8/pull/64), respeta la cancelación y permite volver a reclamar cuando haya espacio.
 - [Henricus: inicio y entrega segura](https://github.com/Javiieer/angelion-tfs1.8/pull/65), respeta la cancelación y entrega el agua bendita sin perderla al llenar el inventario.
 - [Dreamer's Challenge: palanca de fichas](https://github.com/Javiieer/angelion-tfs1.8/pull/66), restaura la generación y el reinicio del mecanismo.
+- [Children of the Revolution y Unnatural Selection](https://github.com/Javiieer/angelion-tfs1.8/pull/67), recupera el librero para Zalamon y la interacción del cristal en la etapa correcta.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
