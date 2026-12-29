@@ -109,16 +109,30 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Fibula y Ancient Temple | ✅ Llaves obtenidas, rechazo de llave incorrecta, apertura, cierre y bloqueo comprobados por tramos |
 | Black Knight | 🟡 Llave, puerta, Crown Shield y Crown Armor comprobados por tramos; recorrido y combate pendientes |
 | Orc Fortress, Necromancer y Explorer | ✅ Recompensas, contenido exacto, capacidad y persistencia comprobados por tramos |
-| Cofres clásicos de recompensa | 🟡 22 interacciones recuperadas mediante la corrección compartida; siete cofres anteriormente inactivos comprobados en juego, con premio único y persistencia; restantes variantes pendientes |
+| Cofres clásicos de recompensa | 🟡 22 interacciones recuperadas mediante la corrección compartida; doce cofres anteriormente inactivos comprobados en juego, con premio único y persistencia; restantes variantes pendientes |
 | Cofre de katana | ✅ Tramo de escaleras, tres combates reales, puerta, cofre y regreso comprobados con un caballero QA; recorrido previo al punto de entrada pendiente |
 | Cofre de Viking Helmet | ✅ Ruta local de escaleras, puerta, combate, premio único y regreso comprobados; recorrido previo al punto de entrada pendiente |
 | Rookgaard: cofres Doublet y salmón | ✅ Dos tramos locales con escaleras, combates reales, premios únicos y regreso comprobados; recorrido previo a cada punto de entrada pendiente |
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
+| Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
+| Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
+| Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |
+| Pan clásico | 🟢 Elaboración y consumo de ingredientes comprobados |
+| Máquinas y carros | 🟢 Tres mecanismos y tres recorridos representativos comprobados; variantes restantes pendientes |
+| Gemas y caña | 🟢 Cuatro rituales representativos de gemas y un mecanismo de caña comprobados |
+| Uzgod | ✅ Intercambio original, confirmación, materiales y capacidad comprobados |
+| Lee’Delle | ✅ Intercambio repetible, capacidad y comercio original comprobados |
+| Chester Kahs | ✅ Intercambio repetible, forma original del anillo y capacidad comprobados |
+| Al Dee | ✅ Trueque de hacha por pico, repetición y tienda clásica comprobados |
+| Shirith | ✅ Compra original de llave, precio, cambio y repetición comprobados; recorrido de puerta pendiente |
+| Multiherramientas | ✅ Tres herramientas: rechazo durante atasco y recuperación natural comprobados |
+| Escaleras y trampillas | 🟢 Orientación al subir, retorno y rechazo correcto en tres representantes |
+| Natación | 🟢 Entrada y salida del agua en cuatro direcciones, apariencia normal y persistencia comprobadas |
 | Rookgaard: cofres de libro y antorcha | ✅ Tramo local de escaleras, dos premios únicos y regreso comprobados; recorrido previo pendiente |
 | Tumba: tres cofres clásicos | ✅ Tramo de entrada, dos combates reales, tres premios (incluido amuleto con cinco cargas) y regreso comprobados; recorrido previo pendiente |
 | Rituales elementales | 🟡 Cuatro representantes (energía, hielo, tierra y fuego) verificados; consumo, rechazo de repetición, expiraciones naturales y reinicio comprobados; variantes restantes y jefes pendientes |
 | Troll Sabotage | ✅ Ambos saltos con Haste real y rechazo sin velocidad adicional comprobados |
-| Skjaar | ✅ Compra y repetición legítima, cancelación, dinero insuficiente e inventario lleno comprobados |
+| Skjaar | ✅ Compra y repetición legítima, cancelación, dinero insuficiente, inventario lleno y tramo local de acceso a dos cofres comprobados |
 | Elvenhair Rope | ✅ Inicio desde personaje nuevo, collar y entrega a Jerom verificados por tramos; recorrido natural pendiente |
 | Marina: Silk Yarn | ✅ Panales, fabricación, cancelación e inventario lleno comprobados |
 | Demon Oak: Oldrak | 🟡 Preparación, pago, cambio y entrega del hacha comprobados; combate y recorrido pendientes |
@@ -224,6 +238,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Sandra: canje de frascos](https://github.com/Javiieer/angelion-tfs1.8/pull/103), entrega el boleto original y conserva las reglas del sorteo.
 - [Hjaern: dos addons Norse clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/104), conserva los materiales originales y comercio.
 - [Willie: misión de Rookgaard](https://github.com/Javiieer/angelion-tfs1.8/pull/105), conserva el trueque original y la tienda.
+- [Ocho correcciones de jugabilidad clásica](https://github.com/Javiieer/angelion-tfs1.8/pull/106): Uzgod, Lee’Delle, Chester Kahs, Al Dee, Shirith, multiherramientas, escaleras y natación. Conserva recompensas, comercio y apariencia originales.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
