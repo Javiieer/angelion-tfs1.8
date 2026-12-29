@@ -49,6 +49,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Demodras y Tiquandas Revenge | 🟡 Acceso, rechazo sin permiso, aparición, salida y rechazo de reutilización comprobados con progreso de prueba; desbloqueo natural y combate pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
+| Inquisition: muros protectores | 🟢 Las cuatro palancas y 44 celdas comprobadas: restauran la protección contra proyectiles sin permitir el paso a través del muro |
 | Pits of Inferno: premios | 🟡 Nueve recompensas originales comprobadas, tres armas mutuamente excluyentes, Soft Boots y recompensas compuestas con persistencia; recorrido completo pendiente |
 | Pits of Inferno: mecanismos | 🟡 Cuatro paredes, dos piedras, dos puentes y estalagmita comprobados: apertura, cierre manual o remoto, paso seguro y restauración; recorrido completo pendiente |
 | Dragonlord: ofrenda | 🟢 Consumo de la ofrenda, destino correcto y retorno sin ella comprobados por separado |
@@ -157,6 +158,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Altares elementales: requisitos originales](https://github.com/Javiieer/angelion-tfs1.8/pull/74), respeta nivel y premium de ambos tipos de vocación.
 - [POI: entrega de Soft Boots](https://github.com/Javiieer/angelion-tfs1.8/pull/75), registra la recompensa correctamente y conserva el equipo existente.
 - [Gremio de hechiceros: casillas originales](https://github.com/Javiieer/angelion-tfs1.8/pull/76), restaura la activación y el rechazo por vocación.
+- [Inquisition: muros protectores](https://github.com/Javiieer/angelion-tfs1.8/pull/77), restaura la alternancia original entre barandillas y muros.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
