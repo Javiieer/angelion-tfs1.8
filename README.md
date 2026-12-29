@@ -47,9 +47,11 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
+| Demodras y Tiquandas Revenge | 🟡 Acceso, rechazo sin permiso, aparición, salida y rechazo de reutilización comprobados con progreso de prueba; desbloqueo natural y combate pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
 | Pits of Inferno: premios | 🟡 Nueve recompensas originales comprobadas, tres armas mutuamente excluyentes, Soft Boots y recompensas compuestas con persistencia; recorrido completo pendiente |
-| Pits of Inferno: mecanismos | 🟡 Cuatro paredes, piedra, dos puentes y estalagmita comprobados: apertura, paso, cierre seguro y restauración; recorrido completo pendiente |
+| Pits of Inferno: mecanismos | 🟡 Cuatro paredes, dos piedras, dos puentes y estalagmita comprobados: apertura, cierre manual o remoto, paso seguro y restauración; recorrido completo pendiente |
+| Dragonlord: ofrenda | 🟢 Consumo de la ofrenda, destino correcto y retorno sin ella comprobados por separado |
 | Pits of Inferno: teletransportes | 🟢 Tres accesos adicionales comprobados por tramos, con llegada y posición guardadas |
 | Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
