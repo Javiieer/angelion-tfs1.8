@@ -84,6 +84,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Farmine: Swolt | ✅ Intercambio de planta de arroz madura por diez bolas de arroz, requisito original de misión, confirmación, capacidad y tienda comprobados; adquisición natural pendiente |
 | Aldo | ✅ Reparación clásica de soft boots por 10.000 de oro con confirmación explícita; carga parcial, rechazo de botas llenas, tienda de seis productos y persistencia comprobadas. Adquisición y expiración completa pendientes |
 | Primera varita/bastón | ✅ Entrega original con confirmación y espacio de inventario; los 13 vendedores, las cuatro vocaciones mágicas, persistencia y comercio por muestra comprobados |
+| Runas de campo | ✅ Fire Field y Energy Field diferenciadas en los 13 comercios, precios clásicos y seis compras con persistencia comprobadas; uso de las runas pendiente |
 | Banshee Queen: addon Wizard | ✅ Ambos looks clásicos, entrega de 50 orquídeas, requisitos, rechazo de cobros repetidos y persistencia comprobados; adquisición natural pendiente |
 | Lynda: addon Mage | ✅ Ambos looks clásicos, 13 materiales, entrega única y recuperación del premio anterior comprobados; Summoner y adquisición natural pendientes |
 | Zoltan: sombrero Mage | ✅ Ambos looks clásicos, entrega única de Ferumbras' hat y recuperación del premio anterior comprobadas; diálogo Paradox preservado |
@@ -258,6 +259,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Swolt y Filled Jalapeño Peppers](https://github.com/Javiieer/angelion-tfs1.8/pull/111), conserva el intercambio original y la expresión de la comida clásica.
 - [Aldo](https://github.com/Javiieer/angelion-tfs1.8/pull/112), conserva la reparación original de soft boots y el comercio normal.
 - [Primeras varitas y bastones](https://github.com/Javiieer/angelion-tfs1.8/pull/113), conserva los regalos clásicos y evita que se pierdan si falta espacio.
+- [Runas de campo](https://github.com/Javiieer/angelion-tfs1.8/pull/114), restaura las ofertas distintas y sus precios originales.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
