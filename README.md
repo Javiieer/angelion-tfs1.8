@@ -84,7 +84,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ceiron: addon Druid | ✅ Atuendo clásico, materiales, premium, cancelación y persistencia comprobados |
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
-| Dreamer's Challenge | 🟡 Generador, rompecabezas de nueve fichas y elemental: ofrendas, rechazos, portales y tránsito comprobados; demás mecanismos pendientes |
+| Dreamer's Challenge | 🟡 Generador, dos rompecabezas, pilares, cuatro interruptores cronometrados y portales verificados por tramos; recorrido completo y demás mecanismos pendientes |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
