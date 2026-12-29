@@ -307,6 +307,35 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Simon the Beggar.lua':
+            # Only the two original addon hand-ins: premium, existing stock
+            # base, exact receipts and materials. Preserve unbound lore
+            # function and unrelated original Fibula key dialogue byte exact.
+            assert code.count('if isPremium(cid) then')==2
+            assert code.count('doPlayerRemoveMoney(cid,20000)')==1
+            assert 'doPlayerRemoveMoney(cid,800)' in code and 'doSetItemActionId(item, 3940)' in code
+            q=lambda value: '"'+value.replace('"','\"')+'"'
+            offers=[]
+            for var,key,bit,words,materials,price,prompt,success in (
+                ('fbeggar',22029,1,('addon','dress'),((5883,100),),20000,
+                 'For the small fee of 20000 gold pieces I will help you mix this potion. Just bring me 100 pieces of ape fur, which are necessary to create this potion. ...Do we have a deal?',
+                 'Ah, right! The beggar beard or beggar dress! Here you go.'),
+                ('sbeggar',22030,2,('staff',),((6107,1),),0,
+                 "To get beggar staff you need to give me simon the beggar's staff. Do you have it with you?",
+                 'Ah, right! The Beggar Staff! Here you go.')):
+                assert re.search(r'\b'+var+r'\s*=\s*'+str(key),code)
+                assert f'setPlayerStorageValue(cid,{var},1)' in code
+                assert f'doPlayerAddOutfit(cid, 153, {bit})' in code and f'doPlayerAddOutfit(cid, 157, {bit})' in code
+                for item, amount in materials: assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+                for word in words: assert "addKeyword({'"+word+"'}" in code
+                assert prompt.replace("'", "\\'") in code and success in code
+                rows=','.join('{'+str(i)+','+str(n)+'}' for i,n in materials)
+                offers.append('{key='+str(key)+',male=153,female=157,bit='+str(bit)+',price='+str(price)+',words={'+','.join(q(w) for w in words)+'},materials={'+rows+'},prompt='+q(prompt)+',success='+q(success)+'}')
+            a,b=code.index('function BeggarFirst('),code.index('function key(')
+            snippet=(LUA/'beggar_addon.lua').read_text('utf8').replace('@OFFERS@','{'+','.join(offers)+'}')
+            code=code[:a]+snippet+'\n'+code[b:]
+            a,b=code.index('node1 = keywordHandler:addKeyword'),code.index('node4 = keywordHandler:addKeyword')
+            code=code[:a]+code[b:]
         if name == 'data/npc/scripts/Bozo.lua':
             # Original two Jester addons: exact carried 10000 gold plus
             # original materials; base must already exist in native stock.
