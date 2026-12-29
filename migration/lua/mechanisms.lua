@@ -102,10 +102,31 @@ local function floorPieces(base)
     end
     return pieces
 end
+-- Dreamer AID51061 asks for a fire field on this exact plate. The
+-- donor 1492 maps to persistent 2123, but stock 3188 creates full
+-- 2118 (PvP), converted by native combat to 21465 in no-PvP. Preserve
+-- the donor ID and accept only these two authentic full-field variants.
+local function matchDreamerElements(list)
+    local parts={}
+    for i,p in ipairs(list) do
+        local obj=at(p) or (p[5] and at(p,p[5]))
+        if not obj and i==3 and p[1]==32884 and p[2]==32270 and p[3]==14 and p[4]==1492 then
+            local tile=Tile(pos(p))
+            if tile then obj=tile:getItemById(21465) or tile:getItemById(2118) end
+        end
+        if not obj then return end
+        parts[i]=obj
+    end
+    return parts
+end
 function M.puzzle(player,item)
     if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
-    local spec=puzzles[item:getActionId()]
-    local n,parts=spec[1],match(spec[2])
+    local number=item:getActionId()
+    local spec=puzzles[number]
+    local n=spec[1]
+    local parts
+    if number==51061 and n==2223 then parts=matchDreamerElements(spec[2])
+    else parts=match(spec[2]) end
     local p=portals[n]
     if not parts or at(p,1387) or not free(p) then return true end
     local rock,tiles=at(p,1355),floorPieces(3728)
