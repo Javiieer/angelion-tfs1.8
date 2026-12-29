@@ -115,6 +115,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Orc Fortress, Necromancer y Explorer | ✅ Recompensas, contenido exacto, capacidad y persistencia comprobados por tramos |
 | Cofres clásicos de recompensa | 🟡 22 interacciones recuperadas mediante la corrección compartida; doce cofres anteriormente inactivos comprobados en juego, con premio único y persistencia; restantes variantes pendientes |
 | Cofre de katana | ✅ Tramo de escaleras, tres combates reales, puerta, cofre y regreso comprobados con un caballero QA; recorrido previo al punto de entrada pendiente |
+| Cofre de caña de pescar | 🟢 Acceso local, premio único, progreso independiente de la katana y guardado comprobados; recorrido natural completo pendiente |
 | Cofre de Viking Helmet | ✅ Ruta local de escaleras, puerta, combate, premio único y regreso comprobados; recorrido previo al punto de entrada pendiente |
 | Rookgaard: cofres Doublet y salmón | ✅ Dos tramos locales con escaleras, combates reales, premios únicos y regreso comprobados; recorrido previo a cada punto de entrada pendiente |
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
