@@ -580,7 +580,7 @@ end"""
                 end_fx = 'doSendMagicEffect(fromPosition, CONST_ME_SOUND_GREEN)'
                 assert code.count(call) == code.count(end_fx) == 1
                 code = code.replace(call, 'local moved = ' + call).replace(end_fx, end_fx + '\n            return moved')
-            if rel in ('bookcase.lua', 'unna/cryst.lua', 'unna/skull.lua', 'piano.lua', 'zaoquest.lua'):
+            if rel in ('bookcase.lua', 'unna/cryst.lua', 'unna/skull.lua', 'piano.lua', 'zaoquest.lua', 'other/yalahar_brama.lua'):
                 # Plain USE passes a zero-Thing table. These donors never use the target.
                 args = 'player:getId(), Angelion18.thing(item), pos, nil, dest'
         else:
