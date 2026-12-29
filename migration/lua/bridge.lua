@@ -27,7 +27,21 @@ local function openOffers(handler, cid, offers)
     local shop = ShopModule:new()
     shop.npcHandler = setmetatable({shopItems=items}, {__index=handler})
     local function perform(method, customer, id, subtype, count, ...)
-        if customer ~= cid or not handler:isFocused(cid) or count < 1 then return false end
+        -- Native TFS 1.8 onPlayerTrade passes Player userdata; legacy
+        -- dialogue focus and offer ownership use the numeric runtime ID.
+        -- Normalize the native representation, never the account/GUID, and
+        -- retain exact owner, focus, count and offer checks.
+        local customerId = customer
+        if type(customer) == "userdata" then
+            local ok, id = pcall(function()
+                if customer:isPlayer() then return customer:getId() end
+            end)
+            if not ok or type(id) ~= "number" then return false end
+            customerId = id
+        end
+        if type(customerId) ~= "number" or customerId ~= cid or
+            not handler:isFocused(cid) or type(count) ~= "number" or
+            count < 1 or count > 10000 or count % 1 ~= 0 then return false end
         local entry = shop:getShopItem(id, subtype)
         if not entry or entry[method] < 1 then return false end
         local fn = method == 'buy' and shop.callbackOnBuy or shop.callbackOnSell
