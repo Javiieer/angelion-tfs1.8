@@ -84,6 +84,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ceiron: addon Druid | ✅ Atuendo clásico, materiales, premium, cancelación y persistencia comprobados |
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
+| Dreamer's Challenge | 🟡 Generador de fichas, reinicio y repetición comprobados; rompecabezas posteriores pendientes |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -151,6 +152,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Zoltan y Padreia: conversaciones independientes](https://github.com/Javiieer/angelion-tfs1.8/pull/63), evita que un jugador avance por el diálogo de otro.
 - [Zalamon: diálogo y recompensa segura](https://github.com/Javiieer/angelion-tfs1.8/pull/64), respeta la cancelación y permite volver a reclamar cuando haya espacio.
 - [Henricus: inicio y entrega segura](https://github.com/Javiieer/angelion-tfs1.8/pull/65), respeta la cancelación y entrega el agua bendita sin perderla al llenar el inventario.
+- [Dreamer's Challenge: palanca de fichas](https://github.com/Javiieer/angelion-tfs1.8/pull/66), restaura la generación y el reinicio del mecanismo.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
