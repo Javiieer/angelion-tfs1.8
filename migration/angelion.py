@@ -231,6 +231,20 @@ npcHandler:addModule(FocusModule:new())"""
             return HEADER + (LUA/'bank.lua').read_text('utf8')
         if Path(name).stem.casefold() == 'seymour':
             return HEADER + (LUA/'seymour.lua').read_text('utf8')
+        if name in ('data/npc/scripts/lugri.lua', 'data/npc/scripts/budrik.lua'):
+            # TFS 1.8 selfSay accepts strings, not donor tables. Keep all
+            # original lines and order, including Lugri's final releaseFocus.
+            # NpcHandler:say(table) queues messages which releaseFocus cancels.
+            # Native handler queues player-scoped lines and cancels them on
+            # focus release. Final Lugri speech immediately releases focus:
+            # deliver those two strings synchronously before releasing it.
+            def native_lines(match):
+                lines = match.group(1)
+                if 'So you had the guts to enter that room.' in lines:
+                    return f'for _, line in ipairs({lines}) do selfSay(line, cid) end'
+                return f'npcHandler:say({lines}, cid)'
+            code, count = re.subn(r'selfSay\((\{[^\n]+\}), cid\)', native_lines, code)
+            assert count == (4 if name.endswith('/lugri.lua') else 1), name
         if name.endswith('/raymondstriker.lua'):
             code = code.replace('tasks["pirate ghost"]', '{storage = 14005, amount = 3000}')
             code = code.replace('elseif (getPlayerStorageValue(cid, pirate.storage) == pirate.amount) then',
