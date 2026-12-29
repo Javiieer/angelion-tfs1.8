@@ -53,6 +53,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Pits of Inferno: premios | 🟡 Nueve recompensas originales comprobadas, tres armas mutuamente excluyentes, Soft Boots y recompensas compuestas con persistencia; recorrido completo pendiente |
 | Pits of Inferno: mecanismos | 🟡 Cuatro paredes, dos piedras, dos puentes y estalagmita comprobados: apertura, cierre manual o remoto, paso seguro y restauración; recorrido completo pendiente |
 | Dragonlord: ofrenda | 🟢 Consumo de la ofrenda, destino correcto y retorno sin ella comprobados por separado |
+| Winter Rope | 🟢 Ambos estados de la palanca, traslado original, rechazo con destino ocupado y persistencia comprobados |
 | Pits of Inferno: teletransportes | 🟢 Tres accesos adicionales comprobados por tramos, con llegada y posición guardadas |
 | Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
@@ -159,6 +160,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [POI: entrega de Soft Boots](https://github.com/Javiieer/angelion-tfs1.8/pull/75), registra la recompensa correctamente y conserva el equipo existente.
 - [Gremio de hechiceros: casillas originales](https://github.com/Javiieer/angelion-tfs1.8/pull/76), restaura la activación y el rechazo por vocación.
 - [Inquisition: muros protectores](https://github.com/Javiieer/angelion-tfs1.8/pull/77), restaura la alternancia original entre barandillas y muros.
+- [Winter Rope: teletransporte](https://github.com/Javiieer/angelion-tfs1.8/pull/78), restaura el destino y conserva la palanca cuando no puede trasladar al personaje.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
