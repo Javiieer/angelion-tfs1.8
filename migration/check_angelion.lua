@@ -65,6 +65,9 @@ function Game.createMonster(name)
 end
 function Game.createItem(id)
     local t={id=id, children={}}
+    function t:getId() return self.id end
+    function t:getCount() return self.count or 1 end
+    function t:getTopParent() return self.owner end
     function t:setAttribute(_,text) self.text=text end
     function t:setActionId(aid) self.aid=aid end
     function t:isContainer() return true end
@@ -104,6 +107,7 @@ local function player(id)
         assert(drop==false)
         if self.full then return 1 end
         self.gift=item
+        item.owner=self
         self:addItemExact(item.id,1)
         return 0
     end
