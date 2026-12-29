@@ -61,8 +61,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
 | What a Foolish Quest: The Count y Pirate Ghost | 🟡 Ofrendas, rechazos, invocaciones, consumo y muro temporal comprobados por tramos; recorrido completo pendiente |
 | Lord of the Elements | 🟠 Mecanismo pendiente de validación; disposición del mapa no transitable, reservada para revisión de mapeo |
-| Banuta: atajo de The Many | ✅ Desbloqueo mediante huevo, consumo único, rechazo sin permiso y tres accesos comprobados por tramos |
-| Koshei: páginas originales | 🟡 Tres textos íntegros, entrega única y capacidad comprobados; puzzle del reloj pendiente |
+| Banuta: atajo de The Many | ✅ Desbloqueo mediante huevo, consumo único, rechazo sin permiso y tres accesos y cuatro portales profundos comprobados por tramos |
+| Koshei: páginas y reloj solar | 🟡 Tres páginas íntegras, capacidad, combinación de estatuas, apertura/repetición y reinicio comprobados por tramos; recorrido continuo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -102,6 +102,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Yalahar: etapa final de Azerus](https://github.com/Javiieer/angelion-tfs1.8/pull/47), progreso de ambas facciones tras el marcador del ejército y persistencia comprobados.
 
 - [Yalahar: perfil optativo de apariciones NPC](https://github.com/Javiieer/angelion-tfs1.8/pull/48), con restauración reproducible de Azerus y Palimuth, referencia provisional y mapa original intacto.
+
+- [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
