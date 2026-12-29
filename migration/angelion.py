@@ -261,6 +261,27 @@ npcHandler:addModule(FocusModule:new())"""
                 assert f'doPlayerAddOutfit(cid, 129, {male})' in code and f'doPlayerAddOutfit(cid, 137, {female})' in code
             assert "addKeyword({'second'}" in code and 'if isPremium(cid) then' in code
             return HEADER + (LUA/'hunter_addon.lua').read_text('utf8')
+        if name in ('data/npc/scripts/Ajax.lua','data/npc/scripts/Bron.lua'):
+            # Stock Barbarian receipts, no invented Ajax prerequisite. Native
+            # Bron proof rejected authentic fighting spirit and took ectoplasm;
+            # bypass the bad global mapping only for this exact offer.
+            var,key,bit,materials,prompt,success = {
+                'Ajax': ('fbarbarian',22015,1,((5880,100),(5892,1),(5893,50),(5876,50)),
+                         'To get barbarian axe you need give me 100 iron ore, a chunk of crude iron, 50 behemoth fangs and 50 lizard leathers. Do you have them with you?',
+                         'Ah, right! The barbarian axe! Here you go.'),
+                'Bron': ('sbarbarian',22016,2,((5884,1),(5885,1),(5911,50),(5910,50),(5886,10)),
+                         "To get barbarian wig you need give me a fighting spirit, the warrior's sweat, 50 red pieces of cloth, 50 green pieces of cloth and 10 spider silk yarns. Do you have them with you?",
+                         'Ah, right! The barbarian wig! Here you go.')
+            }[Path(name).stem]
+            assert re.search(r'\b'+var+r'\s*=\s*'+str(key),code)
+            assert f'setPlayerStorageValue(cid,{var},1)' in code and 'if isPremium(cid) then' in code
+            assert f'doPlayerAddOutfit(cid, 143, {bit})' in code and f'doPlayerAddOutfit(cid, 147, {bit})' in code
+            for item,amount in materials:assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+            if Path(name).stem=='Ajax':assert 'getPlayerStorageValue(cid,barbarian)' in code and not re.search(r'\bbarbarian\s*=',code)
+            assert prompt.replace("'", "\\'") in code and success in code
+            q=lambda value: '"'+value.replace('"','\\"')+'"'
+            offer='{key='+str(key)+',male=143,female=147,bit='+str(bit)+',words={"addon"},materials={'+','.join('{'+str(i)+','+str(n)+(',true' if i==5884 and Path(name).stem=='Bron' else '')+'}' for i,n in materials)+'},prompt='+q(prompt)+',success='+q(success)+'}'
+            return HEADER + (LUA/'barbarian_addon.lua').read_text('utf8').replace('@OFFERS@','{'+offer+'}')
         if name in ('data/npc/scripts/Morgan.lua','data/npc/scripts/Gregor.lua','data/npc/scripts/Trisha.lua'):
             # Four distinct stock receipts and original material lists. Morgan
             # compound phrase no longer selects earlier generic sword keyword.
