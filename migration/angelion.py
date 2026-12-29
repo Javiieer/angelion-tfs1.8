@@ -245,6 +245,36 @@ npcHandler:addModule(FocusModule:new())"""
                 return f'npcHandler:say({lines}, cid)'
             code, count = re.subn(r'selfSay\((\{[^\n]+\}), cid\)', native_lines, code)
             assert count == (4 if name.endswith('/lugri.lua') else 1), name
+        if name == 'data/npc/scripts/Cael.lua':
+            # Tome hand-in must follow an affirmative reply, never an
+            # arbitrary message. Cancel stale offers at greeting/release.
+            opening = '''if(not npcHandler:isFocused(cid)) then
+		return false
+	elseif msgcontains(msg, "tome") then'''
+            guarded = '''if(not npcHandler:isFocused(cid)) then
+		return false
+	end
+	local answer = msg:lower():match("^%s*(.-)%s*$")
+	if Topic[cid] == 1 and answer ~= "yes" then
+		Topic[cid] = 0
+		if answer == "no" then
+			npcHandler:say("Alright, come back when you are ready.", cid)
+			return true
+		end
+	end
+	if msgcontains(msg, "tome") then'''
+            assert code.count(opening) == 1 and code.count('elseif Topic[cid] == 1 then') == 1, name
+            code = code.replace(opening, guarded, 1)
+            code = code.replace('elseif Topic[cid] == 1 then', 'elseif Topic[cid] == 1 and answer == "yes" then', 1)
+            hook = 'npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)'
+            assert code.count(hook) == 1, name
+            code = code.replace(hook, '''local function resetTopic(cid)
+	Topic[cid] = 0
+	return true
+end
+npcHandler:setCallback(CALLBACK_GREET, resetTopic)
+npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
+''' + hook, 1)
         if name == 'data/npc/scripts/Arkulius.lua':
             # Legacy stage2 removes the matter, drops a failed inventory grant
             # on the floor and advances stage3 even when no reward fits.
