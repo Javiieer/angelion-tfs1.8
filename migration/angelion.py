@@ -271,6 +271,15 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Ceiron.lua':
+            # Exact original Druid second addon receipt and marked chain.
+            # Tom/Ustan first addon 12004 is separate; no new prerequisite.
+            assert 'sdruid        = 22042' in code and 'setPlayerStorageValue(cid,sdruid,1)' in code
+            assert 'doPlayerAddOutfit(cid, 144, 2)' in code and 'doPlayerAddOutfit(cid, 148, 2)' in code
+            for item,amount in ((5937,1),(5906,100),(5942,1),(5940,1)):
+                assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+            assert 'if isPremium(cid) then' in code
+            return HEADER + (LUA/'ceiron.lua').read_text('utf8')
         if name in ('data/npc/scripts/Ajax.lua','data/npc/scripts/Bron.lua'):
             # Stock Barbarian receipts, no invented Ajax prerequisite. Native
             # Bron proof rejected authentic fighting spirit and took ectoplasm;
