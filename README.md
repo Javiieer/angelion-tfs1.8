@@ -90,6 +90,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
 | Paradox: sala de placas | 🟢 Las 12 placas físicas comprobadas por separado: progreso individual, repetición y guardado tras reiniciar |
+| Paradox: entrada de las calaveras y trampa | 🟢 Entrada con tres calaveras rechazada, cuatro consumidas al acceder; trampa con daño original comprobada por separado |
 | Dreamer's Challenge | 🟡 Generador, dos rompecabezas, pilares, cuatro interruptores, cinco destinos y acertijo de la zanahoria verificados por tramos; activación de otro portal y recorrido continuo pendientes |
 | Parchment | 🟡 Entrada, recompensa, espera real de 30 minutos y nueva entrega a otro personaje comprobadas por tramos; la primera recompensa no se puede repetir |
 | Banshee y Fanfare | 🟡 Apertura y cierre automático de muros comprobados tras 30 y 10 minutos reales, respectivamente; recorrido completo pendiente |
@@ -105,7 +106,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Tumbas | 🟢 Ocho portales de moneda y sus ocho retornos comprobados por tramos, más siete rutas de piezas con las tres condiciones, consumo y persistencia |
 | Cofres iniciales | 🟢 15 recompensas individuales comprobadas: capacidad insuficiente, entrega exacta, repetición rechazada y persistencia |
 | Recompensas de campo | 🟢 Diez recompensas, incluidas las cuatro piezas del amuleto y Fanfare, comprobadas con capacidad insuficiente, entrega única y guardado |
-| Recompensas compuestas | 🟢 Cinco bolsas con contenido original y dos libros comprobados con capacidad insuficiente, entrega única y persistencia |
+| Recompensas compuestas y de texto | 🟢 Once premios comprobados: contenido de bolsas, libros, textos y cargas originales, capacidad insuficiente, entrega única y persistencia |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
