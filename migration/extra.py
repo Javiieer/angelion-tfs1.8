@@ -2,6 +2,7 @@
 from collections import defaultdict
 from pathlib import Path
 import re
+import xml.etree.ElementTree as ET
 
 DIRECT={'egg':'egg','destroy':'destroy','rozjebka':'destroy','stamina':'stamina','weddingoutfitbox':'wedding',
         'koshei':'blade','machine':'machine','snow':'snow','trawa':'grass','azerusdeath':'azerusdeath',
@@ -19,7 +20,7 @@ def items(port):
             grouped[row['file'],row['kind']].append(row)
     DIRECT.update({'enchanting':'enchant','railbymock':'rail','soils':'soil','out':'documents',
                    'doors':'door','closingdoor':'close'})
-    BRIDGE.update({'squeezings','marked','yakchal'})
+    BRIDGE.update({'marked','yakchal'})
     bindings={}
     snippets=[]
     snacks={}
@@ -46,6 +47,30 @@ def items(port):
             row.update(client=5957, legacyMappedClient=5952, native='data/'+native_path,
                        status='Selector nativo', installed=native_path,
                        detail='Stock 5957; legacy 5952 is a poem. Native lottery rules unchanged.')
+            continue
+        if path == 'data/actions/scripts/tools/squeezings.lua':
+            # Stock ready tools alone own Use. Their jammed forms have a
+            # native 60-second decay and must not execute the legacy tools.
+            assert kind == 'Use' and len(rows) == 6 and len(targets) == 3
+            ready = {10511:9594, 10513:9596, 10515:9598}
+            jammed = {10512:9595, 10514:9597, 10516:9599}
+            assert {r['number']:r['client'] for r in rows if r.get('native')} == ready
+            assert {r['number']:r['client'] for r in targets} == jammed
+            native_path = 'scripts/actions/tools/tool_gear.lua'
+            assert all(r['native']=='data/'+native_path for r in rows if r.get('native'))
+            native = (port.target/native_path).read_text('utf8')
+            assert 'action:id(9594, 9596, 9598)' in native
+            assert 'if math.random(100) > 5 then' in native
+            assert 'item:transform(item.itemid + 1)' in native and 'item:decay()' in native
+            assert 'doTransformItem(itemEx.uid, itemEx.itemid + 1)' in code
+            catalog = ET.parse(port.target/'items/items.xml').getroot()
+            for row in targets:
+                cid = row['client']
+                attrs = {x.get('key'):x.get('value') for x in catalog.find(f"./item[@id='{cid}']").findall('attribute')}
+                assert 'jammed right now' in attrs['description']
+                assert attrs['duration']=='60' and attrs['decayTo']==str(cid-1)
+                row.update(status='Enfriamiento nativo', detail='Stock jammed state: no Use binding; native 60-second decay to ready tool.')
+            port.files[path]='Herramienta nativa con enfriamiento'
             continue
         if label in EXTEND:
             target,var=EXTEND[label]
@@ -120,8 +145,6 @@ def items(port):
                 code=code.replace('isInRange(getCreaturePosition(cid),','Position(getCreaturePosition(cid)):isInRange(')
                 code=code.replace('doSetItemOutfit(cid, 12245, -1)','doSetItemOutfit(cid, Angelion18.client(12245), -1)')
                 code=re.sub(r'doCreatureChangeOutfit\(cid, outfit[12]\)','Player(cid):removeCondition(CONDITION_OUTFIT)',code)
-            if label=='squeezings':
-                code=re.sub(r'elseif itemEx.uid == 60001 then.*?(?=elseif groundTile)', 'elseif itemEx.uid == 60001 then return false\n ',code,flags=re.S)
             if label=='yakchal':
                 code=code.replace('table.maxn','rawlen')
                 code=re.sub(r'function YakchalAttack\(\).*?(?=function onUse)',"""local nextRun=0
@@ -185,12 +208,21 @@ end""")
             fn='assemble'
         elif label=='swimming':
             snippets.append(code.partition('function onStepIn')[0]+"""
-local function swim(player,item,p)
+local function swim(player,item,p,fromPosition)
     if not player:isPlayer() then return true end
     local edge=BORDERS[Angelion18.thing(item).itemid]
     if not edge then return true end
     local to=Position(p.x+edge.x,p.y+edge.y,p.z)
-    local leaving=player:getOutfit().lookType==267
+    -- Stock shallow-water StepOut clears the condition before this StepIn.
+    -- Use the actual previous neighbouring water tile, not the cleared outfit.
+    local leaving=player:getCondition(CONDITION_OUTFIT) and player:getOutfit().lookType==267
+    if fromPosition and fromPosition.z==p.z
+        and math.max(math.abs(fromPosition.x-p.x),math.abs(fromPosition.y-p.y))==1 then
+        local fromTile=Tile(fromPosition)
+        local ground=fromTile and fromTile:getGround()
+        local id=ground and ground:getId()
+        if id and id>=629 and id<=634 then leaving=true end
+    end
     if leaving then to=Position(p) to:getNextPosition(edge.back) end
     if not Tile(to) or Tile(to):queryAdd(player)~=RETURNVALUE_NOERROR then return true end
     if not player:teleportTo(to) then return true end

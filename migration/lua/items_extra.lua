@@ -147,6 +147,14 @@ function M.climb(player,item,p)
         to.y=to.y-2
         tile=Tile(to)
     end
-    return tile and tile:queryAdd(player)==RETURNVALUE_NOERROR and player:teleportTo(to) or false
+    if not tile or tile:queryAdd(player)~=RETURNVALUE_NOERROR then return false end
+    local old, dir=player:getPosition(),player:getDirection()
+    if old.x<to.x then dir=DIRECTION_EAST
+    elseif old.x>to.x then dir=DIRECTION_WEST
+    elseif old.y<to.y then dir=DIRECTION_SOUTH
+    elseif old.y>to.y then dir=DIRECTION_NORTH end
+    if not player:teleportTo(to) then return false end
+    player:setDirection(dir)
+    return true
 end
 return M

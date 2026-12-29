@@ -136,6 +136,21 @@ class Port:
                 pattern, replacement = 'npcHandler:say\\("Ohh, my Family necklace, thank you very much adventurer! Here take \\{elvenhair rope\\} as a reward\\.", cid\\)\\s*setPlayerStorageValue\\(cid, 42329, 3\\)\\s*doSendMagicEffect\\(getCreaturePosition\\(cid\\), CONST_ME_HOLYAREA\\)\\s*local item3 = doPlayerAddItem\\(cid, 7731, 1\\)\\s*doPlayerRemoveItem\\(cid, 8584, 1\\)', 'local player = Player(cid)\n        if not player or not player:isPlayer() then return false end\n        local necklace, rope = Angelion18.client(8584), Angelion18.client(7731)\n        if player:getItemCount(necklace) < 1 then\n            npcHandler:say("Bring me my family necklace first.", cid)\n            return true\n        end\n        -- Atomic native exchange: inventory-only reward, exact removal and\n        -- engine-managed rollback of the original necklace if add fails.\n        if not player:exchangeItemsExact(necklace, 1, rope, 1) then\n            npcHandler:say("Make room for the elvenhair rope first.", cid)\n            return true\n        end\n        player:setStorageValue(42329, 3)\n        npcHandler:say("Ohh, my Family necklace, thank you very much adventurer! Here take {elvenhair rope} as a reward.", cid)\n        doSendMagicEffect(getCreaturePosition(cid), CONST_ME_HOLYAREA)'
             code, count = re.subn(pattern, lambda _: replacement, code)
             assert count == 1, name
+        if name == 'data/npc/scripts/Chester Kahs.lua':
+            # Native active/inactive life ring creation transforms the stock pair.
+            # Guard exact consent and one inventory-only receipt without floor fallback.
+            assert all(x in code for x in ('getPlayerItemCount(cid,2177)', 'doPlayerRemoveItem(cid,2177,1)', 'doPlayerAddItem(cid,2205,1)', "addChildKeyword({'yes'}, lifecrystalTrade")), name
+            return HEADER + (LUA/'chester.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Al Dee.lua':
+            # Rook pickaxe barter: only current explicit confirmation; one
+            # native exact inventory exchange, untouched XML shop.
+            assert all(x in code for x in ("msgcontains(msg, 'pick')", "msgcontains(msg, 'yes')", 'doPlayerRemoveItem(cid,2559,1)', 'doPlayerAddItem(cid,2553,1)')), name
+            return HEADER + (LUA/'aldee.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Shirith.lua':
+            # Original carried 50 gp key sale, strict confirmation and inventory-only
+            # exact payment/change with authentic tagged silver key.
+            assert all(x in code for x in ('doPlayerRemoveMoney(cid,50)', 'doPlayerAddItem(cid, 2088, 1)', 'doSetItemActionId(item, 3033)', "addChildKeyword({'yes'}, key, {})")), name
+            return HEADER + (LUA/'shirith.lua').read_text('utf8')
         if name == 'data/npc/scripts/Oldrak.lua':
             # Keep quest intro and completion dialogue; replace only unsafe purchase.
             old = '\t\t\tif getPlayerMoney(cid) >= 1000 then\n\t\t\t\tif doPlayerRemoveItem(cid,2386, 1) and doPlayerRemoveMoney(cid,1000) then\n\t\t\t\t\tnpcHandler:say("Let\'s see....<mumbles a prayer>....here we go. The blessing on this axe will be absorbed by all the demonic energy around here. I presume it will not last very long, so better hurry. Actually, I can refresh the blessing as often as you like.",cid)\n\t\t\t\t\tdoPlayerAddItem(cid,8293, 1)\n\t\t\t\t\tNpc():getPosition():sendMagicEffect(CONST_ME_YELLOWENERGY)\n\t\t\t\t\ttalkState[talkUser] = 0\n\t\t\t\telse\n\t\t\t\t\tnpcHandler:say("There is no axe with you.",cid)\n\t\t\t\t\ttalkState[talkUser] = 0\n\t\t\t\tend\n\t\t\telse\n\t\t\t\tnpcHandler:say("There is not enough of money with you.",cid)\n\t\t\t\ttalkState[talkUser] = 0\n\t\t\tend'
@@ -307,6 +322,31 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Uzgod.lua':
+            # Original two requests, 98238 receipt, exact two materials.
+            # Native baseline lost lance when steel was absent. Preflight
+            # both and compensate steel if the native lance exchange fails.
+            for part in ('local storage = 98238','setPlayerStorageValue(cid, storage, 1)',
+                         'doPlayerRemoveItem(cid,2425,1) and doPlayerRemoveItem(cid,5889,1) and getPlayerStorageValue(cid, storage) == 1',
+                         'doPlayerAddItem(cid, 5908, 1)','setPlayerStorageValue(cid, storage, 2)',
+                         "msgcontains(msg, 'piece of draconian steel')","msgcontains(msg, 'obsidian knife')"):
+                assert part in code
+            return HEADER + (LUA/'uzgod.lua').read_text('utf8')
+        if name == "data/npc/scripts/Lee'Delle.lua":
+            # Native capacity baseline lost the flower and put reward on
+            # the ground. Preserve direct repeatable request and XML lore.
+            old = ('\t\tnpcHandler:say("Oh, thank you so much! Please take this piece of armor as reward.", cid)\n'
+                   '\t\tdoPlayerRemoveItem(cid,2103,1)\n'
+                   '\t\tdoPlayerAddItem(cid,2468,1)')
+            new = ('        local player = Player(cid)\n'
+                   '        if not player or not player:isPlayer() then return false end\n'
+                   '        if player:exchangeItemsExact(Angelion18.client(2103), 1, Angelion18.client(2468), 1) then\n'
+                   '            npcHandler:say("Oh, thank you so much! Please take this piece of armor as reward.", cid)\n'
+                   '        else\n'
+                   '            npcHandler:say("Make room for your piece of armor first.", cid)\n'
+                   '        end')
+            assert code.count(old)==1 and "msgcontains(msg, 'honey flower') and getPlayerItemCount(cid,2103) >= 1" in code
+            code=code.replace(old,new)
         if name == 'data/npc/scripts/Willie.lua':
             # Original Rook quest granted reward and receipt even if the
             # banana removal or reward inventory addition failed.
