@@ -80,7 +80,9 @@ function M.stamina(player,item)
     return true
 end
 function M.wedding(player,item)
-    if player:getStorageValue(8800)==-1 and item:remove(1) then
+    if player:getStorageValue(8800)~=-1 then
+        player:sendCancelMessage("You already have this outfit.")
+    elseif item:remove(1) then
         player:addOutfit(328)
         player:addOutfit(329)
         player:setStorageValue(8800,1)
