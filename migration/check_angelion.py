@@ -37,7 +37,16 @@ def check(out):
     runtime = LuaRuntime()
     from mechanisms import WALLS, PUZZLES, PORTALS, GATES, BRIDGES
     runtime.globals().load_source = lambda path: ((ROOT/'migration' if path in ('check_mechanisms.lua','check_routes.lua') else out)/path).read_text('utf8')
-    runtime.globals().testTiles = runtime.table_from(json.loads((ROOT/'docs/tiles-qa.json').read_text('utf8')),recursive=True)
+    test_tiles = json.loads((ROOT/'docs/tiles-qa.json').read_text('utf8'))
+    # The OTBM scan is raw. Native TFS item.cpp/mapcache.cpp convert magic wall
+    # 2129 to persistent 2128. Model only the three Banshee and four Fanfare
+    # wall cells that native QA confirmed; other raw cells are unchanged.
+    for position in ('32259,31890,10', '32259,31891,10', '32266,31860,11',
+                     '32186,31626,8', '32187,31626,8', '32188,31626,8', '32189,31626,8'):
+        ids = test_tiles[position]
+        assert ids.count(2129) == 1 and 2128 not in ids, (position, ids)
+        test_tiles[position] = [2128 if item_id == 2129 else item_id for item_id in ids]
+    runtime.globals().testTiles = runtime.table_from(test_tiles, recursive=True)
     runtime.execute('testBridges='+lua_table(BRIDGES)+'\ntestGates='+lua_table(GATES)+'\ntestWalls='+lua_table(WALLS)+'\ntestPuzzles='+lua_table(PUZZLES)+'\ntestPortals='+lua_table(PORTALS))
     runtime.execute("function dofile(path) return assert(load(load_source(path),'@'..path))() end")
     bosses={'Ushuriel','Zugurosh','Madareth','Latrivan','Golgordan','Annihilon','Hellgorak'}
