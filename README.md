@@ -69,9 +69,10 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Unnatural Selection: danza | ✅ 16 pasos, señales, reinicio y restricciones de progreso comprobados; recorrido completo pendiente |
 | Bright Sword / Oil Lever / puente AB | 🟡 Ofrenda, aceite y apertura/cierre de mecanismos comprobados por tramos; temporizador y recorrido pendientes |
 | Fibula y Ancient Temple | ✅ Llaves obtenidas, rechazo de llave incorrecta, apertura, cierre y bloqueo comprobados por tramos |
-| Black Knight | 🟡 Llave, Crown Shield y Crown Armor comprobados por tramos; acceso y combate pendientes |
+| Black Knight | 🟡 Llave, puerta, Crown Shield y Crown Armor comprobados por tramos; recorrido y combate pendientes |
 | Orc Fortress, Necromancer y Explorer | ✅ Recompensas, contenido exacto, capacidad y persistencia comprobados por tramos |
 | Troll Sabotage | ✅ Ambos saltos con Haste real y rechazo sin velocidad adicional comprobados |
+| Skjaar | ✅ Compra y repetición legítima, cancelación, dinero insuficiente e inventario lleno comprobados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -117,6 +118,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Zao: cuatro transportes](https://github.com/Javiieer/angelion-tfs1.8/pull/52), traslados y rechazo seguro cuando la plataforma está ocupada.
 
 - [Dark Shield: placa de escalera](https://github.com/Javiieer/angelion-tfs1.8/pull/53), activación y restauración comprobadas al pisar y salir.
+
+- [Skjaar: compra segura de llave](https://github.com/Javiieer/angelion-tfs1.8/pull/54), no cobra ni deja la llave en suelo si no cabe.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
