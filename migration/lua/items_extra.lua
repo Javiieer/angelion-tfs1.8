@@ -105,7 +105,7 @@ function M.snack(player,item)
         if not player:addCondition(buff) then return true end
     end
     item:remove(1)
-    player:say(def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or "Mmmm.",TALKTYPE_MONSTER_SAY)
+    player:say(def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or def==snacks[9085] and "Munch." or "Mmmm.",TALKTYPE_MONSTER_SAY)
     return true
 end
 -- Paired machine parts, including north/south pairs. Only one pair operates the lift.

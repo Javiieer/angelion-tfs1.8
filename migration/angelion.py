@@ -254,6 +254,10 @@ npcHandler:addModule(FocusModule:new())"""
             return HEADER + (LUA/'padreia_paradox.lua').read_text('utf8')
         if name == 'data/npc/scripts/Henricus.lua':
             return HEADER + (LUA/'henricus.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Swolt.lua':
+            assert all(marker in code for marker in ('getPlayerStorageValue(cid, 85300) >= 4',
+                        'doPlayerRemoveItem(cid, 11239, 1)', 'doPlayerAddItem(cid, 11240, 10)'))
+            return HEADER + (LUA/'swolt_rice.lua').read_text('utf8')
         if Path(name).stem in ('Pompan','Esrik','Cael','Swolt','Arkulius'):
             if name.endswith('/Pompan.lua'):
                 code = code.replace('itemsList[#itemsList] =', 'itemsList[#itemsList + 1] =')
