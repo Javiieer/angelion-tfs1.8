@@ -68,6 +68,10 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza | ✅ 16 pasos, señales, reinicio y restricciones de progreso comprobados; recorrido completo pendiente |
 | Bright Sword / Oil Lever / puente AB | 🟡 Ofrenda, aceite y apertura/cierre de mecanismos comprobados por tramos; temporizador y recorrido pendientes |
+| Fibula y Ancient Temple | ✅ Llaves obtenidas, rechazo de llave incorrecta, apertura, cierre y bloqueo comprobados por tramos |
+| Black Knight | 🟡 Llave, Crown Shield y Crown Armor comprobados por tramos; acceso y combate pendientes |
+| Orc Fortress, Necromancer y Explorer | ✅ Recompensas, contenido exacto, capacidad y persistencia comprobados por tramos |
+| Troll Sabotage | ✅ Ambos saltos con Haste real y rechazo sin velocidad adicional comprobados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
