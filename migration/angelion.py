@@ -555,6 +555,20 @@ end"""
         if kind not in ('StepIn', 'StepOut', 'Use') or not re.search(r'function\s+on'+kind+r'\s*\(', code):
             raise ValueError('firma de evento')
         code = re.sub(r'--[^\n]*', '', code)
+        if kind == 'StepIn' and rel in (
+            'alters/alterstpab.lua', 'alters/alterstpankrahmun.lua', 'alters/alterstpcarlin.lua',
+            'alters/alterstpdarashia.lua', 'alters/alterstpedron.lua', 'alters/alterstpkazo.lua',
+            'alters/alterstplb.lua', 'alters/alterstpph.lua', 'alters/alterstpsvar.lua',
+            'alters/alterstpthais.lua', 'alters/alterstpvenore.lua', 'alters/alterstpyala.lua',
+        ):
+            # The donor explicitly says both base and promoted casters need
+            # level 30 and premium. Lua AND precedes OR in the ungrouped test.
+            for base, promoted, label in ((2, 6, 'Druids'), (1, 5, 'Sorcerers')):
+                vocation = f'getPlayerVocation(cid) == {base} or getPlayerVocation(cid) == {promoted}'
+                requirements = ' and getPlayerLevel(cid) >= 30 and isPremium(cid) == TRUE'
+                message = f'Only Premium {label} of level 30 or higher are able to enter this portal'
+                assert code.count(vocation + requirements) == 2 and code.count(message) == 2
+                code = code.replace(vocation + requirements, '(' + vocation + ')' + requirements)
         functions = set(re.findall(r'(?<![.:\w])(\w+)\s*\(', code))
         known = set("""Position onUse onStepIn onStepOut onAddItem onRemoveItem isPlayer if elseif and or not
             getPlayerStorageValue getCreatureStorage setPlayerStorageValue doPlayerSetStorageValue
