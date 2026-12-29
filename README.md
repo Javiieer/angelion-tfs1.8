@@ -133,6 +133,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 
 - [Daniel Steelsoul: entrega segura](https://github.com/Javiieer/angelion-tfs1.8/pull/58), evita perder la recompensa si el inventario está lleno.
 
+- [Fibula: anillo de enano](https://github.com/Javiieer/angelion-tfs1.8/pull/59), registro de entrega al equiparse y prevención de recompensas duplicadas.
+
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
 ## 🚀 Puesta en marcha
