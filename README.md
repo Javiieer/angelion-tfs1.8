@@ -99,6 +99,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Atrad y Erayo: Assassin; Ariella y Duncan: Pirate | 🟡 Cuatro addons clásicos, requisitos de traje base, materiales originales, entrega única y comercios comprobados; obtención natural de ambos trajes base pendiente |
 | Chondur: Shaman | 🟡 Ambos addons clásicos, muñeco vudú auténtico, materiales, requisito de traje base y diálogo original comprobados; obtención natural del traje base pendiente |
 | Bozo: Jester | 🟡 Ambos addons clásicos, materiales, precio original, requisito de traje base y pago único comprobados; obtención natural del traje base pendiente |
+| Simon the Beggar | 🟡 Ambos addons Beggar, materiales y precio original, requisito de traje base y compra de llave de Fibula comprobados; obtención natural del traje base pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -106,7 +107,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Fibula y Ancient Temple | ✅ Llaves obtenidas, rechazo de llave incorrecta, apertura, cierre y bloqueo comprobados por tramos |
 | Black Knight | 🟡 Llave, puerta, Crown Shield y Crown Armor comprobados por tramos; recorrido y combate pendientes |
 | Orc Fortress, Necromancer y Explorer | ✅ Recompensas, contenido exacto, capacidad y persistencia comprobados por tramos |
-| Cofres clásicos de recompensa | 🟡 22 interacciones recuperadas mediante la corrección compartida; seis cofres anteriormente inactivos comprobados en juego, con premio único y persistencia; restantes variantes pendientes |
+| Cofres clásicos de recompensa | 🟡 22 interacciones recuperadas mediante la corrección compartida; siete cofres anteriormente inactivos comprobados en juego, con premio único y persistencia; restantes variantes pendientes |
+| Cofre de katana | ✅ Tramo de escaleras, tres combates reales, puerta, cofre y regreso comprobados con un caballero QA; recorrido previo al punto de entrada pendiente |
 | Troll Sabotage | ✅ Ambos saltos con Haste real y rechazo sin velocidad adicional comprobados |
 | Skjaar | ✅ Compra y repetición legítima, cancelación, dinero insuficiente e inventario lleno comprobados |
 | Elvenhair Rope | ✅ Inicio desde personaje nuevo, collar y entrega a Jerom verificados por tramos; recorrido natural pendiente |
@@ -210,6 +212,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Cofres clásicos de recompensa](https://github.com/Javiieer/angelion-tfs1.8/pull/99), recupera interacciones originales y conserva las misiones existentes.
 - [Bozo: addons Jester clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/100), conserva los precios y materiales originales.
 - [Destilería de ron](https://github.com/Javiieer/angelion-tfs1.8/pull/101), recupera la recogida de ron después de procesar la caña.
+- [Simon: addons Beggar](https://github.com/Javiieer/angelion-tfs1.8/pull/102), conserva la compra original de la llave de Fibula.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
