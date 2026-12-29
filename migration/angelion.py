@@ -245,6 +245,33 @@ npcHandler:addModule(FocusModule:new())"""
                 return f'npcHandler:say({lines}, cid)'
             code, count = re.subn(r'selfSay\((\{[^\n]+\}), cid\)', native_lines, code)
             assert count == (4 if name.endswith('/lugri.lua') else 1), name
+        # Five active openAngelionShop callers were audited against original
+        # offer labels, original item XML/OTB and native item XML/OTB. These
+        # exact rows were misnamed in the donor or mapped to a different item.
+        # Correct only the per-NPC offer, not the global ID map or assets.
+        if name in ('data/npc/scripts/Pompan.lua', 'data/npc/scripts/Esrik.lua'):
+            fixes = {
+                'data/npc/scripts/Pompan.lua': (
+                    ('expedition backpack', 10330, 10324), ('expedition bag', 10331, 10325),
+                    ('dragon backpack', 10332, 10326), ('minotaur backpack', 10333, 10327),
+                    ('dragon tapestry', 10353, 10347), ('corrupted flag', 10415, 10409),
+                    ('high guard flag', 10421, 10415), ('legionnaire flags', 10423, 10417),
+                    ('zaogun flag', 10419, 10413), ('watch', 112, 2906), ('inkwell', 127, 3509),
+                ),
+                'data/npc/scripts/Esrik.lua': (('dagger', 3238, 3267),),
+            }
+            for label, old_id, new_id in fixes[name]:
+                pattern = r'(\{name\s*=\s*["\']' + re.escape(label) + r'["\']\s*,\s*id\s*=\s*)' + str(old_id) + r'\b'
+                code, count = re.subn(pattern, lambda m: m[1] + str(new_id), code)
+                assert count == 1, (name, label)
+            if name.endswith('/Esrik.lua'):
+                # Reserve only these exact offers: mapped boots are a door,
+                # alternate boots have different asset/balance, and both
+                # available sais are modern fist weapons, not donor sword.
+                for label, old_id in (('draken boots', 11705), ('sais', 10389)):
+                    pattern = r'^([ \t]*)table\.insert\(items,\s*\{name="' + re.escape(label) + r'",\s*id=' + str(old_id) + r',[^\n]+\)[ \t]*$'
+                    code, count = re.subn(pattern, r'\1-- Reserved pending original asset/catalog identity.', code, flags=re.M)
+                    assert count == 1, (name, label)
         if name == 'data/npc/scripts/Cael.lua':
             # Tome hand-in must follow an affirmative reply, never an
             # arbitrary message. Cancel stale offers at greeting/release.
@@ -275,6 +302,10 @@ end
 npcHandler:setCallback(CALLBACK_GREET, resetTopic)
 npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
 ''' + hook, 1)
+            # The native shop opens successfully, but stale TFS0.4 talkUser
+            # is undefined here; reset only the focused player's topic.
+            assert code.count('Topic[talkUser] = 0') == 1, name
+            code = code.replace('Topic[talkUser] = 0', 'Topic[cid] = 0', 1)
         if name == 'data/npc/scripts/Arkulius.lua':
             # Legacy stage2 removes the matter, drops a failed inventory grant
             # on the floor and advances stage3 even when no reward fits.
