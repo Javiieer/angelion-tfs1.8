@@ -1,0 +1,100 @@
+local script,bit,key,male,female,types,word=...
+local cb,greet,release,pre,actors,focus,messages,inrange,shop,handler
+CALLBACK_CREATURE_SAY=4;CALLBACK_MESSAGE_DEFAULT=1;CALLBACK_GREET=2;CALLBACK_ONRELEASEFOCUS=3
+Angelion18={environment=function()return setmetatable({}, {__index=_G})end,client=function(i)return i end}
+KeywordHandler={new=function()return{reset=function(_,id)shop[id]=nil end}end};NpcSystem={parseParameters=function()end};FocusModule={new=function()return{}end}
+NpcHandler={new=function()
+ local n={talkStart={}};handler=n
+ function n:isInRange(id)return inrange[id] end
+ function n:isFocused(id)return focus[id] end
+ function n:setCallback(k,f)if k==CALLBACK_MESSAGE_DEFAULT then cb=f elseif k==CALLBACK_CREATURE_SAY then pre=f elseif k==CALLBACK_GREET then greet=f elseif k==CALLBACK_ONRELEASEFOCUS then release=f end end
+ function n:say(msg,id)assert(type(msg)=='string' and focus[id]);messages[id][#messages[id]+1]=msg end
+ function n:addModule()end
+ function n:onCreatureAppear()end;function n:onCreatureDisappear()end;function n:onCreatureSay()end;function n:onThink()end
+ 
+return n
+end}
+function msgcontains(s,t)return s:lower():find(t:lower(),1,true)~=nil end
+function Player(id)return actors[id] end
+
+
+
+local siblingKey=12004
+local proto={}
+function proto:isPlayer()return true end
+function proto:getSex()return self.sex end
+function proto:isPremium()return self.premium end
+function proto:getStorageValue(k)return self.flags[k] or -1 end
+function proto:setStorageValue(k,v)assert(k==key and v==1 and self:hasOutfit(self.sex==1 and male or female,bit));self.flags[k]=v end
+function proto:hasOutfit(look,ad)return ((self.outfit[look] or 0)&ad)==ad end
+function proto:canWearOutfit(look,ad)return self.base and ad==0 and look==(self.sex==1 and male or female)end
+function proto:getItemCount(i)return assert(self.items[i]) end
+function proto:removeItem(i,n)
+ self.charges=self.charges+1
+ if self.fail==i then if self.partial then self.items[i]=self.items[i]-1 end;return false end
+ if self.lie==i then return true end
+ assert(self.items[i]>=n);self.items[i]=self.items[i]-n;return true
+end
+function proto:addOutfitAddon(look,ad)assert(ad==bit and look==(self.sex==1 and male or female));if self.grantOK then self.outfit[look]=(self.outfit[look] or 0)|ad end;return self.grantOK end
+function proto:addItemExact(i,n)assert(n>0);self.items[i]=self.items[i]+n;self.refunds=self.refunds+1;return true end
+function proto:getPosition()return {sendMagicEffect=function(_,effect)assert(effect==13);self.effects=self.effects+1 end}end
+local function reset()actors,focus,messages,inrange,shop={},{},{},{},{};assert(load(script))()end
+local function fixture(id,sex,sets,mark,own,cross,premium)
+ local p=setmetatable({sex=sex,items={},flags={[key]=mark},outfit={[sex==1 and male or female]=own or 0,[sex==1 and female or male]=cross or 0},base=true,premium=premium~=false,grantOK=true,charges=0,refunds=0,effects=0,sales=0},{__index=proto})
+ for _,r in ipairs(types)do p.items[r[1]]=r[2]*sets end
+ actors[id]=p;focus[id]=true;inrange[id]=true;messages[id]={};assert(greet(id));return p
+end
+local function text(id,msg)
+ if not pre(id,4,msg) then return end
+ if not focus[id] or not inrange[id] then return end
+ if shop[id] and (msg=='yes' or msg=='no') then
+  shop[id]=nil;if msg=='yes' then actors[id].sales=actors[id].sales+1 end;return
+ end
+ if msg=='trade' or msg=='sell pearl' then shop[id]=true;return end
+ cb(id,4,msg)
+end
+local function offer(id)text(id,word);text(id,'yes')end
+local function state(p,sets,mark,bits,charges)
+ for _,r in ipairs(types)do assert(p.items[r[1]]==r[2]*sets,r[1])end
+ assert(p:getStorageValue(key)==mark and p.outfit[p.sex==1 and male or female]==bits and p.charges==charges)
+end
+local n=0
+for sex=0,1 do
+ reset();local p=fixture(1,sex,2,-1);offer(1);state(p,1,1,bit,#types);assert(p.effects==1);text(1,'yes');offer(1);state(p,1,1,bit,#types);n=n+1
+end
+for _,r in ipairs(types)do
+ reset();local p=fixture(1,1,1,-1);p.items[r[1]]=r[2]-1;offer(1);assert(p.items[r[1]]==r[2]-1 and p.charges==0 and p:getStorageValue(key)==-1);n=n+1
+end
+for k,r in ipairs(types)do
+ reset();local p=fixture(1,1,1,-1);p.fail=r[1];offer(1);state(p,1,-1,0,k);assert(p.refunds==k-1);n=n+1
+ reset();p=fixture(1,1,1,-1);p.fail=r[1];p.partial=true;offer(1);state(p,1,-1,0,k);assert(p.refunds==k);n=n+1
+ reset();p=fixture(1,1,1,-1);p.lie=r[1];offer(1);state(p,1,-1,0,k);assert(p.refunds==k-1);n=n+1
+end
+reset();local p=fixture(1,1,1,1,bit);offer(1);state(p,1,1,bit,0);n=n+1
+reset();p=fixture(1,1,1,-1,bit);offer(1);state(p,1,-1,bit,0);n=n+1
+reset();p=fixture(1,1,1,1,0);offer(1);state(p,1,1,0,0);n=n+1
+reset();p=fixture(1,1,1,-1,0,bit);offer(1);state(p,1,-1,0,0);assert(p.outfit[female]==bit);n=n+1
+reset();p=fixture(1,1,1,-1,3-bit);p.flags[siblingKey]=3;offer(1);state(p,0,1,3,#types);assert(p.flags[siblingKey]==3);n=n+1
+reset();p=fixture(1,1,1,-1,0,0,false);offer(1);state(p,1,-1,0,0);n=n+1
+reset();p=fixture(1,1,1,-1);p.base=false;offer(1);state(p,1,-1,0,0);n=n+1
+reset();p=fixture(1,1,1,-1);p.grantOK=false;offer(1);state(p,1,-1,0,#types);assert(p.refunds==#types and p.effects==0);n=n+1
+for _,msg in ipairs({'no','not yes','weather','yes please'})do
+ reset();p=fixture(1,1,1,-1);text(1,word);text(1,msg);text(1,'yes');state(p,1,-1,0,0);n=n+1
+end
+reset();p=fixture(1,1,1,-1);text(1,'yes');state(p,1,-1,0,0);n=n+1
+reset();p=fixture(1,1,1,-1);text(1,word);assert(release(1));focus[1]=false;text(1,'yes');focus[1]=true;assert(greet(1));text(1,'yes');state(p,1,-1,0,0);n=n+1
+reset();p=fixture(1,1,1,-1);local other=fixture(2,0,1,-1);text(1,word);text(2,'yes');state(other,1,-1,0,0);text(1,'yes');state(p,0,1,bit,#types);n=n+1
+reset();p=fixture(1,1,1,-1);text(1,word);p.flags[key]=1;text(1,'yes');state(p,1,1,0,0);n=n+1
+reset();p=fixture(1,1,1,-1);text(1,word);text(1,' YES ');state(p,0,1,bit,#types);n=n+1
+reset();p=fixture(1,1,1,-1);text(1,word);text(1,'sell pearl');text(1,'yes');text(1,'yes');state(p,1,-1,0,0);assert(p.sales==1);n=n+1
+reset();p=fixture(1,1,1,-1);text(1,'sell pearl');offer(1);state(p,0,1,bit,#types);assert(p.sales==0);n=n+1
+reset();p=fixture(1,1,1,-1);text(1,word);inrange[1]=false;text(1,'yes');assert(release(1));inrange[1]=true;assert(greet(1));text(1,'yes');state(p,1,-1,0,0);n=n+1
+
+if key==22042 then
+ reset();p=fixture(1,1,1,-1);p.items[3012]=1;offer(1);state(p,0,1,bit,#types);assert(p.items[3012]==1);n=n+1
+ reset();p=fixture(1,1,1,-1);p.items[5940]=0;p.items[3012]=1;offer(1);assert(p.items[3012]==1 and p.charges==0 and p:getStorageValue(key)==-1);n=n+1
+end
+
+reset();p=fixture(1,1,1,-1,0,1);p.flags[siblingKey]=3;offer(1);state(p,0,1,2,#types);assert(p.outfit[female]==1 and p.flags[siblingKey]==3);n=n+1
+reset();p=fixture(1,1,1,-1);text(1,'fur');text(1,'yes');state(p,0,1,2,#types);n=n+1
+return n
