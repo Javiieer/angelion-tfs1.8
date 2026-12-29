@@ -119,6 +119,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Cofre de regalo | 🟢 Regalo y los tres objetos internos originales, subtipos vacíos, premio único y persistencia comprobados desde el tramo local |
 | Rookgaard: cofre de rapier | 🟢 Tramo local, entrega única, rechazo de premio repetido y persistencia comprobados; recorrido natural completo pendiente |
 | Carlin: cofre de espada | 🟢 Tramo local bajo ataque de minotauros, premio único y persistencia comprobados; recorrido natural completo pendiente |
+| Cofres Power Ring, Heaven Blossom y Silver Rune Emblem | 🟢 Tres premios únicos originales, guardado y rechazo de duplicados comprobados desde sus tramos locales; duración del Power Ring conservada |
 | Cofre de Viking Helmet | ✅ Ruta local de escaleras, puerta, combate, premio único y regreso comprobados; recorrido previo al punto de entrada pendiente |
 | Rookgaard: cofres Doublet y salmón | ✅ Dos tramos locales con escaleras, combates reales, premios únicos y regreso comprobados; recorrido previo a cada punto de entrada pendiente |
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
@@ -268,6 +269,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Primeras varitas y bastones](https://github.com/Javiieer/angelion-tfs1.8/pull/113), conserva los regalos clásicos y evita que se pierdan si falta espacio.
 - [Runas de campo](https://github.com/Javiieer/angelion-tfs1.8/pull/114), restaura las ofertas distintas y sus precios originales.
 - [Northern Fishburger](https://github.com/Javiieer/angelion-tfs1.8/pull/115), conserva el efecto clásico y su mensaje original.
+- [Máquina elemental](https://github.com/Javiieer/angelion-tfs1.8/pull/116), restaura el aviso original al estar encendida y el efecto violeta de carga; conserva requisitos de misión y vocación.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
