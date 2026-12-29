@@ -87,6 +87,19 @@ class Port:
         code = code.replace('getVocationInfo(v).name', 'Vocation(v):getName()')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_DEFAULT and 0 or cid', 'cid')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_PRIVATE and 0 or cid', 'cid')
+        if name in ('data/npc/scripts/Chief Grarkharok.lua','data/npc/scripts/Jerom.lua'):
+            # Local native QA: stage 2/3 advanced even without inventory reward,
+            # and Jerom accepted a missing family necklace. Keep other NPCs unchanged.
+            if name.endswith('/Chief Grarkharok.lua'):
+                # Fresh native player storage is -1; no other writer initializes 42329.
+                initial = 'if storage == 0 then'
+                assert code.count(initial) == 1, name
+                code = code.replace(initial, 'if storage == -1 or storage == 0 then')
+                pattern, replacement = 'npcHandler:say\\("Hrhrhr, take Jerom\'s family necklace and give it him back Hrhrhr\\.", cid\\)\\s*setPlayerStorageValue\\(cid, 42329, 2\\)\\s*local item3 = doPlayerAddItem\\(cid, 8584, 1\\)', 'local player = Player(cid)\n        if not player or not player:isPlayer() then return false end\n        if not player:addItemExact(Angelion18.client(8584), 1) then\n            npcHandler:say("Make room for Jerom\'s family necklace first.", cid)\n            return true\n        end\n        player:setStorageValue(42329, 2)\n        npcHandler:say("Hrhrhr, take Jerom\'s family necklace and give it him back Hrhrhr.", cid)'
+            else:
+                pattern, replacement = 'npcHandler:say\\("Ohh, my Family necklace, thank you very much adventurer! Here take \\{elvenhair rope\\} as a reward\\.", cid\\)\\s*setPlayerStorageValue\\(cid, 42329, 3\\)\\s*doSendMagicEffect\\(getCreaturePosition\\(cid\\), CONST_ME_HOLYAREA\\)\\s*local item3 = doPlayerAddItem\\(cid, 7731, 1\\)\\s*doPlayerRemoveItem\\(cid, 8584, 1\\)', 'local player = Player(cid)\n        if not player or not player:isPlayer() then return false end\n        local necklace, rope = Angelion18.client(8584), Angelion18.client(7731)\n        if player:getItemCount(necklace) < 1 then\n            npcHandler:say("Bring me my family necklace first.", cid)\n            return true\n        end\n        -- Atomic native exchange: inventory-only reward, exact removal and\n        -- engine-managed rollback of the original necklace if add fails.\n        if not player:exchangeItemsExact(necklace, 1, rope, 1) then\n            npcHandler:say("Make room for the elvenhair rope first.", cid)\n            return true\n        end\n        player:setStorageValue(42329, 3)\n        npcHandler:say("Ohh, my Family necklace, thank you very much adventurer! Here take {elvenhair rope} as a reward.", cid)\n        doSendMagicEffect(getCreaturePosition(cid), CONST_ME_HOLYAREA)'
+            code, count = re.subn(pattern, lambda _: replacement, code)
+            assert count == 1, name
         if name.endswith(('/Azerus.lua','/Palimuth.lua')):
             code = re.sub(r'function doCreatureSayWithDelay.*?(?=function creatureSayCallback)', '', code,flags=re.S)
             code = re.sub(r'doNPCTalkALot\((msgs1?),(\d+)\)',r'npcHandler:say(\1,cid,false,true,\2)',code)
