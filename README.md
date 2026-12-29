@@ -74,6 +74,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Troll Sabotage | ✅ Ambos saltos con Haste real y rechazo sin velocidad adicional comprobados |
 | Skjaar | ✅ Compra y repetición legítima, cancelación, dinero insuficiente e inventario lleno comprobados |
 | Elvenhair Rope | ✅ Inicio desde personaje nuevo, collar y entrega a Jerom verificados por tramos; recorrido natural pendiente |
+| Marina: Silk Yarn | ✅ Panales, fabricación, cancelación e inventario lleno comprobados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -123,6 +124,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Skjaar: compra segura de llave](https://github.com/Javiieer/angelion-tfs1.8/pull/54), no cobra ni deja la llave en suelo si no cabe.
 
 - [Elvenhair Rope: inicio y entrega seguros](https://github.com/Javiieer/angelion-tfs1.8/pull/55), progreso y recompensas comprobados en los dos NPC.
+
+- [Marina: intercambio seguro](https://github.com/Javiieer/angelion-tfs1.8/pull/56), cancelación efectiva y materiales conservados si no cabe la recompensa.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
