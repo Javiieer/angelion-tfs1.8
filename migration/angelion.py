@@ -803,6 +803,14 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
                             ('Urkalio', 'shop_buyable', 'cookie', '2687', '5'),
                         }:
                             cols[1] = '3598'
+                        elif ((stem in {'Bashira', 'Gree Dee', 'Bertha', 'Gorn', 'Ahmet', 'Beatrice', 'Halif', 'Red Lilly'}
+                               and direction == 'shop_buyable' and cols[2] == '20')
+                              or (stem in {'Beatrice', 'Halif'} and direction == 'shop_sellable' and cols[2] == '6')) \
+                             and cols[0] == 'watch' and str(cols[1]) == '2036':
+                            # Ordinary watch, not the magical quest item. Only the ten
+                            # original named XML offers; preserve mislabeled roll
+                            # and distinct noble-looking Perod source for later review.
+                            cols[1] = '2906'
                         else:
                             cols[1] = self.convert(cols[1])
                         item_key = (cols[1], cols[3] if len(cols) > 3 else '')
