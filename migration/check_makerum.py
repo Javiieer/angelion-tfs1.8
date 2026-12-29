@@ -46,7 +46,18 @@ def main():
     assert 'local distillery = {[5512] = 5468, [5513] = 5469}' in source
     assert 'elseif table.contains(distillery, target.itemid) then' in source # preserved prior branches
     obj=(a.generated/'data/scripts/angelion/objects.lua').read_text('utf8')
-    assert 'event.onUse=handler8\n    event:id(5466)' in obj and 'doSetItemActionId(itemEx.uid, 100)' in obj
+    # Handler indices are generated from unrelated snippet ordering.
+    # Verify the exact sugar registration and its owned donor dispatcher.
+    matches=re.findall(r'event\.onUse=(handler\d+)\n    event:id\(5466\)',obj)
+    assert len(matches)==1
+    handler=re.search(r'local '+matches[0]+r' = \(function\(\)\n(.*?)\nend\)\(\)',obj,re.S)
+    assert handler is not None
+    expected='local _ENV=Angelion18.environment()\n'+sugar.decode('utf-8-sig').replace('\r','')+'''
+return function(player,item,p,target,dest)
+    local result=onUse(player:getId(),Angelion18.thing(item),p,Angelion18.thing(target),dest)
+    return result~=false and result~=0
+end'''
+    assert handler.group(1)==expected, 'wrong sugar handler or donor dispatcher'
     lua=LuaRuntime(unpack_returned_tuples=True)
     lua.compile(gen)
     lua.execute('''

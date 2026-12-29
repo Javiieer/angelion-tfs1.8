@@ -6,7 +6,7 @@ import re
 DIRECT={'egg':'egg','destroy':'destroy','rozjebka':'destroy','stamina':'stamina','weddingoutfitbox':'wedding',
         'koshei':'blade','machine':'machine','snow':'snow','trawa':'grass','azerusdeath':'azerusdeath',
         'walkback':'walkback','dough':'dough','createbread':'bread','teleport':'climb'}
-BRIDGE={'hydrawater','piano','nexus','bigboil','druid','makerum','lotery','decayto','music'}
+BRIDGE={'hydrawater','piano','nexus','bigboil','druid','makerum','decayto','music'}
 EXTEND={'watch':('watch.lua','action'),'spellbook':('spellbook.lua','spellbook'),
         'containers':('fluids.lua','action'),'drown':('drowning.lua',None)}
 
@@ -31,6 +31,22 @@ def items(port):
         if not targets:
             continue
         code=port.source(path)
+        if path == 'data/actions/scripts/other/lotery.lua':
+            # This legacy ID maps to a real stock poem (5952), not the
+            # stock unused ticket (5957). Keep the actual native lottery
+            # owner and its rules; do not install the erroneous registration.
+            assert kind == 'Use' and len(rows) == len(targets) == 1
+            row = targets[0]
+            assert row['number'] == 5957 and row['client'] == port.ids[5957] == 5952
+            native_path = 'scripts/actions/others/lottery_ticket.lua'
+            native = (port.target/native_path).read_text('utf8')
+            assert 'lotteryTicket:id(5957)' in native and 'lotteryTicket:register()' in native
+            assert 'math.random(98) == 1' in native and 'item:transform(5958)' in native
+            assert 'item:remove(1)' in native and 'math.random(0, 10)' in code
+            row.update(client=5957, legacyMappedClient=5952, native='data/'+native_path,
+                       status='Selector nativo', installed=native_path,
+                       detail='Stock 5957; legacy 5952 is a poem. Native lottery rules unchanged.')
+            continue
         if label in EXTEND:
             target,var=EXTEND[label]
             sources={r['native'][5:] for r in rows if r.get('native') and r['native'].endswith('/'+target)}

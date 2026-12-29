@@ -336,6 +336,18 @@ npcHandler:addModule(FocusModule:new())"""
             code=code[:a]+snippet+'\n'+code[b:]
             a,b=code.index('node1 = keywordHandler:addKeyword'),code.index('node4 = keywordHandler:addKeyword')
             code=code[:a]+code[b:]
+        if name == 'data/npc/scripts/Sandra.lua':
+            # The original item is a lottery ticket, but legacy OTB maps 5957
+            # to ClientID 5952, which the stock catalog identifies as a poem.
+            # Bypass the legacy map only for this exact reward; the real stock
+            # lottery action owns 5957. Keep the donor dialogue and price.
+            old = 'doPlayerAddItem(cid, 5957, 1)'
+            assert code.count(old) == 1 and self.ids[5957] == 5952
+            assert 'doPlayerRemoveItem(cid, 7636,100)' in code
+            catalog = ET.parse(self.target/'items/items.xml')
+            assert catalog.find("./item[@id='5952']").get('name') == 'poem scroll'
+            assert catalog.find("./item[@id='5957']").get('name') == 'lottery ticket'
+            code = code.replace(old, 'Player(cid):addItem(5957, 1)')
         if name == 'data/npc/scripts/Bozo.lua':
             # Original two Jester addons: exact carried 10000 gold plus
             # original materials; base must already exist in native stock.
