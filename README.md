@@ -82,6 +82,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Storkus: Vampire Hunter | 🟡 Seis rangos, 100 fichas, experiencia y entrega final segura comprobados; cacería y recorrido al acceso pendientes |
 | Ceiron: addon Druid | ✅ Atuendo clásico, materiales, premium, cancelación y persistencia comprobados |
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
+| Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -145,6 +146,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Storkus: premio del rango final](https://github.com/Javiieer/angelion-tfs1.8/pull/61), conserva fichas, rango y experiencia si no cabe la recompensa.
 
 - [Ghostly Knight: diálogo y confirmación](https://github.com/Javiieer/angelion-tfs1.8/pull/62), evita saltar el diálogo y consumir uvas sin una oferta válida.
+
+- [Zoltan y Padreia: conversaciones independientes](https://github.com/Javiieer/angelion-tfs1.8/pull/63), evita que un jugador avance por el diálogo de otro.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
