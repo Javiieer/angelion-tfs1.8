@@ -93,6 +93,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Encantamiento de flechas | ✅ Cuatro variantes clásicas, cantidad conservada, rechazo de objetos incorrectos y guardado comprobados; obtención natural de gemas pendiente |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
+| Ceiron: piel Druid | ✅ Ambos looks clásicos, cuatro materiales originales, cadena auténtica, entrega única y primer addon conservado; adquisición natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -196,6 +197,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Ajax y Bron: addons Barbarian clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/92), preserva los materiales auténticos y la entrega única.
 - [Irmana: addons Nobleman y Noblewoman](https://github.com/Javiieer/angelion-tfs1.8/pull/93), restaura los intercambios de ropa por tela y evita cobros duplicados.
 - [Caja Newly Wed clásica](https://github.com/Javiieer/angelion-tfs1.8/pull/94), recupera el aviso original sin consumir otra caja.
+- [Ceiron: segundo addon Druid](https://github.com/Javiieer/angelion-tfs1.8/pull/95), conserva la cadena auténtica y el primer addon.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
