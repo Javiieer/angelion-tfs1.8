@@ -117,6 +117,11 @@ class Port:
             # The donor shared topic 1 enables a fresh failed->yes bypass.
             assert all(x in code for x in ('8300','2681','concealed','duties','exception')), name
             return HEADER + (LUA/'ghostly_knight.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Zalamon.lua':
+            # Children-only cancellation and inventory-only serpent crest.
+            # The external bookcase/portal/wave progression remains unchanged.
+            assert all(x in code for x in ('93800','93802','39721','8823','11112')), name
+            return HEADER + (LUA/'zalamon.lua').read_text('utf8')
         if name.endswith(('/Azerus.lua','/Palimuth.lua')):
             code = re.sub(r'function doCreatureSayWithDelay.*?(?=function creatureSayCallback)', '', code,flags=re.S)
             code = re.sub(r'doNPCTalkALot\((msgs1?),(\d+)\)',r'npcHandler:say(\1,cid,false,true,\2)',code)
