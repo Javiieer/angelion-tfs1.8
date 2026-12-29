@@ -82,6 +82,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Zao: tomos de Cael | 🟡 Doce entregas y dos adicionales con experiencia comprobadas; cancelación segura, persistencia y comercio posterior; adquisición natural pendiente |
 | Farmine y Arkulius: comercio | 🟡 Menús y compras/ventas verificadas por muestra; 101 ofertas revisadas (99 activas, dos reservadas para el catálogo clásico) |
 | Banshee Queen: addon Wizard | ✅ Ambos looks clásicos, entrega de 50 orquídeas, requisitos, rechazo de cobros repetidos y persistencia comprobados; adquisición natural pendiente |
+| Lynda: addon Mage | ✅ Ambos looks clásicos, 13 materiales, entrega única y recuperación del premio anterior comprobados; Summoner y adquisición natural pendientes |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -173,6 +174,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Cael: confirmación de tomos](https://github.com/Javiieer/angelion-tfs1.8/pull/81), conserva los tomos al rechazar o cerrar el diálogo.
 - [Farmine y Arkulius: comercio e identidad de objetos](https://github.com/Javiieer/angelion-tfs1.8/pull/82), recupera las transacciones con sus requisitos y precios.
 - [Banshee Queen: addon Wizard clásico](https://github.com/Javiieer/angelion-tfs1.8/pull/83), evita cobros repetidos y conserva los addons existentes.
+- [Lynda: addon Mage clásico](https://github.com/Javiieer/angelion-tfs1.8/pull/84), entrega el premio correcto y evita cobros repetidos.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
