@@ -245,6 +245,28 @@ npcHandler:addModule(FocusModule:new())"""
                 return f'npcHandler:say({lines}, cid)'
             code, count = re.subn(r'selfSay\((\{[^\n]+\}), cid\)', native_lines, code)
             assert count == (4 if name.endswith('/lugri.lua') else 1), name
+        if name == 'data/npc/scripts/Arkulius.lua':
+            # Legacy stage2 removes the matter, drops a failed inventory grant
+            # on the floor and advances stage3 even when no reward fits.
+            # Native exact exchange preserves inventory and identity on failure.
+            old = '''if --[[getPlayerStorageValue(cid, storageKill) == 2 and]] doPlayerRemoveItem(cid, 8310, 1) == TRUE then
+				npcHandler:say("AMAZING!! I'm going to start immediately with the research. If it turns out the way I expect it, Alverus will be revived soon!! Here, take this as a reward and try to collect more of this substance. I'll make you a good offer, I promise. ", cid)
+				doPlayerAddItem(cid, isSorcerer(cid) and 8867 or isDruid(cid) and 8869 or isPaladin(cid) and 8853 or isKnight(cid) and 8883, 1)
+				setPlayerStorageValue(cid, storageMain, 3)
+			end'''
+            new = '''local player = Player(cid)
+			if not player or not player:isPlayer() then return false end
+			local reward = isSorcerer(cid) and 8867 or isDruid(cid) and 8869 or isPaladin(cid) and 8853 or isKnight(cid) and 8883
+			local matter = Angelion18.client(8310)
+			if not reward or player:getItemCount(matter) < 1 then return true end
+			if not player:exchangeItemsExact(matter, 1, Angelion18.client(reward), 1) then
+				npcHandler:say("You do not have enough room or capacity.", cid)
+				return true
+			end
+			player:setStorageValue(storageMain, 3)
+			npcHandler:say("AMAZING!! I'm going to start immediately with the research. If it turns out the way I expect it, Alverus will be revived soon!! Here, take this as a reward and try to collect more of this substance. I'll make you a good offer, I promise. ", cid)'''
+            assert code.count(old) == 1, name
+            code = code.replace(old, new, 1)
         if name.endswith('/raymondstriker.lua'):
             code = code.replace('tasks["pirate ghost"]', '{storage = 14005, amount = 3000}')
             code = code.replace('elseif (getPlayerStorageValue(cid, pirate.storage) == pirate.amount) then',
