@@ -25,6 +25,8 @@ end
 local function object(id,p,uid,aid)
     local obj={id=id,uid=uid or 0,aid=aid or 0}
     function obj:getId() return self.id end
+    function obj:getCount() return 1 end
+    function obj:getPosition() return p and Position(p.x,p.y,p.z) or nil end
     function obj:getUniqueId() return self.uid end
     function obj:getActionId() return self.aid end
     function obj:setActionId(a) self.aid=a return true end
@@ -48,6 +50,11 @@ function Tile(p)
         for i=#self.items,2,-1 do if not self.items[i].gone then return self.items[i] end end
     end
     function tile:getGround() return self.items[1] end
+    function tile:getItems()
+        local out={}
+        for i=2,#self.items do if not self.items[i].gone then out[#out+1]=self.items[i] end end
+        return out
+    end
     function tile:getCreatureCount() return occupied[k] and 1 or 0 end
     function tile:getItemById(id)
         for _,v in ipairs(self.items) do if not v.gone and v.id==id then return v end end
@@ -312,27 +319,88 @@ assert(get({32739,32393,14},6434))
 trigger('Use',39512)()
 assert(tester.pos.x==32712 and get({32739,32392,14},6434):getActionId()==39511)
 print('OK walls, delays, busy tiles, decoys, DCQ portals, Paradox, POI, mirror')
-local cases=0
+-- Only the four source-backed shield gates are solid-to-solid transforms.
+-- For these cases the real dispatcher needs native-like Position equality,
+-- the exact physical handle and one untagged non-ground item per target.
+local shieldWalls={[12965]=1050,[12966]=1049,[12967]=1050,[12968]=1049}
+local oldPosition=Position
+local positionMeta={__eq=function(a,b) return a.x==b.x and a.y==b.y and a.z==b.z end}
+local cases,shieldCases=0,0
 for n,group in pairs(testGates) do
     local run,handle=trigger('Use',n)
     local decoy=put(group[1],2160)
     for _,cell in ipairs(group) do assert(get(cell),n) end
-    run()
-    assert(handle:getId()==cid(1946),n)
-    for _,cell in ipairs(group) do assert(not get(cell),n) end
-    if n~=56267 and n~=13310 then
+    if shieldWalls[n] then
+        Position=function(x,y,z) return setmetatable(oldPosition(x,y,z),positionMeta) end
+        local off,on=cid(1945),cid(1946)
+        local originals={}
+        for i,cell in ipairs(group) do
+            originals[i]=get(cell)
+            assert(Tile(at(cell)):getGround():getId()==429,n)
+        end
+        local hp=at(index['Use'..n].anchors[1][1])
+        assert(Tile(hp):getGround():getId()==7350,n)
+        local function state(closed)
+            assert(handle:getId()==(closed and on or off),n)
+            for i,cell in ipairs(group) do
+                local obj=get(cell,closed and shieldWalls[n] or cell[4])
+                assert(obj==originals[i] and not obj.gone,n)
+                assert(#Tile(at(cell)):getItems()==1,n)
+            end
+        end
+        -- Foreign item must keep the whole group unchanged, not be deleted.
+        run()
+        assert(handle.id==off and not decoy.gone,n)
+        for i,cell in ipairs(group) do assert(get(cell)==originals[i],n) end
+        decoy:remove()
+        state(false)
+        -- A target tile occupied by a creature: reject complete group.
         local k=key(at(group[1]))
         occupied[k]=true
         run()
-        assert(handle:getId()==cid(1946),n)
         occupied[k]=nil
+        state(false)
+        -- A tagged/out-of-sync item: reject complete group, preserve original.
+        originals[1].aid=9999
         run()
-        assert(handle:getId()==cid(1945),n)
-        for _,cell in ipairs(group) do assert(get(cell),n) end
+        assert(originals[1].aid==9999,n)
+        originals[1].aid=0
+        state(false)
+        local change=originals[#originals].transform
+        originals[#originals].transform=function() return false end
+        run()
+        originals[#originals].transform=change
+        state(false)
+        run()
+        state(true)
+        occupied[k]=true
+        run()
+        occupied[k]=nil
+        state(true)
+        run()
+        state(false)
+        Position=oldPosition
+        shieldCases=shieldCases+1
+    else
+        run()
+        assert(handle:getId()==cid(1946),n)
+        for _,cell in ipairs(group) do assert(not get(cell),n) end
+        if n~=56267 and n~=13310 then
+            local k=key(at(group[1]))
+            occupied[k]=true
+            run()
+            assert(handle:getId()==cid(1946),n)
+            occupied[k]=nil
+            run()
+            assert(handle:getId()==cid(1945),n)
+            for _,cell in ipairs(group) do assert(get(cell),n) end
+        end
+        assert(not decoy.gone)
     end
-    assert(not decoy.gone)
     cases=cases+1
 end
+assert(shieldCases==4)
+print('OK four Inquisition shield selectors, exact originals, guards and rollback')
 print('OK',cases,'additional gate selectors')
 for n,spec in pairs(testBridges) do
     local run,lever=trigger('Use',n)
