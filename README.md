@@ -92,6 +92,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Newly Wed | ✅ Caja clásica, ambos looks, entrega única, aviso original de repetición y guardado comprobados; adquisición natural pendiente |
 | Encantamiento de flechas | ✅ Cuatro variantes clásicas, cantidad conservada, rechazo de objetos incorrectos y guardado comprobados; obtención natural de gemas pendiente |
 | Comidas especiales: Rotworm Stew y Hydra Salad | ✅ Curación y consumo de guiso, eliminación de embriaguez con ensalada, mensajes clásicos y guardado comprobados; otras condiciones y obtención natural pendientes |
+| Destilería clásica de ron | ✅ Procesamiento de caña, llenado de frasco, rechazo de duplicados y guardado comprobados en la máquina original; obtención natural de materiales pendiente |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
 | Ceiron: piel Druid | ✅ Ambos looks clásicos, cuatro materiales originales, cadena auténtica, entrega única y primer addon conservado; adquisición natural pendiente |
@@ -208,6 +209,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Chondur: addons Shaman](https://github.com/Javiieer/angelion-tfs1.8/pull/98), recupera los materiales auténticos y conserva el diálogo original.
 - [Cofres clásicos de recompensa](https://github.com/Javiieer/angelion-tfs1.8/pull/99), recupera interacciones originales y conserva las misiones existentes.
 - [Bozo: addons Jester clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/100), conserva los precios y materiales originales.
+- [Destilería de ron](https://github.com/Javiieer/angelion-tfs1.8/pull/101), recupera la recogida de ron después de procesar la caña.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
