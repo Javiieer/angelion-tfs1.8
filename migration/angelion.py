@@ -307,6 +307,29 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Hjaern.lua':
+            # Original independent 5/10 Frostheart shard offers. Require the
+            # native locked outfit base already owned; no natural base route
+            # or new first-addon prerequisite. Leave original XML trade.
+            assert code.count('if isPremium(cid) then')==2
+            assert re.search(r'\bonorseman\s*=\s*22022',code)
+            q=lambda value: '"'+value.replace('"','\"')+'"'
+            offers=[]
+            for var,key,bit,words,count,prompt,success in (
+                ('fnorseman',22023,1,('spear','addon'),5,
+                 'To get norseman spear you need give me 5 shards. Do you have them with you?',
+                 'Excellent, you collected 5 frostheart shards. Take this. It might suit your Nordic outfit fine.'),
+                ('snorseman',22024,2,('hood','earmuffs','second'),10,
+                 'To get norseman hood or norseman earmuffs you need give me 10 shards. Do you have them with you?',
+                 'Excellent, you collected 15 frostheart shards. Take this. It might suit your Nordic outfit fine. From now on we only can give you 2000 gold pieces for each shard.')):
+                assert re.search(r'\b'+var+r'\s*=\s*'+str(key),code)
+                assert f'setPlayerStorageValue(cid,{var},1)' in code
+                assert f'doPlayerAddOutfit(cid, 251, {bit})' in code and f'doPlayerAddOutfit(cid, 252, {bit})' in code
+                assert f'doPlayerRemoveItem(cid,7290,{count})' in code
+                for word in words: assert "addKeyword({'"+word+"'}" in code
+                assert prompt in code and success in code
+                offers.append('{key='+str(key)+',male=251,female=252,bit='+str(bit)+',words={'+','.join(q(w) for w in words)+'},materials={{7290,'+str(count)+'}},prompt='+q(prompt)+',success='+q(success)+'}')
+            return HEADER + (LUA/'norse_addon.lua').read_text('utf8').replace('@OFFERS@','{'+','.join(offers)+'}')
         if name == 'data/npc/scripts/Simon the Beggar.lua':
             # Only the two original addon hand-ins: premium, existing stock
             # base, exact receipts and materials. Preserve unbound lore
