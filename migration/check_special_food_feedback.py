@@ -1,4 +1,4 @@
-"""Check exact donor feedback for three native-proven stock foods; other snack behavior unchanged."""
+"""Check exact donor feedback for four native-proven stock foods; other snack behavior unchanged."""
 import argparse
 import hashlib
 import json
@@ -19,11 +19,13 @@ def main():
         rot=z.read('data/actions/scripts/foods/rotworm_stew.lua')
         hydra=z.read('data/actions/scripts/foods/hydra_tongue_salad.lua')
         wings=z.read('data/actions/scripts/foods/roasted_dragon_wings.lua')
+        peppers=z.read('data/actions/scripts/foods/filled_jalapeno_peppers.lua')
         constants=z.read('data/actions/lib/actions.lua')
     assert all(x in rot for x in (b'doCreatureAddHealth(cid, getCreatureMaxHealth(cid) - getCreatureHealth(cid))',b'doRemoveItem(item.uid, 1)',b'doCreatureSay(cid, food, TALKTYPE_MONSTER)'))
     assert all(x in hydra for x in (b'CONDITION_POISON, CONDITION_FIRE, CONDITION_ENERGY',b'CONDITION_PARALYZE, CONDITION_DRUNK, CONDITION_DROWN',b'CONDITION_FREEZING, CONDITION_DAZZLED, CONDITION_CURSED',b'doRemoveCondition(cid, condition)',b'doRemoveItem(item.uid, 1)',b'doCreatureSay(cid, food, TALKTYPE_MONSTER)'))
     assert all(x in wings for x in (b'CONDITION_PARAM_TICKS, 60 * 60 * 1000',b'CONDITION_PARAM_SKILL_SHIELD, 10',b'doRemoveItem(item.uid, 1)',b'doCreatureSay(cid, food, TALKTYPE_MONSTER)'))
-    assert b'[9992] = "Gulp."' in constants and b'[9993] = "Chomp."' in constants and b'[9994] = "Chomp."' in constants
+    assert all(x in peppers for x in (b'CONDITION_HASTE',b'CONDITION_PARAM_TICKS, 60 * 60 * 1000',b'CONDITION_PARAM_SPEED, 40',b'doRemoveItem(item.uid, 1)',b'doCreatureSay(cid, food, TALKTYPE_MONSTER)'))
+    assert b'[9992] = "Gulp."' in constants and b'[9993] = "Chomp."' in constants and b'[9994] = "Chomp."' in constants and b'[9998] = "Munch."' in constants
     source=a.source.read_text('utf8')
     gen=(a.generated/'data/angelion/items_extra.lua').read_text('utf8')
     generator=(a.repo/'migration/extra.py').read_text('utf8')
@@ -33,7 +35,7 @@ def main():
     objects=(a.generated/'data/scripts/angelion/objects.lua').read_text('utf8')
     assert 'event.onUse=extra.snack\n    event:id(9086,9087,9085,9082,9080,9088,9081,9079,9084)' in objects
     rows=json.loads((a.generated/'report.json').read_text())['events']
-    for old,new,path in ((9992,9079,'rotworm_stew'),(9993,9080,'hydra_tongue_salad'),(9994,9081,'roasted_dragon_wings')):
+    for old,new,path in ((9992,9079,'rotworm_stew'),(9993,9080,'hydra_tongue_salad'),(9994,9081,'roasted_dragon_wings'),(9998,9085,'filled_jalapeno_peppers')):
         r=[x for x in rows if x['kind']=='Use' and x['selector']=='id' and x['number']==old]
         assert len(r)==1 and r[0]['client']==new and r[0]['file']==f'data/actions/scripts/foods/{path}.lua'
     snacks=re.search(r'^local snacks=.*$',gen,re.M)[0]
@@ -55,7 +57,7 @@ def main():
         if not player:addCondition(buff) then return true end
     end
     item:remove(1)
-    player:say(def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or "Mmmm.",TALKTYPE_MONSTER_SAY)
+    player:say(def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or def==snacks[9085] and "Munch." or "Mmmm.",TALKTYPE_MONSTER_SAY)
     return true
 end
 '''
@@ -73,8 +75,10 @@ end
           local c={kind=kind,params={}};function c:setParameter(k,v) self.params[#self.params+1]=k..":"..v end
           return c
         end''')
-    before=expected.replace('def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or "Mmmm."','"Mmmm."')
-    prior=expected.replace('def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or "Mmmm."','def=="health" and "Gulp." or def=="cleanse" and "Chomp." or "Mmmm."')
+    before=expected.replace('def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or def==snacks[9085] and "Munch." or "Mmmm."','"Mmmm."')
+    prior=expected.replace('def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or def==snacks[9085] and "Munch." or "Mmmm."','def=="health" and "Gulp." or def=="cleanse" and "Chomp." or "Mmmm."')
+    prior603=expected.replace('def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or def==snacks[9085] and "Munch." or "Mmmm."','def=="health" and "Gulp." or (def=="cleanse" or def==snacks[9081]) and "Chomp." or "Mmmm."')
+    baseline603=lua.execute(snacks+'\nlocal M={}\n'+prior603+'\nreturn M.snack')
     current=lua.execute(snacks+'\nlocal M={}\n'+prior+'\nreturn M.snack')
     f=lua.execute(snacks+'\nlocal M={}\n'+expected+'\nreturn M.snack')
     old=lua.execute(snacks+'\nlocal M={}\n'+before+'\nreturn M.snack')
@@ -101,10 +105,14 @@ end
          for drunk in (True,False):
           previous=probe(old,id,hp,mana,canBuff,canRemove,drunk)
           result=probe(f,id,hp,mana,canBuff,canRemove,drunk)
-          speech={9079:'Gulp.',9080:'Chomp.',9081:'Chomp.'}.get(id,'Mmmm.')
+          speech={9079:'Gulp.',9080:'Chomp.',9081:'Chomp.',9085:'Munch.'}.get(id,'Mmmm.')
           assert result==(*previous[:4],previous[4].replace('say:Mmmm.','say:'+speech))
           v599=probe(current,id,hp,mana,canBuff,canRemove,drunk)
-          assert result==(*v599[:4],v599[4].replace('say:Mmmm.','say:Chomp.') if id==9081 else v599[4])
+          assert result==(*v599[:4],v599[4].replace('say:Mmmm.','say:'+speech) if id in (9081,9085) else v599[4])
+          v603=probe(baseline603,id,hp,mana,canBuff,canRemove,drunk)
+          assert result==(*v603[:4],v603[4].replace('say:Mmmm.','say:Munch.') if id==9085 else v603[4])
+          if id==9085 and canBuff:
+            assert result==(hp,mana,drunk,1 if canRemove else 2,'buff:10:20:3600000,22:40;consume:1;say:Munch.')
           if id==9081 and canBuff:
             assert result==(hp,mana,drunk,1 if canRemove else 2,'buff:11:20:3600000,25:10;consume:1;say:Chomp.')
           if id==9079:
@@ -113,6 +121,6 @@ end
             assert result==(hp,mana,False,1 if canRemove else 2,';'.join(f'condition:{n}' for n in range(1,10))+';consume:1;say:Chomp.')
           cases+=1
     assert cases==144
-    print('PASS',cases,'three exact donor feedback strings; V599 differential only wings (144 cases); all state/calls unchanged for nine snack ids',hashlib.sha256(gen.encode()).hexdigest())
+    print('PASS',cases,'four exact donor feedback strings; V603 differential only jalapeno (144 cases); V599 differential wings+jalapeno (144 cases); all state/calls unchanged for nine snack ids',hashlib.sha256(gen.encode()).hexdigest())
 
 if __name__=='__main__':main()
