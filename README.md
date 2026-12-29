@@ -89,10 +89,10 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Dreamer's Challenge | 🟡 Generador, dos rompecabezas, pilares, cuatro interruptores, cinco destinos y acertijo de la zanahoria verificados por tramos; activación de otro portal y recorrido continuo pendientes |
 | Parchment | 🟡 Entrada, recompensa, espera real de 30 minutos y nueva entrega a otro personaje comprobadas por tramos; la primera recompensa no se puede repetir |
 | Banshee y Fanfare | 🟡 Apertura y cierre automático de muros comprobados tras 30 y 10 minutos reales, respectivamente; recorrido completo pendiente |
-| Altares elementales | 🟡 48 entradas con requisitos originales revisados; 4 altares representativos probados en juego con 20 casos de acceso y rechazo |
+| Altares elementales | 🟢 Las 48 entradas y 14 anclajes físicos de regreso probados en juego por tramos; 20 controles de acceso y rechazo en cuatro altares representativos |
 | Ciudadanía | 🟢 14 portales, ciudades y destinos originales comprobados en juego, con guardado y reconexión después del reinicio; ocupación temporal de NPC distinguida de errores del mapa |
 | Vengoth, tortugas y Venore | 🟢 28 accesos fijos comprobados por tramos y posiciones guardadas tras apagar el servidor |
-| Tumbas | 🟡 Un portal de moneda de escarabajo y su regreso, siete rutas de piezas con consumo y progreso guardados; tres condiciones comprobadas en una ruta |
+| Tumbas | 🟢 Ocho portales de moneda y sus ocho retornos comprobados por tramos, más siete rutas de piezas con las tres condiciones, consumo y persistencia |
 | Cofres iniciales | 🟢 15 recompensas individuales comprobadas: capacidad insuficiente, entrega exacta, repetición rechazada y persistencia |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
