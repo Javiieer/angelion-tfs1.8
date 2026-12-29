@@ -271,6 +271,33 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name in ('data/npc/scripts/Atrad.lua','data/npc/scripts/Erayo.lua',
+                    'data/npc/scripts/Ariella.lua','data/npc/scripts/Duncan.lua'):
+            # Four source addon callbacks implicitly grant locked stock base
+            # when absent. Existing native base ownership required before
+            # debit; no new base acquisition or global catalog changes.
+            var,key,male,female,bit,words,materials,prompt,success = {
+                'Atrad': ('sassassin',22027,152,156,2,('addon',),((5804,1),(5930,1)),
+                          'To get assassin katana you need give me 1 behemoth claw and 1 nose ring. Do you have them with you?',
+                          'Ah, right! The assassin katana! Here you go.'),
+                'Erayo': ('fassassin',22026,152,156,1,('addon',),((5909,50),(5910,50),(5911,50),(5912,50),(5913,50),(5914,50),(5886,10)),
+                          'To get assassin headpiece you need give me 50 blue piece of cloth, 50 green piece of cloth, 50 red piece of cloth, 50 brown piece of cloth, 50 yellow piece of cloth, 50 white piece of cloth and 10 spider silk yarns. Do you have them with you?',
+                          'Ah, right! The assassin headpiece! Here you go.'),
+                'Ariella': ('spirate',22034,151,155,2,('hat','addon'),((6101,1),(6102,1),(6100,1),(6099,1)),
+                            "To get pirate hat you need give me brutus bloodbeard's hat, lethal lissy's shirt, ron the ripper's sabre and deadeye devious' eye patch. Do you have them with you?",
+                            'Ah, right! The pirate hat! Here you go.'),
+                'Duncan': ('fpirate',22033,151,155,1,('sabre','addon'),((6126,100),(6097,100),(6098,100)),
+                           'To get pirate sabre you need give me 100 hooks, 100 peg legs and 100 eye patches. Do you have them with you?',
+                           'Ah, right! The pirate sabre! Here you go.')
+            }[Path(name).stem]
+            assert re.search(r'\b'+var+r'\s*=\s*'+str(key),code)
+            assert f'setPlayerStorageValue(cid,{var},1)' in code and 'if isPremium(cid) then' in code
+            assert f'doPlayerAddOutfit(cid, {male}, {bit})' in code and f'doPlayerAddOutfit(cid, {female}, {bit})' in code
+            for item,amount in materials:assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+            assert prompt.replace("'", "\\'") in code and success in code
+            q=lambda value: '"'+value.replace('"','\\"')+'"'
+            offer='{key='+str(key)+',male='+str(male)+',female='+str(female)+',bit='+str(bit)+',words={'+','.join(q(w) for w in words)+'},materials={'+','.join('{'+str(i)+','+str(n)+'}' for i,n in materials)+'},prompt='+q(prompt)+',success='+q(success)+'}'
+            return HEADER + (LUA/'locked_outfit_addon.lua').read_text('utf8').replace('@OFFERS@','{'+offer+'}')
         if name == 'data/npc/scripts/Ceiron.lua':
             # Exact original Druid second addon receipt and marked chain.
             # Tom/Ustan first addon 12004 is separate; no new prerequisite.
