@@ -162,10 +162,23 @@ eq(p.storage[42535],1)
 
 CALLBACK_ONRELEASEFOCUS=1
 CALLBACK_MESSAGE_DEFAULT=2
+CALLBACK_CREATURE_SAY=3
+CALLBACK_GREET=4
+CALLBACK_FAREWELL=5
+handler.talkStart={}
+function handler:isInRange(id) return id==7 end
+KeywordHandler={new=function() return {reset=noop} end}
 function handler:setCallback(kind,fn)
-    if kind==1 then self.release=fn else self.talk=fn end
+    if kind==CALLBACK_ONRELEASEFOCUS then self.release=fn
+    elseif kind==CALLBACK_MESSAGE_DEFAULT then self.default=fn
+    elseif kind==CALLBACK_CREATURE_SAY then self.before=fn
+    elseif kind==CALLBACK_GREET then self.greet=fn
+    elseif kind==CALLBACK_FAREWELL then self.farewell=fn end
 end
 dofile(npc.."Aldo.lua")
+handler.talk=function(id,kind,text)
+    if handler.before(id,kind,text) then return handler.default(id,kind,text) end
+end
 local coins,boots=10000,item(3123)
 function p:getItemById(id) if boots.id==id then return boots end end
 function p:removeMoney(value) if coins<value then return false end coins=coins-value return true end

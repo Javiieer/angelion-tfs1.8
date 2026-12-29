@@ -1,5 +1,6 @@
 -- Worn leather boots (3123) are not worn soft boots (6530).
-local npc=NpcHandler:new(KeywordHandler:new())
+local keywords=KeywordHandler:new()
+local npc=NpcHandler:new(keywords)
 NpcSystem.parseParameters(npc)
 function onCreatureAppear(c) npc:onCreatureAppear(c) end
 function onCreatureDisappear(c) npc:onCreatureDisappear(c) end
@@ -8,20 +9,7 @@ function onThink() npc:onThink() end
 
 local pending={}
 local function clear(cid) pending[cid]=nil return true end
-local function talk(cid,_,text)
-    if not npc:isFocused(cid) then return false end
-    local player=Player(cid)
-    if not player then return false end
-    text=text:lower()
-    if msgcontains(text,"boots") or msgcontains(text,"soft") then
-        pending[cid]=true
-        npc:say("Do you want to repair your soft boots for 10000 gold coins?",cid)
-        return true
-    end
-    if not pending[cid] then return false end
-    if msgcontains(text,"no") then clear(cid) npc:say("Ok then.",cid) return true end
-    if not msgcontains(text,"yes") then return false end
-    clear(cid)
+local function repair(player,cid)
     local boots=player:getItemById(worn,true)
     local exhausted=boots~=nil and boots~=false
     if not exhausted then boots=player:getItemById(repaired,true) end
@@ -49,6 +37,43 @@ local function talk(cid,_,text)
     npc:say("Here you are.",cid)
     return true
 end
+local function predispatch(cid,_,text)
+    if not npc:isFocused(cid) or not npc:isInRange(cid) then
+        clear(cid)
+        return true
+    end
+    if not pending[cid] then return true end
+    clear(cid)
+    local player=Player(cid)
+    if not player or not player:isPlayer() then return true end
+    local answer=text:lower():match('^%s*(.-)%s*$')
+    if answer=="yes" then
+        repair(player,cid)
+    elseif answer=="no" then
+        npc:say("Ok then.",cid)
+    else
+        -- Ordinary XML commerce/lore remains routed through native keywords.
+        return true
+    end
+    npc.talkStart[cid]=os.time()
+    return false
+end
+local function talk(cid,_,text)
+    if not npc:isFocused(cid) or not npc:isInRange(cid) then return false end
+    local player=Player(cid)
+    if not player or not player:isPlayer() then return false end
+    text=text:lower()
+    if msgcontains(text,"boots") or msgcontains(text,"soft") then
+        pending[cid]=true
+        keywords:reset(cid)
+        npc:say("Do you want to repair your soft boots for 10000 gold coins?",cid)
+        return true
+    end
+    return false
+end
+npc:setCallback(CALLBACK_CREATURE_SAY,predispatch)
+npc:setCallback(CALLBACK_GREET,clear)
+npc:setCallback(CALLBACK_FAREWELL,clear)
 npc:setCallback(CALLBACK_ONRELEASEFOCUS,clear)
 npc:setCallback(CALLBACK_MESSAGE_DEFAULT,talk)
 npc:addModule(FocusModule:new())
