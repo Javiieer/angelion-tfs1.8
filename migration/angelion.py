@@ -249,6 +249,14 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
+        if name == 'data/npc/scripts/Lynda.lua':
+            # Classic Mage wand only: exact original materials, canonical receipt;
+            # donor female look mistakenly grants Summoner and male omits receipt.
+            assert 'fmage        = 22663' in code and 'doPlayerAddOutfit(cid, 141, 1)' in code
+            assert "node2:addChildKeyword({'yes'}, SummonerFirst, {})" in code and 'function SummonerFirst' not in code
+            for item, amount in ((2181,1),(2182,1),(2183,1),(2185,1),(2186,1),(2187,1),(2188,1),(2189,1),(2190,1),(2191,1),(5904,10),(2193,20),(5809,1)):
+                assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+            return HEADER + (LUA/'lynda.lua').read_text('utf8')
         if name == 'data/npc/scripts/Banshee Queen.lua':
             # Stock Wizard addon one-time grant; keep canonical donor storage.
             assert 'wizard        = 21314' in code and 'doPlayerRemoveItem(cid,5922,50)' in code
