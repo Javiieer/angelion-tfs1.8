@@ -86,6 +86,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Zoltan: sombrero Mage | ✅ Ambos looks clásicos, entrega única de Ferumbras' hat y recuperación del premio anterior comprobadas; diálogo Paradox preservado |
 | Ishina, Habdel, Razan y Miraia: Oriental | ✅ Ambos addons clásicos, ambos sexos, requisitos, entrega única y progreso compartido comprobados; adquisición natural pendiente |
 | Morgan, Gregor y Trisha: Knight y Warrior | ✅ Cuatro addons clásicos, ambos looks, opción de diálogo correcta, materiales originales y entrega única comprobados; adquisición natural pendiente |
+| Elane: Hunter | ✅ Ambos addons clásicos, variantes por sexo, materiales originales, confirmación y venta de sniper gloves comprobadas; adquisición natural pendiente |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
@@ -123,7 +124,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Pillow | 🟢 Rompecabezas resuelto en juego mediante 36 rotaciones y caminata normal; portal correcto, reinicio del tablero y posición guardada |
 | Tumbas | 🟢 Ocho portales de moneda y sus ocho retornos comprobados por tramos, más siete rutas de piezas con las tres condiciones, consumo y persistencia |
 | Cofres iniciales | 🟢 15 recompensas individuales comprobadas: capacidad insuficiente, entrega exacta, repetición rechazada y persistencia |
-| Cofres del mapa original, lote adicional | 🟡 20 recompensas físicas comprobadas por tramos, incluidas bolsas con su contenido original y premios múltiples; entrega única y guardado, otros accesos y rutas naturales pendientes |
+| Cofres del mapa original, lote adicional | 🟡 23 recompensas físicas documentadas por tramos, incluidas bolsas, premios múltiples y atributos de libros/vial; entrega única y guardado, otros accesos y rutas naturales pendientes |
 | Recompensas de campo | 🟢 Diez recompensas, incluidas las cuatro piezas del amuleto y Fanfare, comprobadas con capacidad insuficiente, entrega única y guardado |
 | Recompensas compuestas y de texto | 🟢 Trece premios comprobados: contenido de bolsas, libros, textos y cargas originales, entrega única, capacidad y persistencia; respetan la selección excluyente original |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
@@ -187,6 +188,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Zoltan: sombrero Mage clásico](https://github.com/Javiieer/angelion-tfs1.8/pull/88), entrega el premio correcto y conserva el avance de Paradox.
 - [Addons Oriental clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/89), ambos premios independientes con confirmación y materiales protegidos.
 - [Addons Knight y Warrior clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/90), cuatro entregas independientes y materiales auténticos.
+- [Elane: addons Hunter clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/91), mantiene las variantes de ambos sexos y el comercio de guantes.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
