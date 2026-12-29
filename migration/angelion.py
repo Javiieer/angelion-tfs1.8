@@ -271,6 +271,29 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Chondur.lua':
+            # Local correction only: stock Shaman base must already be owned.
+            # Donor plain Dworc voodoo doll3955 is native3002, not numbered9177.
+            # Preserve donor earning policy (no explicit premium callback).
+            assert 'isPremium' not in code
+            q=lambda value: '"'+value.replace('"','\"')+'"'
+            offers=[]
+            for var,key,bit,words,materials,prompt,success in (
+                ('fshaman',22020,2,('staff','first'),((3955,5),(5015,1),(5810,5)),
+                 'To get shaman staff you need give me 5 Pirate Voodoo Doll, 5 Dworc Voodoo Dolls and 1 Mandrake. Do you have them with you?',
+                 'Ah, right! The shaman staff! Here you go.'),
+                ('sshaman',22021,1,('mask','second'),((3966,5),(3967,5)),
+                 'To get shaman mask you need give me 5 banana staffs and 5 tribal masks. Do you have them with you?',
+                 'Ah, right! The shaman mask! Here you go.')):
+                assert re.search(r'\b'+var+r'\s*=\s*'+str(key),code)
+                assert f'setPlayerStorageValue(cid,{var},1)' in code
+                assert f'doPlayerAddOutfit(cid, 154, {bit})' in code and f'doPlayerAddOutfit(cid, 158, {bit})' in code
+                for item, amount in materials: assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+                for word in words: assert "addKeyword({'"+word+"'}" in code
+                assert prompt in code and success in code
+                rows=','.join('{3002,'+str(n)+',native=true}' if i==3955 else '{'+str(i)+','+str(n)+'}' for i,n in materials)
+                offers.append('{key='+str(key)+',male=154,female=158,bit='+str(bit)+',words={'+','.join(q(w) for w in words)+'},materials={'+rows+'},prompt='+q(prompt)+',success='+q(success)+'}')
+            return HEADER + (LUA/'shaman_addon.lua').read_text('utf8').replace('@OFFERS@','{'+','.join(offers)+'}')
         if name in ('data/npc/scripts/Atrad.lua','data/npc/scripts/Erayo.lua',
                     'data/npc/scripts/Ariella.lua','data/npc/scripts/Duncan.lua'):
             # Four source addon callbacks implicitly grant locked stock base
