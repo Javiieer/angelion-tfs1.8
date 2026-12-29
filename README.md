@@ -117,6 +117,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Cofre de katana | ✅ Tramo de escaleras, tres combates reales, puerta, cofre y regreso comprobados con un caballero QA; recorrido previo al punto de entrada pendiente |
 | Cofre de caña de pescar | 🟢 Acceso local, premio único, progreso independiente de la katana y guardado comprobados; recorrido natural completo pendiente |
 | Cofre de regalo | 🟢 Regalo y los tres objetos internos originales, subtipos vacíos, premio único y persistencia comprobados desde el tramo local |
+| Rookgaard: cofre de rapier | 🟢 Tramo local, entrega única, rechazo de premio repetido y persistencia comprobados; recorrido natural completo pendiente |
+| Carlin: cofre de espada | 🟢 Tramo local bajo ataque de minotauros, premio único y persistencia comprobados; recorrido natural completo pendiente |
 | Cofre de Viking Helmet | ✅ Ruta local de escaleras, puerta, combate, premio único y regreso comprobados; recorrido previo al punto de entrada pendiente |
 | Rookgaard: cofres Doublet y salmón | ✅ Dos tramos locales con escaleras, combates reales, premios únicos y regreso comprobados; recorrido previo a cada punto de entrada pendiente |
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
