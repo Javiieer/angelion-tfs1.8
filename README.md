@@ -56,6 +56,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Dragonlord: ofrenda | 🟢 Consumo de la ofrenda, destino correcto y retorno sin ella comprobados por separado |
 | Winter Rope | 🟢 Ambos estados de la palanca, traslado original, rechazo con destino ocupado y persistencia comprobados |
 | Pits of Inferno: teletransportes | 🟢 Tres accesos adicionales comprobados por tramos, con llegada y posición guardadas |
+| Pits of Inferno: franjas de fuego | 🟡 Las 44 casillas recorridas con la vocación correcta, daño original y guardado; advertencias ordinarias verificadas por muestra, variantes incorrectas letales pendientes |
 | Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
