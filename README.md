@@ -104,6 +104,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Fibula y Ancient Temple | ✅ Llaves obtenidas, rechazo de llave incorrecta, apertura, cierre y bloqueo comprobados por tramos |
 | Black Knight | 🟡 Llave, puerta, Crown Shield y Crown Armor comprobados por tramos; recorrido y combate pendientes |
 | Orc Fortress, Necromancer y Explorer | ✅ Recompensas, contenido exacto, capacidad y persistencia comprobados por tramos |
+| Cofres clásicos de recompensa | 🟡 22 interacciones recuperadas mediante la corrección compartida; seis cofres anteriormente inactivos comprobados en juego, con premio único y persistencia; restantes variantes pendientes |
 | Troll Sabotage | ✅ Ambos saltos con Haste real y rechazo sin velocidad adicional comprobados |
 | Skjaar | ✅ Compra y repetición legítima, cancelación, dinero insuficiente e inventario lleno comprobados |
 | Elvenhair Rope | ✅ Inicio desde personaje nuevo, collar y entrega a Jerom verificados por tramos; recorrido natural pendiente |
@@ -204,6 +205,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Assassin y Pirate: cuatro addons clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/96), preserva requisitos, intercambios y comercios.
 - [Rotworm Stew y Hydra Salad](https://github.com/Javiieer/angelion-tfs1.8/pull/97), conserva efectos y recupera expresiones originales.
 - [Chondur: addons Shaman](https://github.com/Javiieer/angelion-tfs1.8/pull/98), recupera los materiales auténticos y conserva el diálogo original.
+- [Cofres clásicos de recompensa](https://github.com/Javiieer/angelion-tfs1.8/pull/99), recupera interacciones originales y conserva las misiones existentes.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
