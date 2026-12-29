@@ -88,6 +88,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
 | Dreamer's Challenge | 🟡 Generador, dos rompecabezas, pilares, cuatro interruptores, cinco destinos y acertijo de la zanahoria verificados por tramos; activación de otro portal y recorrido continuo pendientes |
 | Parchment | 🟡 Entrada al nivel inferior comprobada en juego y guardada al cerrar; recompensa y reinicio completo pendientes de validación conjunta |
+| Banshee y Fanfare | 🟡 Apertura y cierre automático de muros comprobados tras 30 y 10 minutos reales, respectivamente; recorrido completo pendiente |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
@@ -131,6 +132,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Yalahar: perfil optativo de apariciones NPC](https://github.com/Javiieer/angelion-tfs1.8/pull/48), con restauración reproducible de Azerus y Palimuth, referencia provisional y mapa original intacto.
 - [Yalahar: 14 accesos de distrito](https://github.com/Javiieer/angelion-tfs1.8/pull/72), restaura los traslados y sus destinos originales.
 - [Puerta sellada: paso y cierre](https://github.com/Javiieer/angelion-tfs1.8/pull/73), recupera el acceso con el progreso original y el cierre al salir.
+- [Banshee y Fanfare: muros temporales](https://github.com/Javiieer/angelion-tfs1.8/pull/49), restaura el cierre automático con los tiempos clásicos.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
