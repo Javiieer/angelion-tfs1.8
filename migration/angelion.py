@@ -545,6 +545,28 @@ end'''
             return rooms + """
 local enter = dofile('data/angelion/bosses.lua')
 return function(player, item, _, from) return enter(teleports, player, item, from) end"""
+        if rel == 'sorcererguildthaistile.lua' and kind == 'StepIn':
+            # The legacy Thing carries the map UID, but native Item(uid) can
+            # fail to resolve these tagged grounds. Use the actual event Item.
+            assert code.count('doTransformItem(item.uid, 447)') == 1
+            assert 'getPlayerVocation(cid) == 1 or getPlayerVocation(cid) == 5' in code
+            assert 'local notSorc = {x=32299, y=32267, z=7}' in code
+            assert 'local notSorc2 = {x=32299, y=32268, z=7}' in code
+            assert code.count('Sorry, you are not a Sorcerer.') == 2
+            return """return function(player, item)
+    local uid = item:getUniqueId()
+    if uid ~= 9500 and uid ~= 9501 then return true end
+    local vocation = player:getVocation():getId()
+    if vocation == 1 or vocation == 5 then
+        item:transform(Angelion18.client(447))
+    else
+        local destination = Position(32299, uid == 9500 and 32267 or 32268, 7)
+        player:teleportTo(destination, false, CONST_ME_NONE)
+        player:getPosition():sendMagicEffect(14)
+        player:sendTextMessage(MESSAGE_INFO_DESCR, "Sorry, you are not a Sorcerer.")
+    end
+    return true
+end"""
         if rel == 'rook_leveltile.lua':
             return """return function(player, item, position, from)
     if player:getLevel() < 2 and player:getGroup():getId() == 1 then
