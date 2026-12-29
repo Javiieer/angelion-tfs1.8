@@ -65,6 +65,22 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	else
 		local fluidSource = targetItemType and targetItemType:getFluidSource() or
 			                    FLUID_NONE
+		-- A processed bunch is collected once with the original empty rum flask.
+		-- Keep the stock fluid-source and inactive-machine branches for all other uses.
+		if item:getId() == 5552 and item.type == FLUID_NONE
+				and (distillery[target.itemid] or table.contains(distillery, target.itemid))
+				and target:getActionId() == 100 then
+			if item:transform(5552, FLUID_RUM) and item:getId() == 5552 and item:getSubType() == FLUID_RUM then
+				target:removeAttribute(ITEM_ATTRIBUTE_ACTIONID)
+				if target:getActionId() == 0 then
+					target:removeAttribute(ITEM_ATTRIBUTE_DESCRIPTION)
+				else
+					-- Do not retain a filled flask if the pending processing state was not consumed.
+					item:transform(5552, FLUID_NONE)
+				end
+			end
+			return true
+		end
 		if fluidSource ~= FLUID_NONE then
 			item:transform(item:getId(), fluidSource)
 		elseif table.contains(distillery, target.itemid) then
