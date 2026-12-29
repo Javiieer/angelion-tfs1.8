@@ -114,6 +114,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Cofre de Viking Helmet | ✅ Ruta local de escaleras, puerta, combate, premio único y regreso comprobados; recorrido previo al punto de entrada pendiente |
 | Rookgaard: cofres Doublet y salmón | ✅ Dos tramos locales con escaleras, combates reales, premios únicos y regreso comprobados; recorrido previo a cada punto de entrada pendiente |
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
+| Rookgaard: Billy | ✅ Trueque original repetible de sartén por Small Health Potion, confirmación, capacidad, cancelación y tienda clásica comprobados; adquisición natural pendiente |
 | Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
 | Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |
@@ -128,6 +129,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Multiherramientas | ✅ Tres herramientas: rechazo durante atasco y recuperación natural comprobados |
 | Escaleras y trampillas | 🟢 Orientación al subir, retorno y rechazo correcto en tres representantes |
 | Natación | 🟢 Entrada y salida del agua en cuatro direcciones, apariencia normal y persistencia comprobadas |
+| Firewalker Boots | 🟢 Recarga con rubí encantado, consumo exacto, repetición inválida rechazada y persistencia comprobadas; obtención y duración natural pendientes |
 | Rookgaard: cofres de libro y antorcha | ✅ Tramo local de escaleras, dos premios únicos y regreso comprobados; recorrido previo pendiente |
 | Tumba: tres cofres clásicos | ✅ Tramo de entrada, dos combates reales, tres premios (incluido amuleto con cinco cargas) y regreso comprobados; recorrido previo pendiente |
 | Rituales elementales | 🟡 Cuatro representantes (energía, hielo, tierra y fuego) verificados; consumo, rechazo de repetición, expiraciones naturales y reinicio comprobados; variantes restantes y jefes pendientes |
@@ -239,6 +241,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Hjaern: dos addons Norse clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/104), conserva los materiales originales y comercio.
 - [Willie: misión de Rookgaard](https://github.com/Javiieer/angelion-tfs1.8/pull/105), conserva el trueque original y la tienda.
 - [Ocho correcciones de jugabilidad clásica](https://github.com/Javiieer/angelion-tfs1.8/pull/106): Uzgod, Lee’Delle, Chester Kahs, Al Dee, Shirith, multiherramientas, escaleras y natación. Conserva recompensas, comercio y apariencia originales.
+- [Billy: trueque de Rookgaard](https://github.com/Javiieer/angelion-tfs1.8/pull/107), recupera el intercambio original y conserva el comercio.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
