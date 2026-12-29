@@ -249,6 +249,19 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
+        if name in ('data/npc/scripts/Norma.lua', 'data/npc/scripts/Hanna.lua'):
+            # Shared Citizen hat journal, distinct source dialogue; keep all XML
+            # keyword/shop modules unchanged, no new premium gate.
+            assert 'local addonStatus = 12002' in code and 'storage = 12003' in code
+            assert 'doPlayerAddOutfit(cid, 128, 2)' in code and 'doPlayerAddOutfit(cid, 136, 2)' in code
+            for item, amount in ((5890,100),(5902,50),(2480,1)):
+                assert f'doPlayerRemoveItem(cid, {item}, {amount})' in code
+            opening = {
+                'data/npc/scripts/Norma.lua': r"Pretty, isn\'t it? I made it myself, but I could teach you how to do that if you like. What do you say?",
+                'data/npc/scripts/Hanna.lua': r"Pretty, isn\'t it? My friend Norma taught me how to make it, but I could help you with one if you like. What do you say?",
+            }[name]
+            assert opening in code
+            return HEADER + (LUA/'citizen_hat.lua').read_text('utf8').replace('@OPENING@', opening)
         if name == 'data/npc/scripts/Lynda.lua':
             # Classic Mage wand only: exact original materials, canonical receipt;
             # donor female look mistakenly grants Summoner and male omits receipt.
