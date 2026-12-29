@@ -249,6 +249,18 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
+        if name == 'data/npc/scripts/Elane.lua':
+            # Both original Hunter offers have sex-specific semantic bits.
+            # Keep the native XML sniper-glove sale, use the donor's "second"
+            # addon alias (and exact explicit disambiguation) for hand-in.
+            assert 'fhunter        = 22003' in code and 'shunter        = 22004' in code
+            assert 'setPlayerStorageValue(cid,fhunter,1)' in code and 'setPlayerStorageValue(cid,shunter,1)' in code
+            for item, amount in ((5947,1),(5876,100),(5948,100),(5891,5),(5887,1),(5888,1),(5889,1),(5875,1)):
+                assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+            for male,female in ((1,2),(2,1)):
+                assert f'doPlayerAddOutfit(cid, 129, {male})' in code and f'doPlayerAddOutfit(cid, 137, {female})' in code
+            assert "addKeyword({'second'}" in code and 'if isPremium(cid) then' in code
+            return HEADER + (LUA/'hunter_addon.lua').read_text('utf8')
         if name in ('data/npc/scripts/Morgan.lua','data/npc/scripts/Gregor.lua','data/npc/scripts/Trisha.lua'):
             # Four distinct stock receipts and original material lists. Morgan
             # compound phrase no longer selects earlier generic sword keyword.
