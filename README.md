@@ -89,6 +89,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Dreamer's Challenge | 🟡 Generador, dos rompecabezas, pilares, cuatro interruptores, cinco destinos y acertijo de la zanahoria verificados por tramos; activación de otro portal y recorrido continuo pendientes |
 | Parchment | 🟡 Entrada, recompensa, espera real de 30 minutos y nueva entrega a otro personaje comprobadas por tramos; la primera recompensa no se puede repetir |
 | Banshee y Fanfare | 🟡 Apertura y cierre automático de muros comprobados tras 30 y 10 minutos reales, respectivamente; recorrido completo pendiente |
+| Altares elementales | 🟡 48 entradas con requisitos originales revisados; 4 altares representativos probados en juego con 20 casos de acceso y rechazo |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
@@ -133,6 +134,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Yalahar: 14 accesos de distrito](https://github.com/Javiieer/angelion-tfs1.8/pull/72), restaura los traslados y sus destinos originales.
 - [Puerta sellada: paso y cierre](https://github.com/Javiieer/angelion-tfs1.8/pull/73), recupera el acceso con el progreso original y el cierre al salir.
 - [Banshee y Fanfare: muros temporales](https://github.com/Javiieer/angelion-tfs1.8/pull/49), restaura el cierre automático con los tiempos clásicos.
+- [Altares elementales: requisitos originales](https://github.com/Javiieer/angelion-tfs1.8/pull/74), respeta nivel y premium de ambos tipos de vocación.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
