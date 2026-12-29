@@ -97,6 +97,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Pillow | 🟢 Rompecabezas resuelto en juego mediante 36 rotaciones y caminata normal; portal correcto, reinicio del tablero y posición guardada |
 | Tumbas | 🟢 Ocho portales de moneda y sus ocho retornos comprobados por tramos, más siete rutas de piezas con las tres condiciones, consumo y persistencia |
 | Cofres iniciales | 🟢 15 recompensas individuales comprobadas: capacidad insuficiente, entrega exacta, repetición rechazada y persistencia |
+| Recompensas de campo | 🟢 Nueve recompensas, incluidas las cuatro piezas del amuleto, comprobadas con capacidad insuficiente, entrega única y guardado |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
