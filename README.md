@@ -84,7 +84,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ceiron: addon Druid | ✅ Atuendo clásico, materiales, premium, cancelación y persistencia comprobados |
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
-| Dreamer's Challenge | 🟡 Generador y primer rompecabezas: nueve fichas, rechazo de combinación incompleta, portal y tránsito comprobados; resto pendiente |
+| Dreamer's Challenge | 🟡 Generador, rompecabezas de nueve fichas y elemental: ofrendas, rechazos, portales y tránsito comprobados; demás mecanismos pendientes |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -155,6 +155,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Dreamer's Challenge: palanca de fichas](https://github.com/Javiieer/angelion-tfs1.8/pull/66), restaura la generación y el reinicio del mecanismo.
 - [Children of the Revolution y Unnatural Selection](https://github.com/Javiieer/angelion-tfs1.8/pull/67), recupera el librero para Zalamon y la interacción del cristal en la etapa correcta.
 - [Unnatural Selection: las once vistas](https://github.com/Javiieer/angelion-tfs1.8/pull/68), restaura el cráneo y sus once marcas de progreso.
+- [Dreamer's Challenge: rompecabezas elemental](https://github.com/Javiieer/angelion-tfs1.8/pull/69), reconoce la runa de fuego y restaura el mecanismo tras cruzar.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
