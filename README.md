@@ -76,6 +76,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Elvenhair Rope | ✅ Inicio desde personaje nuevo, collar y entrega a Jerom verificados por tramos; recorrido natural pendiente |
 | Marina: Silk Yarn | ✅ Panales, fabricación, cancelación e inventario lleno comprobados |
 | Demon Oak: Oldrak | 🟡 Preparación, pago, cambio y entrega del hacha comprobados; combate y recorrido pendientes |
+| Daniel Steelsoul | 🟠 Inicio y entrega segura de recompensa comprobados por tramos; acceso a capullos pendiente de revisión del mapa |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -129,6 +130,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Marina: intercambio seguro](https://github.com/Javiieer/angelion-tfs1.8/pull/56), cancelación efectiva y materiales conservados si no cabe la recompensa.
 
 - [Oldrak: bendición segura del hacha](https://github.com/Javiieer/angelion-tfs1.8/pull/57), pago y cambio comprobados; conserva materiales si no cabe la recompensa o el cambio.
+
+- [Daniel Steelsoul: entrega segura](https://github.com/Javiieer/angelion-tfs1.8/pull/58), evita perder la recompensa si el inventario está lleno.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
