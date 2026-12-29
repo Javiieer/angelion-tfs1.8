@@ -48,6 +48,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Demodras y Tiquandas Revenge | 🟡 Acceso, rechazo sin permiso, aparición, salida y rechazo de reutilización comprobados con progreso de prueba; desbloqueo natural y combate pendientes |
+| Lugri, Budrik y Raymond Striker | 🟡 Inicio de misión, primera muerte y contador persistente comprobados en juego; finalización por cacería completa y misiones simultáneas pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
 | Inquisition: muros protectores | 🟢 Las cuatro palancas y 44 celdas comprobadas: restauran la protección contra proyectiles sin permitir el paso a través del muro |
 | Pits of Inferno: premios | 🟡 Nueve recompensas originales comprobadas, tres armas mutuamente excluyentes, Soft Boots y recompensas compuestas con persistencia; recorrido completo pendiente |
@@ -161,6 +162,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Gremio de hechiceros: casillas originales](https://github.com/Javiieer/angelion-tfs1.8/pull/76), restaura la activación y el rechazo por vocación.
 - [Inquisition: muros protectores](https://github.com/Javiieer/angelion-tfs1.8/pull/77), restaura la alternancia original entre barandillas y muros.
 - [Winter Rope: teletransporte](https://github.com/Javiieer/angelion-tfs1.8/pull/78), restaura el destino y conserva la palanca cuando no puede trasladar al personaje.
+- [Lugri y Budrik: diálogos y contadores](https://github.com/Javiieer/angelion-tfs1.8/pull/79), restaura sus cacerías sin alterar el comportamiento vigente de Grizzly y Raymond.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
