@@ -23,8 +23,16 @@ function M.enchant(player,item,_,target,p)
     local index=gemIndex(enchantedGems,gem)
     if p.z==10 and p.y==31830 and (p.x==33268 or p.x==33269) and player:getStorageValue(65100)>0 then
         local v=player:getVocation():getId()
-        if not index or (v>4 and v-4 or v)~=({1,3,2,4})[index] or (base~=7911 and base~=7912) then return false end
-        if item:remove(1) then player:setStorageValue(65102,math.max(1,player:getStorageValue(65102)+1)) end
+        if not index or (v>4 and v-4 or v)~=({1,3,2,4})[index] then return false end
+        if base==7915 or base==7916 then
+            player:say("Turn off the machine first.",TALKTYPE_MONSTER_SAY)
+            return true
+        end
+        if base~=7911 and base~=7912 then return false end
+        if item:remove(1) then
+            player:setStorageValue(65102,math.max(1,player:getStorageValue(65102)+1))
+            p:sendMagicEffect(CONST_ME_PURPLEENERGY)
+        end
         return true
     end
     local result,charges
