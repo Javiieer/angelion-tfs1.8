@@ -101,6 +101,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Parchment | 🟡 Entrada, recompensa, espera real de 30 minutos y nueva entrega a otro personaje comprobadas por tramos; la primera recompensa no se puede repetir |
 | Banshee y Fanfare | 🟡 Apertura y cierre automático de muros comprobados tras 30 y 10 minutos reales, respectivamente; recorrido completo pendiente |
 | Altares elementales | 🟢 Las 48 entradas y 14 anclajes físicos de regreso probados en juego por tramos; 20 controles de acceso y rechazo en cuatro altares representativos |
+| Arkulius: esferas elementales | 🟡 Cuatro diálogos y premios por vocación, requisito de nivel, entregas seguras y persistencia comprobados por tramos; adquisición natural pendiente |
 | Ciudadanía | 🟢 14 portales, ciudades y destinos originales comprobados en juego, con guardado y reconexión después del reinicio; ocupación temporal de NPC distinguida de errores del mapa |
 | Thais: marcadores del mapa | 🟢 Nueve marcas originales enviadas una sola vez al jugador, con progreso guardado |
 | Vengoth, tortugas y Venore | 🟢 28 accesos fijos comprobados por tramos y posiciones guardadas tras apagar el servidor |
@@ -163,6 +164,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Inquisition: muros protectores](https://github.com/Javiieer/angelion-tfs1.8/pull/77), restaura la alternancia original entre barandillas y muros.
 - [Winter Rope: teletransporte](https://github.com/Javiieer/angelion-tfs1.8/pull/78), restaura el destino y conserva la palanca cuando no puede trasladar al personaje.
 - [Lugri y Budrik: diálogos y contadores](https://github.com/Javiieer/angelion-tfs1.8/pull/79), restaura sus cacerías sin alterar el comportamiento vigente de Grizzly y Raymond.
+- [Arkulius: intercambio de recompensa](https://github.com/Javiieer/angelion-tfs1.8/pull/80), conserva los materiales y el progreso si falta espacio.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
