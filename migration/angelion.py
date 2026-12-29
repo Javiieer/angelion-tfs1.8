@@ -149,6 +149,8 @@ npcHandler:addModule(FocusModule:new())"""
             return HEADER + (LUA/'demonguard.lua').read_text('utf8')
         if name.endswith('/unna.lua'):
             return HEADER + (LUA/'lazaran.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Skjaar.lua':
+            return HEADER + (LUA/'skjaar.lua').read_text('utf8')
         if Path(name).stem in ('Pompan','Esrik','Cael','Swolt','Arkulius'):
             if name.endswith('/Pompan.lua'):
                 code = code.replace('itemsList[#itemsList] =', 'itemsList[#itemsList + 1] =')
