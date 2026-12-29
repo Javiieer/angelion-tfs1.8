@@ -45,6 +45,38 @@ HANDLERS.update({'paradox_actions/key.lua':'key','quests/parch.lua':'parch',
 
 
 def special(rel,kind,code):
+    if rel=='dcq/tictac.lua' and kind=='Use':
+        # Native plain USE has no target; the old wrapper called thing(target)
+        # and failed before generating tokens. Preserve the exact donor pair.
+        assert 'doCreateItem(6556,1,tictacpos)' in code and 'doCreateItem(6557,1,tictacpos)' in code
+        assert 'x=32838, y=32264, z=14' in code
+        return '''local leverPos=Position(32838,32263,14)
+local outputPos=Position(32838,32264,14)
+return function(player,item,position)
+    if not player or not player:isPlayer() or not item or item:getUniqueId()~=12940
+        or item:getPosition()~=leverPos or Position(position)~=leverPos then return false end
+    local id=item:getId()
+    if id==2773 then
+        item:transform(2772)
+        return item:getId()==2772 and item:getUniqueId()==12940
+    end
+    if id~=2772 then return false end
+    local tile=Tile(outputPos)
+    if not tile or not tile:getGround() then return true end
+    -- Tokens are nonstackable; retain the exact created objects for rollback.
+    -- Donor deliberately generates one of each on every fresh ON cycle.
+    local first=Game.createItem(6556,1,outputPos)
+    if not first then return true end
+    local second=Game.createItem(6557,1,outputPos)
+    if not second then first:remove() return true end
+    if not item:transform(2773) or item:getId()~=2773 or item:getUniqueId()~=12940 then
+        first:remove()
+        second:remove()
+        return false
+    end
+    outputPos:sendMagicEffect(12)
+    return true
+end'''
     if rel=='dark_shield.lua' and kind in ('StepIn','StepOut'):
         # Physical UID10055 plate: the legacy isPlayer(cid)==TRUE guard compares
         # userdata with a boolean. Keep the repair local; ground transforms
