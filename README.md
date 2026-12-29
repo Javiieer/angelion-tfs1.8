@@ -52,7 +52,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
 | Isla del Destino: armas de caballero | ✅ Tres elecciones excluyentes, rechazo y reintento por capacidad verificados |
-| Unnatural Selection: Lazaran | 🟡 Recuperación y entrega del cráneo, diálogos y progreso comprobados por tramos; resto de la misión pendiente |
+| Unnatural Selection: Lazaran | 🟡 Recuperación del cráneo, once vistas y avance al completarlas comprobados por tramos; viaje continuo y otras etapas pendientes |
 | The Annihilator Quest | ✅ Desde la palanca: equipo de cuatro jugadores, combate del pasillo, cuatro opciones excluyentes, salida por el portal, reinicio y persistencia comprobados en QA; llegada natural y balance pendientes |
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
@@ -154,6 +154,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Henricus: inicio y entrega segura](https://github.com/Javiieer/angelion-tfs1.8/pull/65), respeta la cancelación y entrega el agua bendita sin perderla al llenar el inventario.
 - [Dreamer's Challenge: palanca de fichas](https://github.com/Javiieer/angelion-tfs1.8/pull/66), restaura la generación y el reinicio del mecanismo.
 - [Children of the Revolution y Unnatural Selection](https://github.com/Javiieer/angelion-tfs1.8/pull/67), recupera el librero para Zalamon y la interacción del cristal en la etapa correcta.
+- [Unnatural Selection: las once vistas](https://github.com/Javiieer/angelion-tfs1.8/pull/68), restaura el cráneo y sus once marcas de progreso.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
