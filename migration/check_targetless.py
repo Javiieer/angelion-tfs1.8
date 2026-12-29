@@ -75,6 +75,46 @@ def test(root, generated):
                 assert(use()==true and S[17935]==15 and fx==1 and say==1)
                 S[17935]=17;assert(use()==true and S[17935]==17 and fx==1 and say==1)
                 ''')
+    # The existing donor adaptation of isInRange is retained; only target conversion changes.
+    path=generated/'data/angelion/Use/unna/skull.lua'
+    code=path.read_text()
+    assert code.count('Angelion18.thing(item), pos, nil, dest')==1
+    assert 'Angelion18.thing(target)' not in code
+    with ZipFile(root/'artifacts/datapack-original.zip') as donor:
+        src=donor.read('data/actions/scripts/unna/skull.lua').decode()
+    pat=r'pos\s*=\s*\{x\s*=\s*(\d+),\s*y\s*=\s*(\d+),\s*z\s*=\s*(\d+)\}'
+    points=re.findall(pat,src)
+    assert len(points)==11 and points==re.findall(pat,code)
+    lua.execute(r"""
+    local current
+    function setpos(x,y,z)current={x=x,y=y,z=z}end
+    getCreaturePosition=function(cid)assert(cid==17);return current end
+    Position=function(p)
+        return {isInRange=function(self,a,b)
+            return a.x<=p.x and p.x<=b.x and a.y<=p.y and p.y<=b.y and a.z==p.z and p.z==b.z
+        end}
+    end
+    """)
+    lua.globals().setup()
+    lua.globals().setpos(*map(int,points[0]))
+    lua.globals().action=lua.execute(code.replace('Angelion18.thing(item), pos, nil, dest','Angelion18.thing(item), pos, Angelion18.thing(target), dest'))
+    try:
+        lua.globals().invoke(lua.globals().action,1,24151,10159,65535,64,0)
+    except Exception as exc:
+        assert 'isItem' in str(exc),exc
+    else:
+        raise AssertionError('skull legacy regression not reproduced')
+    lua.globals().action=lua.execute(code)
+    def use():
+        assert lua.globals().invoke(lua.globals().action,1,24151,10159,65535,64,0)
+    lua.execute('S[17935]=4');use();lua.execute('assert(S[18501]==nil and say==0)')
+    lua.execute('S[17935]=5');lua.globals().setpos(1,1,7);use();lua.execute('assert(S[17935]==5 and say==0)')
+    for k,(x,y,z) in enumerate(points,1):
+        lua.globals().setpos(int(x)+5,int(y)-5,int(z));use()
+        lua.execute(f'assert(S[{18500+k}]==1 and say=={k} and S[17935]=={6 if k==11 else 5})')
+        use();lua.execute(f'assert(say=={k})')
+    lua.execute('for k=18501,18511 do assert(S[k]==1) end')
+    print('Unnatural skull: donor boxes, native null target regression, wrong stage/outside, 11 unique views, repeat and stage6 PASS')
     print('Targetless USE: AID39550 and UID24153, legacy failure, precondition, exact transition, repeat, later-stage preservation PASS')
 
 
