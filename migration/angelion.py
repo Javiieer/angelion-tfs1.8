@@ -249,7 +249,7 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
-        if name == 'data/npc/scripts/Tom.lua':
+        if name in ('data/npc/scripts/Tom.lua', 'data/npc/scripts/Ustan.lua'):
             # Exact stock Druid paws dialogue conflicts with native literal
             # shop keyword "bear paw"; keep XML trade unchanged.
             assert 'local addonStatus = 12004' in code and 'storage = 12005' in code
