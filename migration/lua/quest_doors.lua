@@ -36,7 +36,32 @@ function M.use(player,item,p)
     p:sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR,player)
     return true
 end
+-- AID 45535 has its own donor action (door.lua: any positive 10001..10008)
+-- and donor StepIn walkback.lua (at most one creature on this open door).
+-- This exact map anchor is excluded from the generic door table as XML-owned.
+local function stepSealedDoor(creature,item,p,from)
+    if not p or p.x~=32786 or p.y~=32328 or p.z~=6 or item:getId()~=1643 or item:getActionId()~=45535 then
+        return nil
+    end
+    local player=creature:getPlayer()
+    if not player then return nil end
+    local tile=Tile(p)
+    local actual=item:getPosition()
+    if actual and actual.x==p.x and actual.y==p.y and actual.z==p.z and
+        item:getUniqueId()>65535 and tile and not tile:getHouse() and
+        not (tile:hasFlag(TILESTATE_PROTECTIONZONE) and player:isPzLocked()) and
+        tile:getCreatureCount()==1 then
+        for storage=10001,10008 do
+            if player:getStorageValue(storage)>0 then return true end
+        end
+    end
+    player:sendTextMessage(MESSAGE_EVENT_ADVANCE,"The door seems to be sealed against unwanted intruders.")
+    if from and from.x~=CONTAINER_POSITION and Tile(from) then player:teleportTo(from,true,CONST_ME_NONE) end
+    return false
+end
 function M.step(creature,item,p,from)
+    local sealed=stepSealedDoor(creature,item,p,from)
+    if sealed~=nil then return sealed end
     local entry=rule(p)
     if not entry then return nil end
     local player=creature:getPlayer()
