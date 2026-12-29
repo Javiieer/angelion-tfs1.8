@@ -61,6 +61,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Annihilator Quest | ✅ Desde la palanca: equipo de cuatro jugadores, combate del pasillo, cuatro opciones excluyentes, salida por el portal, reinicio y persistencia comprobados en QA; llegada natural y balance pendientes |
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
+| Arena de Svargrond: salidas voluntarias | 🟢 Ocho salidas adicionales comprobadas tras 44 combates reales, con reinicio de progreso, liberación del adversario y guardado |
 | Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; Azerus y Palimuth aparecen y dialogan en perfil optativo; reconstrucción histórica y recorrido natural pendientes |
 | Yalahar: accesos de distrito | 🟢 14 accesos y destinos originales comprobados de forma independiente, con posición conservada al guardar |
 | Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
