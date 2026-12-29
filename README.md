@@ -106,7 +106,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Tumbas | 🟢 Ocho portales de moneda y sus ocho retornos comprobados por tramos, más siete rutas de piezas con las tres condiciones, consumo y persistencia |
 | Cofres iniciales | 🟢 15 recompensas individuales comprobadas: capacidad insuficiente, entrega exacta, repetición rechazada y persistencia |
 | Recompensas de campo | 🟢 Diez recompensas, incluidas las cuatro piezas del amuleto y Fanfare, comprobadas con capacidad insuficiente, entrega única y guardado |
-| Recompensas compuestas y de texto | 🟢 Once premios comprobados: contenido de bolsas, libros, textos y cargas originales, capacidad insuficiente, entrega única y persistencia |
+| Recompensas compuestas y de texto | 🟢 Trece premios comprobados: contenido de bolsas, libros, textos y cargas originales, entrega única, capacidad y persistencia; respetan la selección excluyente original |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
