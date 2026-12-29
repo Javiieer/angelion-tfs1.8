@@ -130,6 +130,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 
 - [Yalahar: perfil optativo de apariciones NPC](https://github.com/Javiieer/angelion-tfs1.8/pull/48), con restauración reproducible de Azerus y Palimuth, referencia provisional y mapa original intacto.
 - [Yalahar: 14 accesos de distrito](https://github.com/Javiieer/angelion-tfs1.8/pull/72), restaura los traslados y sus destinos originales.
+- [Puerta sellada: paso y cierre](https://github.com/Javiieer/angelion-tfs1.8/pull/73), recupera el acceso con el progreso original y el cierre al salir.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
