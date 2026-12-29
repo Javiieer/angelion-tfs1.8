@@ -117,6 +117,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard: Billy | ✅ Trueque original repetible de sartén por Small Health Potion, confirmación, capacidad, cancelación y tienda clásica comprobados; adquisición natural pendiente |
 | Rookgaard: Seymour | ✅ Intercambio original de Present Box por Legion Helmet, confirmación, capacidad exacta, diálogo de academia y comercio de ratas comprobados; adquisición natural pendiente |
 | Lily, Imalas, Maria y Urkalio | ✅ Galletas clásicas correctas, precios originales y comercio de pociones y frascos conservado; adquisición natural pendiente |
+| Relojes clásicos | ✅ Diez ofertas de ocho NPC, compras y ventas a precios originales, identidad correcta y rechazo de objetos distintos comprobados en comercio real |
 | Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
 | Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |
@@ -134,6 +135,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Firewalker Boots | 🟢 Recarga con rubí encantado, consumo exacto, repetición inválida rechazada y persistencia comprobadas; obtención y duración natural pendientes |
 | Estatuas Dracoyle | 🟢 Recarga con esmeralda encantada en dos orientaciones, consumo y duración guardada comprobados; giro, protección y expiración completa pendientes |
 | Carrot Cake | 🟢 Consumo, bonificación de distancia +10 y efecto activo tras reconectar y reiniciar; expiración completa pendiente |
+| Roasted Dragon Wings | 🟢 Consumo, bonificación de escudo +10, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
 | Rookgaard: cofres de libro y antorcha | ✅ Tramo local de escaleras, dos premios únicos y regreso comprobados; recorrido previo pendiente |
 | Tumba: tres cofres clásicos | ✅ Tramo de entrada, dos combates reales, tres premios (incluido amuleto con cinco cargas) y regreso comprobados; recorrido previo pendiente |
 | Rituales elementales | 🟡 Cuatro representantes (energía, hielo, tierra y fuego) verificados; consumo, rechazo de repetición, expiraciones naturales y reinicio comprobados; variantes restantes y jefes pendientes |
@@ -248,6 +250,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Billy: trueque de Rookgaard](https://github.com/Javiieer/angelion-tfs1.8/pull/107), recupera el intercambio original y conserva el comercio.
 - [Seymour: trueque de la academia](https://github.com/Javiieer/angelion-tfs1.8/pull/108), conserva el casco original, las conversaciones y el comercio.
 - [Cuatro tiendas: galletas clásicas](https://github.com/Javiieer/angelion-tfs1.8/pull/109), conserva los productos y precios originales.
+- [Relojes y Roasted Dragon Wings](https://github.com/Javiieer/angelion-tfs1.8/pull/110), conserva las ofertas originales y recupera la expresión de la comida clásica.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
