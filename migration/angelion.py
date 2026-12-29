@@ -249,6 +249,35 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
+        if name in ('data/npc/scripts/Morgan.lua','data/npc/scripts/Gregor.lua','data/npc/scripts/Trisha.lua'):
+            # Four distinct stock receipts and original material lists. Morgan
+            # compound phrase no longer selects earlier generic sword keyword.
+            # Trisha alone uses the authentic native fighting spirit CID5884.
+            specs = {
+                'Morgan': [
+                    ('fknight',22007,131,139,1,('sword','knight','knight sword'),((5892,1),(5880,100)),
+                     'To get knight sword you need give me a chunk of crude iron and 100 iron ores. Do you have it with you?',
+                     'Ah, right! The knight sword! Here you go.'),
+                    ('swarrior',22039,134,142,2,('warrior','warrior addon','warrior sword'),((5887,1),(5880,100)),
+                     'To get warrior sword you need give me 100 iron ores and a piece of royal steel. Do you have them with you?',
+                     'Ah, right! The warrior sword! Here you go.')],
+                'Gregor': [('sknight',22008,131,139,2,('addon',),((5893,100),(5924,1),(5885,1),(5887,1)),
+                     "To get knight horned helmet you need give me 100 perfect behemoth fangs, a damaged steel helmet, warrior's sweat and a royal steel. Do you have them with you?",
+                     'Ah, right! The knight horned helmet or adorned helmet! Here you go.')],
+                'Trisha': [('fwarrior',22038,134,142,1,('shoulder spike','addon'),((5925,100),(5899,100),(5884,1),(10020,1)),
+                     'To get warrior shoulder spike you need give me 100 hardened bones, 100 turtle shells, a fighting spirit and a dragon claw. Do you have it with you?',
+                     'Ah, right! The warrior shoulder spike! Here you go.')]
+            }[Path(name).stem]
+            rows=[]
+            for var,key,male,female,bit,words,materials,prompt,success in specs:
+                assert re.search(r'\b'+var+r'\s*=\s*'+str(key),code)
+                assert f'setPlayerStorageValue(cid,{var},1)' in code and 'if isPremium(cid) then' in code
+                assert f'doPlayerAddOutfit(cid, {male}, {bit})' in code and f'doPlayerAddOutfit(cid, {female}, {bit})' in code
+                for item,amount in materials:assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+                assert prompt.replace("'", "\\'") in code and success in code
+                q=lambda value: '"'+value.replace('"','\\"')+'"'
+                rows.append('{key='+str(key)+',male='+str(male)+',female='+str(female)+',bit='+str(bit)+',words={'+','.join(q(w) for w in words)+'},materials={'+','.join('{'+str(i)+','+str(n)+(',true' if i==5884 and Path(name).stem=='Trisha' else '')+'}' for i,n in materials)+'},prompt='+q(prompt)+',success='+q(success)+'}')
+            return HEADER + (LUA/'knight_warrior.lua').read_text('utf8').replace('@OFFERS@','{'+','.join(rows)+'}')
         if name in ('data/npc/scripts/Ishina.lua', 'data/npc/scripts/Habdel.lua',
                     'data/npc/scripts/Razan.lua', 'data/npc/scripts/Miraia.lua'):
             # Two byte-identical donor pairs, different canonical addon keys.
