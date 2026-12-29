@@ -30,6 +30,26 @@ return function(player, prize)
             ring:remove()
             return false
         end
+        -- POI UID10547 has the same native auto-equip identity issue:
+        -- the exact helper counts only 6529, but equipping transforms
+        -- this very item into 3549. Verify the specific gift, never count
+        -- another equipped object or grant the active form directly.
+        if prize.key == 10547 and prize.item == 6529 and prize.count == 1 then
+            local boots = Game.createItem(6529, 1)
+            if not boots then return false end
+            if player:addItemEx(boots, false) ~= RETURNVALUE_NOERROR then
+                boots:remove()
+                return false
+            end
+            local id = boots:getId()
+            if boots:getTopParent() == player and boots:getCount() == 1 and
+                (id == 6529 or (id == 3549 and player:getSlotItem(CONST_SLOT_FEET) == boots)) then
+                return true
+            end
+            -- Roll back this gift only, not pre-existing equipment.
+            boots:remove()
+            return false
+        end
         if not prize.contents and not prize.text and not prize.aid then
             return player:addItemExact(prize.item, prize.count)
         end
