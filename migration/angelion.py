@@ -307,6 +307,14 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Willie.lua':
+            # Original Rook quest granted reward and receipt even if the
+            # banana removal or reward inventory addition failed.
+            assert 'local StuddedQuestStorage = 64113' in code
+            assert 'doPlayerRemoveItem(cid,2676,1)' in code and 'doPlayerAddItem(cid,2526,1)' in code
+            assert 'setPlayerStorageValue(cid, StuddedQuestStorage, 1)' in code
+            assert "Have you found a banana for me?" in code
+            return HEADER + (LUA/'willie.lua').read_text('utf8')
         if name == 'data/npc/scripts/Hjaern.lua':
             # Original independent 5/10 Frostheart shard offers. Require the
             # native locked outfit base already owned; no natural base route
