@@ -156,25 +156,106 @@ function M.cross(player,item)
     return true
 end
 local entrance={32614,32482,9}
-function M.cathedral(player,item)
-    if at(entrance,1387) then return true end
-    if item:getId()==cid(1946) then item:transform(cid(1945)) return true end
-    item:transform(cid(1946))
-    for n=6551,6556 do
-        local switch=Item(n)
-        if not switch or switch:getId()~=cid(1946) then return true end
-    end
-    local tp=create(entrance,1387)
-    if not tp then item:transform(cid(1945)) return true end
-    tp:setDestination(Position(32614,32483,9))
-    addEvent(function()
-        local current=at(entrance,1387)
-        if current and current:getDestination()==Position(32614,32483,9) then current:remove() end
-        for n=6551,6556 do
-            local switch=Item(n)
-            if switch and switch:getId()==cid(1946) then switch:transform(cid(1945)) end
+local cathedralDestination={32614,32483,9}
+local cathedralSwitches={
+    [6551]={33055,32487,13}, [6552]={33036,32507,13},
+    [6553]={33077,32507,13}, [6554]={33089,32514,13},
+    [6555]={33104,32514,13}, [6556]={33130,32489,13},
+}
+-- The physical map items retain their UIDs, but this downgraded engine's global
+-- Item(uid) lookup does not resolve them. Bind only the six known map anchors.
+local function cathedralSwitch(n)
+    local p=cathedralSwitches[n]
+    local t=p and Tile(pos(p))
+    if not t then return nil end
+    local found
+    for _,obj in ipairs(t:getItems() or {}) do
+        local uid,id=obj:getUniqueId(),obj:getId()
+        if uid==n then
+            if found or (id~=cid(1945) and id~=cid(1946)) then return nil end
+            found=obj
+        elseif id==cid(1945) or id==cid(1946) then
+            -- An unexpected second lever at this anchor is ambiguous.
+            return nil
         end
-    end,600000)
+    end
+    return found
+end
+local function cathedralPortal()
+    local t=Tile(pos(entrance))
+    if not t then return nil,false end
+    local found
+    for _,obj in ipairs(t:getItems() or {}) do
+        if obj:getId()==cid(1387) then
+            if found then return nil,false end
+            found=obj
+        end
+    end
+    return found,true
+end
+local cathedralMarker="angelion-cathedral-session"
+local cathedralGeneration,cathedralActive=0,nil
+local function ownCathedralPortal(tp,generation)
+    return tp and tp:getId()==cid(1387) and tp.getDestination and
+        tp:getDestination()==pos(cathedralDestination) and
+        tp:getCustomAttribute(cathedralMarker)==generation
+end
+local function closeCathedral(generation)
+    if cathedralActive~=generation then return end
+    local tp,valid=cathedralPortal()
+    -- Never touch an ambiguous/foreign replacement or its switches. A removed
+    -- owned portal may still leave the six original switches needing reset.
+    if not valid or (tp and not ownCathedralPortal(tp,generation)) then
+        cathedralActive=nil
+        return
+    end
+    if tp and not tp:remove() then return end
+    cathedralActive=nil
+    for n=6551,6556 do
+        local switch=cathedralSwitch(n)
+        if switch and switch:getId()==cid(1946) then switch:transform(cid(1945)) end
+    end
+end
+function M.cathedral(player,item)
+    if not item then return false end
+    local uid=item:getUniqueId()
+    if not cathedralSwitches[uid] then return false end
+    local switches={}
+    for n=6551,6556 do
+        local switch=cathedralSwitch(n)
+        if not switch then return false end
+        switches[n]=switch
+    end
+    if switches[uid]~=item then return false end
+    local tp,valid=cathedralPortal()
+    if not valid then return false end
+    if tp then return true end -- active or foreign portal: no new timer or switch mutation
+    cathedralActive=nil -- if an external removal ended a session, invalidate its old callback
+    local switch=switches[uid]
+    if switch:getId()==cid(1946) then return switch:transform(cid(1945)) end
+    if not switch:transform(cid(1946)) then return false end
+    for n=6551,6556 do
+        local current=cathedralSwitch(n)
+        if not current or current:getId()~=cid(1946) then return true end
+    end
+    local function rollback(newPortal)
+        if newPortal then newPortal:remove() end
+        local current=cathedralSwitch(uid)
+        if current and current:getId()==cid(1946) then current:transform(cid(1945)) end
+        cathedralActive=nil
+        return true
+    end
+    tp=create(entrance,1387)
+    if not tp then return rollback() end
+    cathedralGeneration=cathedralGeneration+1
+    local generation=cathedralGeneration
+    if tp:getId()~=cid(1387) or not tp.setDestination or not tp.getDestination or
+        not tp:setDestination(pos(cathedralDestination)) or
+        not tp:setCustomAttribute(cathedralMarker,generation) or
+        not ownCathedralPortal(tp,generation) then return rollback(tp) end
+    cathedralActive=generation
+    local event=addEvent(closeCathedral,600000,generation)
+    if not event or event==0 then return rollback(tp) end
     return true
 end
 local glass, south = {32739,32392,14}, {32739,32393,14}
