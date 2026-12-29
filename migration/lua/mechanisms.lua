@@ -685,9 +685,78 @@ function M.elements(player,item)
     item:transform(cid(1946))
     return true
 end
+-- Four Inquisition switches shield the twins' arena from ranged traps.
+-- Both donor states are solid: railings permit projectiles, stone walls do not.
+-- Only these exact AID anchors use this adapter; unrelated generic gates stay unchanged.
+local inqShield={
+    [12965]={anchor={33240,31722,11},wall=1050},
+    [12966]={anchor={33224,31722,11},wall=1049},
+    [12967]={anchor={33224,31734,11},wall=1050},
+    [12968]={anchor={33240,31734,11},wall=1049},
+}
+local function inqShieldItem(p,ground,id,aid,empty)
+    local t=Tile(pos(p))
+    if not t or not t:getGround() or t:getGround():getId()~=ground then return nil end
+    if empty and t:getCreatureCount()~=0 then return nil end
+    local items=t:getItems() or {}
+    if #items~=1 then return nil end
+    local obj=items[1]
+    local uid=obj:getUniqueId()
+    if obj:getId()~=id or obj:getActionId()~=aid or obj:getCount()~=1 or
+        (uid>0 and uid<=65535) or obj:getPosition()~=pos(p) then return nil end
+    return obj
+end
+local function inqShieldSwitch(player,item,n)
+    local spec=inqShield[n]
+    local off,on=cid(1945),cid(1946)
+    local oldLever=item:getId()
+    if item:getActionId()~=n or item:getPosition()~=pos(spec.anchor) or
+        (oldLever~=off and oldLever~=on) or
+        inqShieldItem(spec.anchor,7350,oldLever,n,false)~=item then return true end
+    local shielding=oldLever==off
+    local changes={}
+    for _,p in ipairs(gates[n]) do
+        local railing,wall=cid(p[4]),cid(spec.wall)
+        local old,new=shielding and railing or wall,shielding and wall or railing
+        local obj=inqShieldItem(p,429,old,0,true)
+        if not obj then
+            player:sendCancelMessage("The mechanism is blocked.")
+            return true
+        end
+        changes[#changes+1]={p=p,ground=429,aid=0,old=old,new=new,obj=obj,empty=true}
+    end
+    changes[#changes+1]={p=spec.anchor,ground=7350,aid=n,old=oldLever,
+        new=shielding and on or off,obj=item,empty=false}
+    local attempted={}
+    for _,entry in ipairs(changes) do
+        attempted[#attempted+1]=entry
+        local ok,result=pcall(function() return entry.obj:transform(entry.new) end)
+        local after=inqShieldItem(entry.p,entry.ground,entry.new,entry.aid,entry.empty)
+        if not ok or not result or after~=entry.obj then
+            -- Roll back only the original still-identifiable item; never create
+            -- or remove unrelated map objects, and never expose a traversable gap.
+            for i=#attempted,1,-1 do
+                local e=attempted[i]
+                local changed=inqShieldItem(e.p,e.ground,e.new,e.aid,e.empty)
+                if changed==e.obj then
+                    local restored=pcall(function() return changed:transform(e.old) end)
+                    if not restored or inqShieldItem(e.p,e.ground,e.old,e.aid,e.empty)~=e.obj then
+                        print("[Angelion] Inquisition shield rollback failed at "..e.p[1]..","..e.p[2]..","..e.p[3])
+                    end
+                elseif inqShieldItem(e.p,e.ground,e.old,e.aid,e.empty)~=e.obj then
+                    print("[Angelion] Inquisition shield state changed at "..e.p[1]..","..e.p[2]..","..e.p[3])
+                end
+            end
+            player:sendCancelMessage("The mechanism is blocked.")
+            return true
+        end
+    end
+    return true
+end
 function M.gate(player,item)
     local n=item:getUniqueId()
     if not gates[n] then n=item:getActionId() end
+    if inqShield[n] then return inqShieldSwitch(player,item,n) end
     local group=gates[n]
     if item:getId()==cid(1945) then
         local pieces=match(group)
