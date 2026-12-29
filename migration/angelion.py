@@ -792,7 +792,19 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
                         if stem == 'Willie':
                             cols[1] = dict(meat=2666, salmon=2668, ham=2671, cherry=2679,
                                            carrot=2684, bread=2689, egg=2695, cheese=2696)[cols[0]]
-                        cols[1] = self.convert(cols[1])
+                        # Four original ordinary-cookie XML offers (donor 2687).
+                        # The global mapping resolves to exploding cookie (130), not food.
+                        # Keep native identity local, preserving all other offers and prices.
+                        cookie_offer = (stem, direction, cols[0], str(cols[1]), cols[2])
+                        if cookie_offer in {
+                            ('Lily', 'shop_sellable', 'cookie', '2687', '1'),
+                            ('Imalas', 'shop_buyable', 'cookie', '2687', '2'),
+                            ('Maria', 'shop_buyable', 'cookie', '2687', '5'),
+                            ('Urkalio', 'shop_buyable', 'cookie', '2687', '5'),
+                        }:
+                            cols[1] = '3598'
+                        else:
+                            cols[1] = self.convert(cols[1])
                         item_key = (cols[1], cols[3] if len(cols) > 3 else '')
                         if item_key in offers or int(cols[2]) <= 0:
                             if offers.get(item_key) != cols:
