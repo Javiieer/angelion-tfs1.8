@@ -261,6 +261,16 @@ npcHandler:addModule(FocusModule:new())"""
                 assert f'doPlayerAddOutfit(cid, 129, {male})' in code and f'doPlayerAddOutfit(cid, 137, {female})' in code
             assert "addKeyword({'second'}" in code and 'if isPremium(cid) then' in code
             return HEADER + (LUA/'hunter_addon.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Irmana.lua':
+            # Source Nobleman paid addon guard, exact carried price and
+            # denominations. Exact cloth aliases avoid native generic shop
+            # keyword collision while preserving the original exchanges.
+            assert 'fnobleman    = 22009' in code and 'snobleman    = 22010' in code
+            assert code.count('doPlayerRemoveMoney(cid,150000)')==2
+            assert 'function NoblemanFirst' in code and 'function NoblemanSecond' in code
+            for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
+                assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
+            return HEADER + (LUA/'irmana.lua').read_text('utf8')
         if name in ('data/npc/scripts/Ajax.lua','data/npc/scripts/Bron.lua'):
             # Stock Barbarian receipts, no invented Ajax prerequisite. Native
             # Bron proof rejected authentic fighting spirit and took ectoplasm;
