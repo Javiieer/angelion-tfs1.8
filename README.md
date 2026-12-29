@@ -56,7 +56,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Dragonlord: ofrenda | 🟢 Consumo de la ofrenda, destino correcto y retorno sin ella comprobados por separado |
 | Winter Rope | 🟢 Ambos estados de la palanca, traslado original, rechazo con destino ocupado y persistencia comprobados |
 | Pits of Inferno: teletransportes | 🟢 Tres accesos adicionales comprobados por tramos, con llegada y posición guardadas |
-| Pits of Inferno: franjas de fuego | 🟡 Las 44 casillas recorridas con la vocación correcta, daño original y guardado; advertencias ordinarias verificadas por muestra, variantes incorrectas letales pendientes |
+| Pits of Inferno: franjas de fuego | 🟡 Las 44 casillas recorridas con la vocación correcta, daño original y guardado; cuatro advertencias ordinarias y cuatro penalizaciones letales por vocación verificadas por muestra; restantes variantes pendientes |
 | Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
@@ -80,6 +80,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Zao: elevador de misión | ✅ Ida y vuelta reales con el mismo personaje de QA; posición guardada |
 | Zao: tomos de Cael | 🟡 Doce entregas y dos adicionales con experiencia comprobadas; cancelación segura, persistencia y comercio posterior; adquisición natural pendiente |
 | Farmine y Arkulius: comercio | 🟡 Menús y compras/ventas verificadas por muestra; 101 ofertas revisadas (99 activas, dos reservadas para el catálogo clásico) |
+| Banshee Queen: addon Wizard | ✅ Ambos looks clásicos, entrega de 50 orquídeas, requisitos, rechazo de cobros repetidos y persistencia comprobados; adquisición natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -170,6 +171,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Arkulius: intercambio de recompensa](https://github.com/Javiieer/angelion-tfs1.8/pull/80), conserva los materiales y el progreso si falta espacio.
 - [Cael: confirmación de tomos](https://github.com/Javiieer/angelion-tfs1.8/pull/81), conserva los tomos al rechazar o cerrar el diálogo.
 - [Farmine y Arkulius: comercio e identidad de objetos](https://github.com/Javiieer/angelion-tfs1.8/pull/82), recupera las transacciones con sus requisitos y precios.
+- [Banshee Queen: addon Wizard clásico](https://github.com/Javiieer/angelion-tfs1.8/pull/83), evita cobros repetidos y conserva los addons existentes.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
