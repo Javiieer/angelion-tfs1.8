@@ -48,6 +48,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
+| Pits of Inferno: premios | 🟡 Nueve recompensas originales comprobadas, tres armas mutuamente excluyentes, Soft Boots y recompensas compuestas con persistencia; recorrido completo pendiente |
 | Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
@@ -139,6 +140,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Puerta sellada: paso y cierre](https://github.com/Javiieer/angelion-tfs1.8/pull/73), recupera el acceso con el progreso original y el cierre al salir.
 - [Banshee y Fanfare: muros temporales](https://github.com/Javiieer/angelion-tfs1.8/pull/49), restaura el cierre automático con los tiempos clásicos.
 - [Altares elementales: requisitos originales](https://github.com/Javiieer/angelion-tfs1.8/pull/74), respeta nivel y premium de ambos tipos de vocación.
+- [POI: entrega de Soft Boots](https://github.com/Javiieer/angelion-tfs1.8/pull/75), registra la recompensa correctamente y conserva el equipo existente.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
