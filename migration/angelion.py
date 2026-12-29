@@ -174,6 +174,8 @@ npcHandler:addModule(FocusModule:new())"""
             return HEADER + (LUA/'skjaar.lua').read_text('utf8')
         if name == 'data/npc/scripts/Marina.lua':
             return HEADER + (LUA/'marina.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Daniel Steelsoul.lua':
+            return HEADER + (LUA/'daniel_steelsoul.lua').read_text('utf8')
         if Path(name).stem in ('Pompan','Esrik','Cael','Swolt','Arkulius'):
             if name.endswith('/Pompan.lua'):
                 code = code.replace('itemsList[#itemsList] =', 'itemsList[#itemsList + 1] =')
