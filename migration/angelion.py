@@ -196,6 +196,8 @@ npcHandler:addModule(FocusModule:new())"""
             return HEADER + (LUA/'zoltan_paradox.lua').read_text('utf8')
         if name == 'data/npc/scripts/Padreia.lua':
             return HEADER + (LUA/'padreia_paradox.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Henricus.lua':
+            return HEADER + (LUA/'henricus.lua').read_text('utf8')
         if Path(name).stem in ('Pompan','Esrik','Cael','Swolt','Arkulius'):
             if name.endswith('/Pompan.lua'):
                 code = code.replace('itemsList[#itemsList] =', 'itemsList[#itemsList + 1] =')
