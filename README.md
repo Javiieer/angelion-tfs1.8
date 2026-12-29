@@ -84,7 +84,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Banshee Queen: addon Wizard | ✅ Ambos looks clásicos, entrega de 50 orquídeas, requisitos, rechazo de cobros repetidos y persistencia comprobados; adquisición natural pendiente |
 | Lynda: addon Mage | ✅ Ambos looks clásicos, 13 materiales, entrega única y recuperación del premio anterior comprobados; Summoner y adquisición natural pendientes |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
-| Tom: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, ventas normales, cancelación y guardado comprobados; adquisición natural pendiente |
+| Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -120,7 +120,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Pillow | 🟢 Rompecabezas resuelto en juego mediante 36 rotaciones y caminata normal; portal correcto, reinicio del tablero y posición guardada |
 | Tumbas | 🟢 Ocho portales de moneda y sus ocho retornos comprobados por tramos, más siete rutas de piezas con las tres condiciones, consumo y persistencia |
 | Cofres iniciales | 🟢 15 recompensas individuales comprobadas: capacidad insuficiente, entrega exacta, repetición rechazada y persistencia |
-| Cofres del mapa original, lote adicional | 🟡 17 recompensas físicas comprobadas por tramos, contenido original, entrega única y guardado; otros accesos y rutas naturales pendientes |
+| Cofres del mapa original, lote adicional | 🟡 19 recompensas físicas comprobadas por tramos, incluidas dos bolsas con su contenido original; entrega única y guardado, otros accesos y rutas naturales pendientes |
 | Recompensas de campo | 🟢 Diez recompensas, incluidas las cuatro piezas del amuleto y Fanfare, comprobadas con capacidad insuficiente, entrega única y guardado |
 | Recompensas compuestas y de texto | 🟢 Trece premios comprobados: contenido de bolsas, libros, textos y cargas originales, entrega única, capacidad y persistencia; respetan la selección excluyente original |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
@@ -180,6 +180,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Lynda: addon Mage clásico](https://github.com/Javiieer/angelion-tfs1.8/pull/84), entrega el premio correcto y evita cobros repetidos.
 - [Norma y Hanna: sombrero Citizen](https://github.com/Javiieer/angelion-tfs1.8/pull/85), protege el progreso compartido y los materiales de ambas entregas.
 - [Tom: patas Druid](https://github.com/Javiieer/angelion-tfs1.8/pull/86), recupera el diálogo de entrega sin afectar ventas normales.
+- [Ustan: entrega Druid alternativa](https://github.com/Javiieer/angelion-tfs1.8/pull/87), conserva el progreso compartido con Tom y evita volver a cobrar.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
