@@ -133,9 +133,11 @@ end
             code=code.replace('TALKTYPE_MONSTER)', 'TALKTYPE_MONSTER_SAY)')
             code=code.replace('MESSAGE_STATUS_CONSOLE_ORANGE','MESSAGE_INFO_DESCR')
             fn='handler'+str(len(snippets)+1)
+            # Plain USE supplies a zero Thing; the inventory verse donor never reads it.
+            target_arg = 'nil' if label == 'piano' else 'Angelion18.thing(target)'
             snippets.append('local '+fn+' = (function()\nlocal _ENV=Angelion18.environment()\n'+code+"""
 return function(player,item,p,target,dest)
-    local result=onUse(player:getId(),Angelion18.thing(item),p,Angelion18.thing(target),dest)
+    local result=onUse(player:getId(),Angelion18.thing(item),p,"""+target_arg+""",dest)
     return result~=false and result~=0
 end
 end)()""")

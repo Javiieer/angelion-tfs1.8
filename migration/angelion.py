@@ -574,7 +574,13 @@ end"""
             code = code.replace('lastPosition, fromPosition, toPosition, actor', 'fromPosition')
         if kind == 'Use':
             args = 'player:getId(), Angelion18.thing(item), pos, Angelion18.thing(target), dest'
-            if rel in ('bookcase.lua', 'unna/cryst.lua', 'unna/skull.lua'):
+            if rel == 'piano.lua':
+                # Original success falls through to FALSE after teleport: do not send cancel on success.
+                call = 'doTeleportThing(cid, {x=toPosition.x-3, y=toPosition.y, z=toPosition.z}, FALSE)'
+                end_fx = 'doSendMagicEffect(fromPosition, CONST_ME_SOUND_GREEN)'
+                assert code.count(call) == code.count(end_fx) == 1
+                code = code.replace(call, 'local moved = ' + call).replace(end_fx, end_fx + '\n            return moved')
+            if rel in ('bookcase.lua', 'unna/cryst.lua', 'unna/skull.lua', 'piano.lua'):
                 # Plain USE passes a zero-Thing table. These donors never use the target.
                 args = 'player:getId(), Angelion18.thing(item), pos, nil, dest'
         else:
