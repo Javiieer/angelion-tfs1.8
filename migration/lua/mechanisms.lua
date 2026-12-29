@@ -360,6 +360,93 @@ function M.key(player)
     end
     return true
 end
+-- Koshei: native QA V315 found the physical selectors but Item(uid) did not
+-- resolve them globally. Restrict this repair to the nine donor map anchors.
+local kosheiAnchors = {
+    [4000]={33276,32444,8,3698,3697}, [4001]={33281,32442,8,3698,3697},
+    [4002]={33286,32444,8,3698,3697}, [4003]={33278,32450,8,3698,3697},
+    [4004]={33284,32450,8,3698,3697}, [4005]={33281,32447,8,7534,nil,true},
+    [4006]={33273,32458,8,1742,7525}, [4007]={33273,32459,8,1743,7521},
+    [4008]={33273,32457,9,7351,nil,true},
+}
+-- Dial and reset anchor types are observed native CIDs (flag true); other states use donor IDs.
+local function kosheiAt(uid)
+    local spec=kosheiAnchors[uid]
+    local t=Tile(pos(spec))
+    if not t then return nil end
+    local found
+    for k=0,t:getThingCount()-1 do
+        local obj=t:getThing(k)
+        if obj and obj:isItem() then
+            local id,tag=obj:getId(),obj:getUniqueId()
+            local compatible=id==(spec[6] and spec[4] or cid(spec[4])) or (spec[5] and id==cid(spec[5]))
+            if tag==uid then
+                if found or not compatible or obj:getActionId()~=0 or obj:getCount()~=1 then return nil end
+                found=obj
+            elseif compatible then return nil end
+        end
+    end
+    return found
+end
+local function kosheiPreflight(item,uid,position)
+    local anchor=kosheiAnchors[uid]
+    if not item or item:getUniqueId()~=uid or item:getPosition()~=pos(anchor) or
+        (position and Position(position)~=pos(anchor)) then return nil end
+    local objects={}
+    for n=4000,4008 do
+        objects[n]=kosheiAt(n)
+        if not objects[n] then return nil end
+    end
+    if item:getId()~=objects[uid]:getId() then return nil end
+    return objects
+end
+local function kosheiChange(objects,changes)
+    local attempted={}
+    for _,entry in ipairs(changes) do
+        local uid,target=entry[1],cid(entry[2])
+        local object=objects[uid]
+        local old=object:getId()
+        if old~=target then
+            attempted[#attempted+1]={uid,old}
+            local ok=object:transform(target)
+            local after=kosheiAt(uid)
+            if not ok or not after or after:getId()~=target then
+                -- Best effort rollback only for still-identifiable original anchors.
+                -- Never retag a replacement, overwrite a foreign item, or create one.
+                for i=#attempted,1,-1 do
+                    local prev=attempted[i]
+                    local original=kosheiAt(prev[1])
+                    if original and original:getId()~=prev[2] then original:transform(prev[2]) end
+                end
+                return false
+            end
+        end
+    end
+    return true
+end
+function M.kosheiDial(player,item,position)
+    local objects=kosheiPreflight(item,4005,position)
+    if not objects then return false end
+    local match=true
+    for n=4000,4004 do
+        local desired=(n==4000 or n==4003 or n==4004) and 3697 or 3698
+        if objects[n]:getId()~=cid(desired) then match=false end
+    end
+    if not match then
+        player:say("CRANK",TALKTYPE_MONSTER_SAY,false,{},Position(33281,32447,8))
+        return true
+    end
+    if not kosheiChange(objects,{{4006,7525},{4007,7521}}) then return false end
+    player:say("CLICK",TALKTYPE_MONSTER_SAY,false,{},Position(33275,32451,8))
+    return true
+end
+function M.kosheiReset(player,item,position)
+    local objects=kosheiPreflight(item,4008,position)
+    if not objects then return false end
+    return kosheiChange(objects,{{4000,3698},{4001,3698},{4002,3698},{4003,3698},
+        {4004,3698},{4006,1742},{4007,1743}})
+end
+
 function M.pages(player,pages)
     if player:getStorageValue(14050)==-1 then
         local bag=Game.createItem(cid(1987),1)
