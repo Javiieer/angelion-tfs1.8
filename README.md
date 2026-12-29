@@ -94,6 +94,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
 | Ceiron: piel Druid | ✅ Ambos looks clásicos, cuatro materiales originales, cadena auténtica, entrega única y primer addon conservado; adquisición natural pendiente |
+| Atrad y Erayo: Assassin; Ariella y Duncan: Pirate | 🟡 Cuatro addons clásicos, requisitos de traje base, materiales originales, entrega única y comercios comprobados; obtención natural de ambos trajes base pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -198,6 +199,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Irmana: addons Nobleman y Noblewoman](https://github.com/Javiieer/angelion-tfs1.8/pull/93), restaura los intercambios de ropa por tela y evita cobros duplicados.
 - [Caja Newly Wed clásica](https://github.com/Javiieer/angelion-tfs1.8/pull/94), recupera el aviso original sin consumir otra caja.
 - [Ceiron: segundo addon Druid](https://github.com/Javiieer/angelion-tfs1.8/pull/95), conserva la cadena auténtica y el primer addon.
+- [Assassin y Pirate: cuatro addons clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/96), preserva requisitos, intercambios y comercios.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
