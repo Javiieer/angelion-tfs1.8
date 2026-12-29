@@ -141,6 +141,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Carrot Cake | 🟢 Consumo, bonificación de distancia +10 y efecto activo tras reconectar y reiniciar; expiración completa pendiente |
 | Roasted Dragon Wings | 🟢 Consumo, bonificación de escudo +10, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
 | Filled Jalapeño Peppers | 🟢 Consumo, velocidad +40, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
+| Northern Fishburger | 🟢 Consumo, pesca +50, mensaje original y efecto activo tras reiniciar comprobados; expiración completa y adquisición pendientes |
 | Rookgaard: cofres de libro y antorcha | ✅ Tramo local de escaleras, dos premios únicos y regreso comprobados; recorrido previo pendiente |
 | Tumba: tres cofres clásicos | ✅ Tramo de entrada, dos combates reales, tres premios (incluido amuleto con cinco cargas) y regreso comprobados; recorrido previo pendiente |
 | Rituales elementales | 🟡 Cuatro representantes (energía, hielo, tierra y fuego) verificados; consumo, rechazo de repetición, expiraciones naturales y reinicio comprobados; variantes restantes y jefes pendientes |
@@ -260,6 +261,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Aldo](https://github.com/Javiieer/angelion-tfs1.8/pull/112), conserva la reparación original de soft boots y el comercio normal.
 - [Primeras varitas y bastones](https://github.com/Javiieer/angelion-tfs1.8/pull/113), conserva los regalos clásicos y evita que se pierdan si falta espacio.
 - [Runas de campo](https://github.com/Javiieer/angelion-tfs1.8/pull/114), restaura las ofertas distintas y sus precios originales.
+- [Northern Fishburger](https://github.com/Javiieer/angelion-tfs1.8/pull/115), conserva el efecto clásico y su mensaje original.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
