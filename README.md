@@ -57,6 +57,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
 | Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; Azerus y Palimuth aparecen y dialogan en perfil optativo; reconstrucción histórica y recorrido natural pendientes |
+| Yalahar: accesos de distrito | 🟢 14 accesos y destinos originales comprobados de forma independiente, con posición conservada al guardar |
 | Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
 | Children of the Revolution | 🟡 Cuatro oleadas, portal, inicio, librero y confirmación real de Zalamon, cancelación y premio seguro comprobados por tramos; recorrido completo pendiente |
 | Pythius the Rotten | 🟡 Apertura, entrada, rechazo por nivel/progreso/ocupación y jefe único comprobados; traslado de objetos y salida pendientes |
@@ -128,6 +129,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Yalahar: etapa final de Azerus](https://github.com/Javiieer/angelion-tfs1.8/pull/47), progreso de ambas facciones tras el marcador del ejército y persistencia comprobados.
 
 - [Yalahar: perfil optativo de apariciones NPC](https://github.com/Javiieer/angelion-tfs1.8/pull/48), con restauración reproducible de Azerus y Palimuth, referencia provisional y mapa original intacto.
+- [Yalahar: 14 accesos de distrito](https://github.com/Javiieer/angelion-tfs1.8/pull/72), restaura los traslados y sus destinos originales.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
