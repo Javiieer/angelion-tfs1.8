@@ -113,6 +113,10 @@ class Port:
             # repeat crests before accepting. Override only this NPC callback.
             assert all(x in code for x in ('72372','11109','5876','5878','11111','10000')), name
             return HEADER + (LUA/'ulala.lua').read_text('utf8')
+        if name == 'data/npc/scripts/A Ghostly Knight.lua':
+            # The donor shared topic 1 enables a fresh failed->yes bypass.
+            assert all(x in code for x in ('8300','2681','concealed','duties','exception')), name
+            return HEADER + (LUA/'ghostly_knight.lua').read_text('utf8')
         if name.endswith(('/Azerus.lua','/Palimuth.lua')):
             code = re.sub(r'function doCreatureSayWithDelay.*?(?=function creatureSayCallback)', '', code,flags=re.S)
             code = re.sub(r'doNPCTalkALot\((msgs1?),(\d+)\)',r'npcHandler:say(\1,cid,false,true,\2)',code)
