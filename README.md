@@ -77,6 +77,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Marina: Silk Yarn | ✅ Panales, fabricación, cancelación e inventario lleno comprobados |
 | Demon Oak: Oldrak | 🟡 Preparación, pago, cambio y entrega del hacha comprobados; combate y recorrido pendientes |
 | Daniel Steelsoul | 🟠 Inicio y entrega segura de recompensa comprobados por tramos; acceso a capullos pendiente de revisión del mapa |
+| Ulala | ✅ Inicio, entrega confirmada, materiales completos, capacidad y premio único comprobados |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -134,6 +135,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Daniel Steelsoul: entrega segura](https://github.com/Javiieer/angelion-tfs1.8/pull/58), evita perder la recompensa si el inventario está lleno.
 
 - [Fibula: anillo de enano](https://github.com/Javiieer/angelion-tfs1.8/pull/59), registro de entrega al equiparse y prevención de recompensas duplicadas.
+
+- [Ulala: productos y premio único](https://github.com/Javiieer/angelion-tfs1.8/pull/60), evita entregar materiales sin misión o repetir el premio.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
