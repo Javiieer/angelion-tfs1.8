@@ -740,6 +740,23 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
                 raise ValueError('tienda dinámica')
         code = re.sub(r'(:addBuyableItem\(\s*\{[^}]*\}\s*,\s*\d+\s*,\s*\d+\s*,\s*)([\'"])',
                       r'\g<1>1, \2', code)
+        # The thirteen stock first-wand/rod vendors share the same one-time
+        # receipt. Replace only their original grant callback(s); every shop
+        # registration and Shiriel's duplicated donor structure stay intact.
+        if Path(name).stem in {'Asima','Chuckles','Fenech','Frans','Frederik','Nelly','Rabaz',
+                               'Rachel','Shiriel','Sigurd','Tandros','Topsy','Xodet'}:
+            marker = r'function creatureSayCallback\(cid, type, msg\).*?npcHandler:addModule\(FocusModule:new\(\)\)'
+            original = re.findall(marker, code, flags=re.S)
+            expected = 2 if Path(name).stem == 'Shiriel' else 1
+            assert len(original) == expected and all(
+                all(part in block for part in ('local items = {[1] = 2190, [2] = 2182, [5] = 2190, [6] = 2182}',
+                                               'getPlayerStorageValue(cid, 30002) == -1',
+                                               'doPlayerAddItem(cid, items[getPlayerVocation(cid)], 1)',
+                                               'setPlayerStorageValue(cid, 30002, 1)'))
+                for block in original), name
+            code, count = re.subn(marker, lambda _: (LUA/'starter_magic_claim.lua').read_text('utf8'),
+                                  code, flags=re.S)
+            assert count == expected, name
         export = '\n'.join(f'_G.{fn} = {fn}' for fn in
                            ('onCreatureAppear', 'onCreatureDisappear', 'onCreatureSay', 'onThink',
                             'onCreatureMove', 'onPlayerCloseChannel', 'onPlayerEndTrade')
