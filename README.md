@@ -91,6 +91,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Irmana: Nobleman y Noblewoman | ✅ Ambos addons clásicos, precio original sin cobros duplicados, tres intercambios de tela y venta de cuero comprobados; adquisición natural pendiente |
 | Newly Wed | ✅ Caja clásica, ambos looks, entrega única, aviso original de repetición y guardado comprobados; adquisición natural pendiente |
 | Encantamiento de flechas | ✅ Cuatro variantes clásicas, cantidad conservada, rechazo de objetos incorrectos y guardado comprobados; obtención natural de gemas pendiente |
+| Comidas especiales: Rotworm Stew y Hydra Salad | ✅ Curación y consumo de guiso, eliminación de embriaguez con ensalada, mensajes clásicos y guardado comprobados; otras condiciones y obtención natural pendientes |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
 | Ceiron: piel Druid | ✅ Ambos looks clásicos, cuatro materiales originales, cadena auténtica, entrega única y primer addon conservado; adquisición natural pendiente |
@@ -200,6 +201,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Caja Newly Wed clásica](https://github.com/Javiieer/angelion-tfs1.8/pull/94), recupera el aviso original sin consumir otra caja.
 - [Ceiron: segundo addon Druid](https://github.com/Javiieer/angelion-tfs1.8/pull/95), conserva la cadena auténtica y el primer addon.
 - [Assassin y Pirate: cuatro addons clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/96), preserva requisitos, intercambios y comercios.
+- [Rotworm Stew y Hydra Salad](https://github.com/Javiieer/angelion-tfs1.8/pull/97), conserva efectos y recupera expresiones originales.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
