@@ -57,7 +57,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Arena de Svargrond | ✅ Pagos, 30 combates, tres ascensos, 15 opciones de premio, tres trofeos, puertas y ocupación comprobados por tramos; recorrido natural y balance pendientes |
 | Yalahar: Azerus | 🟡 Ocho oleadas y temporizadores, combate final, portal, marcador de ambas facciones, tres premios y diálogos comprobados por etapas; Azerus y Palimuth aparecen y dialogan en perfil optativo; reconstrucción histórica y recorrido natural pendientes |
 | Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
-| Children of the Revolution | 🟡 Cuatro oleadas cronometradas, dos participantes, exclusión de un no participante, portal y limpieza comprobados; recorrido completo pendiente |
+| Children of the Revolution | 🟡 Cuatro oleadas cronometradas, portal y limpieza; diálogos de Zalamon, cancelación y recompensa segura comprobados por tramos; recorrido completo pendiente |
 | Pythius the Rotten | 🟡 Apertura, entrada, rechazo por nivel/progreso/ocupación y jefe único comprobados; traslado de objetos y salida pendientes |
 | Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
 | What a Foolish Quest: The Count y Pirate Ghost | 🟡 Ofrendas, rechazos, invocaciones, consumo y muro temporal comprobados por tramos; recorrido completo pendiente |
@@ -148,6 +148,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Ghostly Knight: diálogo y confirmación](https://github.com/Javiieer/angelion-tfs1.8/pull/62), evita saltar el diálogo y consumir uvas sin una oferta válida.
 
 - [Zoltan y Padreia: conversaciones independientes](https://github.com/Javiieer/angelion-tfs1.8/pull/63), evita que un jugador avance por el diálogo de otro.
+- [Zalamon: diálogo y recompensa segura](https://github.com/Javiieer/angelion-tfs1.8/pull/64), respeta la cancelación y permite volver a reclamar cuando haya espacio.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
