@@ -85,6 +85,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
 | Dreamer's Challenge | 🟡 Generador, dos rompecabezas, pilares, cuatro interruptores cronometrados y portales verificados por tramos; recorrido completo y demás mecanismos pendientes |
+| Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
@@ -156,6 +157,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Children of the Revolution y Unnatural Selection](https://github.com/Javiieer/angelion-tfs1.8/pull/67), recupera el librero para Zalamon y la interacción del cristal en la etapa correcta.
 - [Unnatural Selection: las once vistas](https://github.com/Javiieer/angelion-tfs1.8/pull/68), restaura el cráneo y sus once marcas de progreso.
 - [Dreamer's Challenge: rompecabezas elemental](https://github.com/Javiieer/angelion-tfs1.8/pull/69), reconoce la runa de fuego y restaura el mecanismo tras cruzar.
+- [Cathedral: seis palancas y cierre automático](https://github.com/Javiieer/angelion-tfs1.8/pull/50), restaura la apertura del portal y su cierre después del tiempo previsto.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
