@@ -48,6 +48,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
+| Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
 | Isla del Destino: armas de caballero | ✅ Tres elecciones excluyentes, rechazo y reintento por capacidad verificados |
@@ -149,6 +150,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 
 - [Zoltan y Padreia: conversaciones independientes](https://github.com/Javiieer/angelion-tfs1.8/pull/63), evita que un jugador avance por el diálogo de otro.
 - [Zalamon: diálogo y recompensa segura](https://github.com/Javiieer/angelion-tfs1.8/pull/64), respeta la cancelación y permite volver a reclamar cuando haya espacio.
+- [Henricus: inicio y entrega segura](https://github.com/Javiieer/angelion-tfs1.8/pull/65), respeta la cancelación y entrega el agua bendita sin perderla al llenar el inventario.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
