@@ -50,6 +50,42 @@ def source_name(t):
     return t.get('script') or (t.get('value') if t.get('event') == 'script' else None)
 
 
+def native_uid_table_keys(lua, source, table_name):
+    # Evaluate the trusted stock table in an empty environment; if the table
+    # cannot be resolved, fail generation rather than silently shadowing it.
+    read = lua.eval("""function(code, name)
+        local env = {}
+        local chunk = assert(load(code, '@native_uid_table', 't', env))
+        chunk()
+        local definitions = assert(env[name], name .. ' missing')
+        assert(type(definitions) == 'table', name .. ' is not a table')
+        local keys = {}
+        for k in pairs(definitions) do
+            assert(type(k) == 'number' and k == math.floor(k) and k > 0,
+                name .. ' contains a non-numeric UID')
+            keys[#keys + 1] = k
+        end
+        return keys
+    end""")
+    return {int(k) for k in read(source, table_name).values()}
+
+
+def mapped_aid2000_root_uids(index, claimed):
+    # The active AID2000 route owns its exact map anchors. Prefer the specific
+    # stock UID table where it actually defines the same UID; broad empty
+    # ranges must not swallow mapped generic reward containers.
+    if ('Use', 'aid', 2000) not in claimed:
+        return set()
+    aids = collections.Counter((tuple(p), cid) for p, cid in index.get('aid', {}).get('2000', []))
+    owners = collections.defaultdict(list)
+    for uid, anchors in index.get('uid', {}).items():
+        for p, cid in anchors:
+            owners[tuple(p), cid].append(int(uid))
+    return {uids[0] for anchor, uids in owners.items()
+            if aids[anchor] == 1 and len(uids) == 1
+            and len(index['uid'][str(uids[0])]) == 1}
+
+
 class Port:
     def __init__(self, destination, target):
         from lupa.lua55 import LuaRuntime
@@ -1092,12 +1128,17 @@ end"""
         if 'angelion/bridge' in lib:
             raise ValueError('Se requiere un motor limpio')
         self.output('lib/lib.lua', lib+"\ndofile('data/angelion/bridge.lua')")
-        for filename, fn, ranges in [('quest_reward_common', 'questReward', [(5000,9000),(10000,12000)]),
-                                     ('teleport_item','teleportItem', [(15001,20000)])]:
+        mapped_coffers = mapped_aid2000_root_uids(INDEX, self.claimed)
+        for filename, fn, ranges, table_file, table_name in [
+                ('quest_reward_common', 'questReward', [(5000,9000),(10000,12000)], 'chest.lua', 'ChestUnique'),
+                ('teleport_item','teleportItem', [(15001,20000)], 'teleport_item.lua', 'TeleportItemUnique')]:
             rel = 'scripts/actions/systems/'+filename+'.lua'
             source = (self.target/rel).read_text('utf8')
-            skip = {n: True for kind, selector, n in sorted(self.claimed) if kind == 'Use'
-                    and selector == 'uid' and any(a <= n <= b for a, b in ranges)}
+            configured = native_uid_table_keys(self.lua,
+                (self.target/'startup/tables'/table_file).read_text('utf8'), table_name)
+            explicit = {n for kind, selector, n in self.claimed if kind == 'Use' and selector == 'uid'}
+            candidates = explicit | (mapped_coffers - configured)
+            skip = {n: True for n in sorted(candidates) if any(a <= n <= b for a, b in ranges)}
             line = fn+':uid(uniqueRange)'
             if source.count(line) != len(ranges):
                 raise ValueError('Registro nativo inesperado '+filename)
