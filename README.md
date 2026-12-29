@@ -78,7 +78,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Koshei: páginas y reloj solar | 🟡 Tres páginas íntegras, capacidad, combinación de estatuas, apertura/repetición y reinicio comprobados por tramos; recorrido continuo pendiente |
 | Zao: transportes de palanca | ✅ Cuatro traslados, plataforma vacía y ocupada comprobados con jugadores de QA; recorrido natural pendiente |
 | Zao: elevador de misión | ✅ Ida y vuelta reales con el mismo personaje de QA; posición guardada |
-| Zao: tomos de Cael | 🟡 Doce entregas y dos adicionales con experiencia comprobadas; cancelación segura y persistencia; adquisición y comercio posterior pendientes |
+| Zao: tomos de Cael | 🟡 Doce entregas y dos adicionales con experiencia comprobadas; cancelación segura, persistencia y comercio posterior; adquisición natural pendiente |
+| Farmine y Arkulius: comercio | 🟡 Menús y compras/ventas verificadas por muestra; 101 ofertas revisadas (99 activas, dos reservadas para el catálogo clásico) |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
@@ -168,6 +169,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Lugri y Budrik: diálogos y contadores](https://github.com/Javiieer/angelion-tfs1.8/pull/79), restaura sus cacerías sin alterar el comportamiento vigente de Grizzly y Raymond.
 - [Arkulius: intercambio de recompensa](https://github.com/Javiieer/angelion-tfs1.8/pull/80), conserva los materiales y el progreso si falta espacio.
 - [Cael: confirmación de tomos](https://github.com/Javiieer/angelion-tfs1.8/pull/81), conserva los tomos al rechazar o cerrar el diálogo.
+- [Farmine y Arkulius: comercio e identidad de objetos](https://github.com/Javiieer/angelion-tfs1.8/pull/82), recupera las transacciones con sus requisitos y precios.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
