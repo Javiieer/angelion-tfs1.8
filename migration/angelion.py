@@ -249,6 +249,10 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
+        if name == 'data/npc/scripts/Banshee Queen.lua':
+            # Stock Wizard addon one-time grant; keep canonical donor storage.
+            assert 'wizard        = 21314' in code and 'doPlayerRemoveItem(cid,5922,50)' in code
+            return HEADER + (LUA/'banshee_queen.lua').read_text('utf8')
         if name in ('data/npc/scripts/Pompan.lua', 'data/npc/scripts/Esrik.lua'):
             fixes = {
                 'data/npc/scripts/Pompan.lua': (
