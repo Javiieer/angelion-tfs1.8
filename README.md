@@ -81,6 +81,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Zao: elevador de misión | ✅ Ida y vuelta reales con el mismo personaje de QA; posición guardada |
 | Zao: tomos de Cael | 🟡 Doce entregas y dos adicionales con experiencia comprobadas; cancelación segura, persistencia y comercio posterior; adquisición natural pendiente |
 | Farmine y Arkulius: comercio | 🟡 Menús y compras/ventas verificadas por muestra; 101 ofertas revisadas (99 activas, dos reservadas para el catálogo clásico) |
+| Farmine: Swolt | ✅ Intercambio de planta de arroz madura por diez bolas de arroz, requisito original de misión, confirmación, capacidad y tienda comprobados; adquisición natural pendiente |
 | Banshee Queen: addon Wizard | ✅ Ambos looks clásicos, entrega de 50 orquídeas, requisitos, rechazo de cobros repetidos y persistencia comprobados; adquisición natural pendiente |
 | Lynda: addon Mage | ✅ Ambos looks clásicos, 13 materiales, entrega única y recuperación del premio anterior comprobados; Summoner y adquisición natural pendientes |
 | Zoltan: sombrero Mage | ✅ Ambos looks clásicos, entrega única de Ferumbras' hat y recuperación del premio anterior comprobadas; diálogo Paradox preservado |
@@ -136,6 +137,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Estatuas Dracoyle | 🟢 Recarga con esmeralda encantada en dos orientaciones, consumo y duración guardada comprobados; giro, protección y expiración completa pendientes |
 | Carrot Cake | 🟢 Consumo, bonificación de distancia +10 y efecto activo tras reconectar y reiniciar; expiración completa pendiente |
 | Roasted Dragon Wings | 🟢 Consumo, bonificación de escudo +10, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
+| Filled Jalapeño Peppers | 🟢 Consumo, velocidad +40, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
 | Rookgaard: cofres de libro y antorcha | ✅ Tramo local de escaleras, dos premios únicos y regreso comprobados; recorrido previo pendiente |
 | Tumba: tres cofres clásicos | ✅ Tramo de entrada, dos combates reales, tres premios (incluido amuleto con cinco cargas) y regreso comprobados; recorrido previo pendiente |
 | Rituales elementales | 🟡 Cuatro representantes (energía, hielo, tierra y fuego) verificados; consumo, rechazo de repetición, expiraciones naturales y reinicio comprobados; variantes restantes y jefes pendientes |
@@ -251,6 +253,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Seymour: trueque de la academia](https://github.com/Javiieer/angelion-tfs1.8/pull/108), conserva el casco original, las conversaciones y el comercio.
 - [Cuatro tiendas: galletas clásicas](https://github.com/Javiieer/angelion-tfs1.8/pull/109), conserva los productos y precios originales.
 - [Relojes y Roasted Dragon Wings](https://github.com/Javiieer/angelion-tfs1.8/pull/110), conserva las ofertas originales y recupera la expresión de la comida clásica.
+- [Swolt y Filled Jalapeño Peppers](https://github.com/Javiieer/angelion-tfs1.8/pull/111), conserva el intercambio original y la expresión de la comida clásica.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
