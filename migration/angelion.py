@@ -574,7 +574,7 @@ end"""
             code = code.replace('lastPosition, fromPosition, toPosition, actor', 'fromPosition')
         if kind == 'Use':
             args = 'player:getId(), Angelion18.thing(item), pos, Angelion18.thing(target), dest'
-            if rel in ('bookcase.lua', 'unna/cryst.lua'):
+            if rel in ('bookcase.lua', 'unna/cryst.lua', 'unna/skull.lua'):
                 # Plain USE passes a zero-Thing table. These donors never use the target.
                 args = 'player:getId(), Angelion18.thing(item), pos, nil, dest'
         else:
