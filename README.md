@@ -48,6 +48,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
+| Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
 | Isla del Destino: armas de caballero | ✅ Tres elecciones excluyentes, rechazo y reintento por capacidad verificados |
 | Unnatural Selection: Lazaran | 🟡 Recuperación y entrega del cráneo, diálogos y progreso comprobados por tramos; resto de la misión pendiente |
