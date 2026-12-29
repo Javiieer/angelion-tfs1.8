@@ -10,6 +10,26 @@ return function(player, prize)
         return true
     end
     local function grant()
+        -- This one donor ring auto-equips as 3099. The generic exact
+        -- helper counts 3097 after insertion and can report a false failure
+        -- despite the same actual object already in the ring slot.
+        if prize.key == 11191 and prize.item == 3097 and prize.count == 1 then
+            local ring = Game.createItem(3097, 1)
+            if not ring then return false end
+            if player:addItemEx(ring, false) ~= RETURNVALUE_NOERROR then
+                ring:remove()
+                return false
+            end
+            local id = ring:getId()
+            if ring:getTopParent() == player and ring:getCount() == 1 and
+                (id == 3097 or (id == 3099 and player:getSlotItem(CONST_SLOT_RING) == ring)) then
+                return true
+            end
+            -- Never accept a foreign object, unexpected transform, or
+            -- misplaced ring as a successful grant. Revoke only this gift.
+            ring:remove()
+            return false
+        end
         if not prize.contents and not prize.text and not prize.aid then
             return player:addItemExact(prize.item, prize.count)
         end
