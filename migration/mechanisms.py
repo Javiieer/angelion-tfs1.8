@@ -45,6 +45,12 @@ HANDLERS.update({'paradox_actions/key.lua':'key','quests/parch.lua':'parch',
 
 
 def special(rel,kind,code):
+    if rel=='other/kosheisunwatch.lua' and kind=='Use':
+        assert 'getThing(4000)' in code and 'doTransformItem(4007, 7521)' in code
+        return 'return Angelion18.mech.kosheiDial'
+    if rel=='kosheis secret reset.lua' and kind=='StepIn':
+        assert 'doTransformItem(4000, 3698)' in code and 'doTransformItem(4007, 1743)' in code
+        return 'return Angelion18.mech.kosheiReset'
     if rel=='pitsofinferno/poi_ladder.lua':
         assert 'item.uid == 51886' in code and 'doCreateItem(5543,1' in code
         return 'return Angelion18.mech.'+{'StepIn':'poiDown','StepOut':'poiUp'}[kind]
