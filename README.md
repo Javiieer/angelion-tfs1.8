@@ -65,6 +65,9 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Koshei: páginas y reloj solar | 🟡 Tres páginas íntegras, capacidad, combinación de estatuas, apertura/repetición y reinicio comprobados por tramos; recorrido continuo pendiente |
 | Zao: transportes de palanca | ✅ Cuatro traslados, plataforma vacía y ocupada comprobados con jugadores de QA; recorrido natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos comprobados; recorrido continuo pendiente |
+| Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
+| Unnatural Selection: danza | ✅ 16 pasos, señales, reinicio y restricciones de progreso comprobados; recorrido completo pendiente |
+| Bright Sword / Oil Lever / puente AB | 🟡 Ofrenda, aceite y apertura/cierre de mecanismos comprobados por tramos; temporizador y recorrido pendientes |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
 
 ### Inventario del perfil R6
