@@ -307,6 +307,31 @@ npcHandler:addModule(FocusModule:new())"""
             for item,amount,reward in ((2655,1,5911),(2663,1,5912),(2652,150,5910)):
                 assert f'doPlayerRemoveItem(cid,{item},{amount})' in code and f'doPlayerAddItem(cid,{reward},1)' in code
             return HEADER + (LUA/'irmana.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Bozo.lua':
+            # Original two Jester addons: exact carried 10000 gold plus
+            # original materials; base must already exist in native stock.
+            # Keep donor premium policy and the independent canonical receipts.
+            assert code.count('if isPremium(cid) then')==code.count('doPlayerRemoveMoney(cid,10000)')==2
+            assert re.search(r'\bojester\s*=\s*22035',code)
+            for legacy in (2148,2152,2160): assert code.count(f'getPlayerItemCount(cid,{legacy})')==2
+            q=lambda value: '"'+value.replace('"','\"')+'"'
+            offers=[]
+            for var,key,bit,word,materials,prompt,success in (
+                ('fjester',22036,1,'staff',((5879,1),(5878,4)),
+                 'To get jester staff you need to give me a giant spider silk, 4 minotaur leathers and 10000 gold coins. Do you have them with you?',
+                 "You're hell of a guy, I bet you enjoyed it. As you represent everything a fool stands for, I give you this fool's sceptre to spiceup your jester outfit."),
+                ('sjester',22037,2,'hat',((5909,5),),
+                 'To get jester hat you need to give me 5 white piece of cloth and 10000 gold coins. Do you have them with you?',
+                 'By Kurik, I knew you have it in you. You are a fool after my fancy. Take this jester hat, you deserve it. It will go nicely with your jester costume.')):
+                assert re.search(r'\b'+var+r'\s*=\s*'+str(key),code)
+                assert f'setPlayerStorageValue(cid,{var},1)' in code
+                assert f'doPlayerAddOutfit(cid, 273, {bit})' in code and f'doPlayerAddOutfit(cid, 270, {bit})' in code
+                for item, amount in materials: assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+                assert "addKeyword({'"+word+"'}" in code
+                assert prompt in code and success.replace("'", "\\'") in code
+                rows=','.join('{'+str(i)+','+str(n)+'}' for i,n in materials)
+                offers.append('{key='+str(key)+',male=273,female=270,bit='+str(bit)+',words={'+q(word)+'},materials={'+rows+'},prompt='+q(prompt)+',success='+q(success)+'}')
+            return HEADER + (LUA/'jester_addon.lua').read_text('utf8').replace('@OFFERS@','{'+','.join(offers)+'}')
         if name == 'data/npc/scripts/Chondur.lua':
             # Local correction only: stock Shaman base must already be owned.
             # Donor plain Dworc voodoo doll3955 is native3002, not numbered9177.
