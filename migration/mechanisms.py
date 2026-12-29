@@ -45,6 +45,46 @@ HANDLERS.update({'paradox_actions/key.lua':'key','quests/parch.lua':'parch',
 
 
 def special(rel,kind,code):
+    if rel=='dark_shield.lua' and kind in ('StepIn','StepOut'):
+        # Physical UID10055 plate: the legacy isPlayer(cid)==TRUE guard compares
+        # userdata with a boolean. Keep the repair local; ground transforms
+        # replace only the exact original mapped cell and preserve its attributes.
+        assert 'item.uid == 10055 and isPlayer(cid) == TRUE' in code
+        assert 'doCreateItem(4836,1,stairs_pos)' in code and 'doCreateItem(424,1,stairs_pos)' in code
+        return '''local entering=@ENTERING@
+local platePos=Position(32225,32268,9)
+local stairsPos=Position(32225,32282,9)
+return function(player,item,position)
+    if not player or not player:isPlayer() or not item or item:getUniqueId()~=10055
+        or item:getId()~=431 or item:getPosition()~=platePos or Position(position)~=platePos then return false end
+    local plate=Tile(platePos)
+    local stairs=Tile(stairsPos)
+    if not plate or not stairs or plate:getGround()~=item then return false end
+    -- Preserve the shared stairs if another player still occupies the plate.
+    if entering then
+        if player:getPosition()~=platePos then return false end
+    else
+        for _,other in ipairs(plate:getCreatures() or {}) do
+            if other:isPlayer() and other:getId()~=player:getId() then return true end
+        end
+    end
+    local ground=stairs:getGround()
+    if not ground then return true end
+    local before=entering and 429 or 4825
+    local after=entering and 4825 or 429
+    local id=ground:getId()
+    -- Only the two known ground states belong to this mechanism. Never
+    -- remove a different item, create a duplicate ground, or retag an object.
+    if id==after then return true end
+    if id~=before or ground:getActionId()~=0 or ground:getUniqueId()<=65535 then return true end
+    -- A player or monster physically on the remote ground must not be
+    -- surprised by a floor-transition change under its feet.
+    if stairs:getCreatureCount()>0 then return true end
+    local uid=ground:getUniqueId()
+    if not ground:transform(after) then return false end
+    local current=stairs:getGround()
+    return current and current:getId()==after and current:getActionId()==0 and current:getUniqueId()==uid
+end'''.replace('@ENTERING@','true' if kind=='StepIn' else 'false')
     if rel=='zaolever.lua' and kind=='Use':
         # Only the four documented physical platforms. Avoid the legacy wrapper's
         # conversion of the absent use target into a compatibility Thing.
