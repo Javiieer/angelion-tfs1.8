@@ -8,7 +8,7 @@ from angelion import ROOT, STAGE, INDEX, write
 from check_angelion import check
 
 PORTED = {'Anclaje recuperado','Por posición','Biblioteca adaptada','NPC XML','RevScript','Lote previo','QA previo','Paquete QA','Cacerías','Arena','Portales','Registrado por ítem','Hechizo','Evento','Comando','Comando GM'}
-NATIVE={'Variante nativa','Biblioteca nativa','Selector nativo','Palabras distintas','Motor C++','Programación del motor'}
+NATIVE={'Variante nativa','Biblioteca nativa','Selector nativo','Palabras distintas','Motor C++','Programación del motor','Herramienta nativa con enfriamiento','Enfriamiento nativo'}
 RESERVE={'Compilado sin anclaje','Compilado sin XML','Sin XML activo'}
 PREVIOUS = {'Lote previo','QA previo','Paquete QA'}
 
