@@ -249,6 +249,14 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
+        if name == 'data/npc/scripts/Tom.lua':
+            # Exact stock Druid paws dialogue conflicts with native literal
+            # shop keyword "bear paw"; keep XML trade unchanged.
+            assert 'local addonStatus = 12004' in code and 'storage = 12005' in code
+            assert "msgcontains(msg, 'bear paws')" in code
+            assert 'doPlayerRemoveItem(cid, 5896, 50)' in code and 'doPlayerRemoveItem(cid, 5897, 50)' in code
+            assert 'doPlayerAddOutfit(cid, 144, 1)' in code and 'doPlayerAddOutfit(cid, 148, 1)' in code
+            return HEADER + (LUA/'tom_paws.lua').read_text('utf8')
         if name in ('data/npc/scripts/Norma.lua', 'data/npc/scripts/Hanna.lua'):
             # Shared Citizen hat journal, distinct source dialogue; keep all XML
             # keyword/shop modules unchanged, no new premium gate.
