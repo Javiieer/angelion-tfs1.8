@@ -45,6 +45,47 @@ HANDLERS.update({'paradox_actions/key.lua':'key','quests/parch.lua':'parch',
 
 
 def special(rel,kind,code):
+    if rel=='zaolever.lua' and kind=='Use':
+        # Only the four documented physical platforms. Avoid the legacy wrapper's
+        # conversion of the absent use target into a compatibility Thing.
+        routes={4830:((32991,31539,1),(32991,31539,4)),4831:((32991,31539,4),(32991,31539,1)),
+                4832:((32993,31547,4),(33061,31527,10)),4833:((33061,31527,10),(32993,31547,4))}
+        coord=lambda p:'{x='+str(p[0])+',y='+str(p[1])+',z='+str(p[2])+'}'
+        for aid,(src,dst) in routes.items():
+            assert f'item.actionid == {aid}' in code
+            assert 'doTeleportThing(getTopCreature('+coord(src)+').uid, '+coord(dst)+')' in code
+        return '''local routes={
+    [4830]={2772,{32992,31539,1},{32991,31539,1},{32991,31539,4}},
+    [4831]={2773,{32992,31539,4},{32991,31539,4},{32991,31539,1}},
+    [4832]={2773,{32994,31547,4},{32993,31547,4},{33061,31527,10}},
+    [4833]={2773,{33062,31527,10},{33061,31527,10},{32993,31547,4}},
+}
+local function pos(p) return Position(table.unpack(p)) end
+return function(player,item)
+    if not player or not player:isPlayer() or not item or not item:isItem() then return false end
+    local aid=item:getActionId()
+    local route=routes[aid]
+    if not route or item:getId()~=route[1] or item:getPosition()~=pos(route[2]) then return false end
+    local leverTile=Tile(pos(route[2]))
+    if not leverTile then return false end
+    local lever
+    for _,obj in ipairs(leverTile:getItems() or {}) do
+        if obj:getActionId()==aid then
+            if lever or obj:getId()~=route[1] then return false end
+            lever=obj
+        end
+    end
+    if lever~=item then return false end
+    local from,to=pos(route[3]),pos(route[4])
+    local source,destination=Tile(from),Tile(to)
+    if not source or not destination then return true end
+    local helper=source:getTopCreature()
+    if not helper or not helper:isPlayer() or helper==player or helper:getPosition()~=from then return true end
+    if destination:getCreatureCount()>0 or destination:hasProperty(CONST_PROP_BLOCKSOLID)
+        or destination:queryAdd(helper)~=RETURNVALUE_NOERROR then return true end
+    helper:teleportTo(to)
+    return true
+end'''
     if rel=='other/kosheisunwatch.lua' and kind=='Use':
         assert 'getThing(4000)' in code and 'doTransformItem(4007, 7521)' in code
         return 'return Angelion18.mech.kosheiDial'
