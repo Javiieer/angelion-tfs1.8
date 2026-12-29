@@ -151,6 +151,11 @@ class Port:
             # exact payment/change with authentic tagged silver key.
             assert all(x in code for x in ('doPlayerRemoveMoney(cid,50)', 'doPlayerAddItem(cid, 2088, 1)', 'doSetItemActionId(item, 3033)', "addChildKeyword({'yes'}, key, {})")), name
             return HEADER + (LUA/'shirith.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Billy.lua':
+            # Donor talkUser undefined in current TFS NPC callback; scope
+            # one exact pan barter to one focused explicit confirmation.
+            assert all(x in code for x in ('talkState[talkUser] = 1', 'doPlayerRemoveItem(cid,2563,1)', 'doPlayerAddItem(cid,8704,1)', 'Have you found a pan for me?')), name
+            return HEADER + (LUA/'billy.lua').read_text('utf8')
         if name == 'data/npc/scripts/Oldrak.lua':
             # Keep quest intro and completion dialogue; replace only unsafe purchase.
             old = '\t\t\tif getPlayerMoney(cid) >= 1000 then\n\t\t\t\tif doPlayerRemoveItem(cid,2386, 1) and doPlayerRemoveMoney(cid,1000) then\n\t\t\t\t\tnpcHandler:say("Let\'s see....<mumbles a prayer>....here we go. The blessing on this axe will be absorbed by all the demonic energy around here. I presume it will not last very long, so better hurry. Actually, I can refresh the blessing as often as you like.",cid)\n\t\t\t\t\tdoPlayerAddItem(cid,8293, 1)\n\t\t\t\t\tNpc():getPosition():sendMagicEffect(CONST_ME_YELLOWENERGY)\n\t\t\t\t\ttalkState[talkUser] = 0\n\t\t\t\telse\n\t\t\t\t\tnpcHandler:say("There is no axe with you.",cid)\n\t\t\t\t\ttalkState[talkUser] = 0\n\t\t\t\tend\n\t\t\telse\n\t\t\t\tnpcHandler:say("There is not enough of money with you.",cid)\n\t\t\t\ttalkState[talkUser] = 0\n\t\t\tend'
