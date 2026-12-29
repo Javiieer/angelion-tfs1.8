@@ -85,6 +85,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Lynda: addon Mage | ✅ Ambos looks clásicos, 13 materiales, entrega única y recuperación del premio anterior comprobados; Summoner y adquisición natural pendientes |
 | Zoltan: sombrero Mage | ✅ Ambos looks clásicos, entrega única de Ferumbras' hat y recuperación del premio anterior comprobadas; diálogo Paradox preservado |
 | Ishina, Habdel, Razan y Miraia: Oriental | ✅ Ambos addons clásicos, ambos sexos, requisitos, entrega única y progreso compartido comprobados; adquisición natural pendiente |
+| Morgan, Gregor y Trisha: Knight y Warrior | ✅ Cuatro addons clásicos, ambos looks, opción de diálogo correcta, materiales originales y entrega única comprobados; adquisición natural pendiente |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
@@ -185,6 +186,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Ustan: entrega Druid alternativa](https://github.com/Javiieer/angelion-tfs1.8/pull/87), conserva el progreso compartido con Tom y evita volver a cobrar.
 - [Zoltan: sombrero Mage clásico](https://github.com/Javiieer/angelion-tfs1.8/pull/88), entrega el premio correcto y conserva el avance de Paradox.
 - [Addons Oriental clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/89), ambos premios independientes con confirmación y materiales protegidos.
+- [Addons Knight y Warrior clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/90), cuatro entregas independientes y materiales auténticos.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
