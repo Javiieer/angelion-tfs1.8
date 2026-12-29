@@ -13,7 +13,7 @@ def test(root, generated=None):
             assert (generated/'data/npc/scripts/angelion'/(npc+'.lua')).read_text()==expected
         lua=LuaRuntime()
         lua.execute(r'''
-        CALLBACK_MESSAGE_DEFAULT=7;CALLBACK_GREET=5;CALLBACK_ONRELEASEFOCUS=19
+        CALLBACK_CREATURE_SAY=3;CALLBACK_MESSAGE_DEFAULT=7;CALLBACK_GREET=5;CALLBACK_ONRELEASEFOCUS=19
         callbacks={};actors={};messages={};keywordBindings={}
         Angelion18={environment=function()return _G end}
         KeywordHandler={new=function() return {addKeyword=function(self,words,fn,params)
