@@ -727,6 +727,14 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
         code = re.sub(r'\bunpack\(', 'table.unpack(', code)
         for voc in ('Sorcerer', 'Druid', 'Knight', 'Paladin'):
             code = re.sub(r'\bis'+voc+r'\((\w+)\)', r'Player(\1):is'+voc+'()', code)
+        # These named stock vendors reproduce a donor typo: the single energy
+        # field offer uses the fire field ID. The donor's own backpack-energy
+        # offer identifies 2277; keep every price, subtype and other row intact.
+        if Path(name).stem in {'Asima','Chuckles','Fenech','Frans','Frederik','Nelly','Rabaz',
+                               'Rachel','Shiriel','Sigurd','Tandros','Topsy','Xodet'}:
+            energy = r"(:addBuyableItem\(\{'energy field'\},\s*)2301(,\s*\d+,\s*\d+,\s*'energy field rune'\))"
+            code, count = re.subn(energy, r'\g<1>2277\2', code)
+            assert count == (2 if Path(name).stem == 'Shiriel' else 1), name
         # Resolve only item arguments. Never translate prices, subtypes or storages.
         def shop(m):
             result = m[1]+self.convert(m[2])
