@@ -157,6 +157,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ghostly Knight / Priest | 🟡 Diálogo y entrega confirmada de uvas comprobados por tramos; recorrido completo pendiente |
 | Paradox: Zoltan y Padreia | 🟡 Diálogos independientes y progreso por tramos comprobados; requisito inicial pendiente |
 | Paradox: sala de placas | 🟢 Las 12 placas físicas comprobadas por separado: progreso individual, repetición y guardado tras reiniciar |
+| Paradox: caja y escalera | 🟢 Palanca, creación única de la caja y desplazamiento real a la placa abren y retiran la escalera; dos tramos separados, progreso persistente, recorrido natural completo pendiente |
 | Paradox: entrada de las calaveras y trampa | 🟢 Entrada con tres calaveras rechazada, cuatro consumidas al acceder; trampa con daño original comprobada por separado |
 | Dreamer's Challenge | 🟡 Generador, dos rompecabezas, pilares, cuatro interruptores, cinco destinos y acertijo de la zanahoria verificados por tramos; activación de otro portal y recorrido continuo pendientes |
 | Parchment | 🟡 Entrada, recompensa, espera real de 30 minutos y nueva entrega a otro personaje comprobadas por tramos; la primera recompensa no se puede repetir |
