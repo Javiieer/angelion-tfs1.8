@@ -249,6 +249,34 @@ npcHandler:addModule(FocusModule:new())"""
         # offer labels, original item XML/OTB and native item XML/OTB. These
         # exact rows were misnamed in the donor or mapped to a different item.
         # Correct only the per-NPC offer, not the global ID map or assets.
+        if name in ('data/npc/scripts/Ishina.lua', 'data/npc/scripts/Habdel.lua',
+                    'data/npc/scripts/Razan.lua', 'data/npc/scripts/Miraia.lua'):
+            # Two byte-identical donor pairs, different canonical addon keys.
+            # Native source baseline proved malformed yes and undefined key2.
+            first = Path(name).stem in ('Ishina', 'Habdel')
+            bit, key = (1, 22017) if first else (2, 22018)
+            mats = [(5945,1)] if first else [(5883,100),(5895,100),(5891,2),(5912,100)]
+            for item, amount in mats:
+                assert f'doPlayerRemoveItem(cid,{item},{amount})' in code
+            assert f'doPlayerAddOutfit(cid, 146, {bit})' in code and f'doPlayerAddOutfit(cid, 150, {bit})' in code
+            assert 'if isPremium(cid) then' in code
+            if first:
+                assert 'foriental    = 22017' in code and 'setPlayerStorageValue(cid,foriental,1)' in code
+                keyword, title, alt, cost = 'scimitar', 'oriental scimitar', 'oriental scimitar', 'a mermaid comb'
+                success = 'Ah, right! The oriental scimitar or oriental jewelled belt! Here you go.'
+            else:
+                assert 'oriental    = 22017' in code and 'oriental    = 22018' in code
+                assert 'setPlayerStorageValue(cid,soriental,1)' in code and not re.search(r'\bsoriental\s*=', code)
+                keyword, title, alt, cost = 'turban', 'oriental turban', 'oriental veil', '100 ape furs, 100 fish fins, 2 enchanted chicken wings and 100 blue pieces of cloth'
+                success = 'Ah, right! The oriental turban or oriental veil! Here you go.'
+            pronoun = 'it' if first else 'them'
+            prompt1 = f'To get {title} you need give me {cost}. Do you have {pronoun} with you?'
+            prompt2 = f'To get {alt} you need give me {cost}. Do you have {pronoun} with you?'
+            assert prompt1 in code and prompt2 in code and success in code
+            template = (LUA/'oriental_addon.lua').read_text('utf8')
+            for token, value in (('BIT',str(bit)),('KEY',str(key)),('MATERIALS','{'+','.join('{'+str(i)+','+str(n)+'}' for i,n in mats)+'}'),('KEYWORD',keyword),('PROMPT1',prompt1),('PROMPT2',prompt2),('SUCCESS',success)):
+                template=template.replace('@'+token+'@',value)
+            return HEADER + template
         if name in ('data/npc/scripts/Tom.lua', 'data/npc/scripts/Ustan.lua'):
             # Exact stock Druid paws dialogue conflicts with native literal
             # shop keyword "bear paw"; keep XML trade unchanged.
