@@ -64,7 +64,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Banuta: atajo de The Many | ✅ Desbloqueo mediante huevo, consumo único, rechazo sin permiso y tres accesos y cuatro portales profundos comprobados por tramos |
 | Koshei: páginas y reloj solar | 🟡 Tres páginas íntegras, capacidad, combinación de estatuas, apertura/repetición y reinicio comprobados por tramos; recorrido continuo pendiente |
 | Zao: transportes de palanca | ✅ Cuatro traslados, plataforma vacía y ocupada comprobados con jugadores de QA; recorrido natural pendiente |
-| Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos comprobados; recorrido continuo pendiente |
+| Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
 | Unnatural Selection: danza | ✅ 16 pasos, señales, reinicio y restricciones de progreso comprobados; recorrido completo pendiente |
 | Bright Sword / Oil Lever / puente AB | 🟡 Ofrenda, aceite y apertura/cierre de mecanismos comprobados por tramos; temporizador y recorrido pendientes |
@@ -111,6 +111,8 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
 - [Zao: cuatro transportes](https://github.com/Javiieer/angelion-tfs1.8/pull/52), traslados y rechazo seguro cuando la plataforma está ocupada.
+
+- [Dark Shield: placa de escalera](https://github.com/Javiieer/angelion-tfs1.8/pull/53), activación y restauración comprobadas al pisar y salir.
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
