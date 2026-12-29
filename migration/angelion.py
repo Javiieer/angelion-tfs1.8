@@ -474,6 +474,34 @@ npcHandler:addModule(FocusModule:new())"""
 
 
     def adapted(self, rel, kind, code):
+        if rel == 'quests/winter_rope.lua' and kind == 'Use':
+            # UID12568 is a targetless native Action. The legacy generic
+            # wrapper attempts pushThing(target) on a non-Thing and fails
+            # before the donor script. Resolve only this exact event item.
+            assert 'x=30077, y=63, z=11' in code
+            assert 'item.uid == 12568 and item.itemid == 1945' in code
+            assert 'item.uid == 12568 and item.itemid == 1946' in code
+            assert code.count('doTeleportThing(cid,pos)') == 2
+            assert code.count('doSendMagicEffect(pos,10)') == 2
+            assert 'doTransformItem(item.uid,item.itemid+1)' in code
+            assert 'doTransformItem(item.uid,item.itemid-1)' in code
+            return """return function(player, item, position)
+    if item:getUniqueId() ~= 12568 then return true end
+    local source = item:getPosition()
+    if source.x ~= 32199 or source.y ~= 32362 or source.z ~= 7
+        or position.x ~= source.x or position.y ~= source.y or position.z ~= source.z then return true end
+    local id = item:getId()
+    if id ~= 2772 and id ~= 2773 then return true end
+    local destination = Position(30077, 63, 11)
+    local tile = Tile(destination)
+    if not tile or not tile:getGround() or tile:getGround():getId() ~= 431
+        or tile:getCreatureCount() ~= 0 or tile:hasProperty(CONST_PROP_BLOCKSOLID)
+        or tile:hasFlag(TILESTATE_FLOORCHANGE) then return true end
+    if not player:teleportTo(destination, false) then return true end
+    destination:sendMagicEffect(10)
+    item:transform(id == 2772 and 2773 or 2772)
+    return true
+end"""
         if rel=='doc.lua' and kind=='Use':
             return 'return dofile("data/angelion/orders.lua").lever'
         if rel=='pythiustherotten/pythiustherotten_enterance.lua':
