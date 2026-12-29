@@ -49,7 +49,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
 | Pits of Inferno: premios | 🟡 Nueve recompensas originales comprobadas, tres armas mutuamente excluyentes, Soft Boots y recompensas compuestas con persistencia; recorrido completo pendiente |
-| Pits of Inferno: mecanismos | 🟡 Cuatro paredes y la piedra comprobadas: apertura, paso, rechazo de cierre por ocupación y restauración; estalagmita pendiente |
+| Pits of Inferno: mecanismos | 🟡 Cuatro paredes, piedra, dos puentes y estalagmita comprobados: apertura, paso, cierre seguro y restauración; recorrido completo pendiente |
 | Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
