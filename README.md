@@ -89,6 +89,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Elane: Hunter | ✅ Ambos addons clásicos, variantes por sexo, materiales originales, confirmación y venta de sniper gloves comprobadas; adquisición natural pendiente |
 | Ajax y Bron: Barbarian | ✅ Ambos addons clásicos, variantes por sexo, fighting spirit auténtico, confirmación, entrega única y guardado comprobados; adquisición natural pendiente |
 | Irmana: Nobleman y Noblewoman | ✅ Ambos addons clásicos, precio original sin cobros duplicados, tres intercambios de tela y venta de cuero comprobados; adquisición natural pendiente |
+| Newly Wed | ✅ Caja clásica, ambos looks, entrega única, aviso original de repetición y guardado comprobados; adquisición natural pendiente |
+| Encantamiento de flechas | ✅ Cuatro variantes clásicas, cantidad conservada, rechazo de objetos incorrectos y guardado comprobados; obtención natural de gemas pendiente |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
@@ -193,6 +195,7 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 - [Elane: addons Hunter clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/91), mantiene las variantes de ambos sexos y el comercio de guantes.
 - [Ajax y Bron: addons Barbarian clásicos](https://github.com/Javiieer/angelion-tfs1.8/pull/92), preserva los materiales auténticos y la entrega única.
 - [Irmana: addons Nobleman y Noblewoman](https://github.com/Javiieer/angelion-tfs1.8/pull/93), restaura los intercambios de ropa por tela y evita cobros duplicados.
+- [Caja Newly Wed clásica](https://github.com/Javiieer/angelion-tfs1.8/pull/94), recupera el aviso original sin consumir otra caja.
 
 - [Koshei: reloj solar y reinicio](https://github.com/Javiieer/angelion-tfs1.8/pull/51), combinación, apertura y reinicio mediante pruebas físicas.
 
