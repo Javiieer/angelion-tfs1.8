@@ -136,6 +136,79 @@ class Port:
                 pattern, replacement = 'npcHandler:say\\("Ohh, my Family necklace, thank you very much adventurer! Here take \\{elvenhair rope\\} as a reward\\.", cid\\)\\s*setPlayerStorageValue\\(cid, 42329, 3\\)\\s*doSendMagicEffect\\(getCreaturePosition\\(cid\\), CONST_ME_HOLYAREA\\)\\s*local item3 = doPlayerAddItem\\(cid, 7731, 1\\)\\s*doPlayerRemoveItem\\(cid, 8584, 1\\)', 'local player = Player(cid)\n        if not player or not player:isPlayer() then return false end\n        local necklace, rope = Angelion18.client(8584), Angelion18.client(7731)\n        if player:getItemCount(necklace) < 1 then\n            npcHandler:say("Bring me my family necklace first.", cid)\n            return true\n        end\n        -- Atomic native exchange: inventory-only reward, exact removal and\n        -- engine-managed rollback of the original necklace if add fails.\n        if not player:exchangeItemsExact(necklace, 1, rope, 1) then\n            npcHandler:say("Make room for the elvenhair rope first.", cid)\n            return true\n        end\n        player:setStorageValue(42329, 3)\n        npcHandler:say("Ohh, my Family necklace, thank you very much adventurer! Here take {elvenhair rope} as a reward.", cid)\n        doSendMagicEffect(getCreaturePosition(cid), CONST_ME_HOLYAREA)'
             code, count = re.subn(pattern, lambda _: replacement, code)
             assert count == 1, name
+        if name == 'data/npc/scripts/Exchanger.lua':
+            # Fighting spirit only: exact original materials, authentic native
+            # reward (bypass the unrelated global legacy mapping), carried-only
+            # exchange and a per-player confirmation that expires with focus.
+            start = "\t\telseif msgcontains(msg, 'fighting spirit') then"
+            finish = "        elseif msgcontains(msg, 'no') and (talk_state >= 1 and talk_state <= 5) then"
+            assert code.count(start) == code.count(finish) == 1, name
+            a, b = code.index(start), code.index(finish)
+            assert a < b
+            old = code[a:b]
+            for token in ('getPlayerItemCount(cid,2498) >= 1 and getPlayerItemCount(cid,2498) >= 1',
+                          'talk_state = 10', "msgcontains(msg, 'yes') and talk_state == 10",
+                          'getPlayerItemCount(cid,2498) >= 2',
+                          'doPlayerRemoveItem(cid,2498,1) == TRUE and doPlayerRemoveItem(cid,2498,1) == TRUE',
+                          'doPlayerAddItem(cid,5884,1)', 'selfSay(done, cid)', 'selfSay(item, cid)'):
+                assert old.count(token) == 1, (name, token)
+            assert self.convert(2498) == '3392' and self.convert(5884) == '4853', name
+            code = code[:a] + r'''		elseif msgcontains(msg, 'fighting spirit') then
+            -- Start this exact offer, superseding an earlier legacy offer.
+            talk_state = 0
+            local player = Player(cid)
+            if not player or not player:isPlayer() then return false end
+            if player:getItemCount(Angelion18.client(2498)) >= 2 then
+                fightingSpiritPending[cid] = true
+                selfSay('Did you bring me the 2 Royal Helmets?', cid)
+            else
+                fightingSpiritPending[cid] = nil
+                selfSay('I need a {2 Royal Helmet\'s}, to give you the Fighting Spirit. Come back when you have them.', cid)
+            end
+
+''' + code[b:]
+            marker = 'function creatureSayCallback(cid, type, msg)\n\tif(not npcHandler:isFocused(cid)) then\n\t\treturn false\n\tend'
+            assert code.count(marker) == 1, name
+            code = code.replace(marker, '''local fightingSpiritPending = {}
+local function clearFightingSpirit(cid)
+    fightingSpiritPending[cid] = nil
+    return true
+end
+
+function creatureSayCallback(cid, type, msg)
+    if not npcHandler:isFocused(cid) then
+        clearFightingSpirit(cid)
+        return false
+    end
+    if fightingSpiritPending[cid] then
+        local answer = msg:lower():match("^%s*(.-)%s*$")
+        clearFightingSpirit(cid)
+        if answer == "yes" then
+            local player = Player(cid)
+            if not player or not player:isPlayer() then return false end
+            local helmets = Angelion18.client(2498)
+            if player:getItemCount(helmets) < 2 then
+                selfSay(item, cid)
+            elseif not player:exchangeItemsExact(helmets, 2, 5884, 1) then
+                selfSay("You do not have enough room or capacity.", cid)
+            else
+                selfSay(done, cid)
+            end
+            return true
+        elseif answer == "no" then
+            selfSay('So Leave, LEAVE ME NOW!', cid)
+            return true
+        elseif msgcontains(msg, 'yes') or msgcontains(msg, 'no') then
+            -- Reject ambiguous confirmations instead of forwarding them to a
+            -- different pending legacy exchange.
+            return true
+        end
+    end''', 1)
+            hook = 'npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)'
+            assert code.count(hook) == 1, name
+            code = code.replace(hook, '''npcHandler:setCallback(CALLBACK_GREET, clearFightingSpirit)
+npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, clearFightingSpirit)
+''' + hook, 1)
         if name == 'data/npc/scripts/Chester Kahs.lua':
             # Native active/inactive life ring creation transforms the stock pair.
             # Guard exact consent and one inventory-only receipt without floor fallback.
