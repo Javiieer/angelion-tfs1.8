@@ -1,0 +1,40 @@
+"""Check Myra stock addon ownership and exact material behavior with native keyword handlers."""
+import argparse,hashlib,pathlib,sys
+from lupa.lua55 import LuaRuntime
+p=argparse.ArgumentParser()
+p.add_argument('--repo',type=pathlib.Path,required=True)
+p.add_argument('--baseline',type=pathlib.Path)
+p.add_argument('--candidate',type=pathlib.Path)
+a=p.parse_args();repo=a.repo.resolve();sys.path.insert(0,str(repo/'migration'))
+gfile=repo/'migration/angelion.py';src=gfile.read_text()
+sha=lambda s:hashlib.sha256(s.encode()).hexdigest()
+anchor="        if name == 'data/npc/scripts/Zoltan.lua':\n"
+patch="        if name == 'data/npc/scripts/Myra.lua':\n            # Single historical claim for both sex looktypes. Preserve both donor\n            # keywords and payment; native ownership (including bit mask 3)\n            # must deny before any inventory debit or storage change.\n            assert all(marker in code for marker in ('ssummoner    = 22621',\n                        'doPlayerAddOutfit(cid, 133, 2)', 'doPlayerAddOutfit(cid, 141, 2)',\n                        \"addKeyword({'cloak'}\", \"addKeyword({'tiara'}\")), name\n            original = \"    addon = getPlayerStorageValue(cid,ssummoner)\\n    if addon == -1 then\"\n            replacement = \"    addon = getPlayerStorageValue(cid,ssummoner)\\n    local player = Player(cid)\\n    if addon == -1 and player and not player:hasOutfit(133, 2) and not player:hasOutfit(141, 2) then\"\n            assert code.count(original) == 1, name\n            code = code.replace(original, replacement, 1)\n"
+assert src.count(anchor)==1
+if src.count(patch)==1:
+    new=src
+else:
+    assert sha(src)=='2ec2e69a75adf36390bc77e70501750d6ad538716a404704c874125c814f7b90'
+    new=src.replace(anchor,patch+anchor,1)
+    assert sha(new)=='ee9272ce771aaf57d8444c5479c75376c214815c0eb24bcf459ec26cb946755c'
+ns={'__name__':'source_only','__file__':str(gfile)};exec(compile(new,str(gfile),'exec'),ns)
+port=ns['Port'](pathlib.Path('/tmp/not-created-source-test'),repo/'data')
+candidate=port.npc_script('data/npc/scripts/Myra.lua')+'\n'
+old="    addon = getPlayerStorageValue(cid,ssummoner)\n    if addon == -1 then"
+replacement="    addon = getPlayerStorageValue(cid,ssummoner)\n    local player = Player(cid)\n    if addon == -1 and player and not player:hasOutfit(133, 2) and not player:hasOutfit(141, 2) then"
+assert candidate.count(replacement)==1
+baseline=(a.baseline/'npc/scripts/angelion/Myra.lua').read_text() if a.baseline else candidate.replace(replacement,old,1)
+assert sha(baseline)=='7d9029984b2629d4f98c091a9fa24bd35d689cedae58084bf60b9afb3b7973bb'
+assert candidate==baseline.replace(old,replacement,1) and baseline.count(old)==1 and sha(candidate)=='386543ed37b2634c3a0144997fe9bf27737deeb16b6be00bddf9fab64757631f'
+if a.candidate is not None:assert a.candidate.read_text()==candidate
+port.lua.compile(candidate)
+native=(repo/'data/npc/lib/npcsystem/keywordhandler.lua').read_text()
+modules=(repo/'data/npc/lib/npcsystem/modules.lua').read_text()
+start=modules.index('    function StdModule.say(')
+end=modules.index('    end',modules.index('        return true',start))+len('    end')
+say=modules[start:end]
+assert sha(native)=='78633bfb2cf9e4b8008259bd3b4f67a8bd7f83b095eaa42a1c37429f30948efb'
+assert sha(modules)=='74ddfdbb24ac371237aed6834d707863b4f9b0829f33c218d7d108c08bd77bc9'
+n=LuaRuntime().execute("local original, candidate, nativeKeywords, nativeSay = ...\nlocal full={[5894]=70,[5911]=20,[5883]=40,[5922]=35,[5886]=10,[5881]=60,[5882]=40,[5904]=15,[5905]=30}\nlocal function cp(v)local r={} for k,n in pairs(v)do r[k]=n end return r end\nlocal function eq(x,y)for k,v in pairs(x)do assert(y[k]==v)end for k,v in pairs(y)do assert(x[k]==v)end end\nlocal kw,actor,handler,messages\nAngelion18={environment=function()return _G end}\nNpcSystem={parseParameters=function()end}\nFocusModule={new=function()return{}end}\nTAG_PLAYERNAME=\"|PLAYERNAME|\"\nGame={getFormattedWorldTime=function()return \"12:00\" end}\nfunction Player(cid)assert(cid==1);return actor end\nfunction getPlayerStorageValue(cid,k)assert(cid==1 and k==22621);return actor.mark end\nfunction setPlayerStorageValue(cid,k,v)assert(cid==1 and k==22621 and v==1);actor.mark=v;actor.marks=actor.marks+1 end\nfunction isPremium(cid)assert(cid==1);return actor.premium end\nfunction getPlayerItemCount(cid,i)assert(cid==1 and full[i]);return actor.materials[i]end\nfunction doPlayerRemoveItem(cid,i,n)assert(cid==1 and full[i]==n);actor.debits=actor.debits+1;assert(actor.materials[i]>=n);actor.materials[i]=actor.materials[i]-n;return true end\nfunction getPlayerSex(cid)assert(cid==1);return actor.sex end\nfunction doPlayerAddOutfit(cid,look,bit)assert(cid==1 and bit==2 and look==(actor.sex==1 and 133 or 141));actor.grants=actor.grants+1;actor.outfits[look]=(actor.outfits[look] or 0)|bit;return true end\nfunction getCreaturePosition(cid)assert(cid==1);return {} end\nfunction doSendMagicEffect(_,e)assert(e==13);actor.effects=actor.effects+1 end\nfunction selfSay(msg)messages[#messages+1]=msg end\nNpcHandler={new=function(_,k)\n kw=k;handler={}\n function handler:isFocused(id)return actor.focus and id==1 end\n function handler:say(msg,id)messages[#messages+1]=msg end\n function handler:parseMessage(msg,_)return msg end\n function handler:resetNpc(id)kw:reset(id)end\n function handler:addModule()end\n function handler:onCreatureAppear()end;function handler:onCreatureDisappear()end;function handler:onCreatureSay()end;function handler:onThink()end\n return handler\nend}\nassert(load(nativeKeywords))()\nStdModule={};assert(load(nativeSay))()\nlocal function setup(src,sex,mark,male,female,premium,short)\n actor={sex=sex,mark=mark,outfits={[133]=male,[141]=female},materials=cp(full),premium=premium,focus=true,debits=0,grants=0,marks=0,effects=0}\n function actor:hasOutfit(look,bit) assert(look==133 or look==141);local n=self.outfits[look];return n==bit or n==3 end\n function actor:getName()return \"Scout\"end\n if short then actor.materials[5894]=69 end\n messages={};assert(load(src))()\nend\nlocal n=0\nlocal function run(src,word,case,expectDebit)\n local sex,mark,male,female,premium,short=table.unpack(case)\n setup(src,sex,mark,male,female,premium,short)\n local before=cp(actor.materials);local prior=cp(actor.outfits)\n local mode=case[7]\n if mode~=\"bare\" then kw:processMessage(1,word);assert(#messages==1 and messages[1]:find(\"70 bat wings\",1,true)) end\n if mode==\"cancel\" then kw:processMessage(1,\"no\");assert(#messages==2 and messages[2]:find(\"Come back\",1,true)) end\n kw:processMessage(1,\"yes\")\n if expectDebit then\n  assert(actor.debits==9 and actor.grants==1 and actor.marks==1 and actor.mark==1 and actor.effects==1)\n  for i in pairs(full)do assert(actor.materials[i]==0)end\n  prior[sex==1 and 133 or 141]=prior[sex==1 and 133 or 141]|2\n  eq(actor.outfits,prior)\n else\n  assert(actor.debits==0 and actor.grants==0 and actor.marks==0 and actor.effects==0 and actor.mark==mark)\n  eq(actor.materials,before);eq(actor.outfits,prior)\n end\n n=n+1\nend\nfor _,word in ipairs({\"cloak\",\"tiara\"}) do\n for _,sex in ipairs({0,1})do\n  local m,f=sex==1 and 2 or 0,sex==0 and 2 or 0\n  run(candidate,word,{sex,-1,0,0,true,false},true)\n  run(candidate,word,{sex,-1,m,f,true,false},false)\n  run(candidate,word,{sex,-1,f,m,true,false},false)\n  run(candidate,word,{sex,-1,3,0,true,false},false)\n  run(candidate,word,{sex,-1,0,3,true,false},false)\n  run(candidate,word,{sex,1,0,0,true,false},false)\n  run(candidate,word,{sex,0,0,0,true,false},false)\n  run(candidate,word,{sex,-1,0,0,false,false},false)\n  run(candidate,word,{sex,-1,0,0,true,true},false)\n  run(candidate,word,{sex,-1,0,0,true,false,\"cancel\"},false)\n  run(candidate,word,{sex,-1,0,0,true,false,\"bare\"},false)\n  run(candidate,word,{sex,-1,1,1,true,false},true)\n  run(original,word,{sex,-1,m,f,true,false},true)\n end\nend\nreturn n\n",baseline,candidate,native,say)
+assert n==52
+print('PASS',n,'actual native keyword/source mock controls; generator',sha(new),'candidate',sha(candidate))

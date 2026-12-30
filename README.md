@@ -137,6 +137,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ashtamor: recipientes vacíos | ✅ Ánforas y jarrones conservan su contenido vacío original; precios, diálogo, comercio, cancelación y guardado comprobados en QA |
 | Anerui | ✅ Compra clásica de jamón y carne en varias unidades, precios, capacidad, confirmación y guardado comprobados en QA |
 | Thomas, Beatrice y Halif | ✅ Tintero y libro de hechizos clásicos; precios, compra/venta, rechazo de objetos no admitidos y guardado comprobados en QA |
+| Myra: addon Summoner | ✅ Materiales originales, ambos looks, protección contra cobro repetido, cancelación y persistencia comprobados; adquisición natural pendiente |
 | Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
 | Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |
