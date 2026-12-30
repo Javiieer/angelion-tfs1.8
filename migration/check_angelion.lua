@@ -81,7 +81,8 @@ function Game.createItem(id)
     return t
 end
 local function player(id)
-    local p = {s={},grants=0,pos=Position(1,2,3),money=0,exp=0}
+    local p = {s={},grants=0,pos=Position(1,2,3),money=0,exp=0,inventory={}}
+    local currencyWorth = {[3031]=1,[3035]=100,[3043]=10000}
     players[id]=p
     function p:getId() return id end
     function p:getPlayer() return self end
@@ -93,6 +94,16 @@ local function player(id)
     function p:getStorageValue(k) assert(k) return self.s[k] or -1 end
     function p:setStorageValue(k,v) self.s[k]=v end
     function p:addMoney(n) self.money=self.money+n return true end
+    function p:getItemCount(item) return self.inventory[item] or 0 end
+    function p:getFreeCapacity() return self.full and 0 or 10000000 end
+    function p:isPersistenceQuarantined() return self.quarantined == true end
+    function p:quarantinePersistence() self.quarantined=true end
+    function p:removeItem(item,n)
+        if self:getItemCount(item)<n then return false end
+        self.inventory[item]=self:getItemCount(item)-n
+        if currencyWorth[item] then self.money=self.money-n*currencyWorth[item] end
+        return true
+    end
     function p:addExperience(n) self.exp=self.exp+n end
     function p:sendCancelMessage() end
     function p:sendTextMessage() end
@@ -100,6 +111,8 @@ local function player(id)
     function p:addItemExact(item,n)
         if self.full then return false end
         self.grants=self.grants+1
+        self.inventory[item]=self:getItemCount(item)+n
+        if currencyWorth[item] then self.money=self.money+n*currencyWorth[item] end
         self.id,self.n=item,n
         return true
     end

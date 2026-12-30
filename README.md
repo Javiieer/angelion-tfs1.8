@@ -47,6 +47,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
 | The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
+| Grizzly Adams: recompensas | ✅ Pago clásico y cambio de denominaciones, conservación de la tarea si falta capacidad y rechazo de reporte prematuro comprobados en QA; cacerías naturales pendientes |
 | Demodras y Tiquandas Revenge | 🟡 Acceso, rechazo sin permiso, aparición, salida y rechazo de reutilización comprobados con progreso de prueba; desbloqueo natural y combate pendientes |
 | Lugri, Budrik y Raymond Striker | 🟡 Inicio de misión, primera muerte y contador persistente comprobados en juego; finalización por cacería completa y misiones simultáneas pendientes |
 | Inquisition, Pits of Inferno y Paradox (R7) | 🟡 60 accesos, seis portales, nueve recompensas excluyentes y mecanismos comprobados por tramos; recorrido natural completo y variantes pendientes |
