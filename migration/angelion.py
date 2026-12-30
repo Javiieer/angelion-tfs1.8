@@ -326,6 +326,17 @@ npcHandler:addModule(FocusModule:new())"""
             return HEADER + (LUA/'daniel_steelsoul.lua').read_text('utf8')
         if name == 'data/npc/scripts/Storkus.lua':
             return HEADER + (LUA/'storkus.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Myra.lua':
+            # Single historical claim for both sex looktypes. Preserve both donor
+            # keywords and payment; native ownership (including bit mask 3)
+            # must deny before any inventory debit or storage change.
+            assert all(marker in code for marker in ('ssummoner    = 22621',
+                        'doPlayerAddOutfit(cid, 133, 2)', 'doPlayerAddOutfit(cid, 141, 2)',
+                        "addKeyword({'cloak'}", "addKeyword({'tiara'}")), name
+            original = "    addon = getPlayerStorageValue(cid,ssummoner)\n    if addon == -1 then"
+            replacement = "    addon = getPlayerStorageValue(cid,ssummoner)\n    local player = Player(cid)\n    if addon == -1 and player and not player:hasOutfit(133, 2) and not player:hasOutfit(141, 2) then"
+            assert code.count(original) == 1, name
+            code = code.replace(original, replacement, 1)
         if name == 'data/npc/scripts/Zoltan.lua':
             return HEADER + (LUA/'zoltan_paradox.lua').read_text('utf8')
         if name == 'data/npc/scripts/Padreia.lua':
