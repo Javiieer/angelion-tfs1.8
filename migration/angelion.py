@@ -759,6 +759,22 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
                 raise ValueError('tienda dinámica')
         code = re.sub(r'(:addBuyableItem\(\s*\{[^}]*\}\s*,\s*\d+\s*,\s*\d+\s*,\s*)([\'"])',
                       r'\g<1>1, \2', code)
+        # These three named Lua offers are exact donor ordinary items, not the
+        # quest items selected by the global legacy mapping. Restrict the fix
+        # to the original row; preserve every other Lua/XML offer and mapping.
+        ordinary_offer = {
+            'data/npc/scripts/Boozer.lua': ('cookie', 2687, 130, 3598, 5),
+            'data/npc/scripts/Clyde.lua': ('cookie', 2687, 130, 3598, 2),
+            'data/npc/scripts/Shiantis.lua': ('watch', 2036, 112, 2906, 20),
+        }.get(name)
+        if ordinary_offer:
+            label, donor_id, mapped_id, native_id, price = ordinary_offer
+            def row(item):
+                return f"shopModule:addBuyableItem({{'{label}'}}, {item}, {price}, 1,'{label}')"
+            assert self.source(name).count(row(donor_id)) == 1, name
+            assert self.convert(donor_id) == str(mapped_id), name
+            assert code.count(row(mapped_id)) == 1 and row(native_id) not in code, name
+            code = code.replace(row(mapped_id), row(native_id), 1)
         # The thirteen stock first-wand/rod vendors share the same one-time
         # receipt. Replace only their original grant callback(s); every shop
         # registration and Shiriel's duplicated donor structure stay intact.
