@@ -341,6 +341,12 @@ npcHandler:addModule(FocusModule:new())"""
                          "msgcontains(msg, 'piece of draconian steel')","msgcontains(msg, 'obsidian knife')"):
                 assert part in code
             return HEADER + (LUA/'uzgod.lua').read_text('utf8')
+        if name == 'data/npc/scripts/An Old Dragonlord.lua':
+            # Preserve the original trade and focused confirmation; exchange carried items atomically.
+            old = '        if getPlayerItemCount(cid,2787) >= 1 then\n        if doPlayerRemoveItem(cid,2787,1) then\n            npcHandler:say(itemgive)\n            doPlayerAddItem(cid,2319,1)\n        end\n        else\n            npcHandler:say(noitems)\n        end\n    end'
+            new = '    local player = Player(cid)\n    if not player or not player:isPlayer() then return false end\n    local mushroom, dragonfetish = Angelion18.client(2787), Angelion18.client(2319)\n    if player:getItemCount(mushroom) < 1 then\n        npcHandler:say(noitems, cid)\n    elseif player:exchangeItemsExact(mushroom, 1, dragonfetish, 1) then\n        npcHandler:say(itemgive, cid)\n    else\n        npcHandler:say("You do not have enough room or capacity.", cid)\n    end\n    -- Honor the original yes node\'s reset=true: a new offer needs a new prompt.\n    npcHandler:resetNpc(cid)\n    return true\nend'
+            assert code.count(old) == 1, name
+            code = code.replace(old, new)
         if name == "data/npc/scripts/Lee'Delle.lua":
             # Native capacity baseline lost the flower and put reward on
             # the ground. Preserve direct repeatable request and XML lore.
