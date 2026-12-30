@@ -135,6 +135,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Chephan | ✅ Oferta clásica de pot a 30 gp unificada entre diálogo y comercio; contenido, cancelación y guardado comprobados |
 | Comercios: capacidad | ✅ Compras de recipientes con contenido permitidas cuando existe espacio real; rechazos correctos con inventario sin capacidad, diálogo, comercio y persistencia validados en QA |
 | Ashtamor: recipientes vacíos | ✅ Ánforas y jarrones conservan su contenido vacío original; precios, diálogo, comercio, cancelación y guardado comprobados en QA |
+| Anerui | ✅ Compra clásica de jamón y carne en varias unidades, precios, capacidad, confirmación y guardado comprobados en QA |
+| Thomas, Beatrice y Halif | ✅ Tintero y libro de hechizos clásicos; precios, compra/venta, rechazo de objetos no admitidos y guardado comprobados en QA |
 | Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
 | Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |

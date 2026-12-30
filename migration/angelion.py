@@ -945,6 +945,17 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
                             ('Urkalio', 'shop_buyable', 'cookie', '2687', '5'),
                         }:
                             cols[1] = '3598'
+                        elif cookie_offer in {
+                            ('Thomas', 'shop_buyable', 'inkwell', '2600', '8'),
+                            ('Beatrice', 'shop_sellable', 'inkwell', '2600', '8'),
+                            ('Halif', 'shop_sellable', 'inkwell', '2600', '8'),
+                        }:
+                            # Match the donor's ordinary inkwell, not magical quest ink.
+                            # Preserve the direction, original price and every other mapping.
+                            cols[1] = '3509'
+                        elif cookie_offer == ('Thomas', 'shop_buyable', 'spellbook', '2175', '150'):
+                            # The classic vendor sells the defensive spellbook, not nature lore.
+                            cols[1] = '3059'
                         elif ((stem in {'Bashira', 'Gree Dee', 'Bertha', 'Gorn', 'Ahmet', 'Beatrice', 'Halif', 'Red Lilly'}
                                and direction == 'shop_buyable' and cols[2] == '20')
                               or (stem in {'Beatrice', 'Halif'} and direction == 'shop_sellable' and cols[2] == '6')) \
