@@ -9,7 +9,9 @@
 #include "position.h"
 #include "third_party/veque/veque.hpp"
 
+#include <forward_list>
 #include <memory>
+#include <string_view>
 
 class Creature;
 class Player;
@@ -120,7 +122,8 @@ public:
 	virtual int32_t getParam(ConditionParam_t param) const;
 
 	// serialization
-	bool unserialize(PropStream& propStream);
+	virtual bool unserialize(PropStream& propStream);
+	[[nodiscard]] static bool readPersistentList(std::string_view bytes, std::forward_list<Condition_ptr>& result);
 	virtual void serialize(PropWriteStream& propWriteStream);
 	virtual bool unserializeProp(ConditionAttr_t attr, PropStream& propStream);
 
@@ -181,7 +184,7 @@ public:
 
 	// serialization
 	void serialize(PropWriteStream& propWriteStream) override;
-	bool unserializeProp(ConditionAttr_t attr, PropStream& propStream) override;
+	bool unserialize(PropStream& propStream) override;
 
 private:
 	int32_t skills[SKILL_LAST + 1] = {};
@@ -193,10 +196,6 @@ private:
 	int32_t buffDamageDealtPercent = 100;
 	int32_t buffDamageReceivedPercent = 100;
 	int32_t buffHealingReceivedPercent = 100;
-	int32_t currentSkill = 0;
-	int32_t currentSpecialSkill = 0;
-	int32_t currentStat = 0;
-	int32_t currentExperienceRate = 0;
 
 	bool disableDefense = false;
 

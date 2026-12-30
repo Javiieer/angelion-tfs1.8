@@ -498,6 +498,13 @@ public:
 
 	void cleanup();
 	void shutdown();
+	bool shutdownSucceeded() const noexcept { return cleanShutdown; }
+	void noteLogoutFailure() noexcept
+	{
+		if (gameState == GAME_STATE_SHUTDOWN) {
+			shutdownLogoutFailed = true;
+		}
+	}
 	void ReleaseCreature(Creature* creature);
 	void ReleaseCreature(std::shared_ptr<Creature> creature);
 	void ReleaseItem(Item* item);
@@ -526,7 +533,7 @@ public:
 	void updateKnownCreature(const Creature* creature);
 
 	GameState_t getGameState() const;
-	void setGameState(GameState_t newState);
+	bool setGameState(GameState_t newState);
 	bool saveGameState(bool crash = false, std::string_view reason = "manual", bool notifyGlobalEvents = false);
 	bool isSavingGameState() const noexcept { return saveGameStateInProgress || saveGlobalEventsInProgress; }
 
@@ -570,7 +577,6 @@ public:
 
 	void setAccountStorageValue(const uint32_t accountId, const uint32_t key, const int32_t value);
 	int32_t getAccountStorageValue(const uint32_t accountId, const uint32_t key) const;
-	void loadAccountStorageValues();
 	void reloadAccountStorageValues(const uint32_t accountId);
 	bool saveAccountStorageValues() const;
 
@@ -592,7 +598,7 @@ public:
 	void setWorldTime(int16_t time);
 	void checkLight();
 	LightState_t getLightState() const;
-	void saveMotdNum() const;
+	bool saveMotdNum() const;
 	std::string_view getMotdHash() const { return motdHash; }
 	uint32_t getMotdNum() const { return motdNum; }
 	void incrementMotdNum() { motdNum++; }
@@ -657,7 +663,7 @@ public:
 	void addTileToClean(const TilePtr& tile) { addTileToClean(tile.get()); }
 	void clearTilesToClean() { tilesToClean.clear(); }
 
-	void loadGameStorageValues();
+	[[nodiscard]] bool loadStartupStorage();
 	bool saveGameStorageValues() const;
 
 	void setStorageValue(uint32_t key, std::optional<int64_t> value);
@@ -745,6 +751,7 @@ private:
 	friend struct CreatureUserdataCacheTestAccess;
 
 	StorageMap storageMap;
+	bool startupStorageReady = false;
 
 	bool playerSaySpell(Player* player, SpeakClasses type, std::string_view text, bool forceCastOnFoot = false);
 	void playerWhisper(Player* player, std::string_view text);
@@ -842,7 +849,9 @@ private:
 	LightState_t lastLightState = LIGHT_STATE_NIGHT;
 
 	std::atomic<GameState_t> gameState{GAME_STATE_NORMAL};
-	void saveGlobalEvents();
+	bool saveGlobalEvents();
+	bool cleanShutdown = false;
+	bool shutdownLogoutFailed = false;
 	bool saveGameStateInProgress = false;
 	bool saveGlobalEventsInProgress = false;
 	WorldType_t worldType = WORLD_TYPE_PVP;

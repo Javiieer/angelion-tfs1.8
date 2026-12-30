@@ -52,7 +52,7 @@ public:
 	// process holds it now. Unknown: the database did not answer; try again later.
 	enum class ClaimState : uint8_t { Held, Lost, Unknown };
 	ClaimState refreshCurrentWorldClaim();
-	void releaseCurrentWorldClaim();
+	[[nodiscard]] bool releaseCurrentWorldClaim();
 	static constexpr uint32_t WORLD_CLAIM_REFRESH_MS = 30 * 1000;
 
 	// Every world has its own Account Manager row (account 1). A world other than 1

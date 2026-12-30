@@ -32,6 +32,7 @@ if (TFS_LUA_TEST_EXECUTABLE)
 endif()
 
 # Missing DB credentials are a real CTest skip, never an apparent pass.
-set_tests_properties(test_market_delivery_db test_account_manager_db test_save_system_db test_lunar_orb_transactions_db
+set_tests_properties(test_rent_notice_db test_depot_market_db
+    test_market_delivery_db test_account_manager_db test_save_system_db test_lunar_orb_transactions_db
     test_relogin_save_race_db test_save_dispatcher_wal_blocking_db test_save_cycle_wal_batch_db PROPERTIES
     SKIP_RETURN_CODE 77 RESOURCE_LOCK disposable_database)

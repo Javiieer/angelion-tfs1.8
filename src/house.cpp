@@ -11,6 +11,7 @@
 #include "game.h"
 #include "iologindata.h"
 #include "iomapserialize.h"
+#include "market.h"
 #include "save_manager.h"
 #include "pugicast.h"
 #include "logger.h"
@@ -854,6 +855,10 @@ ReturnValue HouseItemMoves::remove(Item* item, uint32_t count)
 
 bool HouseItemMoves::addTemporary(Item& item, Container& destination)
 {
+	// Temporary receipts use internalAddThing, bypassing normal admission.
+	if (destination.blocksDepotDeposits()) {
+		return false;
+	}
 	auto ref = g_game.getItemSharedRef(&item);
 	if (!ref || item.getParent() != VirtualCylinder::virtualCylinder) {
 		return false;
@@ -954,6 +959,9 @@ bool House::transferToDepot(Player* player, HouseItemMoves* moves) const
 		return false;
 	}
 
+	if (townId > Market::MAX_INBOX_DEPOT_ID) {
+		return false; // never redirect an unsupported town to the owner's home
+	}
 	Inbox* targetInbox = player->getInbox(townId);
 	if (!targetInbox) {
 		targetInbox = player->getInbox();
@@ -963,6 +971,10 @@ bool House::transferToDepot(Player* player, HouseItemMoves* moves) const
 			LOG_WARN(fmt::format("[House::transferToDepot] No inbox found for player when transferring house {} items", id));
 			return false;
 		}
+	}
+
+	if (targetInbox->blocksDepotDeposits()) {
+		return false; // also check the legacy fallback before wrapping anything
 	}
 
 	const auto wrap = [&](const std::shared_ptr<Item>& item, uint16_t wrapId) {
@@ -1624,6 +1636,10 @@ bool Houses::loadHousesXML(const std::string& filename)
 		return false;
 	}
 
+	if (!doc.child("houses")) {
+		LOG_ERROR("[Houses] Missing houses XML root.");
+		return false;
+	}
 	for (auto houseNode : doc.child("houses").children()) {
 		pugi::xml_attribute houseIdAttribute = houseNode.attribute("houseid");
 		if (!houseIdAttribute) {
@@ -1655,7 +1671,9 @@ bool Houses::loadHousesXML(const std::string& filename)
 			house->setType(HOUSE_TYPE_GUILDHALL);
 		}
 
-		house->setOwner(0, false);
+		if (!house->setOwner(0, false)) {
+			return false;
+		}
 	}
 	return true;
 }
@@ -1861,8 +1879,8 @@ void Houses::payHouses(RentPeriod_t rentPeriod) const
 			continue;
 		}
 
-		Cylinder* inbox = guildhall ? static_cast<Cylinder*>(player->getDepotLocker(town->getID())) :
-		                              static_cast<Cylinder*>(player->getInbox());
+		// A rent notice must be inside the persisted town inbox, never a loose locker item.
+		Inbox* inbox = guildhall ? player->getInbox(town->getID()) : player->getInbox();
 		auto letter = Item::CreateItem(ITEM_LETTER_STAMPED);
 		if (!inbox || !letter) {
 			continue;

@@ -162,6 +162,24 @@ TEST_CASE(reported_beds_have_real_bed_metadata_and_moveable_flags)
 TEST_CASE(inline_house_items_keep_beds_but_reject_other_moveable_items) { checkMapBeds(false); }
 TEST_CASE(child_house_items_keep_beds_but_reject_other_moveable_items) { checkMapBeds(true); }
 
+TEST_CASE(house_item_requires_its_end_marker_but_inventory_attributes_do_not)
+{
+	TestHouseMap fixture(false);
+	auto* tile = fixture.map.getTile(positions[0]);
+	auto coin = Item::CreateItem(ITEM_CRYSTAL_COIN);
+	CHECK(coin);
+	auto bytes = IOMapSerializeTestAccess::save(coin.get());
+	CHECK(bytes.size() > sizeof(uint16_t));
+	bytes.pop_back();
+	const auto before = tile->getItemList()->size();
+	CHECK(!IOMapSerializeTestAccess::load(bytes, tile));
+	CHECK(tile->getItemList()->size() == before);
+
+	PropStream attrs;
+	attrs.init(bytes.data() + sizeof(uint16_t), bytes.size() - sizeof(uint16_t));
+	CHECK(coin->unserializeAttr(attrs));
+}
+
 TEST_CASE(map_bed_persistence_reuses_identity_and_does_not_duplicate)
 {
 	TestHouseMap fixture(true);

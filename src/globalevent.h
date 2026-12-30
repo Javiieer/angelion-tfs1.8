@@ -33,13 +33,13 @@ public:
 	GlobalEvents& operator=(const GlobalEvents&) = delete;
 
 	void startup() const;
-	void shutdown() const;
-	void save() const;
+	bool shutdown() const;
+	bool save() const;
 	void periodChange(LightState_t period) const;
 
 	void timer();
 	void think();
-	void execute(GlobalEvent_t type) const;
+	bool execute(GlobalEvent_t type) const;
 
 	GlobalEventMap getEventMap(GlobalEvent_t type);
 	static void clearMap(GlobalEventMap& map, bool fromLua);

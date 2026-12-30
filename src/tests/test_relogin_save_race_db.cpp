@@ -530,7 +530,7 @@ TEST_CASE(relogin_barrier_validation_against_real_database)
 		// Restart: recovery replays the WAL.
 		dispatch([&] {
 			SaveManager restarted;
-			restarted.recoverPendingFlushes();
+			CHECK(restarted.recoverPendingFlushes());
 			CHECK(!restarted.hasFailedRecovery(PLAYER_FAILING));
 		});
 		CHECK(sameState(expected, loadAsNewSession(PLAYER_FAILING)));
@@ -552,7 +552,7 @@ TEST_CASE(relogin_barrier_validation_against_real_database)
 			          "SELECT COUNT(*) AS value FROM `player_save_async_pending` WHERE `guid`={}", PLAYER_CRASH)) > 0);
 			// "Next start": a fresh SaveManager recovers from the WAL alone.
 			SaveManager restarted;
-			restarted.recoverPendingFlushes();
+			CHECK(restarted.recoverPendingFlushes());
 			CHECK(!restarted.hasFailedRecovery(PLAYER_CRASH));
 		});
 		CHECK(sameState(expected, loadAsNewSession(PLAYER_CRASH)));

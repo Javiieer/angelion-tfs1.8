@@ -82,6 +82,9 @@ public:
 	bool empty() const { return itemlist.empty(); }
 	uint32_t capacity() const { return maxSize; }
 	bool hasPagination() const { return pagination; }
+	// Applies only to this exact destination, never to its child containers.
+	void blockDepotDeposits() noexcept { depotDepositsBlocked = true; }
+	[[nodiscard]] bool blocksDepotDeposits() const noexcept { return depotDepositsBlocked; }
 	uint32_t getAmmoCount() const { return ammoCount; }
 
 	ContainerIterator iterator() const;
@@ -154,6 +157,7 @@ protected:
 private:
 	uint32_t maxSize;
 	bool pagination = false;
+	bool depotDepositsBlocked = false;
 	uint32_t ammoCount = 0;
 	uint32_t totalWeight = 0;
 	uint32_t serializationCount = 0;

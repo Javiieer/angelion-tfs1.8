@@ -66,6 +66,7 @@ struct TaskReactorTestAccess
 struct CreatureWalkTestAccess
 {
 	static uint32_t eventId(const Creature& creature) { return creature.eventWalk; }
+	static uint32_t generation(const Creature& creature) { return creature.walkGeneration; }
 	static size_t pendingDirections(const Creature& creature) { return creature.listWalkDir.size(); }
 
 	static void finishCooldown(Creature& creature)
@@ -478,6 +479,65 @@ TEST_CASE(player_diagonal_step_costs_three_steps_like_the_client_animation)
 	// The cost of the next step does not stack on the cost of the last one.
 	CHECK(player.getStepDuration(DIRECTION_NORTHEAST) == orthogonal * 3);
 	CHECK(player.getStepDuration(DIRECTION_NORTH) == orthogonal);
+}
+
+TEST_CASE(explicit_stop_rejects_stale_steps_without_cancelling_a_new_route)
+{
+	PlayerWalkFixture world;
+	auto& player = *world.player;
+	int abortedAction = 0;
+	CreatureWalkTestAccess::setWalkAction(
+	    player, createSchedulerTask(1, ([&abortedAction]() { ++abortedAction; })));
+	g_game.playerAutoWalk(player.getID(), {DIRECTION_NORTH, DIRECTION_NORTHEAST});
+	const auto stale = CreatureWalkTestAccess::generation(player);
+	CHECK(CreatureWalkTestAccess::eventId(player) != 0);
+	g_game.playerStopAutoWalk(player.getID());
+	CHECK(CreatureWalkTestAccess::eventId(player) == 0);
+	CHECK(CreatureWalkTestAccess::pendingDirections(player) == 0);
+	const auto stopped = CreatureWalkTestAccess::generation(player);
+	CHECK(stopped != stale);
+	g_game.playerStopAutoWalk(player.getID());
+	CHECK(CreatureWalkTestAccess::generation(player) == stopped);
+	g_game.playerMove(player.getID(), DIRECTION_EAST);
+	g_game.checkCreatureWalk(player.getID(), stale);
+	CHECK(player.getPosition() == PlayerWalkFixture::start);
+	CHECK(CreatureWalkTestAccess::pendingDirections(player) == 1);
+	world.runScheduledTasks();
+	CHECK(player.getPosition() == (Position{1051, 1050, 7}));
+	CHECK(abortedAction == 0);
+}
+
+TEST_CASE(explicit_stop_during_cooldown_preserves_the_completed_step)
+{
+	PlayerWalkFixture world;
+	auto& player = *world.player;
+	g_game.playerAutoWalk(player.getID(), {DIRECTION_EAST, DIRECTION_NORTH});
+	world.runScheduledTasks();
+	CHECK(player.getPosition() == (Position{1050, 1049, 7}));
+	const auto old = CreatureWalkTestAccess::generation(player);
+	g_game.playerStopAutoWalk(player.getID());
+	CreatureWalkTestAccess::finishCooldown(player);
+	g_game.checkCreatureWalk(player.getID(), old);
+	world.runScheduledTasks();
+	CHECK(player.getPosition() == (Position{1050, 1049, 7}));
+	CHECK(CreatureWalkTestAccess::eventId(player) == 0);
+}
+
+TEST_CASE(explicit_stop_after_arrival_preserves_one_completion)
+{
+	PlayerWalkFixture world;
+	auto& player = *world.player;
+	int calls = 0;
+	CreatureWalkTestAccess::setWalkAction(player, createSchedulerTask(1, ([&calls]() { ++calls; })));
+	player.startAutoWalk(DIRECTION_NORTH);
+	world.runScheduledTasks();
+	CHECK(CreatureWalkTestAccess::pendingDirections(player) == 0);
+	g_game.playerStopAutoWalk(player.getID());
+	CreatureWalkTestAccess::finishCooldown(player);
+	world.runScheduledTasks();
+	world.runScheduledTasks();
+	world.runScheduledTasks();
+	CHECK(calls == 1);
 }
 
 TFS_TEST_MAIN()

@@ -50,15 +50,15 @@ public:
 	// so a caller that cannot undo its change can refuse it before changing anything.
 	[[nodiscard]] bool canSaveDurableNow(uint32_t guid);
 	void saveMapAsync();
-	enum class SyncSaveResult { Failed, Committed, Queued };
-	// Committed: applied (offline players only; their apply waits for their rows, as it always
-	//            did: callers read those rows right after).
-	// Queued:    online player's latest state is in the WAL; a worker applies it, in order.
-	//            Exception: with orderedFallback (logout) and the rows locked, Queued means
-	//            accepted in the per-player ordered queue but NOT yet durable: the worker writes
-	//            the WAL before applying it, and relogin waits for it. A crash in that window
-	//            restores the previous durable generation.
-	// Failed:    nothing durable (rows locked without orderedFallback, or a real failure).
+	enum class SyncSaveResult { Failed, Committed, Queued, AwaitingWal };
+	// Committed: applied (offline). Queued: online and WAL confirmed.
+	// AwaitingWal: logout only. Ordered, but no durability acknowledgement. Relogin
+	// still waits. A crash here may restore the previous durable generation.
+	// Failed: the requested save could not be confirmed.
+	static constexpr bool confirmed(SyncSaveResult result) noexcept
+	{
+		return result == SyncSaveResult::Committed || result == SyncSaveResult::Queued;
+	}
 	// Online players: the dispatcher never waits for another transaction's row lock here.
 	// Offline players: the WAL write never waits; the synchronous apply after it does.
 	SyncSaveResult savePlayerSyncResult(Player* player, bool orderedFallback = false);
@@ -73,6 +73,8 @@ public:
 	// finalDrain=false: only wait (bounded). On timeout nothing is preserved or quarantined,
 	// so the caller can still capture the latest live state; the final drain preserves it.
 	bool drainForShutdown(bool finalDrain = true);
+	// Dispatcher only, immediately after saveAll(..., true). Drain even after rejection.
+	[[nodiscard]] bool finishMandatorySave(bool started);
 	// All-or-nothing synchronous batch. Never queues behind another save.
 	bool savePlayersSync(const std::vector<Player*>& players);
 
@@ -110,7 +112,8 @@ public:
 	 * @brief Replay any pending async saves that were lost due to a server crash.
 	 * Must be called once during server startup after database is connected.
 	 */
-	void recoverPendingFlushes();
+	// False means the pending set is unknown. Per-character failures are quarantined separately.
+	[[nodiscard]] bool recoverPendingFlushes();
 
 	[[nodiscard]] bool isSaving() const noexcept
 	{
@@ -128,6 +131,7 @@ public:
 
 private:
 	friend struct SaveManagerTestAccess;
+	bool drainUntil(bool finalDrain, std::chrono::steady_clock::time_point deadline);
 	static bool normalizeLegacyOnlineTimeQuery(std::string& query);
 	struct PendingPlayerFlush
 	{
@@ -135,6 +139,7 @@ private:
 		IOLoginData::PlayerSaveSnapshot save;
 		bool trackedBySaveAll = false;
 		bool walPersisted = false;
+		std::chrono::steady_clock::time_point queuedAt = std::chrono::steady_clock::now();
 	};
 
 	using FlushCallback = std::function<void(bool)>;
@@ -142,7 +147,9 @@ private:
 	// Ordered: queued in the per-player order; durable once its WAL is written, by the
 	// dispatcher when the rows are free, otherwise by the worker before the flush.
 	// Durable: the WAL must be written before returning, or nothing is queued.
-	enum class Durability { Ordered, Durable };
+	// Logout: prefer a confirmed WAL, fall back to ordering the very same
+	// snapshot behind the in-flight generation. Always inspect latestQueuedResult.
+	enum class Durability { Ordered, Durable, Logout };
 	enum class WalWrite { Written, Busy, Failed };
 	struct FlushOutcome
 	{
@@ -173,6 +180,7 @@ private:
 	void beginTrackedFlush() noexcept;
 	void completeTrackedFlush() noexcept;
 	void dispatchPlayerFlush(uint32_t guid, PendingPlayerFlush pending);
+	SyncSaveResult latestQueuedResult(uint32_t guid) const;
 
 	// WAL helpers for crash-safe async saves
 	bool savePendingFlushToDB(uint32_t guid, IOLoginData::PlayerSaveSnapshot& save);
@@ -192,7 +200,7 @@ private:
 	// session's lock wait timeout when destroyed, on that same connection only (a reconnect
 	// starts with the server default; the cached value is then read again).
 	class DispatcherWalTransaction;
-	// Dispatcher shutdown: keeps on disk every accepted snapshot that has no WAL yet.
+	// Best effort only. Emergency files do not confirm a WAL or a storage sync.
 	void preserveVolatileSnapshots(std::string_view reason);
 	// Dispatcher: assigns the next WAL generation (header and clear query) to the snapshot.
 	void prepareWal(uint32_t guid, IOLoginData::PlayerSaveSnapshot& save);
@@ -200,7 +208,16 @@ private:
 	static bool insertWalRows(uint32_t guid, const IOLoginData::PlayerSaveSnapshot& save);
 	// Worker: the WAL write the dispatcher could not do without waiting.
 	static IOLoginData::FlushResult writeWalOnWorker(uint32_t guid, const IOLoginData::PlayerSaveSnapshot& save);
-	void preserveRejectedSnapshot(uint32_t guid, IOLoginData::PlayerSaveSnapshot save);
+	// A prepared header identifies an attempt. Only a successful WAL commit
+	// for this snapshot authorizes WalConfirmed. FileVerified is readback only.
+	enum class RecoverySource { RamOnly, FileVerified, WalConfirmed };
+	struct RetainedFailure {
+		IOLoginData::PlayerSaveSnapshot save;
+		RecoverySource source;
+	};
+	void preserveRejectedSnapshot(uint32_t guid, IOLoginData::PlayerSaveSnapshot save, bool walConfirmed = false);
+	void retryExport(uint32_t guid, RetainedFailure& retained);
+	void retryPendingExports();
 
 	std::atomic<bool> saving{false};
 	std::atomic<uint32_t> pendingSaveFlushes{0};
@@ -230,6 +247,7 @@ private:
 	};
 	std::optional<SessionLockWait> dispatcherLockWait;
 	uint32_t cycleFailures = 0;
+	bool mandatoryDegradedFailure = false;
 	uint64_t nextWalGeneration = 0;
 	std::unordered_set<uint32_t> flushInFlight;
 	std::unordered_map<uint32_t, PendingPlayerFlush> pendingFlushes;
@@ -251,7 +269,7 @@ private:
 	std::unordered_map<uint32_t, ActiveFlush> activeFlushes;
 	// Retain failed states in RAM as well as durable WAL; never silently discard
 	// a latest snapshot after WAL insertion itself fails.
-	std::unordered_map<uint32_t, IOLoginData::PlayerSaveSnapshot> retainedFailures;
+	std::unordered_map<uint32_t, RetainedFailure> retainedFailures;
 
 	// Non-blocking callback registry for login barrier
 	std::unordered_map<uint32_t, std::vector<FlushCallback>> flushChainCallbacks;

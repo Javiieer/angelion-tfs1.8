@@ -80,7 +80,9 @@ static void finishAsyncDatabaseCallback(lua_State* luaState, int32_t ref, uint32
 {
 	auto env = LuaScriptInterface::getScriptEnv();
 	env->setScriptId(scriptId, &g_luaEnvironment);
-	g_luaEnvironment.callFunction(nargs);
+	if (!g_luaEnvironment.callFunction(nargs, true)) {
+		g_databaseTasks.noteCallbackFailure();
+	}
 	luaL_unref(luaState, LUA_REGISTRYINDEX, ref);
 }
 
@@ -879,7 +881,7 @@ int LuaScriptInterface::luaErrorHandler(lua_State* L)
 	return 1;
 }
 
-bool LuaScriptInterface::callFunction(int params)
+bool LuaScriptInterface::callFunction(int params, bool allowNil)
 {
 	int32_t scriptId;
 	int32_t callbackId;
@@ -909,7 +911,7 @@ bool LuaScriptInterface::callFunction(int params)
 	if (protectedCall(luaState, params, 1) != 0) {
 		LuaScriptInterface::reportError(nullptr, Lua::getString(luaState, -1));
 	} else {
-		result = Lua::getBoolean(luaState, -1);
+		result = (allowNil && lua_isnil(luaState, -1)) || Lua::getBoolean(luaState, -1);
 	}
 
 	lua_pop(luaState, 1);
@@ -5303,10 +5305,12 @@ int LuaScriptInterface::luaDatabaseAsyncExecute(lua_State* L)
 		callback = [ref, scriptId](DBResult_ptr, bool success, uint64_t affectedRows) {
 			lua_State* luaState = g_luaEnvironment.getLuaState();
 			if (!luaState) {
+				g_databaseTasks.noteCallbackFailure();
 				return;
 			}
 
 			if (!LuaScriptInterface::reserveScriptEnv()) {
+				g_databaseTasks.noteCallbackFailure();
 				luaL_unref(luaState, LUA_REGISTRYINDEX, ref);
 				return;
 			}
@@ -5365,10 +5369,12 @@ int LuaScriptInterface::luaDatabaseAsyncStoreQuery(lua_State* L)
 		callback = [ref, scriptId](DBResult_ptr result, bool, uint64_t affectedRows) {
 			lua_State* luaState = g_luaEnvironment.getLuaState();
 			if (!luaState) {
+				g_databaseTasks.noteCallbackFailure();
 				return;
 			}
 
 			if (!LuaScriptInterface::reserveScriptEnv()) {
+				g_databaseTasks.noteCallbackFailure();
 				luaL_unref(luaState, LUA_REGISTRYINDEX, ref);
 				return;
 			}

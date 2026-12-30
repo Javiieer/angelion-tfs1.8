@@ -395,7 +395,7 @@ public:
 	bool pushFunction(int32_t functionId);
 
 	static int luaErrorHandler(lua_State* L);
-	bool callFunction(int params);
+	bool callFunction(int params, bool allowNil = false);
 	void callVoidFunction(int params);
 	ReturnValue callReturnValueFunction(int params);
 

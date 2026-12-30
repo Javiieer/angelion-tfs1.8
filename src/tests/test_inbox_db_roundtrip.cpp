@@ -50,7 +50,8 @@ bool configureTestDatabase()
 	ConfigManager::setString(ConfigManager::MYSQL_USER, user);
 	ConfigManager::setString(ConfigManager::MYSQL_PASS, pass ? pass : "");
 	ConfigManager::setString(ConfigManager::MYSQL_DB, name);
-	ConfigManager::setString(ConfigManager::MYSQL_SOCK, "");
+	const auto* socket = envOrNull("TFS_TEST_DB_SOCKET");
+	ConfigManager::setString(ConfigManager::MYSQL_SOCK, socket ? socket : "");
 	ConfigManager::setInteger(ConfigManager::SQL_PORT, port ? std::atoi(port) : 3306);
 	return true;
 }
@@ -126,10 +127,10 @@ uint64_t countRows(Database& db, uint32_t guid)
 // Runs the production save path for one player and returns how many rows reached the table.
 uint64_t saveAndCount(Database& db, Player& player, uint32_t guid, int64_t& elapsedMicros)
 {
-	CHECK(db.executeQuery(fmt::format("DELETE FROM `player_inboxitems` WHERE `player_id` = {:d}", guid)));
-
 	ItemBlockList itemList;
-	IOLoginData::collectInboxItems(&player, itemList);
+	CHECK(IOLoginData::collectInboxItems(&player, itemList));
+
+	CHECK(db.executeQuery(fmt::format("DELETE FROM `player_inboxitems` WHERE `player_id` = {:d}", guid)));
 
 	DBInsert query(
 	    "INSERT INTO `player_inboxitems` (`player_id`, `pid`, `sid`, `itemtype`, `count`, `attributes`) VALUES ");
@@ -155,10 +156,7 @@ TEST_CASE(inbox_rows_survive_a_real_database_round_trip)
 	ensureItemTypesLoaded();
 
 	Database& db = Database::getInstance();
-	if (!db.connect()) {
-		std::cout << "[skip] could not connect to the test database; round trip not exercised\n";
-		return;
-	}
+	CHECK(db.connect());
 
 	InboxDatabaseFixture fixture(db);
 
@@ -195,9 +193,7 @@ TEST_CASE(inbox_rows_keep_their_town_pid_in_the_database)
 	ensureItemTypesLoaded();
 
 	Database& db = Database::getInstance();
-	if (!db.connect()) {
-		return;
-	}
+	CHECK(db.connect());
 
 	InboxDatabaseFixture fixture(db);
 	Player player(nullptr);
@@ -231,9 +227,7 @@ TEST_CASE(nested_inbox_containers_are_expanded_into_rows)
 	ensureItemTypesLoaded();
 
 	Database& db = Database::getInstance();
-	if (!db.connect()) {
-		return;
-	}
+	CHECK(db.connect());
 
 	InboxDatabaseFixture fixture(db);
 	Player player(nullptr);

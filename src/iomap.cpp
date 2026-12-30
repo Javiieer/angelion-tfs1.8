@@ -441,6 +441,12 @@ bool IOMap::parseTileArea(OTB::Loader& loader, const OTB::Node& tileAreaNode, Ma
 
     for (auto& tileNode : tileAreaNode.children) {
         if (static_cast<OTBM_NodeTypes_t>(tileNode.type) == OTBM_NodeTypes_t::HOUSETILE) {
+            // An auxiliary OTBM cannot add unverified house definitions to
+            // a live, already restored set. Main and cache loads are SKIPPED here.
+            if (map.getHouseLoadStatus() == MapLoadStatus::LOADED) {
+                setLastErrorString("House tiles require a main map load.");
+                return false;
+            }
             // Legacy parsing for House Tiles to ensure full compatibility
             PropStream tilePropStream;
             if (!loader.getProps(tileNode, tilePropStream)) {

@@ -89,7 +89,7 @@ TEST_CASE(inbox_persists_every_item_regardless_of_count)
 		fillInbox(inbox, count);
 
 		ItemBlockList itemList;
-		IOLoginData::collectInboxItems(&player, itemList);
+		CHECK(IOLoginData::collectInboxItems(&player, itemList));
 
 		CHECK(itemList.size() == count);
 		CHECK(countForDepot(itemList, 1) == count);
@@ -107,7 +107,7 @@ TEST_CASE(inbox_count_is_per_town_not_shared)
 	fillInbox(attachInbox(player, 2), 80);
 
 	ItemBlockList itemList;
-	IOLoginData::collectInboxItems(&player, itemList);
+	CHECK(IOLoginData::collectInboxItems(&player, itemList));
 
 	CHECK(itemList.size() == 160);
 	CHECK(countForDepot(itemList, 1) == 80);
@@ -125,7 +125,7 @@ TEST_CASE(inbox_keeps_each_town_separate_at_scale)
 	fillInbox(attachInbox(player, 3), 500);
 
 	ItemBlockList itemList;
-	IOLoginData::collectInboxItems(&player, itemList);
+	CHECK(IOLoginData::collectInboxItems(&player, itemList));
 
 	CHECK(itemList.size() == 850);
 	CHECK(countForDepot(itemList, 1) == 150);
@@ -144,7 +144,7 @@ TEST_CASE(inbox_handles_three_thousand_across_three_towns)
 	fillInbox(attachInbox(player, 3), 1000);
 
 	ItemBlockList itemList;
-	IOLoginData::collectInboxItems(&player, itemList);
+	CHECK(IOLoginData::collectInboxItems(&player, itemList));
 
 	CHECK(itemList.size() == 3000);
 	for (int32_t depotId = 1; depotId <= 3; ++depotId) {
@@ -184,12 +184,34 @@ TEST_CASE(inbox_collects_top_level_containers_and_saveitems_walks_their_contents
 	fillInbox(inbox, 3);
 
 	ItemBlockList itemList;
-	IOLoginData::collectInboxItems(&player, itemList);
+	CHECK(IOLoginData::collectInboxItems(&player, itemList));
 
 	// 3 loose items + the backpack itself; the bag and its 5 coins hang off the backpack.
 	CHECK(itemList.size() == 4);
 	CHECK(outer->getItemList().size() == 1);
 	CHECK(inner->getItemList().size() == 5);
+}
+
+TEST_CASE(inbox_preserves_valid_roots_and_rejects_unrepresentable_towns_atomically)
+{
+	ensureItemTypesLoaded();
+	for (uint32_t town : {100u, 101u, 0xFFFFFFFFu}) {
+		Player player(nullptr);
+		giveGroup(player);
+		for (uint32_t root : {0u, 1u, 99u}) {
+			fillInbox(attachInbox(player, root), 1);
+		}
+		auto* extra = attachInbox(player, town);
+		ItemBlockList rows;
+		CHECK(IOLoginData::collectInboxItems(&player, rows));
+		CHECK(rows.size() == 3);
+		for (int32_t root : {0, 1, 99}) {
+			CHECK(countForDepot(rows, root) == 1);
+		}
+		fillInbox(extra, 1);
+		CHECK(!IOLoginData::collectInboxItems(&player, rows));
+		CHECK(rows.size() == 3 && extra->getItemList().size() == 1);
+	}
 }
 
 TEST_CASE(inbox_collection_stays_linear)
@@ -208,7 +230,7 @@ TEST_CASE(inbox_collection_stays_linear)
 		const auto started = std::chrono::steady_clock::now();
 		for (int i = 0; i < repeats; ++i) {
 			ItemBlockList itemList;
-			IOLoginData::collectInboxItems(&player, itemList);
+			CHECK(IOLoginData::collectInboxItems(&player, itemList));
 			CHECK(itemList.size() == count);
 		}
 		const auto elapsed = std::chrono::steady_clock::now() - started;

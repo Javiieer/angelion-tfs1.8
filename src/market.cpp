@@ -344,7 +344,7 @@ uint32_t Market::getInboxDepotId(const Player& player)
 				}
 				const uint32_t id = depot->getDepotId();
 				const auto candidate = std::tuple{std::abs(dx) + std::abs(dy),
-				    player.getLastDepotId() == static_cast<int32_t>(id) ? 0 : 1, id};
+				    player.getLastDepotId() == static_cast<int64_t>(id) ? 0 : 1, id};
 				if (!best || candidate < *best) {
 					best = candidate;
 				}

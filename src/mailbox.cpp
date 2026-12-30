@@ -160,7 +160,7 @@ bool Mailbox::sendItem(Item* item) const
 		recipient = &offline;
 	}
 	Inbox* inbox = getDestinationInbox(*recipient, town);
-	if (!inbox) {
+	if (!inbox || inbox->blocksDepotDeposits()) {
 		return false;
 	}
 

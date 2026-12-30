@@ -1035,10 +1035,13 @@ Attr_ReadValue Item::readAttr(AttrTypes_t attr, PropStream& propStream)
 	return ATTR_READ_CONTINUE;
 }
 
-bool Item::unserializeAttr(PropStream& propStream)
+bool Item::unserializeAttr(PropStream& propStream, bool requireTerminator)
 {
 	uint8_t attr_type;
-	while (propStream.read<uint8_t>(attr_type) && attr_type != 0) {
+	while (propStream.read<uint8_t>(attr_type)) {
+		if (attr_type == 0) {
+			return true;
+		}
 		Attr_ReadValue ret = readAttr(static_cast<AttrTypes_t>(attr_type), propStream);
 		if (ret == ATTR_READ_ERROR) {
 			return false;
@@ -1046,7 +1049,8 @@ bool Item::unserializeAttr(PropStream& propStream)
 			return true;
 		}
 	}
-	return true;
+	// House records have a terminator. Other formats may end at the buffer boundary.
+	return !requireTerminator;
 }
 
 bool Item::unserializeItemNode(OTB::Loader&, const OTB::Node&, PropStream& propStream)

@@ -3,6 +3,7 @@
 
 #include "otpch.h"
 #include "market.h"
+#include "protocol_stats.h"
 
 #include "actions.h"
 #include "astraclient.h"
@@ -7179,9 +7180,7 @@ void ProtocolGame::AddPlayerStats(NetworkMessage& msg)
 
 	msg.add<uint32_t>(player->hasFlag(PlayerFlag_HasInfiniteCapacity) ? 1000000 : player->getFreeCapacity());
 
-	msg.add<uint32_t>(std::min<uint32_t>(player->getExperience(), std::numeric_limits<int32_t>::max()));
-
-	msg.add<uint16_t>(static_cast<uint16_t>(player->getLevel()));
+	protocol_stats::addProgress(msg, player->getExperience(), player->getLevel());
 	msg.addByte(player->getLevelPercent());
 
 	if (isAstraClient || isFonticakClient) {
@@ -7238,8 +7237,7 @@ void ProtocolGame::AddPlayerSkills(NetworkMessage& msg)
 
 	if (!isOTC) {
 		for (uint8_t i = SKILL_FIRST; i <= SKILL_LAST; ++i) {
-			msg.addByte(
-			    std::min<uint8_t>(static_cast<uint8_t>(player->getSkillLevel(i)), std::numeric_limits<uint8_t>::max()));
+			protocol_stats::addClassicSkill(msg, player->getSkillLevel(i));
 			msg.addByte(player->getSkillPercent(i));
 		}
 	} else {

@@ -9,6 +9,8 @@
 #include <thread>
 
 #include "game.h"
+#include "shutdown_watchdog.h"
+#include "shutdown_players.h"
 #include "spell_effect_source.h"
 
 #include "actions.h"
@@ -18,6 +20,7 @@
 #include "creature.h"
 #include "creatureevent.h"
 #include "databasetasks.h"
+#include "depotchest.h"
 #include "enums.h"
 #include "equipment_combat_bonus.h"
 #include "echo_raid.h"
@@ -30,6 +33,7 @@
 #include "monster.h"
 #include "movement.h"
 #include "outputmessage.h"
+#include "otserv.h"
 #include "performance_metrics.h"
 #include "pugicast.h"
 #include "decay.h"
@@ -74,6 +78,32 @@ bool isLocalPositionTalk(SpeakClasses type)
 	return type == TALKTYPE_SAY || type == TALKTYPE_WHISPER || type == TALKTYPE_YELL ||
 	       type == TALKTYPE_MONSTER_SAY || type == TALKTYPE_MONSTER_YELL ||
 	       type == TALKTYPE_PRIVATE_NP || type == TALKTYPE_PRIVATE_PN;
+}
+
+// Validate the resolved destination, including descendants of an invalid root.
+// A genuine encodable depot box is the only allowed subtree of a blocked chest.
+bool blocksDepotDeposits(const Cylinder* destination)
+{
+	const Cylinder* child = nullptr;
+	const Cylinder* fast = destination;
+	for (auto* node = destination; node;) {
+		const auto* container = dynamic_cast<const Container*>(node);
+		if (container && container->blocksDepotDeposits()) {
+			const auto* chest = dynamic_cast<const DepotChest*>(container);
+			const auto* box = dynamic_cast<const DepotBox*>(child);
+			if (!chest || !box || box->blocksDepotDeposits() ||
+			    box->getID() < ITEM_DEPOT_BOX_1 || box->getID() > ITEM_DEPOT_BOX_17 ||
+			    box->getRealParent() != node || chest->getThingIndex(box) < 0) {
+				return true;
+			}
+		}
+		child = node;
+		node = node->getRealParent();
+		if (fast) { fast = fast->getRealParent(); }
+		if (fast) { fast = fast->getRealParent(); }
+		if (node && node == fast) { return true; }
+	}
+	return false;
 }
 
 bool isInsideStoreInbox(const Cylinder* cylinder)
@@ -1001,21 +1031,20 @@ bool Game::isPositionInArea(const Position& pos, const Position& fromPos, const 
 	return pos.x >= minX && pos.x <= maxX && pos.y >= minY && pos.y <= maxY && pos.z >= minZ && pos.z <= maxZ;
 }
 
-void Game::setGameState(GameState_t newState)
+bool Game::setGameState(GameState_t newState)
 {
-	if (gameState.load(std::memory_order_acquire) == GAME_STATE_SHUTDOWN) {
-		return; // this cannot be stopped
+	const auto previousState = gameState.load(std::memory_order_acquire);
+	if (previousState == newState) {
+		return true;
+	}
+	if (previousState == GAME_STATE_SHUTDOWN) {
+		return false; // this cannot be stopped
 	}
 
-	if (gameState.load(std::memory_order_acquire) == newState) {
-		return;
-	}
-
-	if (newState == GAME_STATE_SHUTDOWN && isSavingGameState()) {
+	if (newState == GAME_STATE_SHUTDOWN && (isSavingGameState() || g_databaseTasks.deliveringCallback())) {
 		// Called from inside a save (e.g. an onSave global event). Running the shutdown sequence now would hit the
 		// reentrancy guard and skip the mandatory save/drain, so run it after the current save unwinds.
-		g_dispatcher.addTask([this]() { setGameState(GAME_STATE_SHUTDOWN); });
-		return;
+		return g_dispatcher.addTask([this]() { setGameState(GAME_STATE_SHUTDOWN); });
 	}
 
 	gameState.store(newState, std::memory_order_release);
@@ -1053,8 +1082,10 @@ void Game::setGameState(GameState_t newState)
 			phaseStart = std::chrono::steady_clock::now();
 			loadMotdNum();
 			loadPlayersRecord();
-			loadGameStorageValues();
-			loadAccountStorageValues();
+			if (!loadStartupStorage()) {
+				gameState.store(previousState, std::memory_order_release);
+				return false;
+			}
 			logStartupPhase("startup storage", phaseStart);
 			startupProgress().update(5, 6, "storage");
 
@@ -1078,52 +1109,32 @@ void Game::setGameState(GameState_t newState)
 
 			// Shutdown work (kicks, save, drain) runs inside the reactor loop, so the watchdog must start here
 			// rather than after runLoop() returns. Detached: it dies with the process on a normal exit.
-			// Progress-based: only fires after 120 s without any shutdown step (kick, save, drain) reporting a beat,
-			// so a slow but advancing save is never killed mid-commit. Uses only static atomics (detached-safe).
+			// SQL barriers also have a hard deadline, independent of progress.
 			shutdownWatchdogBeat();
 			std::thread([]() {
-				constexpr int64_t stallLimitMs = 120'000;
 				while (true) {
 					std::this_thread::sleep_for(std::chrono::seconds(1));
-					if (shutdownWatchdogNowMs() - shutdownWatchdogLastBeatMs() >= stallLimitMs) {
-						LOG_ERROR("[Watchdog] Shutdown made no progress for 120 seconds. Forcing termination.");
-						std::_Exit(EXIT_FAILURE);
+					if (shutdown_watchdog::expired(shutdownWatchdogNowMs())) {
+						std::_Exit(SERVER_SHUTDOWN_INCOMPLETE);
 					}
 				}
 			}).detach();
 
-			saveGlobalEvents();
-			g_globalEvents->shutdown();
-			LOG_INFO(">> Global events saved and shutdown.");
+			g_databaseTasks.beginShutdown();
+			const bool saveEvents = saveGlobalEvents();
+			const bool shutdownEvents = g_globalEvents->shutdown();
+			const bool eventReplies = g_databaseTasks.drainShutdownCallbacks(false);
+			shutdownWatchdogBeat();
 			g_echoRaidManager.cleanupAll();
 
-			// kick all players that are still online
-			{
-				size_t lastCount = std::numeric_limits<size_t>::max();
-				uint32_t stalled = 0;
-				while (true) {
-					auto onlinePlayers = getPlayers();
-					if (onlinePlayers.empty()) {
-						break;
-					}
-					if (onlinePlayers.size() >= lastCount) {
-						// kickPlayer did not remove anyone last round; bound the retries.
-						if (++stalled > onlinePlayers.size() * 3 + 10) {
-							LOG_ERROR(fmt::format(
-							    "[Game] Shutdown kick made no progress with {} player(s) online; continuing.",
-							    onlinePlayers.size()));
-							break;
-						}
-					} else {
-						stalled = 0;
-					}
-					lastCount = onlinePlayers.size();
-					shutdownWatchdogBeat();
-					onlinePlayers.front()->kickPlayer(true);
-					shutdownWatchdogBeat();
-				}
+			const bool kicked = shutdown_players::drain(players, playersMutex, [](Player& player) {
+				shutdownWatchdogBeat();
+				player.kickPlayer(true);
+				shutdownWatchdogBeat();
+			});
+			if (!kicked) {
+				LOG_ERROR("[Game] Players still online after shutdown retries. Shutdown is incomplete.");
 			}
-			LOG_INFO(">> All players kicked.");
 
 			// Stop spawn scheduler events to prevent new spawns during shutdown.
 			// Actual spawn cleanup (refcount decrements) is deferred to
@@ -1134,18 +1145,30 @@ void Game::setGameState(GameState_t newState)
 				spawn->stopEvent();
 			}
 
-			saveMotdNum();
-			saveGameState();
+			// Include work from logout hooks before capturing final world state.
+			const bool logoutReplies = g_databaseTasks.drainShutdownCallbacks(true);
+			const bool motdSaved = saveMotdNum();
+			const bool persisted = saveGameState();
 
 			g_scheduler.stop();
-			g_databaseTasks.stop();
 			g_dispatcher.stop();
 #ifdef STATS_ENABLED
 			g_stats.stop();
 #endif
 			shutdown();
-			LOG_INFO(">> Shutdown complete.");
-			break;
+			const bool events = saveEvents && shutdownEvents;
+			const bool replies = eventReplies && logoutReplies && g_databaseTasks.shutdownHealthy();
+			cleanShutdown = kicked && !shutdownLogoutFailed && motdSaved && persisted && events && replies;
+			const auto summary = fmt::format(
+			    "[Shutdown] dispatcher={} kicked={} logout_ok={} motd={} persistence={} events={} sql_replies={}",
+			    cleanShutdown ? "awaiting_workers" : "incomplete", kicked, !shutdownLogoutFailed, motdSaved, persisted,
+			    events, replies);
+			if (cleanShutdown) {
+				LOG_INFO(summary);
+			} else {
+				LOG_CRITICAL(summary);
+			}
+			return cleanShutdown;
 		}
 
 		case GAME_STATE_CLOSED: {
@@ -1165,19 +1188,20 @@ void Game::setGameState(GameState_t newState)
 		default:
 			break;
 	}
+	return true;
 }
 
-void Game::saveGlobalEvents()
+bool Game::saveGlobalEvents()
 {
 	if (saveGlobalEventsInProgress) {
-		return;
+		return false;
 	}
 	saveGlobalEventsInProgress = true;
 	struct SaveEventsGuard {
 		bool& active;
 		~SaveEventsGuard() { active = false; }
 	} guard{saveGlobalEventsInProgress};
-	g_globalEvents->save();
+	return g_globalEvents->save();
 }
 
 bool Game::saveGameState(bool crash, std::string_view reason, bool notifyGlobalEvents)
@@ -1214,19 +1238,20 @@ bool Game::saveGameState(bool crash, std::string_view reason, bool notifyGlobalE
 		LOG_WARN("[Anti-Rollback] Server crash detected — emergency save initiated.");
 	}
 
-	uint32_t savedCount = 0;
+	uint32_t attempted = 0, templePositions = 0;
 	for (const auto& player : getPlayers()) {
 		if (crash) {
 			const Town* town = player->getTown();
 			if (town) {
 				player->loginPosition = town->getTemplePosition();
+				++templePositions;
 			} else {
 				player->loginPosition = player->getPosition();
 			}
 		} else {
 			player->loginPosition = player->getPosition();
 		}
-		++savedCount;
+		++attempted;
 	}
 
 	const bool mandatory = crash || gameState == GAME_STATE_SHUTDOWN || gameState == GAME_STATE_CLOSED;
@@ -1242,21 +1267,20 @@ bool Game::saveGameState(bool crash, std::string_view reason, bool notifyGlobalE
 	shutdownWatchdogBeat();
 	g_databaseTasks.flush();
 	shutdownWatchdogBeat();
+	bool result = started;
 	if (gameState == GAME_STATE_SHUTDOWN || crash) {
-		if (!g_saveManager.drainForShutdown()) {
-			LOG_CRITICAL("[Game] Final player flush incomplete; unresolved WAL must be recovered before login.");
-		}
+		result = g_saveManager.finishMandatorySave(started);
 		shutdownWatchdogBeat();
 	}
-
-	if (crash && savedCount > 0) {
-		LOG_WARN(fmt::format("[Anti-Rollback] Emergency save completed — {} player(s) saved at temple.", savedCount));
+	if (crash) {
+		LOG_WARN(fmt::format("[Anti-Rollback] Emergency save result={} attempted={} temple_positions={}",
+		                     result ? "complete" : "incomplete", attempted, templePositions));
 	}
 
 	if (gameState == GAME_STATE_MAINTAIN) {
 		setGameState(GAME_STATE_NORMAL);
 	}
-	return started;
+	return result;
 }
 
 bool Game::loadMainMap(std::string_view filename)
@@ -2704,7 +2728,8 @@ ReturnValue Game::internalMoveItem(Cylinder* fromCylinder, Cylinder* toCylinder,
 
 	// Check for reward containers
 	if (Container* toContainer = dynamic_cast<Container*>(toCylinder)) {
-		if (toContainer->isRewardCorpse() || toContainer->getID() == ITEM_REWARD_CONTAINER) {
+		if (blocksDepotDeposits(toCylinder) || toContainer->isRewardCorpse() ||
+		    toContainer->getID() == ITEM_REWARD_CONTAINER) {
 			return RETURNVALUE_NOTPOSSIBLE;
 		}
 
@@ -2727,7 +2752,7 @@ ReturnValue Game::internalMoveItem(Cylinder* fromCylinder, Cylinder* toCylinder,
 	if (ret == RETURNVALUE_NEEDEXCHANGE && !moveWhole) {
 		// Reward containers are read-only destinations. An equipment swap would
 		// otherwise move the currently equipped item back into the reward container.
-		if (isInsideRewardContainer(fromCylinder)) {
+		if (isInsideRewardContainer(fromCylinder) || blocksDepotDeposits(fromCylinder)) {
 			return RETURNVALUE_NOTPOSSIBLE;
 		}
 
@@ -2985,6 +3010,9 @@ ReturnValue Game::internalAddItem(Cylinder* toCylinder, Item* item, int32_t inde
 	Item* toItem = nullptr;
 	const uint32_t destinationInstanceId = getDestinationInstanceId(nullptr, toCylinder, item->getInstanceID());
 	toCylinder = toCylinder->queryDestination(index, *item, &toItem, flags, destinationInstanceId);
+	if (blocksDepotDeposits(toCylinder)) {
+		return RETURNVALUE_NOTPOSSIBLE;
+	}
 
 	// check if we can add this item
 	ReturnValue ret = toCylinder->queryAdd(index, *item, item->getItemCount(), flags);
@@ -4592,7 +4620,7 @@ void Game::playerStopAutoWalk(uint32_t playerId)
 		return;
 	}
 
-	player->stopWalk();
+	player->stopAutoWalk();
 }
 
 void Game::playerUseItemEx(uint32_t playerId, const Position& fromPos, uint8_t fromStackPos, uint16_t fromSpriteId,
@@ -8833,23 +8861,12 @@ int32_t Game::getAccountStorageValue(const uint32_t accountId, const uint32_t ke
 	return -1;
 }
 
-void Game::loadAccountStorageValues()
-{
-	Database& db = Database::getInstance();
-
-	DBResult_ptr result;
-	// Loaded values are not changes: only keys set later are saved, so this process never
-	// writes back a value another world changed after this load.
-	if ((result = db.storeQuery("SELECT `account_id`, `key`, `value` FROM `account_storage`"))) {
-		do {
-			accountStorageMap[result->getNumber<uint32_t>("account_id")][result->getNumber<uint32_t>("key")] =
-			    result->getNumber<int32_t>("value");
-		} while (result->next());
-	}
-}
-
 bool Game::saveAccountStorageValues() const
 {
+	if (!startupStorageReady) {
+		LOG_ERROR("[Game] Account storage not saved: startup read incomplete.");
+		return false;
+	}
 	if (accountStorageDirty.empty()) {
 		return true;
 	}
@@ -9384,10 +9401,6 @@ void Game::shutdown()
 
 	OutputMessagePool::drainPool();
 
-	LOG_INFO(">> Shutdown complete.");
-
-	// Let the next process of this world start at once.
-	worlds.releaseCurrentWorldClaim();
 }
 
 void Game::cleanup()
@@ -9641,12 +9654,13 @@ void Game::loadMotdNum()
 	}
 }
 
-void Game::saveMotdNum() const
+bool Game::saveMotdNum() const
 {
 	Database& db = Database::getInstance();
-	db.executeQuery(fmt::format("UPDATE `server_config` SET `value` = '{:d}' WHERE `config` = 'motd_num'", motdNum));
-	db.executeQuery(fmt::format("UPDATE `server_config` SET `value` = HEX('{:s}') WHERE `config` = 'motd_hash'",
+	const bool number = db.executeQuery(fmt::format("UPDATE `server_config` SET `value` = '{:d}' WHERE `config` = 'motd_num'", motdNum));
+	const bool hash = db.executeQuery(fmt::format("UPDATE `server_config` SET `value` = HEX('{:s}') WHERE `config` = 'motd_hash'",
 	                            transformToSHA1(getString(ConfigManager::MOTD))));
+	return number && hash;
 }
 
 void Game::checkPlayersRecord()
@@ -10441,22 +10455,53 @@ bool Game::reload(ReloadTypes_t reloadType)
 
 uint16_t Game::storageWorldId() const { return isMultiWorldEnabled() ? getCurrentWorldId() : 1; }
 
-void Game::loadGameStorageValues()
+bool Game::loadStartupStorage()
 {
+	// Dispatcher only. Preserve defaults installed during startup, but publish neither
+	// collection until both reads succeed. Never replace an unread world on save.
+	startupStorageReady = false;
 	Database& db = Database::getInstance();
-
 	DBResult_ptr result;
-	// Global storages belong to one world (world 1 when multi-world is off).
-	if ((result = db.storeQuery(fmt::format("SELECT `key`, `value` FROM `game_storage` WHERE `world_id` = {:d}",
-	                                        storageWorldId())))) {
+	if (!db.readCollection(fmt::format("SELECT `key`, `value` FROM `game_storage` WHERE `world_id` = {:d}",
+	                                   storageWorldId()), result)) {
+		LOG_ERROR("[Game] Failed to read global storage.");
+		return false;
+	}
+	auto globals = storageMap;
+	if (result) {
 		do {
-			g_game.setStorageValue(result->getNumber<uint32_t>("key"), result->getNumber<int32_t>("value"));
+			const auto key = result->getNumber<uint32_t>("key");
+			const auto value = result->getNumber<int32_t>("value");
+			if (value == -1) {
+				globals.erase(key);
+			} else {
+				globals.insert_or_assign(key, value);
+			}
 		} while (result->next());
 	}
+	if (!db.readCollection("SELECT `account_id`, `key`, `value` FROM `account_storage`", result)) {
+		LOG_ERROR("[Game] Failed to read account storage.");
+		return false;
+	}
+	auto accounts = accountStorageMap;
+	if (result) {
+		do {
+			accounts[result->getNumber<uint32_t>("account_id")][result->getNumber<uint32_t>("key")] =
+			    result->getNumber<int32_t>("value");
+		} while (result->next());
+	}
+	storageMap.swap(globals);
+	accountStorageMap.swap(accounts);
+	startupStorageReady = true;
+	return true;
 }
 
 bool Game::saveGameStorageValues() const
 {
+	if (!startupStorageReady) {
+		LOG_ERROR("[Game] Global storage not saved: startup read incomplete.");
+		return false;
+	}
 	if (!ownsWorldData()) {
 		LOG_ERROR("[Game] Global storages not saved: another process runs this world now.");
 		return false;
@@ -10476,7 +10521,7 @@ bool Game::saveGameStorageValues() const
 	}
 
 	DBInsert gameStorageQuery("INSERT INTO `game_storage` (`key`, `value`, `world_id`) VALUES");
-	for (const auto& [key, value] : g_game.storageMap) {
+	for (const auto& [key, value] : storageMap) {
 		if (!gameStorageQuery.addRow(fmt::format("{:d}, {:d}, {:d}", key, value, worldId))) {
 			return false;
 		}

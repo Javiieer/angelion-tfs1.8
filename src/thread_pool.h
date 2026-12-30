@@ -86,6 +86,9 @@ public:
 	 * @brief Check if the pool has been stopped.
 	 */
 	[[nodiscard]] bool isStopped() const noexcept { return stopped.load(std::memory_order_relaxed); }
+	// Admission closes before workers finish their queue. Only join proves
+	// that the last task and its thread-local database context are gone.
+	[[nodiscard]] bool workersJoined() const noexcept { return joined.load(std::memory_order_acquire); }
 
 private:
 	void workerMain();
@@ -96,6 +99,7 @@ private:
 	std::mutex queueMutex;
 	std::condition_variable condition;
 	std::atomic<bool> stopped{false};
+	std::atomic<bool> joined{true};
 	uint32_t threadCount = 0;
 };
 
