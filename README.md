@@ -71,6 +71,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Yalahar: accesos de distrito | 🟢 14 accesos y destinos originales comprobados de forma independiente, con posición conservada al guardar |
 | Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
 | Children of the Revolution | 🟡 Cuatro oleadas, portal, inicio, librero y confirmación real de Zalamon, cancelación y premio seguro comprobados por tramos; recorrido completo pendiente |
+| Wrath of the Emperor: Zalamon | 🟡 Intercambio local de madera y tres clavos por la caja marcada, confirmación, capacidad y marcas originales comprobados; recorrido completo pendiente |
 | Pythius the Rotten | 🟡 Apertura, entrada, rechazo por nivel/progreso/ocupación y jefe único comprobados; traslado de objetos y salida pendientes |
 | Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
 | What a Foolish Quest: The Count y Pirate Ghost | 🟡 Ofrendas, rechazos, invocaciones, consumo y muro temporal comprobados por tramos; recorrido completo pendiente |
