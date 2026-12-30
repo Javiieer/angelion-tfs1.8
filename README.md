@@ -120,6 +120,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard: cofre de rapier | 🟢 Tramo local, entrega única, rechazo de premio repetido y persistencia comprobados; recorrido natural completo pendiente |
 | Carlin: cofre de espada | 🟢 Tramo local bajo ataque de minotauros, premio único y persistencia comprobados; recorrido natural completo pendiente |
 | Cofres Power Ring, Heaven Blossom y Silver Rune Emblem | 🟢 Tres premios únicos originales, guardado y rechazo de duplicados comprobados desde sus tramos locales; duración del Power Ring conservada |
+| Cofres Bronze Amulet, Garlic Necklace, Scimitar, Barbarian Axe y Steel Shield | 🟢 Cinco premios originales comprobados desde sus tramos locales, entrega única y persistencia; 200 cargas del amuleto y 150 del collar conservadas. Recorridos naturales completos y consumo de todas las cargas pendientes |
 | Cofre de Viking Helmet | ✅ Ruta local de escaleras, puerta, combate, premio único y regreso comprobados; recorrido previo al punto de entrada pendiente |
 | Rookgaard: cofres Doublet y salmón | ✅ Dos tramos locales con escaleras, combates reales, premios únicos y regreso comprobados; recorrido previo a cada punto de entrada pendiente |
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
