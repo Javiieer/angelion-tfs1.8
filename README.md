@@ -130,6 +130,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard: Seymour | ✅ Intercambio original de Present Box por Legion Helmet, confirmación, capacidad exacta, diálogo de academia y comercio de ratas comprobados; adquisición natural pendiente |
 | Lily, Imalas, Maria y Urkalio | ✅ Galletas clásicas correctas, precios originales y comercio de pociones y frascos conservado; adquisición natural pendiente |
 | Relojes clásicos | ✅ Diez ofertas de ocho NPC, compras y ventas a precios originales, identidad correcta y rechazo de objetos distintos comprobados en comercio real |
+| Boozer, Clyde y Shiantis | ✅ Galletas clásicas de 5 y 2 gp y reloj clásico de 20 gp; compra, cancelación, saldo insuficiente y guardado comprobados |
 | Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
 | Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |
