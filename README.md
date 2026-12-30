@@ -142,6 +142,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Chester Kahs | ✅ Intercambio repetible, forma original del anillo y capacidad comprobados |
 | Al Dee | ✅ Trueque de hacha por pico, repetición y tienda clásica comprobados |
 | Shirith | ✅ Compra original de llave, precio, cambio y repetición comprobados; recorrido de puerta pendiente |
+| Elathriel | ✅ Compra clásica de la llave de cobre, cambio exacto, capacidad y repetición comprobados; recorrido de Hellgate pendiente |
 | Multiherramientas | ✅ Tres herramientas: rechazo durante atasco y recuperación natural comprobados |
 | Escaleras y trampillas | 🟢 Orientación al subir, retorno y rechazo correcto en tres representantes |
 | Natación | 🟢 Entrada y salida del agua en cuatro direcciones, apariencia normal y persistencia comprobadas |
