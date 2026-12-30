@@ -35,7 +35,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 
 ## ⚔️ Estado de la migración
 
-**Última actualización: 29 de diciembre de 2026**
+**Última actualización: 30 de diciembre de 2026**
 
 | Área | Estado de QA |
 | :--- | :--- |
@@ -136,6 +136,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Gemas y caña | 🟢 Cuatro rituales representativos de gemas y un mecanismo de caña comprobados |
 | Uzgod | ✅ Intercambio original, confirmación, materiales y capacidad comprobados |
 | Lee’Delle | ✅ Intercambio repetible, capacidad y comercio original comprobados |
+| Honey Flower (Rookgaard) | ✅ Recompensa única, progreso anterior y rechazo por capacidad comprobados en QA |
 | Chester Kahs | ✅ Intercambio repetible, forma original del anillo y capacidad comprobados |
 | Al Dee | ✅ Trueque de hacha por pico, repetición y tienda clásica comprobados |
 | Shirith | ✅ Compra original de llave, precio, cambio y repetición comprobados; recorrido de puerta pendiente |

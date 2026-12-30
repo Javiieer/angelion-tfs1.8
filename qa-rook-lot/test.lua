@@ -34,10 +34,12 @@ Game = { createItem=function(id,n,p)
     wall=obj(id,nil,nil,p); return wall
 end }
 local memo, full, award = {},true,0
+local legacyClaim = -1
 local player={instance=0, denied=0,messages=0}
 function player:getInstanceId() return self.instance end
+function player:getStorageValue(key) assert(key==22001); return legacyClaim end
 function player:sendCancelMessage(_) self.denied=self.denied+1 end
-function player:sendTextMessage(_,_) self.messages=self.messages+1 end
+function player:sendTextMessage(_,msg) self.messages=self.messages+1; self.lastMessage=msg end
 function player:kv()
     return {scoped=function(_,k)
         assert(k=="angelion-rook")
@@ -99,10 +101,18 @@ for _,c in ipairs(cases) do
 end
 local flower=obj(9226,nil,1800,Position(32005,32139,3))
 local f=assert(actions[1800]).onUse
+full=false
+for _,claim in ipairs({0,1}) do
+    legacyClaim=claim
+    assert(f(player,flower) and award==0 and next(memo)==nil and legacyClaim==claim)
+    assert(player.lastMessage=="There are no more honey flowers.")
+end
+legacyClaim=-1
+full=true
 assert(f(player,flower) and award==0 and next(memo)==nil)
 full=false
-assert(f(player,flower) and award==1 and memo["honey-flower"]==true)
+assert(f(player,flower) and award==1 and memo["honey-flower"]==true and legacyClaim==-1)
 assert(f(player,flower) and award==1)
 flower.pos.z=4
 assert(f(player,flower)==false and award==1)
-print("OK: 7 ciclos de palanca, fallos y guardas por palanca; flor llena, recogida, repetición y anclaje")
+print("OK: 7 ciclos de palanca, fallos y guardas por palanca; flor legacy 0/1, capacidad, recogida, repetición y anclaje")
