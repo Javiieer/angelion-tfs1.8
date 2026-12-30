@@ -27,11 +27,18 @@ bool Map::loadMap(const std::string& identifier, bool loadHouses)
 {
 	const auto loadStart = std::chrono::steady_clock::now();
 	Zones::clear();
-	houseLoadStatus = MapLoadStatus::SKIPPED;
+	// An auxiliary load has no XML/SQL phase. It cannot certify a new
+	// house set or downgrade the authoritative main map to SKIPPED.
+	if (loadHouses) {
+		houseLoadStatus = MapLoadStatus::SKIPPED;
+	}
 	spawnLoadStatus = MapLoadStatus::SKIPPED;
 
 	IOMap loader;
 	if (!loader.loadMap(this, identifier, loadHouses)) {
+		if (loadHouses) {
+			houseLoadStatus = MapLoadStatus::FAILED;
+		}
 		LOG_ERROR(fmt::format("[Fatal - Map::loadMap] {}", loader.getLastErrorString()));
 		return false;
 	}
@@ -40,15 +47,13 @@ bool Map::loadMap(const std::string& identifier, bool loadHouses)
 
 	if (loadHouses) {
 		const auto housesStart = std::chrono::steady_clock::now();
-		const bool housesLoaded = IOMap::loadHouses(this);
-		houseLoadStatus = housesLoaded ? MapLoadStatus::LOADED : MapLoadStatus::FAILED;
-		if (!housesLoaded) {
-			LOG_WARN("[Warning - Map::loadMap] Failed to load house data.");
+		if (!IOMap::loadHouses(this) || !IOMapSerialize::loadHouses(this)) {
+			houseLoadStatus = MapLoadStatus::FAILED;
+			LOG_ERROR("[Map] Incomplete house data. Refusing to open the world.");
+			return false;
 		}
+		houseLoadStatus = MapLoadStatus::LOADED;
 
-		IOMapSerialize::loadHouseInfo();
-		IOMapSerialize::loadHouseItems(this);
-		
 		LOG_INFO(fmt::format(">> Loaded {} towns with {} houses in total", towns.getTowns().size(), houses.getHouses().size()));
 		g_logger().info(">> House phase: {:.3f} s.",
 		                std::chrono::duration<double>(std::chrono::steady_clock::now() - housesStart).count());
@@ -73,29 +78,7 @@ bool Map::loadMap(const std::string& identifier, bool loadHouses)
 	return true;
 }
 
-bool Map::save()
-{
-	bool saved = false;
-	for (uint32_t tries = 0; tries < 3; tries++) {
-		if (IOMapSerialize::saveHouseInfo()) {
-			saved = true;
-			break;
-		}
-	}
-
-	if (!saved) {
-		return false;
-	}
-
-	saved = false;
-	for (uint32_t tries = 0; tries < 3; tries++) {
-		if (IOMapSerialize::saveHouseItems()) {
-			saved = true;
-			break;
-		}
-	}
-	return saved;
-}
+bool Map::save() { return IOMapSerialize::saveHouses(); }
 
 Tile* Map::getTile(uint16_t x, uint16_t y, uint8_t z) const
 {

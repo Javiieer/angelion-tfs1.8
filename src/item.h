@@ -706,7 +706,7 @@ public:
 
 	// serialization
 	virtual Attr_ReadValue readAttr(AttrTypes_t attr, PropStream& propStream);
-	bool unserializeAttr(PropStream& propStream);
+	bool unserializeAttr(PropStream& propStream, bool requireTerminator = false);
 	virtual bool unserializeItemNode(OTB::Loader&, const OTB::Node&, PropStream& propStream);
 
 	virtual void serializeAttr(PropWriteStream& propWriteStream) const;

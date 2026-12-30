@@ -20,6 +20,7 @@ void ThreadPool::start(uint32_t requestedThreads)
 			LOG_WARN("ThreadPool: start() called while already running");
 			return;
 		}
+		joined.store(false, std::memory_order_release);
 		stopped.store(false, std::memory_order_relaxed);
 	}
 
@@ -57,6 +58,7 @@ void ThreadPool::shutdown()
 		}
 	}
 	workers.clear();
+	joined.store(true, std::memory_order_release);
 	LOG_INFO(fmt::format(">> {}: {}",
 		fmt::format(fg(fmt::color::cyan), "ThreadPool"),
 		fmt::format(fg(fmt::color::lime_green), "All {} workers stopped.", threadCount)));

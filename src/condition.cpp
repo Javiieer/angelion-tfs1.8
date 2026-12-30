@@ -11,6 +11,8 @@
 #include "player.h"
 #include "tools.h"
 
+#include <algorithm>
+#include <iterator>
 #include <limits>
 
 extern Game g_game;
@@ -66,15 +68,38 @@ int32_t Condition::getParam(ConditionParam_t param) const
 	}
 }
 
+bool Condition::readPersistentList(std::string_view bytes, std::forward_list<Condition_ptr>& result)
+{
+	std::forward_list<Condition_ptr> staged;
+	if (!bytes.empty()) {
+		PropStream input;
+		input.init(bytes.data(), bytes.size());
+		while (input.size() != 0) {
+			auto condition = createCondition(input);
+			if (!condition || !condition->unserialize(input)) {
+				return false;
+			}
+			staged.push_front(std::move(condition)); // preserve existing login order
+		}
+	}
+	result.swap(staged);
+	return true;
+}
+
 bool Condition::unserialize(PropStream& propStream)
 {
-	uint8_t attr_type;
-	while (propStream.read<uint8_t>(attr_type) && attr_type != CONDITIONATTR_END) {
-		if (!unserializeProp(static_cast<ConditionAttr_t>(attr_type), propStream)) {
+	uint8_t tag;
+	while (propStream.read(tag)) {
+		if (tag == CONDITIONATTR_END) {
+			return true;
+		}
+		// A missing terminator must not let this condition consume the next header.
+		if (tag == CONDITIONATTR_TYPE || tag == CONDITIONATTR_TYPE64 ||
+		    !unserializeProp(static_cast<ConditionAttr_t>(tag), propStream)) {
 			return false;
 		}
 	}
-	return true;
+	return false;
 }
 
 bool Condition::unserializeProp(ConditionAttr_t attr, PropStream& propStream)
@@ -365,7 +390,7 @@ Condition_ptr Condition::createCondition(PropStream& propStream)
 	}
 
 	uint8_t constant;
-	if (!propStream.read<uint8_t>(constant)) {
+	if (!propStream.read<uint8_t>(constant) || buff > 1 || aggressive > 1 || constant > 1) {
 		return nullptr;
 	}
 
@@ -503,20 +528,54 @@ void ConditionAttributes::addCondition(Creature* creature, const Condition* cond
 	}
 }
 
-bool ConditionAttributes::unserializeProp(ConditionAttr_t attr, PropStream& propStream)
+bool ConditionAttributes::unserialize(PropStream& propStream)
 {
-	if (attr == CONDITIONATTR_SKILLS) {
-		return propStream.read<int32_t>(skills[currentSkill++]);
-	} else if (attr == CONDITIONATTR_SPECIALSKILLS) {
-		return propStream.read<int32_t>(specialSkills[currentSpecialSkill++]);
-	} else if (attr == CONDITIONATTR_STATS) {
-		return propStream.read<int32_t>(stats[currentStat++]);
-	} else if (attr == CONDITIONATTR_EXPERIENCERATE) {
-		return propStream.read<int32_t>(experienceRate[currentExperienceRate++]);
-	} else if (attr == CONDITIONATTR_DISABLEDEFENSE) {
-		return propStream.read<bool>(disableDefense);
+	// Both known writers emit a fixed, ordered record. Decode into scratch
+	// storage so a failed read publishes neither values nor a partial cursor.
+	auto input = propStream;
+	decltype(skills) loadedSkills{};
+	decltype(stats) loadedStats{};
+	decltype(specialSkills) loadedSpecial{};
+	decltype(experienceRate) loadedRates{};
+	const auto readValues = [&input](auto& values, size_t first, uint8_t expected) {
+		for (size_t i = first; i < std::size(values); ++i) {
+			uint8_t tag;
+			if (!input.read(tag) || tag != expected || !input.read(values[i]) ||
+			    values[i] == std::numeric_limits<int32_t>::min()) {
+				return false; // endCondition must be able to negate each modifier
+			}
+		}
+		return true;
+	};
+
+	uint8_t tag, defense;
+	if (!readValues(loadedSkills, SKILL_FIRST, CONDITIONATTR_SKILLS) ||
+	    !readValues(loadedStats, STAT_FIRST, CONDITIONATTR_STATS) ||
+	    !input.read(tag) || tag != CONDITIONATTR_DISABLEDEFENSE || !input.read(defense) || defense > 1 ||
+	    !readValues(loadedSpecial, SPECIALSKILL_FIRST, CONDITIONATTR_SPECIALSKILLS)) {
+		return false;
 	}
-	return Condition::unserializeProp(attr, propStream);
+
+	// P1 wrote exactly six special skills followed by four rates using the
+	// same tag. Accept only a complete, homogeneous suffix, never a mixture.
+	static_assert(SPECIALSKILL_FIRST == 0 && SPECIALSKILL_LAST == 5);
+	constexpr size_t firstRate = static_cast<size_t>(ExperienceRateType::BASE);
+	static_assert(firstRate == 1 && static_cast<size_t>(ExperienceRateType::STAMINA) == 4);
+	auto probe = input;
+	uint8_t rateTag;
+	if (!probe.read(rateTag) ||
+	    (rateTag != CONDITIONATTR_EXPERIENCERATE && rateTag != CONDITIONATTR_SPECIALSKILLS) ||
+	    !readValues(loadedRates, firstRate, rateTag) || !input.read(tag) || tag != CONDITIONATTR_END) {
+		return false;
+	}
+
+	std::copy_n(loadedSkills, std::size(skills), skills);
+	std::copy_n(loadedStats, std::size(stats), stats);
+	std::copy_n(loadedSpecial, std::size(specialSkills), specialSkills);
+	std::copy_n(loadedRates, std::size(experienceRate), experienceRate);
+	disableDefense = defense != 0;
+	propStream = input;
+	return true;
 }
 
 void ConditionAttributes::serialize(PropWriteStream& propWriteStream)
@@ -534,7 +593,7 @@ void ConditionAttributes::serialize(PropWriteStream& propWriteStream)
 	}
 
 	propWriteStream.write<uint8_t>(CONDITIONATTR_DISABLEDEFENSE);
-	propWriteStream.write<bool>(disableDefense);
+	propWriteStream.write<uint8_t>(disableDefense);
 
 	for (int32_t i = SPECIALSKILL_FIRST; i <= SPECIALSKILL_LAST; ++i) {
 		propWriteStream.write<uint8_t>(CONDITIONATTR_SPECIALSKILLS);
@@ -543,7 +602,7 @@ void ConditionAttributes::serialize(PropWriteStream& propWriteStream)
 
 	for (uint8_t i = static_cast<size_t>(ExperienceRateType::BASE);
 	     i <= static_cast<size_t>(ExperienceRateType::STAMINA); ++i) {
-		propWriteStream.write<uint8_t>(CONDITIONATTR_SPECIALSKILLS);
+		propWriteStream.write<uint8_t>(CONDITIONATTR_EXPERIENCERATE);
 		propWriteStream.write<int32_t>(experienceRate[i]);
 	}
 }

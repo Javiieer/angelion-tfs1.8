@@ -312,6 +312,13 @@ Este inventario mide archivos de código, no el porcentaje de misiones completas
 
 Estas integraciones ya forman parte de `main`. Los perfiles optativos no se activan automáticamente. El estado de los PR de migración mayores se puede consultar en [Pull requests](https://github.com/Javiieer/angelion-tfs1.8/pulls).
 
+## ⚙️ Motor y estabilidad
+
+- Guardado, reconexión, cierre y persistencia de objetos y personajes reforzados.
+- Entrega de avisos de renta y operaciones de depósito comprobadas, conservando las mecánicas clásicas.
+- 23 suites de regresión nativa en Release optimizada, pruebas repetidas de guardado y una prueba de juego con el mapa de Angelion en entorno aislado.
+- La compilación y validación en ARM64 se realizan por separado antes de actualizar un servidor activo.
+
 ## 🚀 Puesta en marcha
 
 ### 1. Obtener el repositorio y preparar el mundo

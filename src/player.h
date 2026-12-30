@@ -551,8 +551,9 @@ public:
 	void setGroup(const std::shared_ptr<Group>& newGroup) { group = newGroup; }
 	Group* getGroup() const { return group.get(); }
 
-	void setLastDepotId(int16_t newId) { lastDepotId = newId; }
-	int16_t getLastDepotId() const { return lastDepotId; }
+	// Keep all uint32_t depot identities distinct; -1 means no session selection.
+	void setLastDepotId(int64_t newId) { lastDepotId = newId; }
+	int64_t getLastDepotId() const { return lastDepotId; }
 
 	int32_t getIdleTime() const { return idleTime; }
 
@@ -844,6 +845,7 @@ public:
 	bool shouldScheduleWalkCompletion() const override;
 
 	void stopWalk();
+	void stopAutoWalk();
 	void openShopWindow(const std::list<ShopInfo>& shop);
 	bool closeShopWindow(bool sendCloseShopWindow = true);
 	bool updateSaleShopList(const Item* item);
@@ -2014,7 +2016,7 @@ private:
 	uint16_t xpBoostPercent = 0;
 	uint16_t protectionTime = 10;
 	uint16_t maxWriteLen = 0;
-	int16_t lastDepotId = -1;
+	int64_t lastDepotId = -1;
 
 	int64_t staminaPzTicks = 0;
 	int64_t staminaTrainerTicks = 0;
@@ -2138,6 +2140,7 @@ private:
 	friend struct CreatureWalkTestAccess;
 	friend struct QuickLootTestAccess;
 	friend struct PlayerOnlineTimeTestAccess;
+	friend struct ConditionReloadTestAccess;
 };
 
 #endif

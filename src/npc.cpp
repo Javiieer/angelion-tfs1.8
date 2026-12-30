@@ -369,12 +369,18 @@ std::shared_ptr<NpcType> getNpcType(const std::string& name)
 		return it->second;
 	}
 
+	std::shared_ptr<NpcType> match;
 	for (const auto& [npcName, npcType] : npcTypes) {
-		if (caseInsensitiveEqual(npcName, name)) {
-			return npcType;
+		if (!caseInsensitiveEqual(npcName, name)) {
+			continue;
 		}
+		if (match && match != npcType) {
+			LOG_WARN("[Npcs] Ambiguous case-insensitive profile '{}', exact spelling required.", name);
+			return nullptr;
+		}
+		match = npcType;
 	}
-	return nullptr;
+	return match;
 }
 
 NpcScriptInterface* getScriptInterface()
@@ -399,11 +405,24 @@ std::shared_ptr<Npc> Npcs::makeScriptHandle(Npc* npc)
 
 // ─── Npc ──────────────────────────────────────────────────────────────────────
 
-std::shared_ptr<Npc> Npc::createNpc(const std::string& name)
+std::shared_ptr<NpcType> Npcs::resolveNpcType(const std::string& name)
 {
 	// Hybrid NPC system: first check if the NPC was registered via Lua (RevScript),
 	// if not found, fall back to the traditional XML system.
-	auto npcType = Npcs::getNpcType(name);
+	auto npcType = getNpcType(name);
+	if (npcType && !npcType->fromLua && !npcTypes.contains(name)) {
+		// On case-sensitive filesystems a second, distinct XML definition may
+		// exist even when one cached key matches after folding case.
+		const auto requested = "data/npc/" + name + ".xml";
+		std::error_code error;
+		if (fs::exists(requested, error) && !fs::equivalent(requested, npcType->filename, error)) {
+			npcType.reset();
+		}
+		if (error) {
+			LOG_ERROR("[Npcs] Unable to resolve XML profile '{}'.", name);
+			return nullptr;
+		}
+	}
 	if (npcType) {
 		// Found in registry (either Lua or previously cached XML)
 		LOG_DEBUG(fmt::format(">> [Hybrid] NPC '{}' -> {} (lookType={})",
@@ -432,11 +451,20 @@ std::shared_ptr<Npc> Npc::createNpc(const std::string& name)
 			    name, name));
 			return nullptr;
 		}
-		Npcs::addNpcType(npcType->name, npcType);
-		LOG_DEBUG(fmt::format(">> [Hybrid] NPC '{}' -> XML file (lookType={})",
-			name, npcType->defaultOutfit.lookType));
+		// XML name is presentation only. Keep the requested file key even if
+		// its visible name equals a different XML or an existing Lua profile.
+		addNpcType(name, npcType);
+		LOG_DEBUG("[Npcs] XML profile='{}' display='{}' file='{}'", name, npcType->name, npcType->filename);
 	}
+	return npcType;
+}
 
+std::shared_ptr<Npc> Npc::createNpc(const std::string& name)
+{
+	auto npcType = Npcs::resolveNpcType(name);
+	if (!npcType) {
+		return nullptr;
+	}
 	auto npc = std::make_shared<Npc>(name);
 	npc->setName(npcType->name);
 	npc->loaded = true;

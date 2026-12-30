@@ -547,7 +547,10 @@ bool mainLoader(const std::shared_ptr<ServiceManager>& services, StartupRuntimeS
 	}
 
 	// Recover any pending async saves from a previous crash
-	g_saveManager.recoverPendingFlushes();
+	if (!g_saveManager.recoverPendingFlushes()) {
+		startupErrorMessage("Unable to inspect pending player saves. Resolve the read error before restarting.");
+		return false;
+	}
 
 	if (getBoolean(ConfigManager::OPTIMIZE_DATABASE) && !DatabaseManager::optimizeTables()) {
 		LOG_INFO(">> No tables were optimized.");
@@ -712,7 +715,10 @@ bool mainLoader(const std::shared_ptr<ServiceManager>& services, StartupRuntimeS
 
 	LOG_INFO(">> Initializing gamestate");
 	startupProgress().begin(StartupStage::GAME_INITIALIZATION, "groups and chat");
-	g_game.setGameState(GAME_STATE_INIT);
+	if (!g_game.setGameState(GAME_STATE_INIT)) {
+		startupErrorMessage("Game initialization failed. Check world and account storage before restarting.");
+		return false;
+	}
 	ProtocolGame::rebuildItemValuesCache();
 	startupProgress().complete("game state initialized");
 	g_logger().info(">> Map-to-GAME_STATE_INIT total: {:.3f} s.",
@@ -1092,16 +1098,16 @@ int startServer()
 		}
 	}
 
-	// --- Shutdown Watchdog ---
-	// If shutdown takes longer than 60 seconds, force terminate to prevent hanging forever.
-	std::jthread watchdog([](std::stop_token st) {
-		// Progress-based, shares the heartbeat with Game's shutdown watchdog (no fixed deadline).
-		shutdownWatchdogBeat();
+	// Final teardown has a hard ceiling. A blocked join must never release a
+	// live writer's claim, even if another thread keeps reporting progress.
+	shutdownWatchdogBeat();
+	std::jthread watchdog([startupCompleted](std::stop_token st) {
+		const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(60);
 		while (!st.stop_requested()) {
 			std::this_thread::sleep_for(std::chrono::seconds(1));
-			if (!st.stop_requested() && shutdownWatchdogNowMs() - shutdownWatchdogLastBeatMs() >= 60'000) {
-				LOG_ERROR("[Watchdog] Shutdown made no progress for 60 seconds. Forcing termination.");
-				std::_Exit(EXIT_FAILURE);
+			if (!st.stop_requested() && std::chrono::steady_clock::now() >= deadline) {
+				// No logger lock, cleanup, or claim deletion on this path.
+				std::_Exit(serverExitCode(startupCompleted, false));
 			}
 		}
 	});
@@ -1118,7 +1124,7 @@ int startServer()
 	serviceManager.reset();
 
 	// Shutdown ThreadPool before the database connection goes away.
-	if (runtimeState.threadPoolStarted && g_threadPool.isRunning()) {
+	if (runtimeState.threadPoolStarted) {
 		g_threadPool.shutdown();
 	}
 
@@ -1151,13 +1157,18 @@ int startServer()
 	// have already run and released their eventTableRef handles.
 	LuaEnvironment::shutdown();
 
-	// A failed startup releases its world lock too (a normal shutdown already did);
-	// only a lock this process still holds is removed.
-	g_game.getWorlds().releaseCurrentWorldClaim();
-
-	// Cleanup MySQL connection and library
+	// Sole release point for both startup failure and normal shutdown. All
+	// writers, including worker TLS destructors, are finished before this call.
+	const bool released = g_game.getWorlds().releaseCurrentWorldClaim();
 	Database::shutdown();
-	return startupCompleted ? EXIT_SUCCESS : EXIT_FAILURE;
+	const int status = serverExitCode(startupCompleted, g_game.shutdownSucceeded() &&
+	                                                   g_databaseTasks.shutdownHealthy() && released);
+	if (status == EXIT_SUCCESS) {
+		LOG_INFO("[Shutdown] Final cleanup complete.");
+	} else if (!released || startupCompleted) {
+		LOG_CRITICAL("[Shutdown] Incomplete cleanup. World release confirmed={}", released);
+	}
+	return status;
 }
 
 void printServerVersion()

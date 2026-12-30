@@ -2513,6 +2513,23 @@ DepotChest* Player::getDepotChest(uint32_t depotId, bool autoCreate)
 	depotChests.emplace(depotId, std::move(chest));
 	rawPtr->setMaxDepotItems(getMaxDepotItems());
 	checkDepotBoxes(rawPtr);
+	// Keep the full town key. The locker's display ID is only 16 bits.
+	if (depotId > Market::MAX_INBOX_DEPOT_ID) {
+		rawPtr->blockDepotDeposits();
+		// A box uses PID -1 - (20 * town + zero-based box). Even
+		// in a high town, only an unencodable box must refuse deposits.
+		const uint64_t first = static_cast<uint64_t>(depotId) * 20;
+		if (first + (ITEM_DEPOT_BOX_17 - ITEM_DEPOT_BOX_1) > INT32_MAX) {
+			for (const auto& item : rawPtr->getItemList()) {
+				const auto id = item->getID();
+				if (id >= ITEM_DEPOT_BOX_1 && id <= ITEM_DEPOT_BOX_17 && first + (id - ITEM_DEPOT_BOX_1) > INT32_MAX) {
+					if (auto* box = item->getContainer()) {
+						box->blockDepotDeposits();
+					}
+				}
+			}
+		}
+	}
 	return rawPtr;
 }
 
@@ -2557,6 +2574,11 @@ DepotLocker* Player::getDepotLocker(uint32_t depotId)
 	if (!hasInbox) {
 		auto inbox = Item::CreateItem(ITEM_INBOX);
 		if (inbox) {
+			if (depotId > Market::MAX_INBOX_DEPOT_ID) {
+				if (auto* container = inbox->getContainer()) {
+					container->blockDepotDeposits();
+				}
+			}
 			it->second->internalAddThing(inbox.get());
 		}
 	}
@@ -3217,11 +3239,13 @@ void Player::onRemoveCreature(Creature* creature, bool isLogout)
 			}
 		}
 		if (!quickLootPersisted && quickLootSaveDirty) {
+			g_game.noteLogoutFailure();
 			LOG_ERROR(fmt::format("[QuickLoot] Failed to persist settings on logout for player {}", getName()));
 		}
 
 		bool saved = false;
 		bool queued = false;
+		bool awaitingWal = false;
 		for (uint32_t tries = 0; tries < 3; ++tries) {
 			// orderedFallback: if the rows are locked, queue the latest state in
 			// order instead of stalling the dispatcher (relogin waits for it).
@@ -3230,17 +3254,23 @@ void Player::onRemoveCreature(Creature* creature, bool isLogout)
 				saved = true;
 				break;
 			}
+			if (result == SaveManager::SyncSaveResult::AwaitingWal) {
+				awaitingWal = true;
+				break;
+			}
 			if (result == SaveManager::SyncSaveResult::Queued) {
 				queued = true;
 				break;
 			}
 			if (g_saveManager.hasFailedRecovery(guid)) { break; }
-			if (g_saveManager.hasPendingPlayerSave(guid)) { queued = true; break; }
 		}
 
-		if (queued) {
-			LOG_INFO(fmt::format("[SaveManager] guid={} stage=logout latest_state=queued flush=pending", guid));
+		if (awaitingWal) {
+			LOG_WARN(fmt::format("[SaveManager] guid={} stage=logout latest_state=ordered wal=unconfirmed", guid));
+		} else if (queued) {
+			LOG_INFO(fmt::format("[SaveManager] guid={} stage=logout wal=confirmed flush=pending", guid));
 		} else if (!saved) {
+			g_game.noteLogoutFailure();
 			LOG_ERROR(fmt::format("Error while saving player: {}", getName()));
 		}
 	}
@@ -6043,6 +6073,19 @@ void Player::onWalkComplete()
 bool Player::shouldScheduleWalkCompletion() const { return walkTask != nullptr; }
 
 void Player::stopWalk() { cancelNextWalk = true; }
+
+void Player::stopAutoWalk()
+{
+	// Explicit client stop on the dispatcher. An already completed path can
+	// still have a valid arrival action waiting for the last step cooldown.
+	if (listWalkDir.empty()) {
+		return;
+	}
+	stopEventWalk(); // invalidate even a callback already handed to the dispatcher
+	listWalkDir.clear();
+	cancelNextWalk = false;
+	onWalkAborted(); // release the old action and notify once, after invalidation
+}
 
 LightInfo Player::getCreatureLight() const
 {

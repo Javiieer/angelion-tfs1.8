@@ -867,11 +867,19 @@ bool Database::executeQuery(std::string_view query)
 
 DBResult_ptr Database::storeQuery(std::string_view query)
 {
+	DBResult_ptr rows;
+	(void)readCollection(query, rows);
+	return rows;
+}
+
+bool Database::readCollection(std::string_view query, DBResult_ptr& rows)
+{
+	rows.reset();
 	ConnectionContext& ctx = getContext();
 	if (ctx.connectionBroken || !ensureConnected(ctx)) {
 		ctx.lastErrno = CR_SERVER_GONE_ERROR;
 		LOG_ERROR(">> Database: read refused without a live connection.");
-		return nullptr;
+		return false;
 	}
 
 #ifdef STATS_ENABLED
@@ -887,21 +895,21 @@ DBResult_ptr Database::storeQuery(std::string_view query)
 			ctx.connectionBroken = true;
 			LOG_ERROR(fmt::format(">> Database: connection lost (error {}) inside a transaction: {}", mysqlError,
 			                      queryHeadForLog(query)));
-			return nullptr;
+			return false;
 		}
 		if (ctx.inTransaction || !isLostConnectionError(mysqlError)) {
 			logQueryError(ctx.handle, query);
-			return nullptr;
+			return false;
 		}
 		// Lost connection: reconnect once and retry.
 		LOG_WARN(fmt::format(">> Database: lost connection during storeQuery (error {}), attempting reconnect...", mysqlError));
 		if (!reconnect(ctx)) {
-			return nullptr;
+			return false;
 		}
 		if (!::executeQuery(ctx.handle, query, false)) {
 			ctx.lastErrno = mysql_errno(ctx.handle.get());
 			logQueryError(ctx.handle, query);
-			return nullptr;
+			return false;
 		}
 		ctx.lastErrno = 0;
 	} else {
@@ -915,7 +923,7 @@ DBResult_ptr Database::storeQuery(std::string_view query)
 	if (!res) {
 		ctx.lastErrno = mysql_errno(ctx.handle.get());
 		logQueryError(ctx.handle, query, "mysql_store_result");
-		return nullptr;
+		return false;
 	}
 
 #ifdef STATS_ENABLED
@@ -924,10 +932,10 @@ DBResult_ptr Database::storeQuery(std::string_view query)
 
 	// retrieving results of query
 	DBResult_ptr result = std::make_shared<DBResult>(std::move(res));
-	if (!result->hasNext()) {
-		return nullptr;
+	if (result->hasNext()) {
+		rows = std::move(result);
 	}
-	return result;
+	return true;
 }
 
 uint64_t Database::getLastInsertId() const

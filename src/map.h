@@ -320,6 +320,7 @@ public:
 	MapLoadStatus getSpawnLoadStatus() const { return spawnLoadStatus; }
 
 private:
+	friend struct MapHousePersistenceTestAccess;
 	QTreeNode root;
 
 	// Single-entry cache of the last leaf touched by setTile/setBasicTile.

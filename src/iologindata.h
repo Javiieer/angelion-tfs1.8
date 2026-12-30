@@ -80,7 +80,8 @@ public:
 	static bool addRewardItems(uint32_t playerId, const ItemBlockList& itemList, DBInsert& query_insert, PropWriteStream& propWriteStream);
 	// Gathers every inbox item of every town locker, keyed by depot id. Exposed so the
 	// persistence tests can assert on it without a database round trip.
-	static void collectInboxItems(const Player* player, ItemBlockList& itemList);
+	// On an unrepresentable town, leave the output unchanged and refuse the whole snapshot.
+	[[nodiscard]] static bool collectInboxItems(const Player* player, ItemBlockList& itemList);
 	// Serializes an item list, expanding nested containers, into query_insert. Public alongside
 	// addRewardItems, which does the same job for the reward chest, so the persistence tests can
 	// drive a real save.

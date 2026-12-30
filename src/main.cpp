@@ -118,7 +118,7 @@ int main(int argc, const char** argv)
 
 	const int exitCode = startServer();
 	OutputMessagePool::drainPool();
-	if (exitCode != EXIT_SUCCESS) {
+	if (exitCode == EXIT_FAILURE) {
 		waitForInteractiveConsoleOnStartupFailure();
 	}
 	return exitCode;

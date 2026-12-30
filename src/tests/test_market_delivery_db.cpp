@@ -189,6 +189,30 @@ TEST_CASE(market_atomic_delivery_database_regressions)
 	initialize(buyer, BUYER, 2);
 
 	dispatch([&] {
+		// Isolate the representability boundary from the seller/buyer cases.
+		// An unsupported delivery stays pending without redirecting to town 0.
+		constexpr uint32_t boundaryId = 900003;
+		sql("INSERT INTO players (id,name,account_id,town_id,balance) VALUES "
+		    "(900003,'Boundary Inbox',1,1,10000)");
+		Player boundary(nullptr);
+		initialize(boundary, boundaryId, 1);
+		boundary.setName("Boundary Inbox");
+		sql(fmt::format("INSERT INTO market_delivery_pending "
+		               "(event_key,offer_id,player_id,depot_id,itemtype,amount,attributes,created_at) VALUES "
+		               "('root-100',990100,900003,100,{},1,'',1),('root-99',990099,900003,99,{},1,'',1)",
+		               static_cast<uint16_t>(ITEM_BAG), static_cast<uint16_t>(ITEM_BAG)));
+		CHECK(Market::processDeliveries(&boundary));
+		CHECK(inboxCount(boundaryId, 0) == 0 && inboxCount(boundaryId, 100) == 0);
+		CHECK(inboxCount(boundaryId, 99) == 1 && boundary.getInbox(99)->size() == 1);
+		CHECK(number("SELECT COUNT(*) AS value FROM market_delivery_pending WHERE event_key='root-100' "
+		             "AND state='pending' AND delivered_amount=0 AND retry_after>0") == 1);
+		CHECK(number("SELECT COUNT(*) AS value FROM market_delivery_pending WHERE event_key='root-99' "
+		             "AND state='applied' AND delivered_amount=1") == 1);
+		sql("UPDATE market_delivery_pending SET retry_after=0 WHERE event_key='root-100'");
+		CHECK(!Market::processDeliveries(&boundary));
+		CHECK(inboxCount(boundaryId, 99) == 1 && boundary.getInbox(100)->empty());
+		CHECK(boundary.getBankBalance() == 10000 && !g_saveManager.hasFailedRecovery(boundaryId));
+
 		// Reserve fractional coins without floor fallback. Known failure restores
 		// the original objects/parents and bank even at UINT64_MAX boundaries.
 		auto purse = Item::CreateItem(ITEM_BAG);
@@ -370,7 +394,7 @@ TEST_CASE(market_atomic_delivery_database_regressions)
 			sql(fmt::format("INSERT INTO player_save_async_pending(guid,query_index,query_text,created_at) VALUES({},{},{},1)",
 			    BUYER, i, Database::getInstance().escapeString(bookSnapshot->queries[i])));
 		}
-		g_saveManager.recoverPendingFlushes();
+		CHECK(g_saveManager.recoverPendingFlushes());
 		auto recoveredBook = Database::getInstance().storeQuery(fmt::format(
 		    "SELECT attributes FROM player_inboxitems WHERE player_id={} AND pid=2 ORDER BY sid LIMIT 1", BUYER));
 		CHECK(recoveredBook != nullptr);
@@ -389,7 +413,7 @@ TEST_CASE(market_atomic_delivery_database_regressions)
 		}
 		CHECK(!Market::isPlayerReady(&seller));
 		CHECK(!Market::processDeliveries(&seller));
-		g_saveManager.recoverPendingFlushes();
+		CHECK(g_saveManager.recoverPendingFlushes());
 		CHECK(Market::processDeliveries(&seller));
 		CHECK(pending(SELLER) == 0);
 		CHECK(inboxCount(SELLER, 1) == 10);

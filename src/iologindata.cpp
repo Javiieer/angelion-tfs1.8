@@ -25,6 +25,10 @@ extern Vocations g_vocations;
 
 namespace {
 
+// Direct depot and inbox parents share the column with container SIDs.
+// The writer starts SIDs at 101. The legacy reader reserves 0..99 for towns.
+constexpr uint32_t depotRootLimit = 100;
+
 std::string worldFilter(std::string_view alias = {})
 {
 	if (!g_game.isMultiWorldEnabled()) {
@@ -544,16 +548,23 @@ void IOLoginData::loadPlayerWorldData(Player* player)
 
 bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorldData)
 {
+	// A failed load leaves a partial object. Discard it rather than reusing or saving it.
+	if (!player || player->isLoading()) {
+		return false;
+	}
+	player->setLoading(true);
 	if (!result) {
 		return false;
 	}
-
-	player->setLoading(true);
 
 	Database& db = Database::getInstance();
 
 	uint32_t accno = result->getNumber<uint32_t>("account_id");
 	Account acc = loadAccount(accno);
+	if (!accno || acc.id != accno) {
+		LOG_ERROR("[IOLoginData] Cannot load player account.");
+		return false;
+	}
 
 	player->setGUID(result->getNumber<uint32_t>("id"));
 	if (g_game.isMultiWorldEnabled()) {
@@ -626,16 +637,9 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 		}
 	}
 
-	auto conditions = result->getString("conditions");
-	PropStream propStream;
-	propStream.init(conditions.data(), conditions.size());
-
-	Condition_ptr condition = Condition::createCondition(propStream);
-	while (condition) {
-		if (condition->unserialize(propStream)) {
-			player->storedConditionList.push_front(std::move(condition));
-		}
-		condition = Condition::createCondition(propStream);
+	if (!Condition::readPersistentList(result->getString("conditions"), player->storedConditionList)) {
+		LOG_ERROR("[IOLoginData] Incomplete or unsupported persistent conditions; player load rejected.");
+		return false; // keep isLoading set: no partial snapshot may replace the original row
 	}
 
 	if (!player->setVocation(result->getNumber<uint16_t>("vocation"))) {
@@ -752,8 +756,12 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 		loadPlayerGuild(player);
 	}
 
-	if ((result = db.storeQuery(fmt::format("SELECT `player_id`, `name` FROM `player_spells` WHERE `player_id` = {:d}",
-	                                        player->getGUID())))) {
+	if (!db.readCollection(fmt::format("SELECT `player_id`, `name` FROM `player_spells` WHERE `player_id` = {:d}",
+	        player->getGUID()), result)) {
+		LOG_ERROR("[IOLoginData] Failed to read player_spells. Discarding partial player.");
+		return false;
+	}
+	if (result) {
 		do {
 			player->learnedInstantSpellList.emplace_front(result->getString("name"));
 		} while (result->next());
@@ -805,9 +813,13 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 		ItemMap itemMap;
 		[[maybe_unused]] ItemMapGuard itemMapGuard{itemMap};
 
-		if ((result = db.storeQuery(fmt::format(
-		         "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_items` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
-		         player->getGUID())))) {
+		if (!db.readCollection(fmt::format(
+		        "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_items` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
+		        player->getGUID()), result)) {
+			LOG_ERROR("[IOLoginData] Failed to read player_items. Discarding partial player.");
+			return false;
+		}
+		if (result) {
 			loadItems(itemMap, result);
 
 			for (ItemMap::reverse_iterator it = itemMap.rbegin(), end = itemMap.rend(); it != end; ++it) {
@@ -837,14 +849,26 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 	}
 
 
+	// A failed attachment must leave the player loading, so a subsequent
+	// replacement save cannot turn an unresolved parent into a deletion.
+	const auto invalidParent = [player](const char* table, int32_t pid, uint32_t sid) {
+		LOG_ERROR(fmt::format("[IOLoginData] guid={} table={} unresolved parent pid={} sid={}. Load refused.",
+		                      player->getGUID(), table, pid, sid));
+		return false;
+	};
+
 	// load depot items
 	{
 		ItemMap itemMap;
 		[[maybe_unused]] ItemMapGuard itemMapGuard{itemMap};
 
-		if ((result = db.storeQuery(fmt::format(
-		         "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_depotitems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
-		         player->getGUID())))) {
+		if (!db.readCollection(fmt::format(
+		        "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_depotitems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
+		        player->getGUID()), result)) {
+			LOG_ERROR("[IOLoginData] Failed to read player_depotitems. Discarding partial player.");
+			return false;
+		}
+		if (result) {
 			loadItems(itemMap, result);
 
 			for (ItemMap::reverse_iterator it = itemMap.rbegin(), end = itemMap.rend(); it != end; ++it) {
@@ -854,33 +878,37 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 				}
 
 				int32_t pid = it->second.second;
-				if (pid >= 0 && pid < 100) {
-					transferLoadedItem(player->getDepotChest(pid, true), item);
-					continue;
-				}
-
-				if (pid < 0) {
-					int32_t depotTownId = ((-pid) - 1) / 20;
-					int32_t boxIndex = ((-pid) - 1) % 20;
-					if (boxIndex >= 0 && boxIndex < 17) {
-						DepotChest* chest = player->getDepotChest(depotTownId, true);
-						for (const auto& boxItem : chest->getItemList()) {
-							if (boxItem->getID() == static_cast<uint16_t>(ITEM_DEPOT_BOX_1 + boxIndex)) {
-								transferLoadedItem(boxItem->getContainer(), item);
-								break;
-							}
-						}
+				if (pid >= 0 && static_cast<uint32_t>(pid) < depotRootLimit) {
+					if (!transferLoadedItem(player->getDepotChest(pid, true), item)) {
+						return invalidParent("depot", pid, it->first);
 					}
 					continue;
 				}
 
-				ItemMap::const_iterator parentIt = itemMap.find(pid);
-				if (parentIt == itemMap.end() || !parentIt->second.first) {
+				if (pid < 0) {
+					const int32_t encoded = -1 - pid; // defined even for INT32_MIN
+					const int32_t boxIndex = encoded % 20;
+					Container* box = nullptr;
+					if (boxIndex < 17) {
+						DepotChest* chest = player->getDepotChest(encoded / 20, true);
+						for (const auto& boxItem : chest->getItemList()) {
+							if (boxItem->getID() == static_cast<uint16_t>(ITEM_DEPOT_BOX_1 + boxIndex)) {
+								box = boxItem->getContainer();
+								break;
+							}
+						}
+					}
+					if (!transferLoadedItem(box, item)) {
+						return invalidParent("depot", pid, it->first);
+					}
 					continue;
 				}
 
-				Container* container = parentIt->second.first->getContainer();
-				transferLoadedItem(container, item);
+				const auto parentIt = itemMap.find(pid);
+				if (pid <= static_cast<int32_t>(depotRootLimit) || parentIt == itemMap.end() ||
+				    !parentIt->second.first || !transferLoadedItem(parentIt->second.first->getContainer(), item)) {
+					return invalidParent("depot", pid, it->first);
+				}
 			}
 		}
 	}
@@ -890,9 +918,13 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 		ItemMap itemMap;
 		[[maybe_unused]] ItemMapGuard itemMapGuard{itemMap};
 
-		if ((result = db.storeQuery(fmt::format(
-		         "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_inboxitems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
-		         player->getGUID())))) {
+		if (!db.readCollection(fmt::format(
+		        "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_inboxitems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
+		        player->getGUID()), result)) {
+			LOG_ERROR("[IOLoginData] Failed to read player_inboxitems. Discarding partial player.");
+			return false;
+		}
+		if (result) {
 			loadItems(itemMap, result);
 
 			for (ItemMap::reverse_iterator it = itemMap.rbegin(), end = itemMap.rend(); it != end; ++it) {
@@ -902,10 +934,10 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 				}
 
 				int32_t pid = it->second.second;
-				if (pid >= 0 && pid < 100) {
+				if (pid >= 0 && static_cast<uint32_t>(pid) < depotRootLimit) {
 					DepotLocker* depotLocker = player->getDepotLocker(pid);
 					if (!depotLocker) {
-						continue;
+						return invalidParent("inbox", pid, it->first);
 					}
 
 					Item* inbox = nullptr;
@@ -917,17 +949,17 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 					}
 
 					Container* inboxContainer = inbox ? inbox->getContainer() : nullptr;
-					transferLoadedItem(inboxContainer, item);
+					if (!transferLoadedItem(inboxContainer, item)) {
+						return invalidParent("inbox", pid, it->first);
+					}
 					continue;
 				}
 
-				ItemMap::const_iterator parentIt = itemMap.find(pid);
-				if (parentIt == itemMap.end() || !parentIt->second.first) {
-					continue;
+				const auto parentIt = itemMap.find(pid);
+				if (pid <= static_cast<int32_t>(depotRootLimit) || parentIt == itemMap.end() ||
+				    !parentIt->second.first || !transferLoadedItem(parentIt->second.first->getContainer(), item)) {
+					return invalidParent("inbox", pid, it->first);
 				}
-
-				Container* container = parentIt->second.first->getContainer();
-				transferLoadedItem(container, item);
 			}
 		}
 	}
@@ -937,9 +969,13 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 		ItemMap itemMap;
 		[[maybe_unused]] ItemMapGuard itemMapGuard{itemMap};
 
-		if ((result = db.storeQuery(fmt::format(
-		         "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_storeinboxitems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
-		         player->getGUID())))) {
+		if (!db.readCollection(fmt::format(
+		        "SELECT `pid`, `sid`, `itemtype`, `count`, `attributes` FROM `player_storeinboxitems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
+		        player->getGUID()), result)) {
+			LOG_ERROR("[IOLoginData] Failed to read player_storeinboxitems. Discarding partial player.");
+			return false;
+		}
+		if (result) {
 			loadItems(itemMap, result);
 
 			for (ItemMap::reverse_iterator it = itemMap.rbegin(), end = itemMap.rend(); it != end; ++it) {
@@ -970,9 +1006,13 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 		ItemMap itemMap;
 		[[maybe_unused]] ItemMapGuard itemMapGuard{itemMap};
 
-		if ((result = db.storeQuery(fmt::format(
-		         "SELECT `sid`, `pid`, `itemtype`, `count`, `attributes` FROM `player_rewarditems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
-		         player->getGUID())))) {
+		if (!db.readCollection(fmt::format(
+		        "SELECT `sid`, `pid`, `itemtype`, `count`, `attributes` FROM `player_rewarditems` WHERE `player_id` = {:d} ORDER BY `sid` DESC",
+		        player->getGUID()), result)) {
+			LOG_ERROR("[IOLoginData] Failed to read player_rewarditems. Discarding partial player.");
+			return false;
+		}
+		if (result) {
 			loadItems(itemMap, result);
 
 			std::unordered_map<int64_t, std::shared_ptr<Item>> rewardContainers;
@@ -1028,8 +1068,11 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 	}
 
 	// load storage map
-	if ((result = db.storeQuery(
-	         fmt::format("SELECT `key`, `value` FROM `player_storage` WHERE `player_id` = {:d}", player->getGUID())))) {
+	if (!db.readCollection(fmt::format("SELECT `key`, `value` FROM `player_storage` WHERE `player_id` = {:d}", player->getGUID()), result)) {
+		LOG_ERROR("[IOLoginData] Failed to read player_storage. Discarding partial player.");
+		return false;
+	}
+	if (result) {
 		do {
 			player->loadStorageValue(result->getNumber<uint32_t>("key"), result->getNumber<int64_t>("value"));
 		} while (result->next());
@@ -1038,31 +1081,47 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 	// Bestiary and Bosstiary kills stay in the Player object while online. This mirrors
 	// the Crystal design and keeps database reads out of the creature death pipeline.
 	if (ConfigManager::getBoolean(ConfigManager::BESTIARY_SYSTEM_ENABLED)) {
-		if ((result = db.storeQuery(fmt::format(
-		         "SELECT `raceid`, `kills` FROM `player_bestiary_kills` WHERE `player_id` = {:d}", player->getGUID())))) {
+		if (!db.readCollection(fmt::format(
+		        "SELECT `raceid`, `kills` FROM `player_bestiary_kills` WHERE `player_id` = {:d}", player->getGUID()), result)) {
+			LOG_ERROR("[IOLoginData] Failed to read player_bestiary_kills. Discarding partial player.");
+			return false;
+		}
+		if (result) {
 			do {
 				player->setBestiaryKillCount(result->getNumber<uint16_t>("raceid"), result->getNumber<uint32_t>("kills"));
 			} while (result->next());
 		}
 		player->clearBestiaryDirty();
 
-		if ((result = db.storeQuery(fmt::format(
-		         "SELECT `points` FROM `player_bosstiary` WHERE `player_id` = {:d}", player->getGUID())))) {
+		if (!db.readCollection(fmt::format(
+		        "SELECT `points` FROM `player_bosstiary` WHERE `player_id` = {:d}", player->getGUID()), result)) {
+			LOG_ERROR("[IOLoginData] Failed to read player_bosstiary. Discarding partial player.");
+			return false;
+		}
+		if (result) {
 			player->bosstiaryPoints = result->getNumber<uint32_t>("points");
 		}
 	}
 
 	// load vip list
-	if ((result = db.storeQuery(fmt::format("SELECT `player_id` FROM `account_viplist` WHERE `account_id` = {:d}{:s}",
-	                                        player->getAccount(), worldFilter())))) {
+	if (!db.readCollection(fmt::format("SELECT `player_id` FROM `account_viplist` WHERE `account_id` = {:d}{:s}",
+	        player->getAccount(), worldFilter()), result)) {
+		LOG_ERROR("[IOLoginData] Failed to read account_viplist. Discarding partial player.");
+		return false;
+	}
+	if (result) {
 		do {
 			player->addVIPInternal(result->getNumber<uint32_t>("player_id"));
 		} while (result->next());
 	}
 
 	// load outfits & addons
-	if ((result = db.storeQuery(fmt::format(
-	         "SELECT `outfit_id`, `addons` FROM `player_outfits` WHERE `player_id` = {:d}", player->getGUID())))) {
+	if (!db.readCollection(fmt::format(
+	        "SELECT `outfit_id`, `addons` FROM `player_outfits` WHERE `player_id` = {:d}", player->getGUID()), result)) {
+		LOG_ERROR("[IOLoginData] Failed to read player_outfits. Discarding partial player.");
+		return false;
+	}
+	if (result) {
 		do {
 			player->addOutfit(result->getNumber<uint16_t>("outfit_id"),
 			                  static_cast<uint8_t>(result->getNumber<uint16_t>("addons")));
@@ -1070,8 +1129,11 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 	}
 
 	// load mounts
-	if ((result = db.storeQuery(
-	         fmt::format("SELECT `mount_id` FROM `player_mounts` WHERE `player_id` = {:d}", player->getGUID())))) {
+	if (!db.readCollection(fmt::format("SELECT `mount_id` FROM `player_mounts` WHERE `player_id` = {:d}", player->getGUID()), result)) {
+		LOG_ERROR("[IOLoginData] Failed to read player_mounts. Discarding partial player.");
+		return false;
+	}
+	if (result) {
 		do {
 			player->tameMount(result->getNumber<uint16_t>("mount_id"));
 		} while (result->next());
@@ -1085,8 +1147,9 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result, bool deferWorl
 	return true;
 }
 
-void IOLoginData::collectInboxItems(const Player* player, ItemBlockList& itemList)
+bool IOLoginData::collectInboxItems(const Player* player, ItemBlockList& itemList)
 {
+	ItemBlockList staged;
 	// Each town locker holds one inbox, and its contents are keyed by that locker's depot id so
 	// the loader can put them back under the right town.
 	//
@@ -1112,11 +1175,18 @@ void IOLoginData::collectInboxItems(const Player* player, ItemBlockList& itemLis
 
 			for (const auto& subItem : inbox->getItemList()) {
 				if (subItem) {
-					itemList.emplace_back(static_cast<int32_t>(depotId), subItem.get());
+					if (depotId >= depotRootLimit) {
+						LOG_ERROR(fmt::format("[IOLoginData] guid={} unsupported inbox root {}. Snapshot refused.",
+						                      player->getGUID(), depotId));
+						return false;
+					}
+					staged.emplace_back(static_cast<int32_t>(depotId), subItem.get());
 				}
 			}
 		}
 	}
+	itemList.splice(itemList.end(), staged);
+	return true;
 }
 
 bool IOLoginData::saveItems(const Player* player, const ItemBlockList& itemList, DBInsert& query_insert,
@@ -1227,7 +1297,7 @@ bool IOLoginData::addRewardItems(uint32_t playerId, const ItemBlockList& itemLis
 
 std::optional<IOLoginData::PlayerSaveSnapshot> IOLoginData::buildPlayerSave(Player* player)
 {
-	if (!player || Stash::isMutating(*player)) {
+	if (!player || player->isLoading() || Stash::isMutating(*player)) {
 		return std::nullopt;
 	}
 
@@ -1413,7 +1483,14 @@ bool IOLoginData::savePlayerQueries(Player* player, const Player::BestiaryDirtyS
 		query << "`lastip` = " << player->lastIP << ",";
 	}
 
-	query << "`conditions` = " << db.escapeString(propWriteStream.getStream()) << ',';
+	// Offline loads have not applied their stored conditions yet. An empty active
+	// list is not evidence of expiry. Preserve the original column until activation.
+	if (player->storedConditionList.empty()) {
+		query << "`conditions` = " << db.escapeString(propWriteStream.getStream()) << ',';
+	} else if (!propWriteStream.getStream().empty()) {
+		LOG_ERROR("[IOLoginData] Cannot merge active and pending conditions into one snapshot.");
+		return false;
+	}
 
 	if (g_game.getWorldType() != WORLD_TYPE_PVP_ENFORCED) {
 		int64_t skullTime = 0;
@@ -1542,13 +1619,6 @@ bool IOLoginData::savePlayerQueries(Player* player, const Player::BestiaryDirtyS
 
 	if (needsSave) {
 		AutoStat statDepot("savePlayer", "items_depot");
-		if (!db.executeQuery(
-		        fmt::format("DELETE FROM `player_depotitems` WHERE `player_id` = {:d}", player->getGUID()))) {
-			return false;
-		}
-
-		DBInsert depotQuery(
-		    "INSERT INTO `player_depotitems` (`player_id`, `pid`, `sid`, `itemtype`, `count`, `attributes`) VALUES ");
 		ItemBlockList itemList;
 
 		for (const auto& it : player->depotChests) {
@@ -1556,17 +1626,34 @@ bool IOLoginData::savePlayerQueries(Player* player, const Player::BestiaryDirtyS
 				if (item->getID() >= ITEM_DEPOT_BOX_1 && item->getID() <= ITEM_DEPOT_BOX_17) {
 					if (Container* box = item->getContainer()) {
 						int32_t boxIndex = item->getID() - ITEM_DEPOT_BOX_1;
-						int32_t specialPid = -static_cast<int32_t>(it.first * 20 + boxIndex + 1);
+						const int64_t specialPid = -1 - static_cast<int64_t>(it.first) * 20 - boxIndex;
 						for (const auto& subItem : box->getItemList()) {
-							itemList.emplace_back(specialPid, subItem.get());
+							if (specialPid < std::numeric_limits<int32_t>::min()) {
+								LOG_ERROR(fmt::format("[IOLoginData] guid={} depot box parent overflow for town {}. Snapshot refused.",
+								                      player->getGUID(), it.first));
+								return false;
+							}
+							itemList.emplace_back(static_cast<int32_t>(specialPid), subItem.get());
 						}
 					}
 					continue;
 				}
-				itemList.emplace_back(it.first, item.get());
+				if (it.first >= depotRootLimit) {
+					LOG_ERROR(fmt::format("[IOLoginData] guid={} unsupported depot root {}. Snapshot refused.",
+					                      player->getGUID(), it.first));
+					return false;
+				}
+				itemList.emplace_back(static_cast<int32_t>(it.first), item.get());
 			}
 		}
 
+		if (!db.executeQuery(
+		        fmt::format("DELETE FROM `player_depotitems` WHERE `player_id` = {:d}", player->getGUID()))) {
+			return false;
+		}
+
+		DBInsert depotQuery(
+		    "INSERT INTO `player_depotitems` (`player_id`, `pid`, `sid`, `itemtype`, `count`, `attributes`) VALUES ");
 		if (!saveItems(player, itemList, depotQuery, propWriteStream)) {
 			return false;
 		}
@@ -1575,14 +1662,16 @@ bool IOLoginData::savePlayerQueries(Player* player, const Player::BestiaryDirtyS
 	// save inbox items
 	{
 		AutoStat statInbox("savePlayer", "items_inbox");
+		ItemBlockList itemList;
+		if (!collectInboxItems(player, itemList)) {
+			return false;
+		}
 		if (!db.executeQuery(fmt::format("DELETE FROM `player_inboxitems` WHERE `player_id` = {:d}", player->getGUID()))) {
 			return false;
 		}
 
-	DBInsert inboxQuery(
+		DBInsert inboxQuery(
 		    "INSERT INTO `player_inboxitems` (`player_id`, `pid`, `sid`, `itemtype`, `count`, `attributes`) VALUES ");
-		ItemBlockList itemList;
-		collectInboxItems(player, itemList);
 
 		if (!saveItems(player, itemList, inboxQuery, propWriteStream)) {
 			return false;
@@ -1932,7 +2021,12 @@ bool IOLoginData::loadAutoLootConfig(Player* player)
 	Database& db = Database::getInstance();
 	std::ostringstream query;
 	query << "SELECT `config` FROM `player_autolootconfig` WHERE `player_id` = " << player->getGUID();
-	if (DBResult_ptr result = db.storeQuery(query.str())) {
+	DBResult_ptr result;
+	if (!db.readCollection(query.str(), result)) {
+		LOG_ERROR("[IOLoginData] Failed to read player_autolootconfig. Discarding partial player.");
+		return false;
+	}
+	if (result) {
 		unsigned long size;
 		std::string_view config = result->getStream("config", size);
 		PropStream propStream;

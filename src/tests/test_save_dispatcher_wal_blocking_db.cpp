@@ -27,6 +27,8 @@
 #include "../scriptmanager.h"
 #include "../tasks.h"
 #include "../thread_pool.h"
+#include "../world.h"
+#include "../otserv.h"
 #include "../vocation.h"
 #include "disposable_database.h"
 #include "test_support.h"
@@ -40,9 +42,19 @@
 #include <future>
 #include <iostream>
 #include <iterator>
+#include <memory>
 #include <latch>
 #include <random>
+#include <stdexcept>
+#include <string>
 #include <thread>
+#include <vector>
+
+#ifdef __linux__
+#include <cerrno>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 
 extern Game g_game;
 extern Vocations g_vocations;
@@ -61,10 +73,118 @@ struct TaskReactorTestAccess
 	}
 };
 
+// Only report the numeric generation. Never dump SQL text or the fingerprint.
+static std::string diagnosticGeneration(std::string_view header)
+{
+	if (header.empty()) { return "none"; }
+	if (header.front() == '\'') { header.remove_prefix(1); }
+	if (!header.starts_with("-- tfs-save:")) { return "invalid"; }
+	header.remove_prefix(std::string_view("-- tfs-save:").size());
+	const auto separator = header.find(':');
+	if (separator == std::string_view::npos || separator == 0 || separator > 20 ||
+	    header.find_first_not_of("0123456789") != separator) {
+		return "invalid";
+	}
+	return std::string(header.substr(0, separator));
+}
+
 struct SaveManagerTestAccess
 {
 	// The save cycle's per-player save (saveAll): ordered, not required to be durable now.
 	static bool orderedSave(Player& player) { return g_saveManager.schedulePlayerFlush(&player); }
+
+	// Capture during admission, before the dispatcher can erase ActiveFlush.
+	// The fixture drives the reactor manually on this thread. No callback,
+	// extra pump, blocking get or worker-side access to the manager's maps.
+	struct Watch
+	{
+		std::shared_future<SaveManager::FlushOutcome> completion;
+		std::shared_ptr<std::atomic<bool>> ack;
+		std::shared_ptr<const IOLoginData::PlayerSaveSnapshot> snapshot;
+		bool workerWal = false;
+
+		void capture(uint32_t guid)
+		{
+			const auto it = g_saveManager.activeFlushes.find(guid);
+			if (it == g_saveManager.activeFlushes.end()) { return; }
+			completion = it->second.completion;
+			ack = it->second.walCommitted;
+			snapshot = it->second.save;
+			workerWal = it->second.walOnWorker;
+		}
+
+		bool ready() const
+		{
+			return completion.valid() && completion.wait_for(std::chrono::milliseconds(0)) == std::future_status::ready;
+		}
+
+		std::string result() const
+		{
+			if (!completion.valid()) { return "missing"; }
+			if (!ready()) { return "waiting"; }
+			try {
+				const auto& outcome = completion.get();
+				using R = IOLoginData::FlushResult;
+				const char* name = "unknown";
+				switch (outcome.result) {
+					case R::Committed: name = "committed"; break;
+					case R::Failed: name = "failed"; break;
+					case R::Busy: name = "busy"; break;
+					case R::Indeterminate: name = "indeterminate"; break;
+				}
+				return fmt::format("{} wal_failed={}", name, outcome.walFailed);
+			} catch (...) {
+				return "exception";
+			}
+		}
+
+		void reportState(uint32_t guid, std::string_view stage, double elapsed) const
+		{
+			const auto& m = g_saveManager;
+			const auto active = m.activeFlushes.find(guid);
+			const auto held = m.retainedFailures.find(guid);
+			const char* source = "none";
+			if (held != m.retainedFailures.end()) {
+				using S = SaveManager::RecoverySource;
+				switch (held->second.source) {
+					case S::RamOnly: source = "ram"; break;
+					case S::FileVerified: source = "file-readback"; break;
+					case S::WalConfirmed: source = "wal"; break;
+				}
+			}
+			std::cerr << fmt::format(
+			    "[rowdiag] stage={} elapsed_ms={:.3f} pending={} in_flight={} successor={} active={} same_job={} "
+			    "quarantine={} retained={} retained_exact={} worker_wal={} generation={} ack={} outcome={}\n",
+			    stage, elapsed, m.hasPendingPlayerSave(guid), m.flushInFlight.contains(guid),
+			    m.pendingFlushes.contains(guid), active != m.activeFlushes.end(),
+			    active != m.activeFlushes.end() && active->second.save == snapshot, m.hasFailedRecovery(guid), source,
+			    held != m.retainedFailures.end() && snapshot && held->second.save.walHeader == snapshot->walHeader &&
+			        held->second.save.queries == snapshot->queries,
+			    workerWal, snapshot ? diagnosticGeneration(snapshot->walHeader) : "none",
+			    ack && ack->load(std::memory_order_acquire), result());
+		}
+
+		bool waitingForRow(uint32_t guid) const
+		{
+			const auto& m = g_saveManager;
+			auto it = m.activeFlushes.find(guid);
+			return it != m.activeFlushes.end() && it->second.save == snapshot && m.flushInFlight.contains(guid) &&
+			       !m.pendingFlushes.contains(guid) && !m.hasFailedRecovery(guid) && !m.retainedFailures.contains(guid) &&
+			       workerWal && snapshot && !snapshot->walHeader.empty() && ack && !ack->load(std::memory_order_acquire) &&
+			       completion.valid() && !ready();
+		}
+
+		void checkCommitted(uint32_t guid) const
+		{
+			// The worker posts its callback just before fulfilling the promise.
+			CHECK(completion.valid() && completion.wait_for(std::chrono::seconds(1)) == std::future_status::ready);
+			CHECK(completion.get().result == IOLoginData::FlushResult::Committed && !completion.get().walFailed);
+			CHECK(ack && ack->load(std::memory_order_acquire));
+			CHECK(!g_saveManager.activeFlushes.contains(guid) && !g_saveManager.retainedFailures.contains(guid));
+		}
+	};
+
+	static bool expireFinalDrain() { return g_saveManager.drainUntil(true, std::chrono::steady_clock::now()); }
 	static void preserveVolatile(std::string_view reason) { g_saveManager.preserveVolatileSnapshots(reason); }
 };
 
@@ -72,6 +192,52 @@ namespace {
 
 bool orderedSave(Player& player) { return SaveManagerTestAccess::orderedSave(player); }
 bool noWaitUnsupported = false;
+
+#ifdef __linux__
+// Re-exec only this test, on the same private fixture, with a distinct pid and
+// a fresh SQL connection. Never treat a connection error as ownership denial.
+int probeClaim(bool expectFree)
+{
+	alarm(5);
+	connectDisposableDatabase();
+	GameWorlds contender;
+	contender.setCurrentWorld(61013);
+	std::string error;
+	const bool acquired = contender.claimCurrentWorld(error);
+	if (acquired) {
+		return contender.releaseCurrentWorldClaim() && expectFree ? EXIT_SUCCESS : EXIT_FAILURE;
+	}
+	return !expectFree && error.find("is already running") != std::string::npos ? EXIT_SUCCESS : EXIT_FAILURE;
+}
+
+std::string_view cutMode;
+constexpr int CUT_EXIT = 85;
+
+void runFixtureProcess(char* mode, int expected)
+{
+	char self[] = "/proc/self/exe";
+	char* args[] = {self, mode, nullptr};
+	const pid_t child = fork();
+	if (child == 0) {
+		execve(self, args, environ);
+		_exit(127);
+	}
+	CHECK(child > 0);
+	int status = 0;
+	pid_t result;
+	do {
+		result = waitpid(child, &status, 0);
+	} while (result == -1 && errno == EINTR);
+	CHECK(result == child && WIFEXITED(status) && WEXITSTATUS(status) == expected);
+}
+
+void checkIndependentClaim(bool expectFree)
+{
+	char held[] = "--probe-held";
+	char available[] = "--probe-free";
+	runFixtureProcess(expectFree ? available : held, EXIT_SUCCESS);
+}
+#endif
 
 using Clock = std::chrono::steady_clock;
 using std::chrono::milliseconds;
@@ -86,6 +252,8 @@ constexpr uint32_t PLAYER_SHUTDOWN = 930016;
 constexpr uint32_t PLAYER_WAL_FAIL = 930017;
 constexpr uint32_t PLAYER_GAP = 930018;
 constexpr uint32_t PLAYER_VOLATILE = 930019;
+constexpr uint32_t PLAYER_PRE_WAL = 930020;
+constexpr uint32_t PLAYER_POST_WAL = 930021;
 constexpr uint32_t MASS_FIRST = 930100;
 constexpr uint32_t MASS_COUNT = 40;
 constexpr uint32_t STORAGE_KEY = 47101;
@@ -213,6 +381,43 @@ public:
 		}
 		return ok;
 	}
+	// One consistent, non-locking observation on a separate SQL session.
+	std::vector<std::string> readOne(const std::string& query)
+	{
+		if (mysql_query(handle, query.c_str()) != 0) {
+			throw std::runtime_error(fmt::format("rowdiag read failed errno={}", mysql_errno(handle)));
+		}
+		std::unique_ptr<MYSQL_RES, decltype(&mysql_free_result)> rows(mysql_store_result(handle), &mysql_free_result);
+		CHECK(rows && mysql_num_rows(rows.get()) == 1);
+		const auto row = mysql_fetch_row(rows.get());
+		CHECK(row != nullptr);
+		const auto sizes = mysql_fetch_lengths(rows.get());
+		CHECK(sizes != nullptr);
+		std::vector<std::string> result;
+		for (unsigned int i = 0; i < mysql_num_fields(rows.get()); ++i) {
+			CHECK(row[i] != nullptr);
+			result.emplace_back(row[i], sizes[i]);
+		}
+		return result;
+	}
+	uint64_t session() { return std::stoull(readOne("SELECT CONNECTION_ID()").at(0)); }
+
+	// Capture the server error before any result cleanup or rollback.
+	unsigned int probePlayer(uint32_t guid)
+	{
+		run("START TRANSACTION");
+		const auto sql = fmt::format("SELECT id FROM players WHERE id={} FOR UPDATE NOWAIT", guid);
+		const bool acquired = mysql_query(handle, sql.c_str()) == 0;
+		const auto error = acquired ? 0u : mysql_errno(handle);
+		bool found = false;
+		if (acquired) {
+			std::unique_ptr<MYSQL_RES, decltype(&mysql_free_result)> rows(mysql_store_result(handle), &mysql_free_result);
+			found = rows && mysql_num_rows(rows.get()) == 1;
+		}
+		run("ROLLBACK");
+		CHECK(acquired ? found : error != 0);
+		return error;
+	}
 	unsigned int lastErrno() { return mysql_errno(handle); }
 
 private:
@@ -238,6 +443,7 @@ public:
 	explicit RowLockHolder(uint32_t guid) :
 	    RowLockHolder(fmt::format("SELECT `id` FROM `players` WHERE `id`={} FOR UPDATE", guid))
 	{}
+	uint64_t session() { return connection.session(); }
 	~RowLockHolder()
 	{
 		try {
@@ -415,6 +621,79 @@ bool sameState(const PersistedState& a, const PersistedState& b)
 	return true;
 }
 
+// Separate the lock witness from the committed-state reader. Neither uses
+// the engine connection, drives the reactor or accesses a worker session.
+struct RowEvidence
+{
+	Connection witness, reader;
+	SaveManagerTestAccess::Watch job;
+	const Clock::time_point start = Clock::now();
+	const uint64_t witnessId = witness.session(), readerId = reader.session();
+	const uint64_t engineId = queryNumber("SELECT CONNECTION_ID() AS value");
+
+	RowEvidence()
+	{
+		CHECK(witnessId != readerId && witnessId != engineId && readerId != engineId);
+		witness.run("SET SESSION innodb_lock_wait_timeout=1");
+		reader.run("SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED");
+		reader.run("SET autocommit=1");
+	}
+
+	unsigned int probe(std::string_view stage)
+	{
+		const auto t = Clock::now();
+		const auto error = witness.probePlayer(PLAYER_ROW_LOCK);
+		std::cerr << fmt::format("[rowdiag] probe={} errno={} probe_ms={:.3f} elapsed_ms={:.3f}\n",
+		                         stage, error, msSince(t), msSince(start));
+		CHECK(witness.session() == witnessId);
+		return error;
+	}
+
+	static bool blocked(unsigned int error) { return error == 1205 || error == 3572; }
+
+	struct State
+	{
+		PersistedState player;
+		uint64_t storageRows;
+		uint64_t wal;
+	};
+
+	State observe(std::string_view stage)
+	{
+		const auto fields = reader.readOne(fmt::format(
+		    "SELECT CONNECTION_ID(),p.experience,p.balance,"
+		    "(SELECT COUNT(*) FROM player_storage WHERE player_id=p.id AND `key`={}),"
+		    "COALESCE((SELECT `value` FROM player_storage WHERE player_id=p.id AND `key`={}),0),"
+		    "COALESCE((SELECT SUM(`count`) FROM player_items WHERE player_id=p.id AND itemtype={}),0),"
+		    "(SELECT COUNT(*) FROM player_save_async_pending WHERE guid=p.id),"
+		    "COALESCE((SELECT query_text FROM player_save_async_pending WHERE guid=p.id AND query_index=0),'') "
+		    "FROM players p WHERE p.id={}", STORAGE_KEY, STORAGE_KEY, static_cast<uint32_t>(ITEM_GOLD_COIN), PLAYER_ROW_LOCK));
+		CHECK(fields.size() == 8 && std::stoull(fields[0]) == readerId);
+		const auto coins = std::stoull(fields[5]);
+		CHECK(coins <= UINT32_MAX);
+		const State state{{std::stoull(fields[1]), std::stoull(fields[2]), std::stoll(fields[4]),
+		                   static_cast<uint32_t>(coins)}, std::stoull(fields[3]), std::stoull(fields[6])};
+		const bool match = !fields[7].empty() && job.snapshot && job.snapshot->walHeader == "'" + fields[7] + "'";
+		std::cerr << fmt::format(
+		    "[rowdiag] sql={} elapsed_ms={:.3f} exp={} bank={} storage_rows={} storage={} coins={} "
+		    "wal_rows={} sql_generation={} header_match={}\n",
+		    stage, msSince(start), state.player.experience, state.player.bankBalance, state.storageRows,
+		    state.player.storage, state.player.coins, state.wal, diagnosticGeneration(fields[7]), match);
+		return state;
+	}
+
+	void trace(std::string_view stage) const { job.reportState(PLAYER_ROW_LOCK, stage, msSince(start)); }
+};
+
+// The test thread drives the reactor between polls. In the GCC 14.2 -O3
+// fixture the post-dispatch check reused a pre-dispatch lookup. Keep this
+// observation opaque to caller-side IPA, without pumping another reactor turn.
+// This is not a synchronization primitive. Only the reactor owner polls here.
+#if defined(__has_attribute)
+#if __has_attribute(noipa)
+[[gnu::noipa]]
+#endif
+#endif
 bool flushed(uint32_t guid) { return !g_saveManager.hasPendingPlayerSave(guid); }
 
 struct BarrierProbe
@@ -469,7 +748,8 @@ void seedCharacters()
 	execSql(fmt::format("INSERT IGNORE INTO `accounts` (`id`, `name`, `password`) VALUES ({}, 'walblock_acc', 'x')",
 	                    ACCOUNT_ID));
 	std::vector<uint32_t> guids{PLAYER_ROW_LOCK, PLAYER_OTHER,    PLAYER_SELF,    PLAYER_DURABLE,
-	                            PLAYER_CRASH,    PLAYER_SHUTDOWN, PLAYER_WAL_FAIL, PLAYER_GAP, PLAYER_VOLATILE};
+	                            PLAYER_CRASH,    PLAYER_SHUTDOWN, PLAYER_WAL_FAIL, PLAYER_GAP, PLAYER_VOLATILE,
+	                            PLAYER_PRE_WAL, PLAYER_POST_WAL};
 	for (uint32_t i = 0; i < MASS_COUNT; ++i) {
 		guids.push_back(MASS_FIRST + i);
 	}
@@ -503,7 +783,12 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 	town->setTemplePos(Position(100, 100, 7));
 	g_game.map.towns.addTown(1, town);
 
-	seedCharacters();
+#ifdef __linux__
+	if (cutMode.empty())
+#endif
+	{
+		seedCharacters();
+	}
 
 	g_dispatcher.start();
 	g_threadPool.start(WORKERS);
@@ -538,6 +823,59 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 		return;
 	}
 
+#ifdef __linux__
+	// Only a disposable database is allowed here. The parent starts two
+	// independent processes per boundary. No test reuses a crashed worker.
+	if (!cutMode.empty()) {
+		const bool before = cutMode.ends_with("-before");
+		const uint32_t guid = before ? PLAYER_PRE_WAL : PLAYER_POST_WAL;
+		if (cutMode.starts_with("--cut-")) {
+			WorkerGate blocked; // neither A nor B can be applied by a worker
+			auto player = makeOnlinePlayer(guid);
+			dispatch([&] {
+				mutate(*player, 1);
+				CHECK(g_saveManager.savePlayer(player.get())); // confirmed A
+			});
+			CHECK(walRows(guid) > 0);
+			std::unique_ptr<RowLockHolder> lock;
+			if (before) {
+				lock = std::make_unique<RowLockHolder>(guid);
+			}
+			dispatch([&] {
+				mutate(*player, 2);
+				const auto result = g_saveManager.savePlayerSyncResult(player.get(), true);
+				using R = SaveManager::SyncSaveResult;
+				CHECK(result == (before ? R::AwaitingWal : R::Queued));
+				CHECK(SaveManager::confirmed(result) == !before);
+			});
+			std::_Exit(CUT_EXIT); // no destructors, no drain, no emergency export
+		}
+		CHECK(walRows(guid) > 0);
+		PersistedState expected;
+		dispatch([&] {
+			CHECK(g_saveManager.recoverPendingFlushes());
+			CHECK(!g_saveManager.hasFailedRecovery(guid));
+			auto reference = makeOnlinePlayer(guid);
+			expected = mutate(*reference, 1);
+			if (!before) {
+				expected = mutate(*reference, 2);
+			}
+		});
+		CHECK(walRows(guid) == 0);
+		CHECK(sameState(expected, loadAsNewSession(guid)));
+		dispatch([&] { CHECK(g_saveManager.recoverPendingFlushes()); });
+		CHECK(sameState(expected, loadAsNewSession(guid)));
+		return;
+	}
+	char cutBefore[] = "--cut-before", replayBefore[] = "--replay-before";
+	char cutAfter[] = "--cut-after", replayAfter[] = "--replay-after";
+	runFixtureProcess(cutBefore, CUT_EXIT);
+	runFixtureProcess(replayBefore, EXIT_SUCCESS);
+	runFixtureProcess(cutAfter, CUT_EXIT);
+	runFixtureProcess(replayAfter, EXIT_SUCCESS);
+	std::cout << "[wal-blocking] pre/post WAL process exits and fresh replays passed\n";
+#endif
+
 	// 1. Another transaction holds the player's `players` row (the original
 	//    report: the WAL insert's foreign key waited for it on the dispatcher).
 	//    Other players keep saving meanwhile.
@@ -546,7 +884,16 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 		auto online = makeOnlinePlayer(PLAYER_ROW_LOCK);
 		auto other = makeOnlinePlayer(PLAYER_OTHER);
 		PersistedState expected, otherExpected;
+		RowEvidence evidence;
+		CHECK(evidence.probe("free-control") == 0);
+		const auto initial = evidence.observe("baseline");
+		CHECK(initial.wal == 0);
 		auto lock = std::make_unique<RowLockHolder>(PLAYER_ROW_LOCK);
+		const auto holderId = lock->session();
+		std::cerr << fmt::format("[rowdiag] engine={} holder={} witness={} reader={} requested_worker_wait_s={}\n",
+		                         evidence.engineId, holderId, evidence.witnessId, evidence.readerId, WORKER_LOCK_WAIT_SECONDS);
+		CHECK(holderId != evidence.engineId && holderId != evidence.readerId && holderId != evidence.witnessId);
+		CHECK(RowEvidence::blocked(evidence.probe("locked-before-save")));
 #ifdef TFS_SAVE_MANAGER_NOWAIT
 		// savePlayer() promises a durable WAL: with the row locked it refuses at
 		// once, writes and queues nothing, and does not quarantine.
@@ -563,18 +910,28 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 		dispatch([&] { CHECK(!g_saveManager.canSaveDurableNow(PLAYER_ROW_LOCK)); });
 		dispatch([&] { CHECK(g_saveManager.canSaveDurableNow(PLAYER_OTHER)); });
 #endif
+		evidence.trace("after-durable-busy");
+		const auto busy = evidence.observe("after-durable-busy");
+		CHECK(!g_saveManager.hasFailedRecovery(PLAYER_ROW_LOCK));
+		CHECK(busy.wal == 0 && busy.storageRows == initial.storageRows && sameState(initial.player, busy.player));
+		CHECK(RowEvidence::blocked(evidence.probe("locked-before-ordered")));
+
 		// The save cycle's save is ordered: queued now, written by a worker.
 		bool queued = false;
 		const double saveMs = timedDispatch([&] {
 			expected = mutate(*online, 1);
 			queued = orderedSave(*online);
+			evidence.job.capture(PLAYER_ROW_LOCK);
 		});
 		report("save cycle save, row locked by another transaction", saveMs);
+		evidence.trace("admitted");
+		const auto admitted = evidence.observe("admitted");
 		CHECK(queued);
 		CHECK(saveMs < DISPATCHER_BUDGET.count());
 		CHECK(!g_saveManager.hasFailedRecovery(PLAYER_ROW_LOCK));
 
 		const double latency = worstDispatcherLatency(milliseconds(400));
+		evidence.trace("after-latency-window");
 		report("worst dispatcher task latency while the row stays locked", latency);
 		CHECK(latency < DISPATCHER_BUDGET.count());
 
@@ -586,14 +943,289 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 		CHECK(walRows(PLAYER_OTHER) > 0 || flushed(PLAYER_OTHER));
 		CHECK(otherMs < DISPATCHER_BUDGET.count());
 		CHECK(pumpUntil([] { return flushed(PLAYER_OTHER); }, milliseconds(5000)));
+		evidence.trace("before-other-reload");
 		CHECK(sameState(otherExpected, loadAsNewSession(PLAYER_OTHER)));
+		evidence.trace("after-other-reload");
+		const auto beforeRelease = evidence.observe("pre-check");
+		const auto currentHolder = lock->session();
+		std::cerr << fmt::format("[rowdiag] current_holder={} original_holder={}\n", currentHolder, holderId);
+		const auto conflict = evidence.probe("pre-check");
+		evidence.trace("pre-check");
 		CHECK(!flushed(PLAYER_ROW_LOCK)); // still waiting for its row, on a worker
+
+		CHECK(currentHolder == holderId);
+		CHECK(RowEvidence::blocked(conflict));
+		CHECK(evidence.job.waitingForRow(PLAYER_ROW_LOCK));
+		CHECK(admitted.wal == 0 && admitted.storageRows == initial.storageRows && sameState(initial.player, admitted.player));
+		CHECK(beforeRelease.wal == 0 && beforeRelease.storageRows == initial.storageRows &&
+		      sameState(initial.player, beforeRelease.player));
 
 		lock->release();
 		CHECK(pumpUntil([] { return flushed(PLAYER_ROW_LOCK); }, milliseconds(10000)));
+		evidence.trace("released-and-pumped");
+		const auto persisted = evidence.observe("released-and-pumped");
+		evidence.job.checkCommitted(PLAYER_ROW_LOCK);
+		evidence.trace("commit-checked");
+		CHECK(evidence.probe("free-after-commit") == 0);
+		CHECK(persisted.wal == 0 && persisted.storageRows == 1 && sameState(expected, persisted.player));
 		CHECK(!g_saveManager.hasFailedRecovery(PLAYER_ROW_LOCK));
 		CHECK(walRows(PLAYER_ROW_LOCK) == 0);
 		CHECK(sameState(expected, loadAsNewSession(PLAYER_ROW_LOCK)));
+	}
+
+	// Additional diagnostic only. Runs in the parent after the original row-lock
+	// assertion and before the self-lock case. Never advances the reactor in a poll.
+	{
+		constexpr uint32_t id = 930022;
+		const auto driver = std::this_thread::get_id();
+		const auto started = Clock::now();
+		uint32_t seq = 0;
+		uint32_t epoch = 0; // fixture session ordinal, not an engine or DB generation
+		TestConnection reader, witness;
+		auto holder = std::make_unique<TestConnection>();
+		const auto engineId = queryNumber("SELECT CONNECTION_ID() AS value");
+		const auto connectionEpoch = Database::getInstance().connectionGeneration();
+		auto holderId = holder->session();
+		const auto readerId = reader.session(), witnessId = witness.session();
+		CHECK(holderId != readerId && holderId != witnessId && readerId != witnessId);
+		CHECK(engineId != holderId && engineId != readerId && engineId != witnessId);
+		reader.run("SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED");
+		reader.run("SET autocommit=1");
+		witness.run("SET SESSION innodb_lock_wait_timeout=1");
+		holder->run("SET SESSION innodb_lock_wait_timeout=2");
+		const auto mark = [&](std::string_view stage, const std::string& detail) {
+			CHECK(std::this_thread::get_id() == driver);
+			const auto us = std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - started).count();
+			std::cerr << fmt::format("[handoff] seq={} us={} guid={} epoch={} owner={} stage={} {}\n",
+			                         ++seq, us, id, epoch, g_dispatcher.isDispatcherThread(), stage, detail) << std::flush;
+		};
+		mark("sessions", fmt::format("engine={} db_epoch={} holder={} reader={} witness={}",
+		                             engineId, connectionEpoch, holderId, readerId, witnessId));
+		auto identities = [&] {
+			CHECK(holder->session() == holderId && reader.session() == readerId && witness.session() == witnessId);
+			CHECK(queryNumber("SELECT CONNECTION_ID() AS value") == engineId);
+			CHECK(Database::getInstance().connectionGeneration() == connectionEpoch);
+		};
+		struct Image {
+			Position pos;
+			PersistedState values;
+		};
+		const auto describe = [](const Image& v) {
+			return fmt::format("{},{},{}/{}/{}/{}/{}", v.pos.getX(), v.pos.getY(), v.pos.getZ(),
+			                   v.values.experience, v.values.bankBalance, v.values.storage, v.values.coins);
+		};
+		const auto memory = [](Player& p) {
+			return Image{p.getLoginPosition(), {p.getExperience(), p.getBankBalance(),
+			             p.getStorageValue(STORAGE_KEY).value_or(0), p.getItemTypeCount(ITEM_GOLD_COIN)}};
+		};
+		auto compare = [&](std::string_view stage, const Image& expected, const Image& seen) {
+			mark(stage, fmt::format("expected={} actual={}", describe(expected), describe(seen)));
+			CHECK(expected.pos == seen.pos && sameState(expected.values, seen.values));
+		};
+		auto verifySql = [&](std::string_view stage, const Image& expected) {
+			const auto row = reader.readOne(fmt::format(
+			    "SELECT CONNECTION_ID(),posx,posy,posz,experience,balance,"
+			    "COALESCE((SELECT `value` FROM player_storage WHERE player_id=p.id AND `key`={}),0),"
+			    "COALESCE((SELECT SUM(`count`) FROM player_items WHERE player_id=p.id AND itemtype={}),0),"
+			    "(SELECT COUNT(*) FROM player_save_async_pending WHERE guid=p.id) FROM players p WHERE id={}",
+			    STORAGE_KEY, static_cast<uint32_t>(ITEM_GOLD_COIN), id));
+			CHECK(row.size() == 9 && std::stoull(row[0]) == readerId);
+			const auto seen = fmt::format("{},{},{}/{}/{}/{}/{}", row[1],row[2],row[3],row[4],row[5],row[6],row[7]);
+			mark(stage, fmt::format("reader={} expected={} actual={} wal={}", row[0], describe(expected), seen, row[8]));
+			CHECK(seen == describe(expected) && row[8] == "0");
+		};
+		auto lockCheck = [&](std::string_view stage, bool blocked) {
+			const auto error = witness.probePlayer(id);
+			mark(stage, fmt::format("witness={} holder={} errno={}", witnessId, holderId, error));
+			CHECK(blocked ? RowEvidence::blocked(error) : error == 0);
+			identities();
+		};
+		execSql(fmt::format("INSERT INTO players (id,name,account_id,town_id,conditions,posx,posy,posz,experience,balance) "
+		                    "VALUES ({},'HandoffTest',{},1,'',111,112,7,0,123)", id, ACCOUNT_ID));
+		Image prior{Position(111,112,7), {0,123,0,0}};
+		verifySql("seed", prior);
+		// Separate positive witness for rollback. The worker is not admitted yet.
+		holder->run("START TRANSACTION");
+		holder->run(fmt::format("UPDATE players SET posx=555 WHERE id={}", id));
+		const auto own = holder->readOne(fmt::format("SELECT posx FROM players WHERE id={} FOR UPDATE", id));
+		mark("private-write", fmt::format("holder={} expected_x=555 actual_x={}", holderId, own.at(0)));
+		CHECK(own.at(0) == "555");
+		lockCheck("private-locked", true);
+		verifySql("private-hidden", prior);
+		holder->run("ROLLBACK");
+		lockCheck("rollback-free", false);
+		verifySql("rollback-checked", prior);
+		std::string previousGeneration;
+		uint32_t previousRuntime = 0;
+		for (epoch = 1; epoch <= 2; ++epoch) {
+			// Distinct connections prevent an old lock-graph entry being
+			// mistaken for this epoch's holder on a cached MariaDB read.
+			const auto oldHolder = holderId;
+			holder = std::make_unique<TestConnection>();
+			holderId = holder->session();
+			CHECK(holderId != oldHolder && holderId != readerId && holderId != witnessId && holderId != engineId);
+			holder->run("SET SESSION innodb_lock_wait_timeout=2");
+			mark("epoch-open", fmt::format("holder={} engine={} db_epoch={}", holderId, engineId, connectionEpoch));
+			auto session = std::make_shared<Player>(nullptr);
+			SaveManagerTestAccess::Watch job;
+			Image target{};
+			std::string generation;
+			const auto observePending = [&](std::string_view stage, bool expected) {
+				CHECK(g_dispatcher.isDispatcherThread());
+				const bool direct = g_saveManager.hasPendingPlayerSave(id);
+				const bool opaque = !flushed(id);
+				mark(stage, fmt::format("expected={} direct={} opaque={} quarantine={} generation={}",
+				                        expected, direct, opaque, g_saveManager.hasFailedRecovery(id), generation));
+				CHECK(direct == expected && opaque == expected && !g_saveManager.hasFailedRecovery(id));
+			};
+			dispatch([&] {
+				CHECK(IOLoginData::loadPlayerById(session.get(), id));
+				session->setID();
+				CHECK(session->getGUID() == id && session->getID() != previousRuntime);
+				previousRuntime = session->getID();
+				compare("new-owner", prior, memory(*session));
+				observePending("idle", false);
+			});
+			holder->run("START TRANSACTION");
+			holder->run(fmt::format("SELECT id FROM players WHERE id={} FOR UPDATE", id));
+			lockCheck("locked", true);
+			dispatch([&] {
+				const Position selected(200 + epoch, 300 + epoch, 7);
+				session->setLoginPosition(selected);
+				target = Image{selected, mutate(*session, 10 + epoch)};
+				mark("submit", fmt::format("runtime={} target={}", session->getID(), describe(target)));
+				CHECK(orderedSave(*session));
+				job.capture(id);
+				CHECK(job.snapshot && job.completion.valid() && job.ack);
+				generation = diagnosticGeneration(job.snapshot->walHeader);
+				mark("admitted", fmt::format("generation={} worker_wal={}", generation, job.workerWal));
+				CHECK(generation != "none" && generation != "invalid" && !generation.empty());
+				CHECK(previousGeneration.empty() || std::stoull(generation) > std::stoull(previousGeneration));
+				previousGeneration = generation;
+				// This later RAM-only edit must never leak into the admitted snapshot.
+				session->setLoginPosition(Position(410 + epoch, 420 + epoch, 6));
+				session->setBankBalance(70000 + epoch);
+				mark("ram-only", fmt::format("runtime={} actual={}", session->getID(), describe(memory(*session))));
+			});
+			std::weak_ptr<Player> retired = session;
+			session.reset();
+			mark("retired", fmt::format("expired={}", retired.expired()));
+			CHECK(retired.expired());
+			const auto* graph = std::getenv("TFS_TEST_HANDOFF_LOCK_GRAPH");
+			if (graph && std::string_view(graph) == "1") {
+				// Disposable MariaDB only. Scope the wait to this fixture's holder.
+				const auto request = fmt::format("SELECT `id` FROM `players` WHERE `id`={} FOR UPDATE", id);
+				const auto lookup = fmt::format(
+				    "SELECT COUNT(*),COALESCE(MIN(ID),0) FROM information_schema.PROCESSLIST "
+				    "WHERE DB=DATABASE() AND ID NOT IN ({},{},{},{}) AND BINARY INFO=BINARY '{}'",
+				    engineId, holderId, readerId, witnessId, request);
+				bool sampled = false;
+				const auto graphStart = Clock::now();
+				const auto deadline = graphStart + milliseconds(2000);
+				uint32_t polls = 0;
+				uint64_t waiter = 0;
+				do {
+					++polls;
+					const auto row = reader.readOne(fmt::format(
+					    "SELECT COUNT(DISTINCT r.trx_mysql_thread_id),COALESCE(MIN(r.trx_mysql_thread_id),0) "
+					    "FROM information_schema.INNODB_LOCK_WAITS w "
+					    "JOIN information_schema.INNODB_TRX r ON r.trx_id=w.requesting_trx_id "
+					    "JOIN information_schema.INNODB_TRX b ON b.trx_id=w.blocking_trx_id "
+					    "WHERE b.trx_mysql_thread_id={} AND r.trx_mysql_thread_id<>{}", holderId, witnessId));
+					CHECK(row.at(0) == "0" || row.at(0) == "1");
+					waiter = std::stoull(row.at(1));
+					// One independent mid-window request sample on slow paths. Never counts as an edge.
+					if (!waiter && !sampled && Clock::now() - graphStart >= milliseconds(500) && Clock::now() < deadline) {
+						sampled = true;
+						const auto sample = reader.readOne(lookup);
+						std::cerr << fmt::format(
+						    "[waitdiag] epoch={} generation={} holder={} stage=mid elapsed_us={} matches={} candidate={}\n",
+						    epoch, generation, holderId,
+						    std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - graphStart).count(),
+						    sample.at(0), sample.at(1)) << std::flush;
+					}
+					if (!waiter) {
+						// MariaDB 10.11/11.4 trx0i_s.cc requires >100 ms idle since the last
+						// shared cache read. Keep the first poll immediate and the same deadline.
+						std::this_thread::sleep_until(std::min(deadline, Clock::now() + milliseconds(150)));
+					}
+				} while (!waiter && Clock::now() < deadline);
+				const auto graphEnd = Clock::now();
+				mark("wait-edge", fmt::format("waiter={} holder={}", waiter, holderId));
+				// Freeze the original verdict. No extra graph poll, dispatcher pump or unlock.
+				// The worker uses the quoted statement without NOWAIT. The other fixture sessions are excluded.
+				// Compare on the server. Never print INFO, trx_query, lock_data or identities of unrelated sessions.
+				auto traceGraph = [&](std::string_view stage, const std::string& detail) {
+					std::cerr << fmt::format(
+					    "[waitdiag] seq={} us={} guid={} epoch={} generation={} holder={} reader={} stage={} {}\n",
+					    seq, std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - started).count(),
+					    id, epoch, generation, holderId, readerId, stage, detail) << std::flush;
+				};
+				traceGraph("frozen", fmt::format("polls={} elapsed_us={} waiter={} worker_wal={} ack={} result={}",
+				    polls, std::chrono::duration_cast<std::chrono::microseconds>(graphEnd - graphStart).count(),
+				    waiter, job.workerWal, job.ack->load(std::memory_order_acquire), job.result()));
+				const auto matches = reader.readOne(lookup);
+				const auto candidate = std::stoull(matches.at(1));
+				traceGraph("request", fmt::format("matches={} candidate={}", matches.at(0), candidate));
+				const auto trx = reader.readOne(fmt::format(
+				    "SELECT COALESCE(MAX(IF(trx_mysql_thread_id={} AND trx_mysql_thread_id<>0,trx_id,NULL)),'0'),"
+				    "COALESCE(MAX(IF(trx_mysql_thread_id={} AND trx_mysql_thread_id<>0,trx_id,NULL)),'0'),"
+				    "COUNT(IF(trx_mysql_thread_id={} AND trx_mysql_thread_id<>0 AND trx_state='LOCK WAIT',1,NULL)),"
+				    "COUNT(IF(trx_mysql_thread_id={} AND trx_mysql_thread_id<>0 AND trx_requested_lock_id IS NOT NULL,1,NULL)),"
+				    "COUNT(IF(trx_mysql_thread_id<>0 AND BINARY trx_query=BINARY '{}',1,NULL)) FROM information_schema.INNODB_TRX",
+				    holderId, candidate, candidate, candidate, request));
+				traceGraph("transactions", fmt::format("holder_trx={} request_trx={} waiting={} requested={} exact={}",
+				    trx.at(0), trx.at(1), trx.at(2), trx.at(3), trx.at(4)));
+				const auto edges = reader.readOne(fmt::format(
+				    "SELECT COUNT(*),COUNT(IF(blocking_trx_id='{}',1,NULL)),"
+				    "COUNT(IF(blocking_trx_id='{}' AND requesting_trx_id='{}',1,NULL)) "
+				    "FROM information_schema.INNODB_LOCK_WAITS",
+				    std::stoull(trx.at(0)), std::stoull(trx.at(0)), std::stoull(trx.at(1))));
+				traceGraph("raw", fmt::format("total={} by_holder={} pair={} ack={} result={}",
+				    edges.at(0), edges.at(1), edges.at(2), job.ack->load(std::memory_order_acquire), job.result()));
+				if (!waiter) {
+					const auto error = witness.probePlayer(id);
+					traceGraph("failed-check", fmt::format("witness={} errno={} holder_now={} reader_now={}",
+					    witnessId, error, holder->session(), reader.session()));
+				}
+				CHECK(waiter && waiter != engineId && waiter != holderId && waiter != readerId && waiter != witnessId);
+				CHECK(graphEnd <= deadline && matches.at(0) == "1" && candidate == waiter);
+			} else {
+				mark("wait-edge", "waiter=unobserved");
+			}
+			lockCheck("pre-release", true);
+			verifySql("old-only", prior);
+			dispatch([&] {
+				observePending("before-release", true);
+				job.reportState(id, "handoff-before-release", msSince(started));
+				CHECK(job.waitingForRow(id));
+			});
+			mark("release-start", fmt::format("holder={} generation={}", holderId, generation));
+			holder->run("ROLLBACK");
+			mark("release-return", fmt::format("holder={}", holderId));
+			// The driver does not run the reactor between release and the future.
+			// The worker queues its callback before fulfilling this shared future.
+			const auto ready = job.completion.wait_for(milliseconds(10000)) == std::future_status::ready;
+			mark("future", fmt::format("ready={} ack={} generation={} result={}", ready,
+			     job.ack->load(std::memory_order_acquire), generation, job.result()));
+			CHECK(ready && job.ack->load(std::memory_order_acquire));
+			CHECK(job.result() == "committed wal_failed=false");
+			verifySql("before-callback-pump", target);
+			lockCheck("free-after-worker", false);
+			// The marker is queued after the worker's callback. No direct reads of
+			// manager containers outside the dispatcher in this added scenario.
+			dispatch([&] {
+				observePending("owner-after-pump", false);
+				job.checkCommitted(id);
+				job.reportState(id, "handoff-after-pump", msSince(started));
+				Player fresh(nullptr);
+				CHECK(IOLoginData::loadPlayerById(&fresh, id) && fresh.getGUID() == id);
+				compare("reloaded", target, memory(fresh));
+			});
+			verifySql("committed", target);
+			prior = target;
+		}
+		std::cerr << "[handoff] complete epochs=2\n";
 	}
 
 	// 2. The player's own flush is in flight and holds its `players` row while it
@@ -650,7 +1282,8 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 			logout = g_saveManager.savePlayerSyncResult(online.get(), true);
 		});
 		report("logout save behind the in-flight flush", logoutMs);
-		CHECK(logout == SaveManager::SyncSaveResult::Queued);
+		CHECK(logout == SaveManager::SyncSaveResult::AwaitingWal);
+		CHECK(!SaveManager::confirmed(logout));
 		CHECK(logoutMs < DISPATCHER_BUDGET.count());
 #endif
 
@@ -697,7 +1330,8 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 			relogin.attach(PLAYER_DURABLE);
 		});
 		report("logout save, row locked", logoutMs);
-		CHECK(logout == SaveManager::SyncSaveResult::Queued);
+		CHECK(logout == SaveManager::SyncSaveResult::AwaitingWal);
+		CHECK(!SaveManager::confirmed(logout));
 		CHECK(logoutMs < DISPATCHER_BUDGET.count());
 		online.reset(); // the session is gone; the snapshot is self-contained
 
@@ -816,7 +1450,7 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 		lock->release();
 		dispatch([&] {
 			SaveManager restarted;
-			restarted.recoverPendingFlushes();
+			CHECK(restarted.recoverPendingFlushes());
 			CHECK(!restarted.hasFailedRecovery(PLAYER_CRASH));
 		});
 		CHECK(sameState(committed, loadAsNewSession(PLAYER_CRASH)));
@@ -1120,7 +1754,19 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 		rowLock->release(); // the worker commits the WAL, then waits for the storage row
 		CHECK(pumpUntil([] { return walRows(PLAYER_SELF) > 0; }, milliseconds(10000)));
 		CHECK(!flushed(PLAYER_SELF));
-		dispatch([&] { SaveManagerTestAccess::preserveVolatile("test-shutdown-timeout"); });
+		GameWorlds owner, contender;
+		owner.setCurrentWorld(61013);
+		contender.setCurrentWorld(61013);
+		std::string error;
+		CHECK(owner.claimCurrentWorld(error));
+		bool drained = true;
+		dispatch([&] { drained = SaveManagerTestAccess::expireFinalDrain(); });
+		CHECK(!drained);
+		CHECK(!owner.releaseCurrentWorldClaim());
+		CHECK(!contender.claimCurrentWorld(error));
+#ifdef __linux__
+		checkIndependentClaim(false);
+#endif
 		CHECK(!g_saveManager.hasFailedRecovery(PLAYER_SELF));
 		CHECK(!std::filesystem::exists(emergency));
 		childLock->release();
@@ -1128,16 +1774,38 @@ TEST_CASE(row_locks_never_stall_the_dispatcher_during_saves)
 		CHECK(!g_saveManager.hasFailedRecovery(PLAYER_SELF));
 		CHECK(walRows(PLAYER_SELF) == 0);
 		CHECK(sameState(expected, loadAsNewSession(PLAYER_SELF)));
+		CHECK(!contender.claimCurrentWorld(error));
+		g_threadPool.shutdown();
+		CHECK(owner.releaseCurrentWorldClaim());
+#ifdef __linux__
+		checkIndependentClaim(true);
+#endif
+		CHECK(serverExitCode(true, drained) == 2); // join cannot repair the earlier timeout
+		CHECK(contender.claimCurrentWorld(error));
+		CHECK(contender.releaseCurrentWorldClaim());
 	}
 #endif
 }
 
-int main()
+int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv)
 {
 	if (!std::getenv("TFS_TEST_DB_NAME")) {
 		std::cout << "[SKIP] TFS_TEST_DB_NAME is required for the real MySQL dispatcher blocking tests\n";
 		return 77;
 	}
+#ifdef __linux__
+	if (argc == 2 && (std::string_view(argv[1]) == "--probe-held" || std::string_view(argv[1]) == "--probe-free")) {
+		return probeClaim(std::string_view(argv[1]) == "--probe-free");
+	}
+	if (argc == 2) {
+		cutMode = argv[1];
+		if (cutMode != "--cut-before" && cutMode != "--cut-after" &&
+		    cutMode != "--replay-before" && cutMode != "--replay-after") {
+			return EXIT_FAILURE;
+		}
+		alarm(45);
+	}
+#endif
 	const int result = tfs::tests::run();
 	return noWaitUnsupported && result == 0 ? 77 : result;
 }

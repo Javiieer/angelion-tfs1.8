@@ -66,8 +66,8 @@ bool GlobalEvents::registerLuaEvent(GlobalEvent* event)
 }
 
 void GlobalEvents::startup() const { execute(GLOBALEVENT_STARTUP); }
-void GlobalEvents::shutdown() const { execute(GLOBALEVENT_SHUTDOWN); }
-void GlobalEvents::save() const { execute(GLOBALEVENT_SAVE); }
+bool GlobalEvents::shutdown() const { return execute(GLOBALEVENT_SHUTDOWN); }
+bool GlobalEvents::save() const { return execute(GLOBALEVENT_SAVE); }
 void GlobalEvents::periodChange(LightState_t period) const
 {
 	for (const auto& it : serverMap) {
@@ -158,14 +158,19 @@ void GlobalEvents::think()
     }
 }
 
-void GlobalEvents::execute(GlobalEvent_t type) const
+bool GlobalEvents::execute(GlobalEvent_t type) const
 {
+	bool ok = true;
 	for (const auto& it : serverMap) {
 		const GlobalEvent& globalEvent = it.second;
 		if (globalEvent.getEventType() == type) {
-			globalEvent.executeEvent();
+			if (!globalEvent.executeEvent() && type != GLOBALEVENT_STARTUP) {
+				ok = false;
+				LOG_ERROR("[GlobalEvents] Event failed: {}", globalEvent.getName());
+			}
 		}
 	}
+	return ok;
 }
 
 GlobalEventMap GlobalEvents::getEventMap(GlobalEvent_t type)
@@ -253,7 +258,8 @@ bool GlobalEvent::executeEvent() const
 		params = 1;
 	}
 
-	return scriptInterface->callFunction(params);
+	// Legacy save/shutdown scripts may omit a return value.
+	return scriptInterface->callFunction(params, eventType == GLOBALEVENT_SAVE || eventType == GLOBALEVENT_SHUTDOWN);
 }
 
 bool GlobalEvent::executePeriodChange(LightState_t period) const

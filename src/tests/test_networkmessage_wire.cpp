@@ -2,6 +2,7 @@
 
 #include "../benchs/small_packet_probe.h"
 #include "../networkmessage.h"
+#include "../protocol_stats.h"
 #include "../outputmessage.h"
 #include "../protocol.h"
 #include "../protocolgame.h"
@@ -432,6 +433,30 @@ TEST_CASE(cipsoft_single_message_limit_enforced_by_protocol_and_protocolgame)
 	g_reactor.runLoop();
 	if (failure) std::rethrow_exception(failure);
 	CHECK(verified);
+}
+
+TEST_CASE(stats_clamp_before_narrowing_without_changing_packet_width)
+{
+	for (uint64_t experience : {0ULL, 42ULL, 2147483647ULL, 2147483648ULL, 4294967296ULL, 18446744073709551615ULL}) {
+		for (uint32_t level : {0u, 42u, 65535u, 65536u, 4294967295u}) {
+			for (uint16_t skill : {0, 42, 255, 256, 65535}) {
+				NetworkMessage msg;
+				const auto offset = msg.getBufferPosition();
+				protocol_stats::addProgress(msg, experience, level);
+				protocol_stats::addClassicSkill(msg, skill);
+				msg.addByte(73);
+				CHECK(msg.getLength() == 8);
+				const auto* data = msg.getBuffer() + offset;
+				const uint64_t exp = experience > 2147483647 ? 2147483647 : experience;
+				const uint32_t lvl = level > 65535 ? 65535 : level;
+				for (int i = 0; i < 4; ++i) {
+					CHECK(data[i] == ((exp >> (8 * i)) & 0xFF));
+				}
+				CHECK(data[4] == (lvl & 0xFF) && data[5] == (lvl >> 8));
+				CHECK(data[6] == (skill > 255 ? 255 : skill) && data[7] == 73);
+			}
+		}
+	}
 }
 
 TFS_TEST_MAIN()

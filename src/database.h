@@ -89,9 +89,13 @@ public:
 	 *
 	 * Executes query which generates results (mostly SELECT).
 	 *
-	 * @return results object (nullptr on error)
+	 * @return results object (nullptr on error or no rows)
 	 */
 	DBResult_ptr storeQuery(std::string_view query);
+
+	// For replacement saves: an empty collection is valid, a failed read is not.
+	// Returns false on any query/fetch failure. On success rows may be null.
+	[[nodiscard]] bool readCollection(std::string_view query, DBResult_ptr& rows);
 
 	/**
 	 * Escapes string for query.

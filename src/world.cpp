@@ -9,6 +9,7 @@
 #include "database.h"
 #include "logger.h"
 #include "tools.h"
+#include "thread_pool.h"
 
 #include <algorithm>
 #include <chrono>
@@ -335,31 +336,31 @@ GameWorlds::ClaimState GameWorlds::refreshCurrentWorldClaim()
 	return db.getAffectedRows() == 1 ? ClaimState::Held : ClaimState::Unknown;
 }
 
-void GameWorlds::releaseCurrentWorldClaim()
+bool GameWorlds::releaseCurrentWorldClaim()
 {
-	if (claimNonce.empty()) {
-		return;
+	if (!g_threadPool.workersJoined()) {
+		return false; // isStopped() only closes admission, tasks may still be writing
 	}
-	// The identity is kept until the row is known to be gone or another process's, so a
-	// later call (the final cleanup) retries after a database failure.
+	if (claimNonce.empty()) {
+		return true; // single world or startup before acquisition
+	}
 	Database& db = Database::getInstance();
 	const std::string key = worldClaimKey(currentWorldId);
-	auto current = db.storeQuery(fmt::format("SELECT `value` FROM `server_config` WHERE `config` = {:s}", db.escapeString(key)));
-	if (!current) {
-		if (db.getLastErrno() == 0) {
-			claimNonce.clear(); // no row: nothing left to release
-		}
-		return;
+	DBResult_ptr current;
+	if (!db.readCollection(fmt::format("SELECT `value` FROM `server_config` WHERE `config` = {:s}",
+	                                   db.escapeString(key)), current) || !current) {
+		return false;
 	}
 	const std::string holder{current->getString("value")};
 	if (!isOwnClaim(holder)) {
-		claimNonce.clear(); // another process's lock: leave it alone
-		return;
+		return false; // never release another owner's row
 	}
-	if (db.executeQuery(fmt::format("DELETE FROM `server_config` WHERE `config` = {:s} AND `value` = {:s}",
-	                                db.escapeString(key), db.escapeString(holder)))) {
-		claimNonce.clear();
+	if (!db.executeQuery(fmt::format("DELETE FROM `server_config` WHERE `config` = {:s} AND `value` = {:s}",
+	                                 db.escapeString(key), db.escapeString(holder))) || db.getAffectedRows() != 1) {
+		return false; // lost comparison or uncertain outcome: no success or blind retry
 	}
+	claimNonce.clear();
+	return true;
 }
 
 bool GameWorlds::ensureAccountManager(uint16_t worldId) const

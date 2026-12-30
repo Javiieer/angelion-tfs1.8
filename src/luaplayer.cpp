@@ -329,6 +329,18 @@ int luaPlayerGetFreeCapacity(lua_State* L)
 	return 1;
 }
 
+// The generic getInteger<T> truncates or narrows inputs. Depot identity must
+// never alias another town; retain every valid uint32_t key exactly.
+std::optional<uint32_t> checkedDepotId(lua_State* L, int32_t arg)
+{
+	int valid = 0;
+	const lua_Integer id = lua_tointegerx(L, arg, &valid);
+	if (!valid || id < 0 || static_cast<uint64_t>(id) > UINT32_MAX) {
+		return std::nullopt;
+	}
+	return static_cast<uint32_t>(id);
+}
+
 int luaPlayerGetDepotChest(lua_State* L)
 {
 	// player:getDepotChest(depotId[, autoCreate = false])
@@ -338,11 +350,15 @@ int luaPlayerGetDepotChest(lua_State* L)
 		return 1;
 	}
 
-	uint32_t depotId = getInteger<uint32_t>(L, 2);
+	const auto depotId = checkedDepotId(L, 2);
+	if (!depotId) {
+		pushBoolean(L, false);
+		return 1;
+	}
 	bool autoCreate = getBoolean(L, 3, false);
-	DepotChest* depotChest = player->getDepotChest(depotId, autoCreate);
+	DepotChest* depotChest = player->getDepotChest(*depotId, autoCreate);
 	if (depotChest) {
-		player->setLastDepotId(static_cast<uint16_t>(depotId)); // FIXME: workaround for #2251
+		player->setLastDepotId(*depotId); // FIXME: workaround for #2251
 		pushItem(L, depotChest);
 	} else {
 		pushBoolean(L, false);
@@ -359,10 +375,10 @@ int luaPlayerGetDepotBox(lua_State* L)
 		return 1;
 	}
 
-	uint32_t depotId = getInteger<uint32_t>(L, 2);
+	const auto depotId = checkedDepotId(L, 2);
 	uint32_t boxIndex = getInteger<uint32_t>(L, 3);
-	if (boxIndex >= 1 && boxIndex <= 17) {
-		DepotChest* chest = player->getDepotChest(depotId, true);
+	if (depotId && boxIndex >= 1 && boxIndex <= 17) {
+		DepotChest* chest = player->getDepotChest(*depotId, true);
 		if (chest) {
 			for (const auto& item : chest->getItemList()) {
 				if (item->getID() == static_cast<uint16_t>(ITEM_DEPOT_BOX_1 + boxIndex - 1)) {
@@ -417,7 +433,12 @@ int luaPlayerGetInbox(lua_State* L)
 		return 1;
 	}
 
-	Inbox* inbox = isInteger(L, 2) ? player->getInbox(getInteger<uint32_t>(L, 2)) : player->getInbox();
+	Inbox* inbox = nullptr;
+	if (lua_isnoneornil(L, 2)) {
+		inbox = player->getInbox();
+	} else if (const auto depotId = checkedDepotId(L, 2)) {
+		inbox = player->getInbox(*depotId);
+	}
 	if (inbox) {
 		pushItem(L, inbox);
 	} else {
@@ -3403,7 +3424,7 @@ int luaPlayerSave(lua_State* L)
 		// true: committed, or durably queued in the WAL (will be applied; do NOT roll back).
 		// false: real failure (nothing durable / player quarantined).
 		const auto result = g_saveManager.savePlayerSyncResult(player);
-		pushBoolean(L, result != SaveManager::SyncSaveResult::Failed);
+		pushBoolean(L, SaveManager::confirmed(result));
 	} else {
 		lua_pushnil(L);
 	}

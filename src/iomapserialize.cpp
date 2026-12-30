@@ -6,6 +6,7 @@
 #include "iomapserialize.h"
 
 #include "bed.h"
+#include "housetile.h"
 #include "game.h"
 #include "tools.h"
 #include "logger.h"
@@ -171,58 +172,63 @@ std::string houseWorldValue()
 }
 } // namespace
 
-void IOMapSerialize::loadHouseItems(Map* map)
+bool IOMapSerialize::loadHouseItems(Map* map, const std::unordered_set<uint32_t>& loadedHouses)
 {
-    AutoStat stat("loadHouseItems", "full");
-    int64_t start = OTSYS_TIME();
-    
-    DBResult_ptr result = Database::getInstance().storeQuery(
-        fmt::format("SELECT `house_id`, `data` FROM `tile_store`{} ORDER BY `house_id`", houseWorldWhere())
-    );
-    
-    if (!result) {
-        return;
-    }
-    
-    size_t tileCount = 0;
-    size_t itemCount = 0;
-    
-    {
-        AutoStat statParse("loadHouseItems", "parse_tiles");
-        
-        do {
-            auto attr = result->getString("data");
-            PropStream propStream;
-            propStream.init(attr.data(), attr.size());
-            
-            uint16_t x, y;
-            uint8_t z;
-            if (!propStream.read<uint16_t>(x) || !propStream.read<uint16_t>(y) || !propStream.read<uint8_t>(z)) {
-                continue;
-            }
-            
-            Tile* tile = map->getTile(x, y, z);
-            if (!tile) {
-                continue;
-            }
-            
-            uint32_t item_count;
-            if (!propStream.read<uint32_t>(item_count)) {
-                continue;
-            }
-            
-            tileCount++;
-            itemCount += item_count;
-            
-            std::vector<Item*> restoredMapBeds;
-            while (item_count--) {
-                if (!loadItem(propStream, tile, &restoredMapBeds)) break;
-            }
-        } while (result->next());
-    }
-    
-    LOG_INFO(fmt::format(">> Loaded house items in: [\033[1;33m{:.3f}\033[0m] s ([\033[1;33m{}\033[0m] tiles, [\033[1;33m{}\033[0m] items)",
-                         (OTSYS_TIME() - start) / 1000., tileCount, itemCount));
+	AutoStat stat("loadHouseItems", "full");
+	DBResult_ptr result;
+	if (!Database::getInstance().readCollection(
+	        fmt::format("SELECT `house_id`, `data` FROM `tile_store`{} ORDER BY `house_id`", houseWorldWhere()), result)) {
+		LOG_ERROR("[HousePersistence] Failed to read tile_store.");
+		return false;
+	}
+	if (!result) {
+		return true;
+	}
+
+	AutoStat statParse("loadHouseItems", "parse_tiles");
+	size_t tileCount = 0;
+	size_t itemCount = 0;
+	do {
+		const auto houseId = result->getNumber<uint32_t>("house_id");
+		const auto attr = result->getString("data");
+		if (attr.empty() || !loadedHouses.contains(houseId)) {
+			LOG_ERROR(fmt::format("[HousePersistence] Missing data or metadata for house {}.", houseId));
+			return false;
+		}
+		PropStream stream;
+		stream.init(attr.data(), attr.size());
+		uint16_t x, y;
+		uint8_t z;
+		uint32_t count;
+		if (!stream.read(x) || !stream.read(y) || !stream.read(z) || !stream.read(count)) {
+			LOG_ERROR(fmt::format("[HousePersistence] Incomplete tile header for house {}.", houseId));
+			return false;
+		}
+		Tile* tile = map->getTile(x, y, z);
+		auto* houseTile = tile ? tile->getHouseTile() : nullptr;
+		const auto owner = houseTile ? houseTile->getHouse() : nullptr;
+		if (!owner || owner->getId() != houseId) {
+			LOG_ERROR(fmt::format("[HousePersistence] Cannot place saved tile for house {}.", houseId));
+			return false;
+		}
+
+		std::vector<Item*> restoredMapBeds;
+		for (uint32_t i = 0; i < count; ++i) {
+			if (!loadItem(stream, tile, &restoredMapBeds)) {
+				LOG_ERROR(fmt::format("[HousePersistence] Incomplete item {} in house {}.", i, houseId));
+				return false;
+			}
+		}
+		if (stream.size() != 0) {
+			LOG_ERROR(fmt::format("[HousePersistence] Unconsumed tile data for house {}.", houseId));
+			return false;
+		}
+		++tileCount;
+		itemCount += count;
+	} while (result->next());
+
+	LOG_INFO(fmt::format(">> Loaded house items ({} tiles, {} items)", tileCount, itemCount));
+	return true;
 }
 
 static bool clearSavedHouseRows(Database& db, std::string_view table)
@@ -241,15 +247,63 @@ static bool clearSavedHouseRows(Database& db, std::string_view table)
 	return db.executeQuery(query);
 }
 
-bool IOMapSerialize::saveHouseItems()
+bool IOMapSerialize::saveHouses()
+{
+	// The bulk writers clear world-scoped rows. Both clears and all replacements
+	// must use one transaction. Previously a crash could publish only the lists.
+	const auto status = g_game.map.getHouseLoadStatus();
+	const auto& houses = g_game.map.houses.getHouses();
+	if (status == MapLoadStatus::FAILED || !g_game.ownsWorldData()) {
+		return false;
+	}
+	if (houses.empty()) {
+		return true; // no map or no houses: never infer a request to delete persisted rows
+	}
+	if (status != MapLoadStatus::LOADED) {
+		LOG_ERROR("[HousePersistence] Refusing to save houses before restoration.");
+		return false;
+	}
+	Database& db = Database::getInstance();
+	if (db.isInTransaction()) {
+		return false;
+	}
+	const bool blocked = std::ranges::any_of(houses, [](const auto& entry) {
+		return entry.second->isPersistenceBlocked();
+	});
+	for (unsigned attempt = 0; attempt < DBTransaction::TRANSACTION_MAX_ATTEMPTS; ++attempt) {
+		shutdownWatchdogBeat();
+		DBTransaction transaction;
+		if (!g_game.ownsWorldData() || !transaction.begin()) {
+			return false;
+		}
+		if (!saveHouseInfoInTransaction() || !saveHouseItemsInTransaction()) {
+			const bool retry = db.lastQueryWasDeadlock() && !db.lastFailureIndeterminate();
+			if (!transaction.rollback() || !retry) {
+				return false;
+			}
+			continue;
+		}
+		if (!g_game.ownsWorldData()) {
+			return false; // RAII rollback
+		}
+		if (!transaction.commit()) {
+			LOG_ERROR("[HousePersistence] Bulk commit failed, indeterminate={}; no automatic retry.",
+			          db.lastFailureIndeterminate());
+			return false;
+		}
+		if (blocked) {
+			LOG_ERROR("[HousePersistence] Blocked houses preserved; bulk save is partial.");
+		}
+		return !blocked;
+	}
+	return false;
+}
+
+bool IOMapSerialize::saveHouseItemsInTransaction()
 {
 	AutoStat stat("saveHouseItems", "full");
-	int64_t start = OTSYS_TIME();
 	Database& db = Database::getInstance();
-
-	// Start the transaction
-	DBTransaction transaction;
-	if (!transaction.begin()) {
+	if (!db.isInTransaction()) {
 		return false;
 	}
 
@@ -270,7 +324,7 @@ bool IOMapSerialize::saveHouseItems()
 				continue;
 			}
 			for (const auto& weakTile : house->getTiles()) {
-				if (auto tile = weakTile.lock()) {
+				if (auto tile = weakTile.lock(); tile && tile->getHouse().get() == house) {
 					saveTile(stream, tile.get());
 
 					if (auto attributes = stream.getStream(); !attributes.empty()) {
@@ -279,6 +333,9 @@ bool IOMapSerialize::saveHouseItems()
 						}
 						stream.clear();
 					}
+				} else {
+					LOG_ERROR("[HousePersistence] Missing tile for house {}, rolling back.", house->getId());
+					return false;
 				}
 			}
 		}
@@ -291,10 +348,7 @@ bool IOMapSerialize::saveHouseItems()
 		}
 	}
 
-	// End the transaction
-	bool success = transaction.commit();
-	LOG_INFO(fmt::format(">> Saved house items in: \033[1;33m{:.3f}\033[0m s", (OTSYS_TIME() - start) / 1000.));
-	return success;
+	return true;
 }
 
 bool IOMapSerialize::loadContainer(PropStream& propStream, Container* container)
@@ -351,7 +405,7 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 		// Proven map-origin state with no matching fixture is stale. Consume
 		// attributes without BedItem's sleeper registration / database effects.
 		Item discarded(id);
-		if (!discarded.unserializeAttr(propStream)) return false;
+		if (!discarded.unserializeAttr(propStream, true)) return false;
 		const auto current = tile ? tile->getBedItem() : nullptr;
 		logStaleHouseFixture(tile, current ? current->getID() : 0, id, "bed");
 		return true;
@@ -363,7 +417,7 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 		// create a new item
 		auto item = Item::CreateItem(id);
 		if (item) {
-			if (item->unserializeAttr(propStream)) {
+			if (item->unserializeAttr(propStream, true)) {
 				Container* container = item->getContainer();
 				if (container && !loadContainer(propStream, container)) {
 					return false;
@@ -381,6 +435,8 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 				LOG_WARN(fmt::format("WARNING: Unserialization error in IOMapSerialize::loadItem() {}", id));
 				return false;
 			}
+		} else {
+			return false;
 		}
 	} else {
 		// Stationary items like doors/beds/blackboards/bookcases. Exact identity
@@ -408,7 +464,7 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 		}
 
 		if (staticItem) {
-			if (staticItem->unserializeAttr(propStream)) {
+			if (staticItem->unserializeAttr(propStream, true)) {
 				if (mapBed && restoredMapBeds) restoredMapBeds->push_back(mapBed);
 				Container* container = staticItem->getContainer();
 				if (container && !loadContainer(propStream, container)) {
@@ -420,11 +476,12 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 				}
 			} else {
 				LOG_WARN(fmt::format("WARNING: Unserialization error in IOMapSerialize::loadItem() {}", id));
+				return false;
 			}
 		} else if (iType.isCarpet() || iType.wrapableTo != 0) {
 			auto loadedItem = Item::CreateItem(id);
 			if (loadedItem) {
-				if (loadedItem->unserializeAttr(propStream)) {
+				if (loadedItem->unserializeAttr(propStream, true)) {
 					Container* container = loadedItem->getContainer();
 					if (container && !loadContainer(propStream, container)) {
 						return false;
@@ -442,6 +499,8 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 					LOG_WARN(fmt::format("WARNING: Unserialization error in IOMapSerialize::loadItem() {}", id));
 					return false;
 				}
+			} else {
+				return false;
 			}
 		} else {
 			// The map changed since the last save, just read the attributes
@@ -458,7 +517,7 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 
 			auto dummy = Item::CreateItem(id);
 			if (dummy) {
-				if (!dummy->unserializeAttr(propStream)) {
+				if (!dummy->unserializeAttr(propStream, true)) {
 					LOG_WARN(fmt::format("WARNING: Unserialization error in IOMapSerialize::loadItem() {}", id));
 					return false;
 				}
@@ -502,6 +561,8 @@ bool IOMapSerialize::loadItem(PropStream& propStream, Cylinder* parent, std::vec
 						g_game.removeBedSleeper(sleeperGUID);
 					}
 				}
+			} else {
+				return false;
 			}
 
 			if (changedFixture) {
@@ -581,75 +642,99 @@ void IOMapSerialize::saveTile(PropWriteStream& stream, const Tile* tile,
 	}
 }
 
-bool IOMapSerialize::loadHouseInfo()
+bool IOMapSerialize::loadHouses(Map* map)
 {
 	Database& db = Database::getInstance();
-
-	DBResult_ptr result = db.storeQuery("SELECT `id`, CAST(`type` as UNSIGNED) AS `type`, `owner`, `paid`, `warnings`, `is_protected` FROM `houses`" + houseWorldWhere());
-	if (!result) {
-		// A new database or a new world has no house rows until its first save, and a
-		// purchase locks the house row: write them now so the houses can be bought.
-		if (db.getLastErrno() == 0 && !g_game.map.houses.getHouses().empty()) {
-			LOG_INFO(">> No saved houses for this world; writing the map's houses.");
-			return saveHouseInfo();
-		}
+	DBResult_ptr result;
+	std::unordered_set<uint32_t> loadedHouses;
+	if (!db.readCollection("SELECT `id`, CAST(`type` as UNSIGNED) AS `type`, `owner`, `paid`, `warnings`, "
+	                       "`is_protected` FROM `houses`" + houseWorldWhere(), result)) {
+		LOG_ERROR("[HousePersistence] Failed to read houses.");
 		return false;
 	}
-
-	do {
-			auto house = g_game.map.houses.getHouse(result->getNumber<uint32_t>("id"));
-			if (house) {
-				std::string_view typeStr = result->getString("type");
-				uint32_t typeVal = house->getType();
-				if (caseInsensitiveEqual(typeStr, "guildhall") || typeStr == "2") {
-					typeVal = HOUSE_TYPE_GUILDHALL;
-				} else if (caseInsensitiveEqual(typeStr, "house") || caseInsensitiveEqual(typeStr, "normal") || typeStr == "1") {
-					typeVal = (house->getType() == HOUSE_TYPE_GUILDHALL) ? HOUSE_TYPE_GUILDHALL : HOUSE_TYPE_NORMAL;
-				}
-			house->setType(static_cast<HouseType_t>(typeVal));
-        uint32_t ownerValue = result->getNumber<uint32_t>("owner");
-        house->setOwner(ownerValue, false);
-        std::string_view isProtectedRaw = result->getString("is_protected");
-        char isProtectedChar = isProtectedRaw.empty() ? '0' : isProtectedRaw[0];
-        bool protect = (isProtectedChar == '1');
-        if (ownerValue == 0) {
-            protect = false;
-        }
-        house->setProtected(protect);
-			house->setPaidUntil(result->getNumber<time_t>("paid"));
-			house->setPayRentWarnings(result->getNumber<uint32_t>("warnings"));
-		}
-	} while (result->next());
-
-	result = db.storeQuery("SELECT `house_id`, `listid`, `list` FROM `house_lists`" + houseWorldWhere());
 	if (result) {
 		do {
-			auto house = g_game.map.houses.getHouse(result->getNumber<uint32_t>("house_id"));
-			if (house) {
-				house->setAccessList(result->getNumber<uint32_t>("listid"), result->getString("list"));
+			const auto id = result->getNumber<uint32_t>("id");
+			auto house = map->houses.getHouse(id);
+			if (!house || !loadedHouses.insert(id).second) {
+				LOG_ERROR(fmt::format("[HousePersistence] Unknown or duplicate house {}.", id));
+				return false;
 			}
+			const auto type = result->getString("type");
+			if (caseInsensitiveEqual(type, "guildhall") || type == "2") {
+				house->setType(HOUSE_TYPE_GUILDHALL);
+			} else if ((caseInsensitiveEqual(type, "house") || caseInsensitiveEqual(type, "normal") || type == "1") &&
+			           house->getType() != HOUSE_TYPE_GUILDHALL) {
+				house->setType(HOUSE_TYPE_NORMAL);
+			}
+			const auto owner = result->getNumber<uint32_t>("owner");
+			if (!house->setOwner(owner, false)) {
+				LOG_ERROR(fmt::format("[HousePersistence] Could not restore owner for house {}.", id));
+				return false;
+			}
+			const auto protection = result->getString("is_protected");
+			house->setProtected(owner != 0 && !protection.empty() && protection.front() == '1');
+			house->setPaidUntil(result->getNumber<time_t>("paid"));
+			house->setPayRentWarnings(result->getNumber<uint32_t>("warnings"));
 		} while (result->next());
 	}
 
-	// Load house protection guests
-	result = db.storeQuery("SELECT `house_id`, `player_id` FROM `house_guests`" + houseWorldWhere());
+	if (!db.readCollection("SELECT `house_id`, `listid`, `list` FROM `house_lists`" + houseWorldWhere(), result)) {
+		LOG_ERROR("[HousePersistence] Failed to read house_lists.");
+		return false;
+	}
 	if (result) {
 		do {
-			auto house = g_game.map.houses.getHouse(result->getNumber<uint32_t>("house_id"));
-			if (house) {
-				house->getProtectionGuests().insert(result->getNumber<uint32_t>("player_id"));
+			const auto id = result->getNumber<uint32_t>("house_id");
+			if (!loadedHouses.contains(id)) {
+				LOG_ERROR(fmt::format("[HousePersistence] Orphan access list for house {}.", id));
+				return false;
 			}
+			map->houses.getHouse(id)->setAccessList(result->getNumber<uint32_t>("listid"), result->getString("list"));
 		} while (result->next());
+	}
+
+	if (!db.readCollection("SELECT `house_id`, `player_id` FROM `house_guests`" + houseWorldWhere(), result)) {
+		LOG_ERROR("[HousePersistence] Failed to read house_guests.");
+		return false;
+	}
+	if (result) {
+		do {
+			const auto id = result->getNumber<uint32_t>("house_id");
+			if (!loadedHouses.contains(id)) {
+				LOG_ERROR(fmt::format("[HousePersistence] Orphan guest for house {}.", id));
+				return false;
+			}
+			map->houses.getHouse(id)->getProtectionGuests().insert(result->getNumber<uint32_t>("player_id"));
+		} while (result->next());
+	}
+
+	if (!loadHouseItems(map, loadedHouses)) {
+		return false;
+	}
+	// A purchase needs a house row to lock. Bootstrap only after ALL reads
+	// prove this is an empty world, never on error or with orphaned contents.
+	if (loadedHouses.empty() && !map->houses.getHouses().empty()) {
+		if (map != &g_game.map) {
+			return false; // the metadata writer serializes only the current world
+		}
+		return saveHouseInfo();
 	}
 	return true;
 }
 
 bool IOMapSerialize::saveHouseInfo()
 {
-	Database& db = Database::getInstance();
-
+	// P0 initializes metadata only after reading a genuinely empty world.
 	DBTransaction transaction;
-	if (!transaction.begin()) {
+	return g_game.map.getHouseLoadStatus() != MapLoadStatus::FAILED && g_game.ownsWorldData() &&
+	       transaction.begin() && saveHouseInfoInTransaction() && transaction.commit();
+}
+
+bool IOMapSerialize::saveHouseInfoInTransaction()
+{
+	Database& db = Database::getInstance();
+	if (!db.isInTransaction()) {
 		return false;
 	}
 
@@ -662,6 +747,7 @@ bool IOMapSerialize::saveHouseInfo()
 
 	for (const auto& it : g_game.map.houses.getHouses()) {
 		House* house = it.second.get();
+		shutdownWatchdogBeat();
 		if (house->isPersistenceBlocked()) {
 			continue;
 		}
@@ -683,6 +769,7 @@ bool IOMapSerialize::saveHouseInfo()
 
 	for (const auto& it : g_game.map.houses.getHouses()) {
 		House* house = it.second.get();
+		shutdownWatchdogBeat();
 		if (house->isPersistenceBlocked()) {
 			continue;
 		}
@@ -719,13 +806,14 @@ bool IOMapSerialize::saveHouseInfo()
 		return false;
 	}
 
-	return transaction.commit();
+	return true;
 }
 
 bool IOMapSerialize::saveHouse(const House* house)
 {
 	DBTransaction transaction;
-	return !house->isPersistenceBlocked() && transaction.begin() &&
+	return g_game.map.getHouseLoadStatus() == MapLoadStatus::LOADED && g_game.ownsWorldData() &&
+	       house && !house->isPersistenceBlocked() && transaction.begin() &&
 	       saveHouseInTransaction(house, {}) && transaction.commit();
 }
 
@@ -733,11 +821,25 @@ bool IOMapSerialize::saveHouseInTransaction(const House* house,
                                            const std::unordered_set<const BedItem*>& releasedBeds)
 {
 	Database& db = Database::getInstance();
-	if (!db.isInTransaction() || house->isPersistenceBlocked()) {
+	if (g_game.map.getHouseLoadStatus() != MapLoadStatus::LOADED || !g_game.ownsWorldData() ||
+	    !db.isInTransaction() || !house || house->isPersistenceBlocked() ||
+	    g_game.map.houses.getHouse(house->getId()).get() != house) {
 		return false;
 	}
 
-	uint32_t houseId = house->getId();
+	const auto houseId = house->getId();
+	// Pin every registered tile before the DELETE. Explicit removal leaves
+	// no weak entry behind, unlike an incomplete snapshot.
+	std::vector<std::shared_ptr<HouseTile>> tiles;
+	tiles.reserve(house->getTiles().size());
+	for (const auto& weakTile : house->getTiles()) {
+		auto tile = weakTile.lock();
+		if (!tile || tile->getHouse().get() != house) {
+			LOG_ERROR("[HousePersistence] Incomplete tile snapshot for house {}, rolling back.", houseId);
+			return false;
+		}
+		tiles.push_back(std::move(tile));
+	}
 
 	// clear old tile data
 	if (!db.executeQuery(fmt::format("DELETE FROM `tile_store` WHERE `house_id` = {:d}{}", houseId, houseWorldAnd()))) {
@@ -747,16 +849,13 @@ bool IOMapSerialize::saveHouseInTransaction(const House* house,
 	DBInsert stmt(fmt::format("INSERT INTO `tile_store` (`house_id`, `data`{}) VALUES ", houseWorldColumn()));
 
 	PropWriteStream stream;
-	for (const auto& weakTile : house->getTiles()) {
-		if (auto tile = weakTile.lock()) {
-			saveTile(stream, tile.get(), &releasedBeds);
-
-			if (auto attributes = stream.getStream(); !attributes.empty()) {
-				if (!stmt.addRow(fmt::format("{:d}, {:s}{}", houseId, db.escapeString(attributes), houseWorldValue()))) {
-					return false;
-				}
-				stream.clear();
+	for (const auto& tile : tiles) {
+		saveTile(stream, tile.get(), &releasedBeds);
+		if (auto attributes = stream.getStream(); !attributes.empty()) {
+			if (!stmt.addRow(fmt::format("{:d}, {:s}{}", houseId, db.escapeString(attributes), houseWorldValue()))) {
+				return false;
 			}
+			stream.clear();
 		}
 	}
 
