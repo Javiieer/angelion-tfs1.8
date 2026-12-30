@@ -146,6 +146,11 @@ class Port:
             # native exact inventory exchange, untouched XML shop.
             assert all(x in code for x in ("msgcontains(msg, 'pick')", "msgcontains(msg, 'yes')", 'doPlayerRemoveItem(cid,2559,1)', 'doPlayerAddItem(cid,2553,1)')), name
             return HEADER + (LUA/'aldee.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Elathriel.lua':
+            # Classic 5000 gp tagged copper key: preserve donor dialogue and
+            # denomination ordering, exact carried-only payment/change.
+            assert all(x in code for x in ('doPlayerRemoveMoney(cid,5000)', 'doPlayerAddItem(cid, 2089, 1)', 'doSetItemActionId(item, 3012)', "addChildKeyword({'yes'}, key, {})")), name
+            return HEADER + (LUA/'elathriel.lua').read_text('utf8')
         if name == 'data/npc/scripts/Shirith.lua':
             # Original carried 50 gp key sale, strict confirmation and inventory-only
             # exact payment/change with authentic tagged silver key.
