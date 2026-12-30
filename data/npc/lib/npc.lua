@@ -103,6 +103,7 @@ end
 function doNpcSellItem(cid, itemid, amount, subType, ignoreCap, inBackpacks,
                        backpack)
 	local amount = amount or 1
+	local explicitEmptySubtype = subType == 0
 	local subType = subType or 0
 	local backpack = backpack or ITEM_BACKPACK
 	local player = Player(cid)
@@ -126,7 +127,8 @@ function doNpcSellItem(cid, itemid, amount, subType, ignoreCap, inBackpacks,
 	local createdItems = {}
 	local backpackCount = 0
 	local stackSize = math.max(1, itemType:getStackSize())
-	local itemSubType = subType > 0 and subType or 1
+	-- Explicit zero denotes an empty fluid vessel; leave omitted/default subtypes unchanged.
+	local itemSubType = explicitEmptySubtype and itemType:isFluidContainer() and 0 or (subType > 0 and subType or 1)
 
 	if inBackpacks then
 		local backpackType = ItemType(backpack)
