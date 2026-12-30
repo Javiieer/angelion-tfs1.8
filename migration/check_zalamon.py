@@ -1,4 +1,4 @@
-"""Portable native API mocks for Zalamon Children cancel and exact crest."""
+"""Portable native API mocks for Zalamon Children and Wrath crate."""
 import argparse,ast,re,zipfile
 from pathlib import Path
 from lupa.lua55 import LuaRuntime
@@ -25,4 +25,6 @@ def main():
  for script in scripts:rt.compile(script)
  n=rt.execute((HERE/'check_zalamon.lua').read_text(encoding='utf8'),*scripts);assert n==14,n
  print('PASS',n,'portable Zalamon Children progress, per-player cancel, exact crest, capacity/XP/replay')
+ wrath=LuaRuntime().execute((HERE/'check_zalamon_wrath.lua').read_text(encoding='utf8'),scripts[0],'candidate');assert wrath==16,wrath
+ print('PASS',wrath,'Wrath crate final confirmation, exact materials, capacity rollback, cancellation and map markers')
 if __name__=='__main__':main()

@@ -4,7 +4,7 @@ local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
 local talkState = {}
 local childrenPending = {}
-local function clearChildren(cid) childrenPending[cid] = nil;return true end
+local function clearChildren(cid) childrenPending[cid] = nil;talkState[cid] = nil;return true end
 
 function onCreatureAppear(cid)				npcHandler:onCreatureAppear(cid)			end
 function onCreatureDisappear(cid)			npcHandler:onCreatureDisappear(cid)			end
@@ -101,30 +101,71 @@ function creatureSayCallback(cid, type, msg)
 		
 		elseif (getPlayerStorageValue(cid,storageWrath) == 1) then
 		
+			local word = msg:lower():match("^%s*(.-)%s*$")
 			if(msgcontains(msg, 'mission')) then
 				npcHandler:say({'Ah you have returned. I azzume you already found zzome itemzz to {build} a proper dizzguizze?'}, cid)
 				talkState[talkUser] = 1
 			
-			elseif(msgcontains(msg, 'yes') and talkState[talkUser] == 1) then
+			elseif(word == 'yes' and talkState[talkUser] == 1) then
 				if(getPlayerItemCount(cid, 5901) >= 1 and getPlayerItemCount(cid, 8309) >= 3) then
 					npcHandler:say({'Very good, I am confident zzizz will zzuffizze. Now I can {build} and mark a {crate} large enough for you to fit in - while zztill being able to breazze of courzze - and I will mark it in our tongue zzo it will look lezz zzuzzpizziouzz. ...','Wizz zzeir eyezz towardzz zze {gate}, your chanzzezz to zzlip zzrough have never been better. I will keep zze zzpare materialzz here wizz me, we can alwayzz {build} a new one if you need to.'}, cid)
 					talkState[talkUser] = 2
 				else	
 					npcHandler:say({'Mh, if you can find zzome nailzz - 3 should be enough - and 1 piezze of wood, I should be able to create an appropriate cazzing. Return to me if you found zze itemzz and we will talk about zze next zztep.'}, cid)
 				end
-			elseif(msgcontains(msg, 'crate') and talkState[talkUser] == 2) then		
+			elseif(word == 'crate' and talkState[talkUser] == 2) then		
 				npcHandler:say({'Ah I zzee. You are ready for your mizzion and waiting for me to create and mark zze crate?'}, cid)
 				talkState[talkUser] = 3
 			
-			elseif(msgcontains(msg, 'yes') and talkState[talkUser] == 3) then		
+			elseif(word == 'yes' and talkState[talkUser] == 3) then
+				talkState[talkUser] = nil
+				local player = Player(cid)
+				if not player or not player:isPlayer() then return false end
+				local wood, nail, crate = Angelion18.client(5901), Angelion18.client(8309), Angelion18.client(12245)
+				local w, n, c = player:getItemCount(wood), player:getItemCount(nail), player:getItemCount(crate)
+				if w < 1 or n < 3 then
+					npcHandler:say('Mh, if you can find zzome nailzz - 3 should be enough - and 1 piezze of wood, I should be able to create an appropriate cazzing. Return to me if you found zze itemzz and we will talk about zze next zztep.', cid)
+					return true
+				end
+				local function restore(id, count)
+					local deficit = count - player:getItemCount(id)
+					assert(deficit >= 0, 'Zalamon: unexpected material gain')
+					if deficit > 0 then assert(player:addItemExact(id, deficit), 'Zalamon: material rollback failed') end
+					assert(player:getItemCount(id) == count, 'Zalamon: material count rollback failed')
+				end
+				local function refund()
+					restore(nail, n)
+					restore(wood, w)
+				end
+				local function deny()
+					npcHandler:say('You do not have enough room or capacity.', cid)
+					return true
+				end
+				if not player:removeItem(wood, 1) or player:getItemCount(wood) ~= w - 1
+					or not player:removeItem(nail, 3) or player:getItemCount(nail) ~= n - 3 then
+					refund()
+					return deny()
+				end
+				local reward = Game.createItem(crate, 1)
+				if not reward then refund();return deny() end
+				if player:addItemEx(reward, false) ~= RETURNVALUE_NOERROR then
+					reward:remove()
+					refund()
+					return deny()
+				end
+				local function revoke()
+					assert(reward:remove() and player:getItemCount(crate) == c, 'Zalamon: exact crate rollback failed')
+					refund()
+				end
+				if player:getItemCount(crate) ~= c + 1 then revoke();return deny() end
+				player:setStorageValue(storageWrath, 2)
+				if player:getStorageValue(storageWrath) ~= 2 then revoke();return true end
 				npcHandler:say({'Alright. Let uzz create a crate. Hm. Let me zzee.','Good. Zzat will do. ...','Zze maintenanzze tunnelzz are in zze eazzt of zze plainzz, near ze coazt. Here, I will mark zzem on your map.','Uzze zze dizzguizze wizzely, try to hide in zze dark and avoid being zzeen at all cozzt. ...','Onzze you have reached zze norzz, you can find zze rezzizztanzze hideout at zze ozzer zzpot I marked on your map. Now hurry.'}, cid)
-				if doPlayerRemoveItem(cid,5901,1) and doPlayerRemoveItem(cid,8309,3) then
-					doPlayerAddItem(cid,12245,1)
-					setPlayerStorageValue(cid,storageWrath,2)
-					doPlayerAddMapMark(cid, mark1, MAPMARK_CROSS, 'Maintenance Tunnel Entry')
-					doPlayerAddMapMark(cid, mark2, MAPMARK_CROSS, 'Resistance Hideout')
-					talkState[talkUser] = 0
-				end	
+				doPlayerAddMapMark(cid, mark1, MAPMARK_CROSS, 'Maintenance Tunnel Entry')
+				doPlayerAddMapMark(cid, mark2, MAPMARK_CROSS, 'Resistance Hideout')
+			else
+				-- Cancel or unrelated dialogue cannot leave a pending crate exchange.
+				talkState[talkUser] = nil
 			end
 		
 		end
