@@ -133,6 +133,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Boozer, Clyde y Shiantis | ✅ Galletas clásicas de 5 y 2 gp y reloj clásico de 20 gp; compra, cancelación, saldo insuficiente y guardado comprobados |
 | Exchanger | ✅ Fighting Spirit auténtico por dos Royal Helmets; confirmación, cancelación, entrega repetible y los otros tres intercambios comprobados en juego |
 | Chephan | ✅ Oferta clásica de pot a 30 gp unificada entre diálogo y comercio; contenido, cancelación y guardado comprobados |
+| Comercios: capacidad | ✅ Compras de recipientes con contenido permitidas cuando existe espacio real; rechazos correctos con inventario sin capacidad, diálogo, comercio y persistencia validados en QA |
 | Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
 | Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |

@@ -88,7 +88,8 @@ local function getNpcShopItemWeight(itemType, amount, subType, inBackpacks, back
 	if itemType:isStackable() then
 		return weight + itemType:getWeight(amount)
 	end
-	return weight + (itemType:getWeight(subType > 0 and subType or 1) * amount)
+	-- Non-stackable subtype is fluid content or charges, not physical quantity.
+	return weight + (itemType:getWeight(1) * amount)
 end
 
 local function rollbackCreatedShopItems(items)
