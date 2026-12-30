@@ -8,7 +8,8 @@ function flower.onUse(player, item)
     end
 
     local quest = player:kv():scoped("angelion-rook")
-    if quest:get("honey-flower") then
+    -- Legacy claim storage 22001 (any value other than -1 means already claimed).
+    if player:getStorageValue(22001) ~= -1 or quest:get("honey-flower") then
         player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "There are no more honey flowers.")
         return true
     end
