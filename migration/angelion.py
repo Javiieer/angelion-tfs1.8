@@ -918,6 +918,19 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
                         cols = offer.strip().split(',')
                         if len(cols) < 3 or not cols[1].strip().isdigit() or not cols[2].strip().isdigit():
                             raise ValueError('oferta mal formada '+offer[:50])
+                        # Chephan's XML has one positive-cost malformed fluid
+                        # subtype30, and a separate zero-price duplicate. The
+                        # authentic donor Lua registers pot for 30 gp/subtype3.
+                        # Keep the XML row position using exactly that same
+                        # valid offer so legacy "buy pot" does not select an
+                        # unrelated first keyword. Same id/subtype merges in
+                        # ShopModule; preserve the Lua and zero-price handling.
+                        if stem == 'Chephan' and direction == 'shop_buyable' and cols == ['pot', '2562', '2', '30']:
+                            assert param.get('value', '').split(';').count('pot,2562,2,30') == 1
+                            assert param.get('value', '').split(';').count('pot,2562,0,30') == 1
+                            assert self.source('data/npc/scripts/Chephan.lua').count("shopModule:addBuyableItem({'pot'}, 2562, 30, 3, 'pot')") == 1
+                            assert self.convert(2562) == '3465', stem
+                            cols[2:] = ['30', '3']
                         if stem == 'Willie':
                             cols[1] = dict(meat=2666, salmon=2668, ham=2671, cherry=2679,
                                            carrot=2684, bread=2689, egg=2695, cheese=2696)[cols[0]]
