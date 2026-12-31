@@ -266,6 +266,8 @@ npcHandler:addModule(FocusModule:new())"""
                 'for _,look in ipairs('+lua_table(outfits)+') do Player(cid):addOutfitAddon(look,addon) end')
         if name.endswith('/Demonguard.lua'):
             return HEADER + (LUA/'demonguard.lua').read_text('utf8')
+        if name.lower().endswith('/lubo.lua'):
+            return HEADER + (LUA/'lubo.lua').read_text('utf8')
         if name.endswith('/unna.lua'):
             return HEADER + (LUA/'lazaran.lua').read_text('utf8')
         if name == 'data/npc/scripts/Skjaar.lua':
