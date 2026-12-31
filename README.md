@@ -127,6 +127,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard: cofres Doublet y salmón | ✅ Dos tramos locales con escaleras, combates reales, premios únicos y regreso comprobados; recorrido previo a cada punto de entrada pendiente |
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
 | Rookgaard: Billy | ✅ Trueque original repetible de sartén por Small Health Potion, confirmación, capacidad, cancelación y tienda clásica comprobados; adquisición natural pendiente |
+| Rookgaard: Amber | ✅ Trueque clásico repetible del cuaderno por Short Sword, confirmación, capacidad, cancelación, diálogos originales y persistencia comprobados; adquisición natural del cuaderno pendiente |
 | Rookgaard: Seymour | ✅ Intercambio original de Present Box por Legion Helmet, confirmación, capacidad exacta, diálogo de academia y comercio de ratas comprobados; adquisición natural pendiente |
 | Lily, Imalas, Maria y Urkalio | ✅ Galletas clásicas correctas, precios originales y comercio de pociones y frascos conservado; adquisición natural pendiente |
 | Relojes clásicos | ✅ Diez ofertas de ocho NPC, compras y ventas a precios originales, identidad correcta y rechazo de objetos distintos comprobados en comercio real |
@@ -189,6 +190,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ciudadanía | 🟢 14 portales, ciudades y destinos originales comprobados en juego, con guardado y reconexión después del reinicio; ocupación temporal de NPC distinguida de errores del mapa |
 | Thais: marcadores del mapa | 🟢 Nueve marcas originales enviadas una sola vez al jugador, con progreso guardado |
 | Vengoth, tortugas y Venore | 🟢 28 accesos fijos comprobados por tramos y posiciones guardadas tras apagar el servidor |
+| White Pearl | 🟢 Dos portales originales comprobados por tramo en ambos sentidos, con pasos de control, repetición, guardado y reconexión |
 | Isla de druidas y Explorer | 🟢 Acceso de druida y Elder Druid, rechazo de otras vocaciones y dos entradas originales de Explorer comprobados con persistencia |
 | Fibula, Black Knight y Dark Shield | 🟢 Seis traslados originales comprobados, incluido el recorrido por campos de energía de Fibula |
 | Gremio de hechiceros | 🟢 Ambas entradas comprobadas: Sorcerer, Master Sorcerer, rechazo de otras vocaciones y restauración de casilla al salir |

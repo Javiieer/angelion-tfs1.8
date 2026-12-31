@@ -229,6 +229,15 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, clearFightingSpirit)
             # exact payment/change with authentic tagged silver key.
             assert all(x in code for x in ('doPlayerRemoveMoney(cid,50)', 'doPlayerAddItem(cid, 2088, 1)', 'doSetItemActionId(item, 3033)', "addChildKeyword({'yes'}, key, {})")), name
             return HEADER + (LUA/'shirith.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Amber.lua':
+            # The donor accepts bare confirmations and has a misspelled
+            # fallback handler. Keep its classic repeatable item trade and XML
+            # lore; scope consent and use the native exact carried exchange.
+            assert all(x in code for x in ("msgcontains(msg, 'book')", "msgcontains(msg, 'yes')",
+                        'doPlayerRemoveItem(cid,2325,1)', 'doPlayerAddItem(cid,2406,1)',
+                        'pcHandler:say("Come back when you have my notebook."')), name
+            assert self.convert(2325) == '3212' and self.convert(2406) == '3294', name
+            return HEADER + (LUA/'amber.lua').read_text('utf8')
         if name == 'data/npc/scripts/Billy.lua':
             # Donor talkUser undefined in current TFS NPC callback; scope
             # one exact pan barter to one focused explicit confirmation.
