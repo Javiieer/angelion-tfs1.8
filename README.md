@@ -161,7 +161,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Escaleras y trampillas | 🟢 Orientación al subir, retorno y rechazo correcto en tres representantes |
 | Natación | 🟢 Entrada y salida del agua en cuatro direcciones, apariencia normal y persistencia comprobadas |
 | Firewalker Boots | 🟢 Recarga con rubí encantado, consumo exacto, repetición inválida rechazada y persistencia comprobadas; obtención y duración natural pendientes |
-| Estatuas Dracoyle | 🟢 Recarga con esmeralda encantada en dos orientaciones, consumo y duración guardada comprobados; giro, protección y expiración completa pendientes |
+| Estatuas Dracoyle | 🟢 Recarga con esmeralda encantada y giro en las dos orientaciones, conservación de carga y temporizador tras reconectar comprobados; protección y expiración completa pendientes |
 | Carrot Cake | 🟢 Consumo, bonificación de distancia +10 y efecto activo tras reconectar y reiniciar; expiración completa pendiente |
 | Roasted Dragon Wings | 🟢 Consumo, bonificación de escudo +10, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
 | Filled Jalapeño Peppers | 🟢 Consumo, velocidad +40, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
