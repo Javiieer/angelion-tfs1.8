@@ -1078,6 +1078,25 @@ end
                         # these original aliases so Sam's quest dialogue reaches its callback.
                         if stem == 'Kroox' and cols[0] == 'a':
                             cols[0] = {'2457': 'steel helmet', '2458': 'chain helmet', '2459': 'iron helmet', '2460': 'brass helmet', '2462': 'devil helmet', '2463': 'plate armor', '2464': 'chain armor', '2465': 'brass armor', '2473': 'viking helmet', '2475': 'warrior helmet', '2477': 'knight legs', '2478': 'brass legs', '2509': 'steel shield', '2510': 'plate shield', '2511': 'brass shield', '2512': 'wooden shield', '2513': 'battle shield', '2525': 'dwarven shield', '2647': 'plate legs', '2648': 'chain legs'}[cols[1]]
+                        # Brasith's donor food list repeats "carrot" for
+                        # seven other foods. Names below follow the original and
+                        # native item catalogs; preserve exact prices and order.
+                        # Leave the discarded melon price8 duplicate unchanged.
+                        if stem == 'Brasith' and direction == 'shop_buyable' and cols[0] == 'carrot':
+                            classic_foods = {
+                                ('2679', '1'): ('3590', 'cherry'),
+                                ('2686', '3'): ('3597', 'corncob'),
+                                ('2681', '3'): ('3592', 'grapes'),
+                                ('2682', '3'): ('3593', 'melon'),
+                                ('8838', '4'): ('8010', 'potato'),
+                                ('2683', '10'): ('3594', 'pumpkin'),
+                                ('2680', '1'): ('3591', 'strawberry'),
+                            }
+                            key_food = tuple(cols[1:])
+                            if key_food in classic_foods:
+                                native_id, label = classic_foods[key_food]
+                                assert self.convert(cols[1]) == native_id
+                                cols[0] = label
                         # Chephan's XML has one positive-cost malformed fluid
                         # subtype30, and a separate zero-price duplicate. The
                         # authentic donor Lua registers pot for 30 gp/subtype3.
