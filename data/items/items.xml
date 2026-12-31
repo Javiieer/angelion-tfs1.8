@@ -23996,14 +23996,14 @@
 		<attribute key="description" value="This rare treasure is said to protect its owner from misery and curses" />
 		<attribute key="duration" value="604800" />
 		<attribute key="decayTo" value="9040" />
-		<attribute key="rotateto" value="9035" />
+		<attribute key="rotateto" value="9034" />
 		<attribute key="weight" value="1500" />
 		<attribute key="primarytype" value="decoration" />
 		<attribute key="loottype" value="creature products" />
 	</item>
 	<item id="9040" article="a" name="dracoyle statue">
 		<attribute key="description" value="This rare treasure can be charged with an enchanted emerald" />
-		<attribute key="rotateto" value="9034" />
+		<attribute key="rotateto" value="9035" />
 		<attribute key="weight" value="1500" />
 		<attribute key="primarytype" value="decoration" />
 		<attribute key="loottype" value="creature products" />
