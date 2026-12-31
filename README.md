@@ -35,7 +35,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 
 ## ⚔️ Estado de la migración
 
-**Última actualización: 30 de diciembre de 2026**
+**Última actualización: 31 de diciembre de 2026**
 
 | Área | Estado de QA |
 | :--- | :--- |
@@ -204,16 +204,23 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Thais: marcadores del mapa | 🟢 Nueve marcas originales enviadas una sola vez al jugador; repetición sin duplicados y progreso conservado tras reiniciar y reconectar comprobados en juego |
 | Vengoth, tortugas y Venore | 🟢 28 accesos fijos comprobados por tramos y posiciones guardadas tras apagar el servidor |
 | Venore — accesos subterráneos | 🟢 Los ocho accesos originales llevan al piso inferior correcto: 12 recorridos reales, incluyendo cuatro reutilizaciones representativas (dos por tanda) con personajes distintos. Cuatro reinicios del servidor de pruebas confirmaron la conservación de posiciones al reconectar. |
+| Viajes clásicos — Ab'Dendriel, Carlin y Edron | 🟢 Circuito continuo de tres viajes gratuitos con los capitanes Seagull, Greyhound y Seahorse comprobado en juego; cancelación respetada, denegación sin premium y conservación de posiciones, pertenencias y estado premium al reconectar tras dos guardados. |
+| Terreno clásico — desniveles | 🟢 Tres pasos originales a pisos inferiores comprobados por separado: hierba, trampilla y barro. El barro recuperó su estado inicial en aproximadamente 60 segundos; posición conservada al reconectar. El ciclo completo de regeneración de la hierba y el comportamiento temporal de la trampilla quedan fuera de esta prueba. |
+| Terreno clásico — cuchillas, pinchos y mandíbula de selva | 🟢 Tres jugadores activaron dos veces cada una de las trampas originales: seis entradas y seis salidas reales, daño dentro de los rangos originales y restauración de cuchillas y mandíbula al salir. Salud y posición conservadas al reconectar. |
 | Viajes clásicos de Captain Fearless y Jack Fate | 🟢 Captain Fearless respeta la cancelación y requiere una nueva oferta antes de trasladar al jugador. Jack Fate conserva su comportamiento original. Los viajes gratuitos de Venore a Carlin y de Liberty Bay a Edron fueron comprobados en juego, con posiciones y pertenencias conservadas al reconectar. Los viajes de pago todavía requieren validación nativa. |
 | White Pearl | 🟢 Dos portales originales comprobados por tramo en ambos sentidos, con pasos de control, repetición, guardado y reconexión |
 | Isla de druidas y Explorer | 🟢 Acceso de druida y Elder Druid, rechazo de otras vocaciones y dos entradas originales de Explorer comprobados con persistencia |
 | Fibula, Black Knight y Dark Shield | 🟢 Seis traslados originales comprobados, incluido el recorrido por campos de energía de Fibula |
 | Gremio de hechiceros | 🟢 Ambas entradas comprobadas: Sorcerer, Master Sorcerer, rechazo de otras vocaciones y restauración de casilla al salir |
 | Accesos secundarios | 🟢 18 rutas físicas comprobadas, incluyendo las cuatro entradas a Sunken, Calassa y Elvanir con sus efectos acuáticos y progreso |
+| Panadería clásica | 🟢 Las cuatro variantes originales de horno en Venore y Carlin transformaron la masa en pan. En 16 movimientos reales se comprobó que el suelo normal no hornea, que el pan se puede recoger y que la masa restante y el pan se conservan en la mochila tras reconectar. |
+| Fondo marino: ahogamiento | 🟢 Corregida la interrupción del daño al cruzar ciertas casillas sumergidas. El daño original y la protección del Helmet of the Deep se comprobaron mediante caminata y reconexión tras reiniciar el servidor de pruebas; recorrido completo de buceo pendiente. |
 | Pillow | 🟢 Rompecabezas resuelto en juego mediante 36 rotaciones y caminata normal; portal correcto, reinicio del tablero y posición guardada |
 | Tumbas | 🟢 Ocho portales de moneda y sus ocho retornos comprobados por tramos, más siete rutas de piezas con las tres condiciones, consumo y persistencia |
 | Cofres iniciales | 🟢 15 recompensas individuales comprobadas: capacidad insuficiente, entrega exacta, repetición rechazada y persistencia |
 | Cofres del mapa original, lote adicional | 🟡 23 recompensas físicas documentadas por tramos, incluidas bolsas, premios múltiples y atributos de libros/vial; entrega única y guardado, otros accesos y rutas naturales pendientes |
+| Faro: dos cofres originales | 🟢 Tramo local con dos combates reales contra Cyclops, dos premios únicos, rechazo de repetición, retorno y conservación de pertenencias tras reconectar. Recorrido natural exterior completo pendiente. |
+| Cofre tras campos mágicos | 🟢 Tramo local con cinco campos retirados mediante runas Destroy Field, acceso mediante caminata, premio compuesto original, rechazo de repetición y persistencia al reconectar. Recorrido natural completo pendiente. |
 | Recompensas de campo | 🟢 Diez recompensas, incluidas las cuatro piezas del amuleto y Fanfare, comprobadas con capacidad insuficiente, entrega única y guardado |
 | Recompensas compuestas y de texto | 🟢 Trece premios comprobados: contenido de bolsas, libros, textos y cargas originales, entrega única, capacidad y persistencia; respetan la selección excluyente original |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |

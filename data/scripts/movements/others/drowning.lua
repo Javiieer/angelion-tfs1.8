@@ -18,7 +18,7 @@ function stepIn.onStepIn(creature, item, position, fromPosition)
     return true
 end
 stepIn:type("stepin")
-stepIn:id(2117, 9291, 5405, 5406, 5407, 5408, 5743, 5764, 7927, 7928, 7929, 8375)
+stepIn:id(2117, 9291, 5404, 5405, 5406, 5407, 5408, 5743, 5764, 7927, 7928, 7929, 8375)
 stepIn:register()
 
 local stepOut = MoveEvent()
@@ -27,5 +27,5 @@ function stepOut.onStepOut(creature, item, position, fromPosition)
     return true
 end
 stepOut:type("stepout")
-stepOut:id(2117, 9291, 5405, 5406, 5407, 5408, 5743, 5764, 7927, 7928, 7929, 8375)
+stepOut:id(2117, 9291, 5404, 5405, 5406, 5407, 5408, 5743, 5764, 7927, 7928, 7929, 8375)
 stepOut:register()
