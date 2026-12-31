@@ -1130,6 +1130,11 @@ end
                         cols = offer.strip().split(',')
                         if len(cols) < 3 or not cols[1].strip().isdigit() or not cols[2].strip().isdigit():
                             raise ValueError('oferta mal formada '+offer[:50])
+                        # Kroox donor XML wrote the article 'a' instead of item names.
+                        # The real donor names match native catalog identities. Correct only
+                        # these original aliases so Sam's quest dialogue reaches its callback.
+                        if stem == 'Kroox' and cols[0] == 'a':
+                            cols[0] = {'2457': 'steel helmet', '2458': 'chain helmet', '2459': 'iron helmet', '2460': 'brass helmet', '2462': 'devil helmet', '2463': 'plate armor', '2464': 'chain armor', '2465': 'brass armor', '2473': 'viking helmet', '2475': 'warrior helmet', '2477': 'knight legs', '2478': 'brass legs', '2509': 'steel shield', '2510': 'plate shield', '2511': 'brass shield', '2512': 'wooden shield', '2513': 'battle shield', '2525': 'dwarven shield', '2647': 'plate legs', '2648': 'chain legs'}[cols[1]]
                         # Chephan's XML has one positive-cost malformed fluid
                         # subtype30, and a separate zero-price duplicate. The
                         # authentic donor Lua registers pot for 30 gp/subtype3.
@@ -1143,6 +1148,146 @@ end
                             assert self.source('data/npc/scripts/Chephan.lua').count("shopModule:addBuyableItem({'pot'}, 2562, 30, 3, 'pot')") == 1
                             assert self.convert(2562) == '3465', stem
                             cols[2:] = ['30', '3']
+                        # Rashid's donor uses placeholder names for 124
+                        # sell offers. Keep all exact IDs/prices/order and the
+                        # genuine glacier robe label. The second ancient amulet
+                        # row is already discarded as a duplicate: leave it
+                        # unchanged for identical duplicate-audit reporting.
+                        if (stem == 'Rashid' and direction == 'shop_sellable'
+                                and cols[0] in ('glacier robe', 'g', 'aha')
+                                and cols != ['g', '2142', '250']):
+                            legacy = int(cols[1])
+                            classic_sell = {
+                                7897: ('glacier robe', 824, 11000, 'glacier robe'),
+                                7898: ('glacier robe', 825, 11000, 'lightning robe'),
+                                7899: ('glacier robe', 826, 11000, 'magma coat'),
+                                7463: ('glacier robe', 7463, 6000, 'mammoth fur cape'),
+                                8891: ('glacier robe', 8063, 15000, 'paladin armor'),
+                                6095: ('glacier robe', 6095, 500, 'pirate shirt'),
+                                8889: ('glacier robe', 8061, 18000, 'skullcracker armor'),
+                                7884: ('glacier robe', 811, 11000, 'terra mantle'),
+                                7896: ('glacier robe', 823, 11000, 'glacier kilt'),
+                                7895: ('glacier robe', 822, 11000, 'lightning legs'),
+                                7894: ('glacier robe', 821, 11000, 'magma legs'),
+                                7464: ('glacier robe', 7464, 850, 'mammoth fur shorts'),
+                                5918: ('glacier robe', 5918, 200, 'pirate knee breeches'),
+                                7885: ('glacier robe', 812, 11000, 'terra legs'),
+                                2541: ('glacier robe', 3441, 80, 'bone shield'),
+                                2535: ('glacier robe', 3435, 5000, 'castle shield'),
+                                2521: ('glacier robe', 3421, 400, 'dark shield'),
+                                2520: ('glacier robe', 3420, 30000, 'demon shield'),
+                                2536: ('glacier robe', 3436, 9000, 'medusa shield'),
+                                7460: ('glacier robe', 7460, 1500, 'norse shield'),
+                                2540: ('glacier robe', 3440, 2000, 'scarab shield'),
+                                6131: ('glacier robe', 6131, 150, 'tortoise shield'),
+                                3972: ('glacier robe', 3408, 7500, 'beholder helmet'),
+                                2462: ('glacier robe', 3356, 1000, 'devil helmet'),
+                                7902: ('glacier robe', 829, 2500, 'glacier mask'),
+                                7461: ('glacier robe', 7461, 200, 'krimhorn helmet'),
+                                7901: ('glacier robe', 828, 2500, 'lightning headband'),
+                                7900: ('glacier robe', 827, 2500, 'magma monocle'),
+                                6096: ('glacier robe', 6096, 1000, 'pirate hat'),
+                                7462: ('glacier robe', 7462, 400, 'ragnir helmet'),
+                                5741: ('glacier robe', 5741, 40000, 'skull helmet'),
+                                7903: ('glacier robe', 830, 2500, 'terra hood'),
+                                3982: ('glacier robe', 3556, 1000, 'crocodile boots'),
+                                7457: ('glacier robe', 7457, 2000, 'fur boots'),
+                                7892: ('glacier robe', 819, 2500, 'glacier shoes'),
+                                7893: ('glacier robe', 820, 2500, 'lightning boots'),
+                                7891: ('glacier robe', 818, 2500, 'magma boots'),
+                                2641: ('glacier robe', 3550, 2000, 'patched boots'),
+                                5462: ('glacier robe', 5461, 3000, 'pirate boots'),
+                                2645: ('glacier robe', 3554, 30000, 'steel boots'),
+                                7886: ('glacier robe', 813, 2500, 'terra boots'),
+                                7414: ('glacier robe', 7414, 20000, 'abyss hammer'),
+                                7426: ('glacier robe', 7426, 8000, 'amber staff'),
+                                7404: ('glacier robe', 7404, 20000, 'assassin dagger'),
+                                3962: ('glacier robe', 3344, 1500, 'beastslayer axe'),
+                                7403: ('glacier robe', 7403, 40000, 'berserker'),
+                                7379: ('glacier robe', 7379, 1500, "brutetamer's staff"),
+                                7427: ('glacier robe', 7427, 9000, 'chaos mace'),
+                                7415: ('glacier robe', 7415, 30000, 'cranial basher'),
+                                7449: ('glacier robe', 7449, 600, 'crystal sword'),
+                                2439: ('glacier robe', 3327, 110, 'daramanian mace'),
+                                2440: ('glacier robe', 3328, 1000, 'daramanian waraxe'),
+                                7382: ('glacier robe', 7382, 36000, 'demonrage sword'),
+                                7387: ('glacier robe', 7387, 3000, 'diamond sceptre'),
+                                7402: ('glacier robe', 7402, 15000, 'dragon slayer'),
+                                7430: ('glacier robe', 7430, 3000, 'dragonbone staff'),
+                                7409: ('glacier robe', 7409, 10000, 'northern star'),
+                                2438: ('glacier robe', 3326, 8000, 'epee'),
+                                7432: ('glacier robe', 7432, 1000, 'furry club'),
+                                2427: ('glacier robe', 3315, 11000, 'guardian halberd'),
+                                2444: ('glacier robe', 3332, 30000, 'hammer of wrath'),
+                                2452: ('glacier robe', 3340, 50000, 'heavy mace'),
+                                2442: ('glacier robe', 3330, 90, 'heavy machete'),
+                                7389: ('glacier robe', 7389, 30000, 'heroic axe'),
+                                7422: ('glacier robe', 7422, 25000, 'jade hammer'),
+                                7424: ('glacier robe', 7424, 5000, 'lunar staff'),
+                                7381: ('glacier robe', 7381, 300, 'mammoth whopper'),
+                                7386: ('glacier robe', 7386, 12000, 'mercenary sword'),
+                                7384: ('glacier robe', 7384, 30000, 'mystic blade'),
+                                2426: ('glacier robe', 3314, 2000, 'naginata'),
+                                7418: ('glacier robe', 7418, 35000, 'nightmare blade'),
+                                7456: ('glacier robe', 7456, 10000, 'noble axe'),
+                                7383: ('glacier robe', 7383, 25000, 'relic sword'),
+                                6553: ('glacier robe', 6553, 45000, 'ruthless axe'),
+                                7437: ('glacier robe', 7437, 7000, 'sapphire hammer'),
+                                2402: ('glacier robe', 3290, 500, 'silver dagger'),
+                                7452: ('glacier robe', 7452, 5000, 'spiked squelcher'),
+                                7425: ('glacier robe', 7425, 500, 'taurus mace'),
+                                7388: ('glacier robe', 7388, 30000, 'vile axe'),
+                                2454: ('glacier robe', 3342, 12000, 'war axe'),
+                                7408: ('glacier robe', 7408, 1500, 'wyvern fang'),
+                                7866: ('g', 791, 30000, 'earth cranial basher'),
+                                7756: ('g', 672, 30000, 'fiery cranial basher'),
+                                7775: ('g', 691, 30000, 'icy cranial basher'),
+                                7881: ('g', 808, 30000, 'energy cranial basher'),
+                                7748: ('g', 664, 15000, 'fiery dragon slayer'),
+                                7767: ('g', 683, 15000, 'icy dragon slayer'),
+                                7858: ('g', 783, 15000, 'earth dragon slayer'),
+                                7873: ('g', 798, 15000, 'energy dragon slayer'),
+                                7751: ('g', 667, 30000, 'fiery heroic axe'),
+                                7770: ('g', 686, 30000, 'icy heroic axe'),
+                                7861: ('g', 786, 30000, 'earth heroic axe'),
+                                7876: ('aha', 803, 30000, 'energy heroic axe'),
+                                7746: ('g', 662, 30000, 'fiery mystic blade'),
+                                7765: ('g', 681, 30000, 'icy mystic blade'),
+                                7856: ('g', 781, 30000, 'earth mystic blade'),
+                                7871: ('g', 796, 30000, 'energy mystic blade'),
+                                7745: ('g', 661, 25000, 'fiery relic sword'),
+                                7764: ('g', 680, 25000, 'icy relic sword'),
+                                7855: ('g', 780, 25000, 'earth relic sword'),
+                                7870: ('g', 795, 25000, 'energy relic sword'),
+                                7753: ('g', 669, 12000, 'fiery war axe'),
+                                7772: ('g', 688, 12000, 'icy war axe'),
+                                7863: ('g', 788, 12000, 'earth war axe'),
+                                7878: ('g', 805, 12000, 'energy war axe'),
+                                2142: ('g', 3025, 200, 'ancient amulet'),
+                                2125: ('g', 3008, 400, 'crystal necklace'),
+                                6301: ('g', 6300, 1000, 'death ring'),
+                                2136: ('g', 3019, 32000, 'demonbone amulet'),
+                                2127: ('g', 3010, 800, 'emerald bangle'),
+                                7888: ('g', 815, 1500, 'glacier amulet'),
+                                2179: ('g', 3063, 8000, 'gold ring'),
+                                7889: ('g', 816, 1500, 'lightning pendant'),
+                                7890: ('g', 817, 1500, 'magma amulet'),
+                                2171: ('g', 3055, 2500, 'platinum amulet'),
+                                2123: ('g', 3006, 30000, 'ring of the sky'),
+                                2133: ('g', 3016, 2000, 'ruby necklace'),
+                                2135: ('g', 3018, 200, 'scarab amulet'),
+                                2134: ('g', 3017, 150, 'silver brooch'),
+                                7887: ('g', 814, 1500, 'terra amulet'),
+                                2110: ('g', 2991, 200, 'doll'),
+                                5710: ('g', 5710, 300, 'light shovel'),
+                                5810: ('g', 5810, 500, 'pirate voodoo doll'),
+                                3955: ('g', 9177, 400, 'voodoo doll'),
+                                6300: ('g', 6299, 1000, 'death ring'),
+                            }
+                            assert len(classic_sell) == 125
+                            old_name, cid, price, name = classic_sell[legacy]
+                            assert cols[0] == old_name and self.convert(legacy) == str(cid) and int(cols[2]) == price
+                            cols[0] = name
                         if stem == 'Willie':
                             cols[1] = dict(meat=2666, salmon=2668, ham=2671, cherry=2679,
                                            carrot=2684, bread=2689, egg=2695, cheese=2696)[cols[0]]
