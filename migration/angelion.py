@@ -873,6 +873,42 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
 			npcHandler:say("AMAZING!! I'm going to start immediately with the research. If it turns out the way I expect it, Alverus will be revived soon!! Here, take this as a reward and try to collect more of this substance. I'll make you a good offer, I promise. ", cid)'''
             assert code.count(old) == 1, name
             code = code.replace(old, new, 1)
+
+            # First sphere mission needs explicit consent. The donor only
+            # offers it to one of the four professions, at level >=80.
+            # A decline or unrelated reply must consume the pending offer.
+            start = 'function creatureSayCallback(cid, type, msg)'
+            hook = 'npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)'
+            assert code.count(start) == code.count(hook) == 1, name
+            helper = """local function sphereEligible(cid)
+    local player = Player(cid)
+    return player and player:isPlayer() and player:getLevel() >= 80
+        and (player:isSorcerer() or player:isDruid() or player:isPaladin() or player:isKnight())
+end
+local function resetSphereOffer(cid)
+    Topic[cid] = 0
+    return true
+end
+local function sphereReply(cid, _, msg)
+    if Topic[cid] ~= 1 then return true end
+    local answer = msg:lower():match("^%s*(.-)%s*$")
+    if answer ~= "yes" or not npcHandler:isFocused(cid)
+            or not npcHandler:isInRange(cid) or not sphereEligible(cid)
+            or getPlayerStorageValue(cid, storageMain) >= 1 then
+        Topic[cid] = 0
+    end
+    return true
+end
+
+"""
+            code = code.replace(start, helper + start, 1)
+            gate = 'if getPlayerLevel(cid) >= 80 then\n\t\t\t\tif'
+            assert code.count(gate) == 1, name
+            code = code.replace(gate, 'if sphereEligible(cid) then\n\t\t\t\tif', 1)
+            old_yes = 'elseif Topic[cid] == 1 and msgcontains(msg, "yes") then'
+            assert code.count(old_yes) == 1, name
+            code = code.replace(old_yes, 'elseif Topic[cid] == 1 and msg:lower():match("^%s*(.-)%s*$") == "yes" then', 1)
+            code = code.replace(hook, 'npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetSphereOffer)\nnpcHandler:setCallback(CALLBACK_CREATURE_SAY, sphereReply)\n' + hook, 1)
         if name.endswith('/raymondstriker.lua'):
             code = code.replace('tasks["pirate ghost"]', '{storage = 14005, amount = 3000}')
             code = code.replace('elseif (getPlayerStorageValue(cid, pirate.storage) == pirate.amount) then',
