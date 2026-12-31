@@ -1,6 +1,6 @@
 local script=...
 local cb,greet,actors,focus,messages
-TRUE=true;CALLBACK_MESSAGE_DEFAULT=1;CALLBACK_GREET=2;CALLBACK_ONTHINK=3;MESSAGE_WALKAWAY=4;MESSAGE_FAREWELL=5;MESSAGE_GREET=6
+TRUE=true;CALLBACK_MESSAGE_DEFAULT=1;CALLBACK_GREET=2;CALLBACK_ONTHINK=3;CALLBACK_ONRELEASEFOCUS=19;CALLBACK_CREATURE_SAY=20;MESSAGE_WALKAWAY=4;MESSAGE_FAREWELL=5;MESSAGE_GREET=6
 Angelion18={environment=function()return setmetatable({}, {__index=_G})end,client=function(i)return assert(({[8310]=954,[8867]=8039,[8869]=8041,[8853]=8025,[8883]=8055})[i])end}
 KeywordHandler={new=function()return{}end};NpcSystem={parseParameters=function()end};FocusModule={new=function()return{}end}
 NpcHandler={new=function()
@@ -14,6 +14,7 @@ NpcHandler={new=function()
 end}
 local proto={}
 function proto:isPlayer()return true end
+function proto:getLevel()return self.level end
 function proto:isSorcerer()return self.voc==1 end
 function proto:isDruid()return self.voc==2 end
 function proto:isPaladin()return self.voc==3 end

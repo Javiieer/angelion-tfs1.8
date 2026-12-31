@@ -87,7 +87,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Farmine: Swolt | ✅ Intercambio de planta de arroz madura por diez bolas de arroz, requisito original de misión, confirmación, capacidad y tienda comprobados; adquisición natural pendiente |
 | Aldo | ✅ Reparación clásica de soft boots por 10.000 de oro con confirmación explícita; carga parcial, rechazo de botas llenas, tienda de seis productos y persistencia comprobadas. Adquisición y expiración completa pendientes |
 | Primera varita/bastón | ✅ Entrega original con confirmación y espacio de inventario; los 13 vendedores, las cuatro vocaciones mágicas, persistencia y comercio por muestra comprobados |
-| Runas de campo | ✅ Fire Field y Energy Field diferenciadas en los 13 comercios, precios clásicos y seis compras con persistencia comprobadas; uso de las runas pendiente |
+| Runas de campo | ✅ Fire Field y Energy Field diferenciadas en 13 comercios; compras, lanzamiento, campos distintos, cargas, Destroy Field y guardado comprobados en entorno no-PvP. Daño, PvP y expiración completa pendientes |
 | Banshee Queen: addon Wizard | ✅ Ambos looks clásicos, entrega de 50 orquídeas, requisitos, rechazo de cobros repetidos y persistencia comprobados; adquisición natural pendiente |
 | Lynda: addon Mage | ✅ Ambos looks clásicos, 13 materiales, entrega única y recuperación del premio anterior comprobados; Summoner y adquisición natural pendientes |
 | Zoltan: sombrero Mage | ✅ Ambos looks clásicos, entrega única de Ferumbras' hat y recuperación del premio anterior comprobadas; diálogo Paradox preservado |
@@ -99,6 +99,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Newly Wed | ✅ Caja clásica, ambos looks, entrega única, aviso original de repetición y guardado comprobados; adquisición natural pendiente |
 | Encantamiento de flechas | ✅ Cuatro variantes clásicas, cantidad conservada, rechazo de objetos incorrectos y guardado comprobados; obtención natural de gemas pendiente |
 | Comidas especiales: Rotworm Stew y Hydra Salad | ✅ Curación y consumo de guiso, eliminación de embriaguez con ensalada, mensajes clásicos y guardado comprobados; otras condiciones y obtención natural pendientes |
+| Comidas especiales: Veggie Casserole | 🟢 Consumo, +50% en club/sword/axe y duración de una hora conservada tras reconectar; expiración completa y adquisición natural pendientes |
 | Destilería clásica de ron | ✅ Procesamiento de caña, llenado de frasco, rechazo de duplicados y guardado comprobados en la máquina original; obtención natural de materiales pendiente |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
@@ -188,7 +189,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Parchment | 🟡 Entrada, recompensa, espera real de 30 minutos y nueva entrega a otro personaje comprobadas por tramos; la primera recompensa no se puede repetir |
 | Banshee y Fanfare | 🟡 Apertura y cierre automático de muros comprobados tras 30 y 10 minutos reales, respectivamente; recorrido completo pendiente |
 | Altares elementales | 🟢 Las 48 entradas y 14 anclajes físicos de regreso probados en juego por tramos; 20 controles de acceso y rechazo en cuatro altares representativos |
-| Arkulius: esferas elementales | 🟡 Cuatro diálogos y premios por vocación, requisito de nivel, entregas seguras y persistencia comprobados por tramos; adquisición natural pendiente |
+| Arkulius: esferas elementales | 🟡 Cuatro diálogos y premios por vocación, requisito de nivel, confirmación explícita de inicio, entregas seguras y persistencia comprobados por tramos; adquisición natural pendiente |
 | Ciudadanía | 🟢 14 portales, ciudades y destinos originales comprobados en juego, con guardado y reconexión después del reinicio; ocupación temporal de NPC distinguida de errores del mapa |
 | Thais: marcadores del mapa | 🟢 Nueve marcas originales enviadas una sola vez al jugador, con progreso guardado |
 | Vengoth, tortugas y Venore | 🟢 28 accesos fijos comprobados por tramos y posiciones guardadas tras apagar el servidor |
