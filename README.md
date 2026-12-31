@@ -93,6 +93,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Aldo | ✅ Reparación clásica de soft boots por 10.000 de oro con confirmación explícita; carga parcial, rechazo de botas llenas, tienda de seis productos y persistencia comprobadas. Adquisición y expiración completa pendientes |
 | Primera varita/bastón | ✅ Entrega original con confirmación y espacio de inventario; los 13 vendedores, las cuatro vocaciones mágicas, persistencia y comercio por muestra comprobados |
 | Runas de campo | ✅ Fire Field y Energy Field diferenciadas en 13 comercios; compras, lanzamiento, campos distintos, cargas, Destroy Field y guardado comprobados en entorno no-PvP. Daño, PvP y expiración completa pendientes |
+| Cure Poison (exana pox) | 🟢 Una Poison Spider original aplicó veneno y causó daño real; tras derrotarla con un ataque normal, el hechizo eliminó la condición y consumió 30 de maná. Se comprobaron el regreso por el tramo original y la expiración real del enfriamiento de seis segundos. No se ha completado todavía Dwarven Armor. |
 | Banshee Queen: addon Wizard | ✅ Ambos looks clásicos, entrega de 50 orquídeas, requisitos, rechazo de cobros repetidos y persistencia comprobados; adquisición natural pendiente |
 | Lynda: addon Mage | ✅ Ambos looks clásicos, 13 materiales, entrega única y recuperación del premio anterior comprobados; Summoner y adquisición natural pendientes |
 | Zoltan: sombrero Mage | ✅ Ambos looks clásicos, entrega única de Ferumbras' hat y recuperación del premio anterior comprobadas; diálogo Paradox preservado |
@@ -150,8 +151,10 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard: Seymour | ✅ Intercambio original de Present Box por Legion Helmet, confirmación, capacidad exacta, diálogo de academia y comercio de ratas comprobados; adquisición natural pendiente |
 | Lily, Imalas, Maria y Urkalio | ✅ Galletas clásicas correctas, precios originales y comercio de pociones y frascos conservado; adquisición natural pendiente |
 | Relojes clásicos | ✅ Diez ofertas de ocho NPC, compras y ventas a precios originales, identidad correcta y rechazo de objetos distintos comprobados en comercio real |
+| Relojes del mundo | 🟢 Dos relojes originales indicaron la hora real del mundo del juego mediante seis interacciones. Se contrastó la hora mostrada con la del servidor, también al repetir la consulta y después de reconectar; ambos personajes conservaron su posición. |
+| Lámparas y antorcheros | 🟢 Cinco elementos originales se encendieron y apagaron mediante diez interacciones con cinco personajes; volvieron a su estado inicial y se comprobó la reconexión. No se midió el brillo visual. |
 | Boozer, Clyde y Shiantis | ✅ Galletas clásicas de 5 y 2 gp y reloj clásico de 20 gp; compra, cancelación, saldo insuficiente y guardado comprobados |
-| Exchanger | ✅ Fighting Spirit auténtico por dos Royal Helmets; confirmación, cancelación, entrega repetible y los otros tres intercambios comprobados en juego |
+| Exchanger | ✅ Los cuatro intercambios originales conservan sus materiales y premios, incluido Fighting Spirit por dos Royal Helmets. Se comprobaron los requisitos exactos, la cancelación de Enchanted Chicken Wing sin consumo, la entrega repetible, el rechazo por falta de materiales o capacidad sin perder pertenencias y la conservación al reconectar. |
 | Chephan | ✅ Oferta clásica de pot a 30 gp unificada entre diálogo y comercio; contenido, cancelación y guardado comprobados |
 | Comercios: capacidad | ✅ Compras de recipientes con contenido permitidas cuando existe espacio real; rechazos correctos con inventario sin capacidad, diálogo, comercio y persistencia validados en QA |
 | Ashtamor: recipientes vacíos | ✅ Ánforas y jarrones conservan su contenido vacío original; precios, diálogo, comercio, cancelación y guardado comprobados en QA |
@@ -229,6 +232,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Faro: dos cofres originales | 🟢 Tramo local con dos combates reales contra Cyclops, dos premios únicos, rechazo de repetición, retorno y conservación de pertenencias tras reconectar. Recorrido natural exterior completo pendiente. |
 | Cofre tras campos mágicos | 🟢 Tramo local con cinco campos retirados mediante runas Destroy Field, acceso mediante caminata, premio compuesto original, rechazo de repetición y persistencia al reconectar. Recorrido natural completo pendiente. |
 | Recompensas de campo | 🟢 Diez recompensas, incluidas las cuatro piezas del amuleto y Fanfare, comprobadas con capacidad insuficiente, entrega única y guardado |
+| Amuleto roto: primera pieza de Ankrahmun | 🟢 Entrega original una sola vez; repetir la búsqueda, incluso después de reconectar, no duplica el premio. Primer tramo local comprobado; recorrido completo del amuleto pendiente. |
 | Recompensas compuestas y de texto | 🟢 Trece premios comprobados: contenido de bolsas, libros, textos y cargas originales, entrega única, capacidad y persistencia; respetan la selección excluyente original |
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
