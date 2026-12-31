@@ -1161,6 +1161,9 @@
 		<attribute key="extradef" value="2" />
 		<attribute key="defense" value="21" />
 		<attribute key="weight" value="5000" />
+		<attribute key="charges" value="1000" />
+		<attribute key="showcharges" value="1" />
+		<attribute key="decayTo" value="3271" />
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="action" value="removecharge" />
 			<attribute key="weaponType" value="sword" />
@@ -1399,6 +1402,9 @@
 		<attribute key="extradef" value="2" />
 		<attribute key="defense" value="21" />
 		<attribute key="weight" value="5000" />
+		<attribute key="charges" value="1000" />
+		<attribute key="showcharges" value="1" />
+		<attribute key="decayTo" value="3271" />
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="action" value="removecharge" />
 			<attribute key="weaponType" value="sword" />
@@ -2065,6 +2071,9 @@
 		<attribute key="extradef" value="2" />
 		<attribute key="defense" value="21" />
 		<attribute key="weight" value="5000" />
+		<attribute key="charges" value="1000" />
+		<attribute key="showcharges" value="1" />
+		<attribute key="decayTo" value="3271" />
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="action" value="removecharge" />
 			<attribute key="weaponType" value="sword" />
@@ -2278,10 +2287,14 @@
 		<attribute key="primarytype" value="club weapons" />
 	</item>
 	<item id="794" article="an" name="energy spike sword">
-		<attribute key="attack" value="24" />
+		<attribute key="elementenergy" value="4" />
+		<attribute key="attack" value="20" />
 		<attribute key="extradef" value="2" />
 		<attribute key="defense" value="21" />
 		<attribute key="weight" value="5000" />
+		<attribute key="charges" value="1000" />
+		<attribute key="showcharges" value="1" />
+		<attribute key="decayTo" value="3271" />
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="action" value="removecharge" />
 			<attribute key="weaponType" value="sword" />

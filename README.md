@@ -98,6 +98,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Irmana: Nobleman y Noblewoman | ✅ Ambos addons clásicos, precio original sin cobros duplicados, tres intercambios de tela y venta de cuero comprobados; adquisición natural pendiente |
 | Newly Wed | ✅ Caja clásica, ambos looks, entrega única, aviso original de repetición y guardado comprobados; adquisición natural pendiente |
 | Encantamiento de flechas | ✅ Cuatro variantes clásicas, cantidad conservada, rechazo de objetos incorrectos y guardado comprobados; obtención natural de gemas pendiente |
+| Encantamiento de Spike Sword | ✅ Las cuatro variantes (fuego, hielo, tierra y energía) reciben 1.000 cargas al encantar; consumo de una gema, rechazo de usos inválidos y repetidos, ataque elemental y conservación de cargas tras reconectar comprobados. Destino de retorno a la espada original configurado; combate y agotamiento real de las cargas pendientes |
 | Comidas especiales: Rotworm Stew y Hydra Salad | ✅ Curación y consumo de guiso, eliminación de embriaguez con ensalada, mensajes clásicos y guardado comprobados; otras condiciones y obtención natural pendientes |
 | Comidas especiales: Veggie Casserole | 🟢 Consumo, +50% en club/sword/axe y duración de una hora conservada tras reconectar; expiración completa y adquisición natural pendientes |
 | Destilería clásica de ron | ✅ Procesamiento de caña, llenado de frasco, rechazo de duplicados y guardado comprobados en la máquina original; obtención natural de materiales pendiente |
