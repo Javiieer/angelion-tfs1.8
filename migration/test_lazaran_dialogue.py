@@ -5,9 +5,9 @@ from lupa.lua55 import LuaRuntime
 
 SOURCE=(Path(__file__).parent/'lua/lazaran.lua').read_text('utf8')
 STUB=r'''
-Angelion18={environment=function() return _G end,client=function(id) return id==11073 and 10159 or id end}
+Angelion18={environment=function() return _G end,client=function(id) return ({[11073]=10159,[2562]=3465,[11111]=10198})[id] or id end}
 CALLBACK_MESSAGE_DEFAULT=1 CALLBACK_ONADDFOCUS=18 CALLBACK_ONRELEASEFOCUS=19
-TALKTYPE_PRIVATE_NP=5 RETURNVALUE_NOERROR=0
+TALKTYPE_PRIVATE_NP=5 RETURNVALUE_NOERROR=0 FLUID_BEER=3
 local callbacks={}
 local npcId=101
 local states={[101]={focuses={}},[102]={focuses={}}}
@@ -42,7 +42,12 @@ end}
 function selfSay(msg,cid)
  assert(npcId,"legacy selfSay without current NPC");say(cid,msg,5,npcId)
 end
-function msgcontains(msg,key) return msg==key end
+function msgcontains(msg,key)
+ if msg==nil or key==nil then return false end
+ msg,key=msg:lower(),key:lower()
+ if msg==key then return true end
+ return msg:find(key) and not msg:find('(%w+)'..key)
+end
 function addEvent(f,delay,...)
  local a={...};for _,v in ipairs(a) do assert(type(v)=='number' or type(v)=='string') end
  queue[#queue+1]={f=f,t=now+delay,a=a};return #queue
@@ -61,6 +66,15 @@ end
 function add(cid,stage,skulls,room)
  local p={id=cid,guid=cid+1000,stage=stage,skulls=skulls or 0,room=room~=false,x=10,y=10,z=7,aid=0,rewards=0,removed=0}
  function p:getGuid()return self.guid end
+ function p:getItemCount(id,subtype)
+  assert(id==3465 and subtype==3);return self.beer and 1 or 0
+ end
+ function p:exchangeItemsExact(id,n,r,m,subtype)
+  assert(id==3465 and n==1 and r==10198 and m==1 and subtype==3)
+  self.exchanges=(self.exchanges or 0)+1
+  if not self.room or not self.beer then return false,1 end
+  self.beer=nil;self.rewards=self.rewards+1;return true,0
+ end
  function p:getStorageValue(k)assert(k==17935);return self.stage end
  function p:setStorageValue(k,v)assert(k==17935);self.stage=v end
  function p:getPosition()return {x=self.x,y=self.y,z=self.z} end
@@ -98,7 +112,7 @@ function getPlayerItemById(cid,deep,id,subtype)
  assert(deep and id==2562 and subtype==3);return {uid=players[cid].beer and cid or 0}
 end
 function doRemoveItem(cid)players[cid].beer=nil end
-function doPlayerAddItem(cid,id,n)assert(id==11111 and n==1);players[cid].rewards=players[cid].rewards+1 end
+function doPlayerAddItem(cid,id,n)assert(id==11111 and n==1);local p=players[cid];if not p.room then p.floor=(p.floor or 0)+1;return false end;p.rewards=p.rewards+1 end
 function spoken(cid) local out={} for _,e in ipairs(log) do if e.cid==cid then out[#out+1]=e.msg end end return table.concat(out,"\n") end
 function count(cid) local n=0 for _,e in ipairs(log) do if e.cid==cid then n=n+1 end end return n end
 '''
@@ -174,6 +188,28 @@ talk(1,"mission");talk(1,"yes");assert(p.stage==4 and p.skulls==0)
 p.stage=6;talk(1,"mission");talk(1,"yes");assert(p.stage==6)
 p.skulls=1;talk(1,"mission");talk(1,"yes");assert(p.stage==7 and p.skulls==0)
 talk(1,"mission");talk(1,"yes");assert(p.stage==8)
+''')
+
+
+    def test_final_subtype_cancel_capacity_retry_and_persistence(self):
+        self.run_case(r'''
+local p=add(1,18,0,false);local q=add(2,18)
+focus(1);focus(2)
+p.water=true;q.beer=true
+talk(1,"mission");talk(1,"yes")
+assert(p.stage==18 and p.water and p.rewards==0 and not p.exchanges)
+p.beer=true;talk(1,"mission");talk(1,"no");talk(1,"yes")
+assert(p.stage==18 and p.beer and not p.exchanges)
+talk(1,"mission");talk(1,"yesterday");talk(1,"yes")
+assert(p.stage==18 and p.beer and not p.exchanges)
+talk(1,"mission");talk(2,"yes");assert(q.stage==18 and q.beer)
+talk(1,"yes");assert(p.stage==18 and p.beer and p.rewards==0 and p.exchanges==1 and not p.floor)
+talk(1,"yes");assert(p.exchanges==1)
+p.room=true;talk(1,"mission");talk(1,"yes")
+assert(p.stage==19 and not p.beer and p.water and p.rewards==1 and p.exchanges==2)
+p.beer=true;release(1);focus(1);talk(1,"mission");talk(1,"yes")
+assert(p.stage==19 and p.beer and p.rewards==1)
+talk(2,"mission");talk(2,"yes");assert(q.stage==19 and q.rewards==1 and not q.beer)
 ''')
 
 if __name__=='__main__':unittest.main()

@@ -117,6 +117,12 @@ local function creatureSayCallback(cid, type, msg)
         local session = current(npcId, cid, player:getGuid(), pending.token, stage)
         if not session then invalidate(cid); return true end
         local turn = session.turn
+        -- The final item hand-in accepts a whole yes only, not e.g. yesterday.
+        -- Earlier stage conversations keep their original donor keyword behavior.
+        if turn == 7 and stage == 18 and msg:lower():match("^%s*yes%s*$") == nil then
+            invalidate(cid)
+            return true
+        end
         -- A premature yes cannot accept a prompt that has not yet been delivered.
         if turn == 0 then return true end
         -- Consume exactly one confirmation, including refusal or missing-item paths.
@@ -151,14 +157,15 @@ local function creatureSayCallback(cid, type, msg)
             selfSay("We need to calm and make happy gods. Best go to Ulala. She is priest of us and can tell what needs doing.", cid)
             player:setStorageValue(quest_storage, 8)
         elseif turn == 7 and stage == 18 then
-            local beer = getPlayerItemById(cid, true, 2562, 3).uid
-            if beer > 0 then
-                selfSay("Me thank you much! Party will be great again! Here you have old treasure of tribe for trade. Found in caves. Me hope you can use one day.", cid)
-                doRemoveItem(beer)
-                doPlayerAddItem(cid, reward, 1)
-                player:setStorageValue(quest_storage, 19)
-            else
+            local pot = Angelion18.client(2562)
+            local crest = Angelion18.client(reward)
+            if player:getItemCount(pot, FLUID_BEER) < 1 then
                 selfSay("Please bring the brown water.", cid)
+            elseif not player:exchangeItemsExact(pot, 1, crest, 1, FLUID_BEER) then
+                selfSay("You need room to carry old treasure of tribe.", cid)
+            else
+                player:setStorageValue(quest_storage, 19)
+                selfSay("Me thank you much! Party will be great again! Here you have old treasure of tribe for trade. Found in caves. Me hope you can use one day.", cid)
             end
         end
     end
