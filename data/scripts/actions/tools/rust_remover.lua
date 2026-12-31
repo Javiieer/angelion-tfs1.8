@@ -82,6 +82,23 @@ local rustRemover = Action()
 
 function rustRemover.onUse(player, item, fromPosition, target, toPosition,
                            isHotkey)
+	-- Restore only the original heavily rusted shield category (legacy 9814).
+	-- Its donor has 60% break and a uniform six-item success pool.
+	if target.itemid == 8900 then
+		local pool = {3411, 3410, 3430, 3409, 3413, 3415}
+		if math.random(100) <= 60 then
+			local position = player:getPosition()
+			if not target:remove() then return false end
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "You broke it.")
+			position:sendMagicEffect(CONST_ME_BLOCKHIT)
+		else
+			local id = pool[math.random(#pool)]
+			if not target:transform(id) or target:getId() ~= id then return false end
+			player:sendTextMessage(MESSAGE_INFO_DESCR, "You removed the rust, revealing a " .. target:getName())
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+		end
+		return item:remove(1)
+	end
 	local targetItem = config[target.itemid]
 	if not targetItem then return true end
 
