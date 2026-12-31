@@ -588,6 +588,16 @@ npcHandler:addModule(FocusModule:new())"""
             assert catalog.find("./item[@id='5952']").get('name') == 'poem scroll'
             assert catalog.find("./item[@id='5957']").get('name') == 'lottery ticket'
             code = code.replace(old, 'Player(cid):addItem(5957, 1)')
+            # Both donor fluid-belt aliases use the identical sex-specific
+            # outfit bit. Preserve that pair and both historical receipts;
+            # never consume another winning ticket for an owned addon.
+            assert re.search(r'\bfmage\s*=\s*22005', code)
+            assert re.search(r'\bfsummoner\s*=\s*22011', code)
+            assert code.count('doPlayerRemoveItem(cid,5958,1)') == 2
+            assert code.count('doPlayerAddOutfit(cid, 133, 1)') == 2
+            assert code.count('doPlayerAddOutfit(cid, 138, 1)') == 2
+            a, b = code.index('function MageFirst('), code.index('-------------------------------------------------SHOP')
+            code = code[:a] + (LUA/'sandra_fluid_belt.lua').read_text('utf8') + '\n' + code[b:]
         if name == 'data/npc/scripts/Bozo.lua':
             # Original two Jester addons: exact carried 10000 gold plus
             # original materials; base must already exist in native stock.
