@@ -1131,6 +1131,21 @@ end
                         if stem == 'Mugluf' and direction == 'shop_buyable' and tuple(cols) == ('meat', '2668', '6'):
                             assert self.convert(cols[1]) == '3579'
                             cols[0] = 'salmon'
+                        # Maryza's original food shop repeats bread/meat for
+                        # distinct goods. Correct labels; the ordinary cookie
+                        # is handled by the existing exact native-cookie rule.
+                        if stem == 'Maryza' and direction == 'shop_buyable':
+                            maryza_offers = {
+                                ('bread', '2691', '3'): ('3602', 'brown bread'),
+                                ('meat', '2690', '2'): ('3601', 'roll'),
+                                ('meat', '2687', '2'): ('130', 'cookie'),
+                                ('meat', '2347', '150'): ('3234', 'cookbook'),
+                            }
+                            key_food = tuple(cols)
+                            if key_food in maryza_offers:
+                                mapped_id, label = maryza_offers[key_food]
+                                assert self.convert(cols[1]) == mapped_id
+                                cols[0] = label
                         # Chephan's XML has one positive-cost malformed fluid
                         # subtype30, and a separate zero-price duplicate. The
                         # authentic donor Lua registers pot for 30 gp/subtype3.
@@ -1294,6 +1309,7 @@ end
                         if cookie_offer in {
                             ('Lily', 'shop_sellable', 'cookie', '2687', '1'),
                             ('Imalas', 'shop_buyable', 'cookie', '2687', '2'),
+                            ('Maryza', 'shop_buyable', 'cookie', '2687', '2'),
                             ('Maria', 'shop_buyable', 'cookie', '2687', '5'),
                             ('Urkalio', 'shop_buyable', 'cookie', '2687', '5'),
                         }:
