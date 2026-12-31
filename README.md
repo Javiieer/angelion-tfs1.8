@@ -62,6 +62,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
 | Brotherhood of Bones y Nightmare Knights (R8) | 🟡 Afiliación, cuatro rangos, escudos, puertas, seis palancas y documentos/outfits verificados por tramos; recorrido natural pendiente |
 | Isla del Destino: armas de caballero | ✅ Tres elecciones excluyentes, rechazo y reintento por capacidad verificados |
+| Isla del Destino: elección de vocación | 🟢 Los cuatro maestros aceptan su confirmación original y guardan la vocación elegida; se verificaron el rechazo de cambios posteriores, la cancelación y la ausencia de equipo inicial en diálogos locales de prueba. |
 | Unnatural Selection: Lazaran | 🟡 Recuperación del cráneo, once vistas y avance al completarlas comprobados por tramos; viaje continuo y otras etapas pendientes |
 | The Annihilator Quest | ✅ Desde la palanca: equipo de cuatro jugadores, combate del pasillo, cuatro opciones excluyentes, salida por el portal, reinicio y persistencia comprobados en QA; llegada natural y balance pendientes |
 | Perfil optativo de migración R8 | ✅ Generación combinada, regresión Lua y casos nativos seleccionados verificados |
