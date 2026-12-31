@@ -57,6 +57,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Dragonlord: ofrenda | 🟢 Consumo de la ofrenda, destino correcto y retorno sin ella comprobados por separado |
 | Winter Rope | 🟢 Ambos estados de la palanca, traslado original, rechazo con destino ocupado y persistencia comprobados |
 | Pits of Inferno: teletransportes | 🟢 Tres accesos adicionales comprobados por tramos, con llegada y posición guardadas |
+| Pits of Inferno — espejo oculto de Bazir | 🟢 Dos personajes apartaron el tapiz original, utilizaron el espejo y llegaron al destino correcto en cuatro interacciones reales. El tapiz volvió a cubrir el espejo en ambos casos y las posiciones se conservaron tras reconectar y reiniciar dos veces el servidor de pruebas. |
 | Pits of Inferno: franjas de fuego | 🟡 Las 44 casillas recorridas con la vocación correcta, daño original y guardado; cuatro advertencias ordinarias y cuatro penalizaciones letales por vocación verificadas por muestra; restantes variantes pendientes |
 | Inquisition: Henricus y guardias | 🟡 Afiliación, investigación de cinco guardias, reporte y entrega segura de agua bendita comprobados por tramos; acceso a Shadow Nexus pendiente |
 | Pumin: cuatro burócratas | ✅ Los cuatro formularios y la autorización final comprobados mediante diez diálogos por segmentos |
@@ -202,6 +203,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Ciudadanía | 🟢 14 portales, ciudades y destinos originales comprobados en juego, con guardado y reconexión después del reinicio; ocupación temporal de NPC distinguida de errores del mapa |
 | Thais: marcadores del mapa | 🟢 Nueve marcas originales enviadas una sola vez al jugador; repetición sin duplicados y progreso conservado tras reiniciar y reconectar comprobados en juego |
 | Vengoth, tortugas y Venore | 🟢 28 accesos fijos comprobados por tramos y posiciones guardadas tras apagar el servidor |
+| Venore — accesos subterráneos | 🟢 Los ocho accesos originales llevan al piso inferior correcto: 12 recorridos reales, incluyendo cuatro reutilizaciones representativas (dos por tanda) con personajes distintos. Cuatro reinicios del servidor de pruebas confirmaron la conservación de posiciones al reconectar. |
+| Viajes clásicos de Captain Fearless y Jack Fate | 🟢 Captain Fearless respeta la cancelación y requiere una nueva oferta antes de trasladar al jugador. Jack Fate conserva su comportamiento original. Los viajes gratuitos de Venore a Carlin y de Liberty Bay a Edron fueron comprobados en juego, con posiciones y pertenencias conservadas al reconectar. Los viajes de pago todavía requieren validación nativa. |
 | White Pearl | 🟢 Dos portales originales comprobados por tramo en ambos sentidos, con pasos de control, repetición, guardado y reconexión |
 | Isla de druidas y Explorer | 🟢 Acceso de druida y Elder Druid, rechazo de otras vocaciones y dos entradas originales de Explorer comprobados con persistencia |
 | Fibula, Black Knight y Dark Shield | 🟢 Seis traslados originales comprobados, incluido el recorrido por campos de energía de Fibula |

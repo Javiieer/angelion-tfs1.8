@@ -431,15 +431,6 @@ if Modules == nil then
         node:addChildKeywordNode(self.yesNode)
         node:addChildKeywordNode(self.noNode)
 
-        if npcs_loaded_travel[getNpcCid()] == nil then
-            npcs_loaded_travel[getNpcCid()] = getNpcCid()
-            self.npcHandler.keywordHandler:addKeyword({'yes'},
-                                                      TravelModule.onConfirm,
-                                                      {module = self})
-            self.npcHandler.keywordHandler:addKeyword({'no'},
-                                                      TravelModule.onDecline,
-                                                      {module = self})
-        end
     end
 
     function TravelModule.travel(cid, message, keywords, parameters, node)
@@ -447,11 +438,6 @@ if Modules == nil then
         if not module.npcHandler:isFocused(cid) then return false end
 
         local npcHandler = module.npcHandler
-
-        shop_destination[cid] = parameters.destination
-        shop_cost[cid] = parameters.cost
-        shop_premium[cid] = parameters.premium
-        shop_npcuid[cid] = getNpcCid()
 
         local cost = parameters.cost
         local destination = parameters.destination
@@ -466,19 +452,21 @@ if Modules == nil then
         local module = parameters.module
         if not module.npcHandler:isFocused(cid) then return false end
 
-        if shop_npcuid[cid] ~= Npc().uid then return false end
+        local parent = node:getParent()
+        local offer = parent and parent:getParameters()
+        if not offer or offer.module ~= module or not offer.destination or offer.cost == nil then return false end
 
         local npcHandler = module.npcHandler
 
-        local cost = shop_cost[cid]
-        local destination = Position(shop_destination[cid])
+        local cost = offer.cost
+        local destination = Position(offer.destination)
 
         local player = Player(cid)
-        if player:isPremium() or not shop_premium[cid] then
-            if not player:removeTotalMoney(cost) then
-                npcHandler:say("You do not have enough money!", cid)
-            elseif player:isPzLocked() then
+        if player:isPremium() or not offer.premium then
+            if player:isPzLocked() then
                 npcHandler:say("Get out of there with this blood.", cid)
+            elseif not player:removeTotalMoney(cost) then
+                npcHandler:say("You do not have enough money!", cid)
             else
                 npcHandler:say("It was a pleasure doing business with you.", cid)
                 npcHandler:releaseFocus(cid)
@@ -501,9 +489,10 @@ if Modules == nil then
     -- onDecline keyword callback function. Generally called when the player sais "no" after wanting to buy an item.
     function TravelModule.onDecline(cid, message, keywords, parameters, node)
         local module = parameters.module
-        if not module.npcHandler:isFocused(cid) or shop_npcuid[cid] ~=
-            getNpcCid() then return false end
-        local parentParameters = node:getParent():getParameters()
+        if not module.npcHandler:isFocused(cid) then return false end
+        local parent = node:getParent()
+        local offer = parent and parent:getParameters()
+        if not offer or offer.module ~= module or not offer.destination or offer.cost == nil then return false end
         local parseInfo = {[TAG_PLAYERNAME] = Player(cid):getName(), ["|TIME|"] = Game.getFormattedWorldTime()}
         local msg = module.npcHandler:parseMessage(
                         module.npcHandler:getMessage(MESSAGE_DECLINE), parseInfo)
@@ -521,7 +510,9 @@ if Modules == nil then
 
         local player = Player(cid)
         if player:isPremium() or not parameters.premium then
-            if player:removeTotalMoney(cost) then
+            if player:isPzLocked() then
+                module.npcHandler:say("Get out of there with this blood.", cid)
+            elseif player:removeTotalMoney(cost) then
                 local position = player:getPosition()
                 player:teleportTo(destination)
 
