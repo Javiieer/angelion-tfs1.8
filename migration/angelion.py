@@ -326,6 +326,20 @@ npcHandler:addModule(FocusModule:new())"""
             return HEADER + (LUA/'daniel_steelsoul.lua').read_text('utf8')
         if name == 'data/npc/scripts/Storkus.lua':
             return HEADER + (LUA/'storkus.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Edala.lua':
+            # Local classic Fire of the Suns blessing. Preserve the donor
+            # level formula and carried-money payment, use native named ID4
+            # (legacy number3), and attach each confirmation to its own node.
+            start = "local node1 = keywordHandler:addKeyword({'third bless'}"
+            finish = 'npcHandler:addModule(FocusModule:new())'
+            assert code.count(start) == code.count(finish) == 1, name
+            a, b = code.index(start), code.index(finish)
+            old = code[a:b]
+            assert old.count('number = 3, premium = true, baseCost = 2000, levelCost = 200, startLevel = 30, endLevel = 120') == 2
+            assert old.count("node1:addChildKeyword({'yes'}, StdModule.bless") == 2
+            assert "local node2 = keywordHandler:addKeyword({'fire of the suns'}" in old
+            assert all(x in old for x in ('Too expensive, eh?', 'Oh. You do not have enough money.', 'The Fire of The Suns.'))
+            code = code[:a] + "local function blessingPrice(level)\n    return 2000 + 200 * math.max(0, math.min(120, level) - 30)\nend\n\nlocal function blessingOffer(cid, message, keywords, parameters, node)\n    if not npcHandler:isFocused(cid) then return false end\n    local player = Player(cid)\n    if not player then return false end\n    return StdModule.say(cid, message, keywords, {\n        npcHandler = npcHandler, onlyFocus = true,\n        text = ('Here on the Suntower you may receive the blessing The Fire of The Suns. But we must ask of you to sacrifice %d gold. Are you still interested?'):format(blessingPrice(player:getLevel()))\n    }, node)\nend\n\nlocal function blessEdala(cid, message, keywords, parameters, node)\n    if not npcHandler:isFocused(cid) or Game.getWorldType() == WORLD_TYPE_PVP_ENFORCED then return false end\n    local player = Player(cid)\n    if not player then return false end\n    if not player:isPremium() then\n        npcHandler:say(\"You need a premium account in order to be blessed.\", cid)\n    elseif player:hasBlessing(4) then\n        npcHandler:say(\"Gods have already blessed you with this blessing!\", cid)\n    elseif not player:removeMoney(blessingPrice(player:getLevel())) then\n        npcHandler:say(\"You don't have enough money for blessing.\", cid)\n    else\n        player:addBlessing(4)\n        npcHandler:say(\"You have been blessed by one of the five gods!\", cid)\n    end\n    npcHandler:resetNpc(cid)\n    return true\nend\n\nlocal node1 = keywordHandler:addKeyword({'third bless'}, blessingOffer, {npcHandler = npcHandler, onlyFocus = true})\nnode1:addChildKeyword({'yes'}, blessEdala, {npcHandler = npcHandler})\nnode1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Too expensive, eh?'})\n\nlocal node2 = keywordHandler:addKeyword({'fire of the suns'}, blessingOffer, {npcHandler = npcHandler, onlyFocus = true})\nnode2:addChildKeyword({'yes'}, blessEdala, {npcHandler = npcHandler})\nnode2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Oh. You do not have enough money.'})\n\n" + code[b:]
         if name == 'data/npc/scripts/Myra.lua':
             # Single historical claim for both sex looktypes. Preserve both donor
             # keywords and payment; native ownership (including bit mask 3)
