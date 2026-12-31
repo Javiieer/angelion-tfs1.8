@@ -1126,6 +1126,11 @@ end
                                 native_id, label = tokel_foods[key_food]
                                 assert self.convert(cols[1]) == native_id
                                 cols[0] = label
+                        # Mugluf's donor mislabels the salmon as a second meat.
+                        # Preserve genuine meat, ham, all prices and identities.
+                        if stem == 'Mugluf' and direction == 'shop_buyable' and tuple(cols) == ('meat', '2668', '6'):
+                            assert self.convert(cols[1]) == '3579'
+                            cols[0] = 'salmon'
                         # Chephan's XML has one positive-cost malformed fluid
                         # subtype30, and a separate zero-price duplicate. The
                         # authentic donor Lua registers pot for 30 gp/subtype3.
