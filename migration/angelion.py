@@ -1146,6 +1146,26 @@ end
                                 mapped_id, label = maryza_offers[key_food]
                                 assert self.convert(cols[1]) == mapped_id
                                 cols[0] = label
+                        # Sarina's equipment XML repeats food labels for tools
+                        # and containers. Keep genuine prices/identities, and
+                        # route the ordinary watch through the existing rule.
+                        if stem == 'Sarina' and direction == 'shop_buyable':
+                            sarina_offers = {
+                                ('carrot', '2001', '20'): ('2868', 'purple backpack'),
+                                ('cherry', '1994', '5'): ('2860', 'purple bag'),
+                                ('cookie', '2120', '50'): ('3003', 'rope'),
+                                ('roll', '1949', '5'): ('2815', 'scroll'),
+                                ('roll', '2550', '50'): ('3453', 'scythe'),
+                                ('roll', '2554', '50'): ('3457', 'shovel'),
+                                ('roll', '2050', '2'): ('2920', 'torch'),
+                                ('roll', '2036', '20'): ('112', 'watch'),
+                                ('roll', '3976', '1'): ('3492', 'worm'),
+                            }
+                            key_offer = tuple(cols)
+                            if key_offer in sarina_offers:
+                                mapped_id, label = sarina_offers[key_offer]
+                                assert self.convert(cols[1]) == mapped_id
+                                cols[0] = label
                         # Chephan's XML has one positive-cost malformed fluid
                         # subtype30, and a separate zero-price duplicate. The
                         # authentic donor Lua registers pot for 30 gp/subtype3.
@@ -1325,12 +1345,12 @@ end
                         elif cookie_offer == ('Thomas', 'shop_buyable', 'spellbook', '2175', '150'):
                             # The classic vendor sells the defensive spellbook, not nature lore.
                             cols[1] = '3059'
-                        elif ((stem in {'Bashira', 'Gree Dee', 'Bertha', 'Gorn', 'Ahmet', 'Beatrice', 'Halif', 'Red Lilly'}
+                        elif ((stem in {'Bashira', 'Gree Dee', 'Bertha', 'Gorn', 'Ahmet', 'Beatrice', 'Halif', 'Red Lilly', 'Sarina'}
                                and direction == 'shop_buyable' and cols[2] == '20')
                               or (stem in {'Beatrice', 'Halif'} and direction == 'shop_sellable' and cols[2] == '6')) \
                              and cols[0] == 'watch' and str(cols[1]) == '2036':
-                            # Ordinary watch, not the magical quest item. Only the ten
-                            # original named XML offers; preserve mislabeled roll
+                            # Ordinary watch, not the magical quest item. Only the eleven
+                            # original named XML offers; preserve other roll labels
                             # and distinct noble-looking Perod source for later review.
                             cols[1] = '2906'
                         else:

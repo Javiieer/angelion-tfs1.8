@@ -163,6 +163,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Tokel | ✅ El diálogo comercial recuperó sus cuatro ofertas originales: pan, queso, jamón y carne. Se comprobaron las compras reales a precios originales, incluidas dos piezas de queso, la cancelación y la eliminación de la oferta incorrecta de zanahoria; las cuatro ofertas del comercio permanecen intactas. Las pertenencias, el dinero y la posición de salida se conservaron al guardar y reconectar. |
 | Mugluf | ✅ El vendedor recuperó la oferta original de salmón por 6 monedas. Se comprobaron las compras de carne y jamón a sus precios originales, la cancelación, dos salmones y el comercio de tres ofertas. Las pertenencias, el dinero y la posición se conservaron tras guardar y reconectar. |
 | Maryza | ✅ Su comercio recuperó las ofertas originales de pan moreno, panecillo, galleta normal y libro de cocina, conservando todos sus precios. Se comprobaron las compras de pan y carne, la cancelación, dos panecillos, dos galletas y las ocho ofertas del comercio; las pertenencias, el dinero y la posición se conservaron al guardar y reconectar. |
+| Sarina | ✅ Su comercio recuperó nueve ofertas originales de equipo: mochila y bolsa moradas, cuerda, pergamino enrollado, guadaña, pala, antorcha, reloj normal y gusano. Se comprobaron las compras reales a sus precios originales, también el plato y candelero habituales, la cancelación y las 18 ofertas del comercio; las pertenencias, el dinero y la posición se conservaron al guardar y reconectar. |
 | Port Hope: pipa decorativa | 🟢 Se comprobó el uso del objeto original del mapa desde una casilla adyacente: se mostró el efecto visual clásico sin alterar el objeto ni conceder pertenencias. La posición del personaje se conservó al guardar, reiniciar y reconectar. |
 | Figura del Oráculo | 🟢 Tres usos reales de la figura reprodujeron su mensaje original, incluido un uso tras reiniciar y reconectar. Se conservaron el objeto, su identidad y las pertenencias al guardar; no se comprobó aquí su obtención. |
 | Party Hat | 🟢 El sombrero clásico solo responde si es el objeto realmente equipado en la cabeza: los dos intentos con otro sombrero de la mochila fueron rechazados sin avance. Dos usos válidos, el segundo tras reconectar, conservaron el progreso del logro Party Animal y ambas identidades de objeto; no se completó el logro ni se verificó un reinicio completo. |
@@ -255,6 +256,8 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Cathedral | 🟡 Seis palancas, rechazo de combinación incompleta, tránsito por el portal y cierre automático tras diez minutos reales comprobados por tramos; recorrido completo pendiente |
 | Piano y cuatro versos | 🟡 Consumo único de versos, rechazo incompleto y acceso al destino original comprobados por tramos; recorrido completo pendiente |
 | Resto del datapack | 🔄 Migración y pruebas en curso |
+
+- **Pits of Inferno – acceso al trono de Pumin:** comprobamos que el portal rechaza a un personaje sin autorización desde dos direcciones, le muestra el aviso y lo devuelve a su posición anterior. Cuatro desplazamientos normales y la reconexión tras reinicio conservaron su posición e inventario. Solo se validó el rechazo de acceso; no la entrada autorizada ni la quest completa.
 
 ### Inventario del perfil R6
 
