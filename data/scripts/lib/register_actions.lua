@@ -77,6 +77,17 @@ function onUseMachete(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
+	-- Classic donor machete cuts the two ordinary spider-web orientations.
+	if targetId == 182 or targetId == 183 then
+		if not target:isItem() or target:hasAttribute(ITEM_ATTRIBUTE_UNIQUEID) or
+			target:hasAttribute(ITEM_ATTRIBUTE_ACTIONID) then
+			return false
+		end
+		target:transform(targetId + 6)
+		target:decay()
+		return true
+	end
+
 	if table.contains(jungleGrass, target.itemid) then
 		target:transform(target.itemid == 17153 and 17151 or target.itemid - 1)
 		target:decay()
