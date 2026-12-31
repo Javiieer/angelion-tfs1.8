@@ -139,6 +139,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Thomas, Beatrice y Halif | ✅ Tintero y libro de hechizos clásicos; precios, compra/venta, rechazo de objetos no admitidos y guardado comprobados en QA |
 | Myra: addon Summoner | ✅ Materiales originales, ambos looks, protección contra cobro repetido, cancelación y persistencia comprobados; adquisición natural pendiente |
 | Edala: Fire of the Suns | ✅ Bendición clásica restaurada, ambos diálogos y precio según nivel (tope original); cobro, rechazo, repetición y persistencia comprobados en QA |
+| Norf, Pydar y Humphrey | ✅ Bendiciones clásicas restauradas; cada diálogo, precio según nivel, cobro, protección contra pago repetido y persistencia comprobados en QA |
 | Ancient Temple: cofres y llave | ✅ Tramo local de pozo y puerta, tres Ghouls, club ring y collar de ajo con sus cargas originales; retorno y persistencia comprobados |
 | Dreammaster: recompensa | 🟡 Tramo local, premio auténtico, repetición y regreso comprobados; otras variantes pendientes |
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |
