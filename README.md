@@ -117,7 +117,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Chondur: Shaman | 🟡 Ambos addons clásicos, muñeco vudú auténtico, materiales, requisito de traje base y diálogo original comprobados; obtención natural del traje base pendiente |
 | Bozo: Jester | 🟡 Ambos addons clásicos, materiales, precio original, requisito de traje base y pago único comprobados; obtención natural del traje base pendiente |
 | Simon the Beggar | 🟡 Ambos addons Beggar, materiales y precio original, requisito de traje base y compra de llave de Fibula comprobados; obtención natural del traje base pendiente |
-| Sandra: lotería de frascos | ✅ Canje de 100 frascos por boleto auténtico y sorteo original del catálogo clásico, persistencia y objetos independientes comprobados; progresión de addons pendiente |
+| Sandra: lotería de frascos y cinturón de fluido | ✅ Canje de 100 frascos por boleto auténtico y sorteo original del catálogo clásico comprobados. El cinturón de fluido se entrega por un solo boleto ganador: las dos ofertas clásicas y ambos sexos se comprobaron en juego, sin cobrar un segundo boleto por el mismo addon. El boleto restante y el premio se conservan al reconectar. |
 | Hjaern: Norse | 🟡 Ambos addons clásicos, cinco y diez fragmentos originales, comercio de fragmentos y requisito de traje base comprobados; obtención natural del traje base pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
 | Helmet of the Ancients | ✅ Ensamblaje de siete piezas y casco único; mejora con rubí, armadura, rechazo y temporizador persistente tras reconectar comprobados. Expiración completa de 30 minutos pendiente |
