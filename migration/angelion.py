@@ -851,6 +851,85 @@ npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetTopic)
             assert code.count('function creatureSayCallback(cid, type, msg)') == 1, name
             code = code.replace('function creatureSayCallback(cid, type, msg)', '-- These two donated furniture exchanges are heavier than the original\n-- material. Keep the carried material and weekly entitlement on failure.\nlocal function furnitureReply(cid, _, msg)\n    local topic = Topic[cid]\n    if topic ~= 2 and topic ~= 3 then return true end\n    Topic[cid] = 0\n    if not npcHandler:isFocused(cid) or not npcHandler:isInRange(cid) then return true end\n    local answer = msg:lower():match("^%s*(.-)%s*$")\n    if answer ~= "yes" and answer ~= "no" then return true end\n    local player = Player(cid)\n    if not player or not player:isPlayer() then return true end\n    if answer == "no" then\n        npcHandler:say("Alright, come back when you are ready.", cid)\n        npcHandler.talkStart[cid] = os.time()\n        return false\n    end\n    local now = os.time()\n    local redLantern, redCloth = Angelion18.client(11200), Angelion18.client(5911)\n    local statueKit, throneKit = Angelion18.client(11127), Angelion18.client(11199)\n    local material = topic == 2 and redLantern or redCloth\n    local reward = topic == 2 and statueKit or throneKit\n    local allowed = player:getStorageValue(tomes) >= (topic == 2 and 11 or 12)\n        and (topic == 2 or os.difftime(now, player:getStorageValue(clothTime)) >= 604800)\n    if not allowed then\n        npcHandler:say("I cannot make that for you right now.", cid)\n    elseif player:getItemCount(material) < 1 then\n        npcHandler:say(topic == 2 and "Bring me a red lantern first." or "Bring me a piece of red cloth first.", cid)\n    elseif not player:exchangeItemsExact(material, 1, reward, 1) then\n        npcHandler:say("Make room for the package first. Keep your material for now.", cid)\n    elseif topic == 2 then\n        npcHandler:say("Let\'s put this little lantern here.. there you go. I wrap it up for you, just unwrap it in your house again!", cid)\n    else\n        player:setStorageValue(clothTime, now)\n        npcHandler:say("Let\'s put this cloth over the seat.. there you go. I wrap it up for you, just unwrap it in your house again!", cid)\n    end\n    npcHandler.talkStart[cid] = now\n    return false\nend\n\n' + 'function creatureSayCallback(cid, type, msg)', 1)
             code = code.replace(hook, 'npcHandler:setCallback(CALLBACK_CREATURE_SAY, furnitureReply)\n' + hook, 1)
+        if name in ('data/npc/scripts/iodpaladin.lua', 'data/npc/scripts/iodknight.lua',
+                    'data/npc/scripts/ioddruid.lua', 'data/npc/scripts/iodsorcerer.lua'):
+            # Donor vow contains "yes" and was intercepted by the broad
+            # yes branch. Native classic IoD already establishes level 8,
+            # unvocated player and island-town requirements, no starter gear.
+            classes = {'iodpaladin':('paladin',3),'iodknight':('knight',4),
+                       'ioddruid':('druid',2),'iodsorcerer':('sorcerer',1)}
+            vocation, vocation_id = classes[Path(name).stem]
+            assert f'doPlayerSetVocation(cid, {vocation_id})' in code
+            assert f'Say it Proudly: Yes, I Want to Become a {vocation}!' in code
+            assert code.count("item = 'You do not have the required Level or You Already have a Vocation!.'") == 1
+            assert code.count('npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)') == 1
+            begin = code.index("item = 'You do not have the required Level")
+            end = code.index('npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)')
+            replacement = """local vocationName = "__VOC__"
+local vocationId = __ID__
+local pending = {}
+local unavailable = "You do not have the required Level or You Already have a Vocation!."
+local function eligible(player)
+    local island = Town("Island of Destiny")
+    return player and player:isPlayer() and island
+        and player:getTown():getId() == island:getId()
+        and player:getLevel() >= 8 and player:getVocation():getId() == 0
+        and player:getStorageValue(43211) ~= 1
+end
+local function clearChoice(cid)
+    pending[cid] = nil
+    return true
+end
+function creatureSayCallback(cid, type, msg)
+    if not npcHandler:isFocused(cid) or not npcHandler:isInRange(cid) then
+        pending[cid] = nil
+        return false
+    end
+    local answer = msg:lower():match("^%s*(.-)%s*$")
+    local prior = pending[cid]
+    pending[cid] = nil
+    local player = Player(cid)
+    if answer == "no" then
+        if prior then npcHandler:say("Ok than.", cid) end
+        return true
+    end
+    if answer ~= "ok" and answer ~= "yes" and answer ~= ("yes, i want to become a " .. vocationName .. "!") then
+        return true
+    end
+    if not eligible(player) then
+        npcHandler:say(unavailable, cid)
+        return true
+    end
+    if answer == "ok" then
+        pending[cid] = 1
+        npcHandler:say("Do you Want to become a {" .. vocationName .. "}?", cid)
+    elseif answer == "yes" and prior == 1 then
+        pending[cid] = 2
+        npcHandler:say("Say it Proudly: Yes, I Want to Become a " .. vocationName .. "!", cid)
+    elseif answer == ("yes, i want to become a " .. vocationName .. "!") and prior == 2 then
+        local vocation = Vocation(vocationId)
+        if vocation and player:setVocation(vocation) and player:getVocation():getId() == vocationId then
+            player:setStorageValue(43211, 1)
+            npcHandler:say("Congratulations now you are " .. vocationName .. ", Go to the dungeon and take your items and hunt.", cid)
+            doSendMagicEffect(getCreaturePosition(cid), 14)
+        else
+            npcHandler:say(unavailable, cid)
+        end
+    end
+    return true
+end
+npcHandler:setCallback(CALLBACK_GREET, clearChoice)
+npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, clearChoice)
+local function clearOnOtherSpeech(cid, _, msg)
+    local answer = msg:lower():match("^%s*(.-)%s*$")
+    if answer ~= "ok" and answer ~= "yes" and answer ~= "no" and answer ~= ("yes, i want to become a " .. vocationName .. "!") then
+        pending[cid] = nil
+    end
+    return true
+end
+npcHandler:setCallback(CALLBACK_CREATURE_SAY, clearOnOtherSpeech)
+"""
+            code = code[:begin] + replacement.replace('__VOC__', vocation).replace('__ID__', str(vocation_id)) + code[end:]
         if name == 'data/npc/scripts/Arkulius.lua':
             # Legacy stage2 removes the matter, drops a failed inventory grant
             # on the floor and advances stage3 even when no reward fits.
