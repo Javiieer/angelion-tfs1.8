@@ -1097,6 +1097,21 @@ end
                                 native_id, label = classic_foods[key_food]
                                 assert self.convert(cols[1]) == native_id
                                 cols[0] = label
+                        # Serafin's donor labels three other fruits as mango
+                        # and a white mushroom as strawberry. Preserve the
+                        # genuine mango/strawberry, all identities and prices.
+                        if stem == 'Serafin' and direction == 'shop_buyable':
+                            serafin_foods = {
+                                ('mango', '2686', '3'): ('3597', 'corncob'),
+                                ('mango', '2681', '3'): ('3592', 'grapes'),
+                                ('mango', '8841', '3'): ('8013', 'lemon'),
+                                ('strawberry', '2787', '10'): ('3723', 'white mushroom'),
+                            }
+                            key_food = tuple(cols)
+                            if key_food in serafin_foods:
+                                native_id, label = serafin_foods[key_food]
+                                assert self.convert(cols[1]) == native_id
+                                cols[0] = label
                         # Chephan's XML has one positive-cost malformed fluid
                         # subtype30, and a separate zero-price duplicate. The
                         # authentic donor Lua registers pot for 30 gp/subtype3.
