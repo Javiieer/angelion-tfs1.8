@@ -2,7 +2,7 @@ local script=...
 local callbacks,players,focus,dialog
 local env=setmetatable({}, {__index=_G})
 Angelion18={environment=function()return env end,client=function(n)assert(n==11112);return 10199 end}
-CALLBACK_MESSAGE_DEFAULT=1;CALLBACK_GREET=2;CALLBACK_FAREWELL=3;CALLBACK_CREATURE_DISAPPEAR=4;RETURNVALUE_NOERROR=0
+CALLBACK_MESSAGE_DEFAULT=1;CALLBACK_GREET=2;CALLBACK_FAREWELL=3;CALLBACK_CREATURE_DISAPPEAR=4;CALLBACK_CREATURE_SAY=5;RETURNVALUE_NOERROR=0
 KeywordHandler={new=function()return{}end};NpcSystem={parseParameters=function()end};FocusModule={new=function()return{}end}
 NpcHandler={new=function()
  local n={}

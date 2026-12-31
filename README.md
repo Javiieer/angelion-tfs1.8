@@ -73,7 +73,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Yalahar: accesos de distrito | 🟢 14 accesos y destinos originales comprobados de forma independiente, con posición conservada al guardar |
 | Desert Quest (Four Vocations) | ✅ Entrada con cuatro vocaciones, cinco rechazos sin pérdida de ofrendas, dos cofres, capacidad, persistencia y salida verificados por tramos; llegada natural pendiente |
 | Children of the Revolution | 🟡 Cuatro oleadas, portal, inicio, librero y confirmación real de Zalamon, cancelación y premio seguro comprobados por tramos; recorrido completo pendiente |
-| Wrath of the Emperor: Zalamon | 🟡 Intercambio local de madera y tres clavos por la caja marcada, confirmación, capacidad y marcas originales comprobados; recorrido completo pendiente |
+| Wrath of the Emperor: Zalamon | 🟡 Las dos confirmaciones originales de inicio, cancelación y respuesta ambigua comprobadas en diálogo local; intercambio de madera y tres clavos por la caja marcada, capacidad y marcas originales conservados. Recorrido completo pendiente. |
 | Pythius the Rotten | 🟡 Apertura, entrada, rechazo por nivel/progreso/ocupación y jefe único comprobados; traslado de objetos y salida pendientes |
 | Man in the Cave | 🟡 Rechazo sin jefe y acceso con jefe de prueba controlado comprobados; aparición natural pendiente |
 | What a Foolish Quest: The Count y Pirate Ghost | 🟡 Ofrendas, rechazos, invocaciones, consumo y muro temporal comprobados por tramos; recorrido completo pendiente |
@@ -102,6 +102,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Encantamiento de Spike Sword | ✅ Las cuatro variantes (fuego, hielo, tierra y energía) reciben 1.000 cargas al encantar; consumo de una gema, rechazo de usos inválidos y repetidos, ataque elemental y conservación de cargas tras reconectar comprobados. Destino de retorno a la espada original configurado; combate y agotamiento real de las cargas pendientes |
 | Comidas especiales: Rotworm Stew y Hydra Salad | ✅ Curación y consumo de guiso, eliminación de embriaguez con ensalada, mensajes clásicos y guardado comprobados; otras condiciones y obtención natural pendientes |
 | Comidas especiales: Veggie Casserole | 🟢 Consumo, +50% en club/sword/axe y duración de una hora conservada tras reconectar; expiración completa y adquisición natural pendientes |
+| Comidas especiales: Blessed Steak | 🟢 Recuperación de 375 puntos de maná (120 a 495), consumo de una unidad y conservación al reconectar comprobados en prueba local. |
 | Destilería clásica de ron | ✅ Procesamiento de caña, llenado de frasco, rechazo de duplicados y guardado comprobados en la máquina original; obtención natural de materiales pendiente |
 | Norma y Hanna: sombrero Citizen | ✅ Entrega compartida, ambos looks clásicos, cuenta gratuita, cancelación y guardado comprobados; adquisición natural pendiente |
 | Tom y Ustan: patas Druid | ✅ Ambos looks clásicos, intercambio de 50 patas de oso y 50 de lobo, progreso compartido, ventas de Tom, cancelación y guardado comprobados; adquisición natural pendiente |
@@ -151,6 +152,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Diario del monje, puente y balsa | 🟢 Tramos representativos de acceso e interacciones comprobados |
 | Pan clásico | 🟢 Elaboración y consumo de ingredientes comprobados |
 | Máquinas y carros | 🟢 Tres mecanismos y tres recorridos representativos comprobados; variantes restantes pendientes |
+| Yalahar: otra máquina de dos controles | 🟢 Alternancia de ambos controles, sincronización, retorno al estado original, ida y vuelta a pie y reconexión comprobados por tramo local. |
 | Gemas y caña | 🟢 Cuatro rituales representativos de gemas y un mecanismo de caña comprobados |
 | Uzgod | ✅ Intercambio original, confirmación, materiales y capacidad comprobados |
 | Lee’Delle | ✅ Intercambio repetible, capacidad y comercio original comprobados |

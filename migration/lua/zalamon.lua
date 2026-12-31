@@ -4,7 +4,8 @@ local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
 local talkState = {}
 local childrenPending = {}
-local function clearChildren(cid) childrenPending[cid] = nil;talkState[cid] = nil;return true end
+local wrathPending = {}
+local function clearChildren(cid) childrenPending[cid] = nil;talkState[cid] = nil;wrathPending[cid] = nil;return true end
 
 function onCreatureAppear(cid)				npcHandler:onCreatureAppear(cid)			end
 function onCreatureDisappear(cid)			npcHandler:onCreatureDisappear(cid)			end
@@ -84,19 +85,22 @@ function creatureSayCallback(cid, type, msg)
 	else
 		if (getPlayerStorageValue(cid,storageWrath) == 0) then
 	
-			if(msgcontains(msg, 'mission')) then
+			local reply = msg:lower():match('^%s*(.-)%s*$')
+			if msgcontains(msg, 'mission') then
 				npcHandler:say({'Zze attackzz have weakened our enemy zzignificantly. Yet, your quezzt continuezz. Bezzidezz zzome tazzkzz you could take, zze zzreat of zze {emperor} izz zztill hanging over our headzz like a rain cloud. ...','Zzo, are you indeed willing to continue zze fight for our cauzze?'}, cid)
-				talkState[talkUser] = 1
+				wrathPending[talkUser] = 1
 		
-			elseif(msgcontains(msg, 'yes') and talkState[talkUser] == 1) then
+			elseif reply == 'yes' and wrathPending[talkUser] == 1 then
 				npcHandler:say({'You continue to imprezz, zzoftzzkin.','A contact of zze rezzizztanzze izz located furzzer in zze norzz of Zao.','Zze emperor will drag hizz forzzezz to zze {great gate}  now to bolzzter hizz defenzze. Zzinzze we attacked zze gate directly, he will not expect uzz taking a completely different route to reach zze norzzern territoriezz. ...','I azzume you are already geared up and ready to conquer zze norzz?'}, cid)
-				talkState[talkUser] = 2
+				wrathPending[talkUser] = 2
 		
-			elseif(msgcontains(msg, 'yes') and talkState[talkUser] == 2) then	
+			elseif reply == 'yes' and wrathPending[talkUser] == 2 then	
 				npcHandler:say({'Your determination izz highly appreciated. To zzneak pazzt zze eyezz of zze enemy, you will have to uzze a diverzzion. Zzere are zzeveral old {tunnelzz}h beneazz zze zzoil of Zzao. ...','One of zzem izz uzzed azz a maintenanzze connection by enemy lizardzz. To enter it, you will have to uzze a dizzguizze. Zzomezzing like a crate perhapzz.','Mh, if you can find zzome nailzz - 3 should be enough - and 1 piezze of wood, I should be able to create an appropriate cazzing. Return to me if you found zze itemzz and we will talk about zze next zztep.'}, cid)
-				talkState[talkUser] = 0
+				wrathPending[talkUser] = nil
 				setPlayerStorageValue(cid,storageWrath,1)
 		
+			else
+				wrathPending[talkUser] = nil
 			end
 		
 		elseif (getPlayerStorageValue(cid,storageWrath) == 1) then
@@ -176,6 +180,13 @@ function creatureSayCallback(cid, type, msg)
 	
 end
 
+local function clearWrathInitial(cid, _, msg)
+    if getPlayerStorageValue(cid, 8823) ~= 2 or getPlayerStorageValue(cid, 42324) ~= 0 then wrathPending[cid] = nil;return true end
+    local reply = msg:lower():match('^%s*(.-)%s*$')
+    if reply ~= 'yes' and not msgcontains(msg, 'mission') then wrathPending[cid] = nil end
+    return true
+end
+npcHandler:setCallback(CALLBACK_CREATURE_SAY, clearWrathInitial)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_GREET, clearChildren)
 npcHandler:setCallback(CALLBACK_FAREWELL, clearChildren)
