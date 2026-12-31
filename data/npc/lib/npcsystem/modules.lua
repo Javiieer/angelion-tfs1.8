@@ -848,6 +848,61 @@ if Modules == nil then
         return false
     end
 
+    -- Old textual shop commands are direction + full alias, not OR
+    -- keywords. Bare aliases keep first-registration precedence. The trade
+    -- window, prices, item/subtype registrations and confirm nodes are
+    -- unchanged; indistinguishable same-direction aliases keep the first
+    -- speech registration and all individual item IDs remain in the window.
+    local function normalizeShopPhrase(s)
+        return s:lower():gsub("%s+", " "):match("^%s*(.-)%s*$")
+    end
+
+    function ShopModule.tradeMessageMatcher(keywords, message)
+        local phrase = normalizeShopPhrase(message)
+        local verb, subject = phrase:match("^(%a+)%s+(.+)$")
+        if verb == "buy" or verb == "sell" then
+            if verb ~= keywords[1] then return false end
+            phrase = subject
+        elseif phrase == "buy" or phrase == "sell" or not keywords.bareAllowed then
+            return false
+        end
+        local alias = keywords[2]
+        local explicit = verb == "buy" or verb == "sell"
+        local function matches(subject)
+            if subject == alias then return true end
+            -- Ordinary plural forms were accepted by old substring matching.
+            -- Retain a literal trailing s/es only if no exact registered
+            -- alias would be displaced (including the other bare direction).
+            if subject ~= alias .. "s" and subject ~= alias .. "es" then return false end
+            if explicit then
+                return not keywords.aliases[keywords[1] .. "\0" .. subject]
+            end
+            return not keywords.bareAliases[subject]
+        end
+        if matches(phrase) then return true end
+        -- Preserve classic quantity syntax on either side of the full name.
+        return matches(phrase:match("^%d+ (.+)$"))
+            or matches(phrase:match("^(.+) %d+$"))
+    end
+
+    function ShopModule:addSpeechTradeKeyword(direction, name, parameters)
+        local alias = normalizeShopPhrase(name)
+        if alias == "" then return end
+        local handler = self.npcHandler
+        handler.shopSpeechAliases = handler.shopSpeechAliases or {}
+        handler.shopBareAliases = handler.shopBareAliases or {}
+        local key = direction .. "\0" .. alias
+        if handler.shopSpeechAliases[key] then return end
+        handler.shopSpeechAliases[key] = true
+        if not handler.shopBareAliases[alias] then handler.shopBareAliases[alias] = direction end
+        local keys = {direction, alias, callback = ShopModule.tradeMessageMatcher,
+                      bareAllowed = handler.shopBareAliases[alias] == direction,
+                      aliases = handler.shopSpeechAliases, bareAliases = handler.shopBareAliases}
+        local node = handler.keywordHandler:addKeyword(keys, ShopModule.tradeItem, parameters)
+        node:addChildKeywordNode(self.yesNode)
+        node:addChildKeywordNode(self.noNode)
+    end
+
     -- Resets the module-specific variables.
     function ShopModule:reset() self.amount = 0 end
 
@@ -911,14 +966,7 @@ if Modules == nil then
                     subType = itemSubType or 1
                 }
 
-                keywords = {}
-                keywords[#keywords + 1] = "buy"
-                keywords[#keywords + 1] = name
-                local node = self.npcHandler.keywordHandler:addKeyword(keywords,
-                                                                       ShopModule.tradeItem,
-                                                                       parameters)
-                node:addChildKeywordNode(self.yesNode)
-                node:addChildKeywordNode(self.noNode)
+                self:addSpeechTradeKeyword("buy", name, parameters)
             end
         end
 
@@ -972,14 +1020,7 @@ if Modules == nil then
                     subType = subType or 1
                 }
 
-                keywords = {}
-                keywords[#keywords + 1] = "buy"
-                keywords[#keywords + 1] = name
-                local node = self.npcHandler.keywordHandler:addKeyword(keywords,
-                                                                       ShopModule.tradeItem,
-                                                                       parameters)
-                node:addChildKeywordNode(self.yesNode)
-                node:addChildKeywordNode(self.noNode)
+                self:addSpeechTradeKeyword("buy", name, parameters)
             end
         end
     end
@@ -1027,15 +1068,7 @@ if Modules == nil then
                     realName = realName or ItemType(itemid):getName()
                 }
 
-                keywords = {}
-                keywords[#keywords + 1] = "sell"
-                keywords[#keywords + 1] = name
-
-                local node = self.npcHandler.keywordHandler:addKeyword(keywords,
-                                                                       ShopModule.tradeItem,
-                                                                       parameters)
-                node:addChildKeywordNode(self.yesNode)
-                node:addChildKeywordNode(self.noNode)
+                self:addSpeechTradeKeyword("sell", name, parameters)
             end
         end
     end
