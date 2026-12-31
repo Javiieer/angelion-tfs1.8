@@ -1,0 +1,78 @@
+"""Cael furniture exchange: original identity, actual NPC dispatch, focused mocked engine calls."""
+import argparse, ast, hashlib, re, sys, zipfile, xml.etree.ElementTree as ET
+from pathlib import Path
+from lupa.lua55 import LuaRuntime
+
+HERE = Path(__file__).resolve().parent
+REL = 'npc/scripts/angelion/Cael.lua'
+BASE = '81ee3feb841e82738933c2d91d6ee483b65e91bcfeccf00c76a1b8cf834eb595'
+CANDIDATE = '012d0320797208a7e5116875a6a6bd26f7523f67ff22850774512d9a0ce10d80'
+DONOR = '7ae6e3566e76595eae0fe2f0c2bf937ec4777d2afa9e783486434139bb642f00'
+HEADER = '-- Angelion / Giorox (GPL-3.0), adapted for Mateuzkl TFS 1.8 8.60\n'
+
+def sha(data): return hashlib.sha256(data).hexdigest()
+
+def manifest(root):
+    return {str(p.relative_to(root)): sha(p.read_bytes()) for p in root.rglob('*') if p.is_file()}
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--repo', type=Path, required=True)
+    p.add_argument('--generated', type=Path, required=True)
+    p.add_argument('--baseline', type=Path, required=True, help='Exact pre-furniture generated profile')
+    p.add_argument('--source', type=Path, default=HERE / 'angelion.py')
+    p.add_argument('--target', type=Path, help='Stock data directory (default repo/data)')
+    a = p.parse_args()
+    target = a.target or a.repo / 'data'
+    generated = a.generated / 'data'
+    baseline = (a.baseline / 'data' / REL).read_text()
+    candidate = (generated / REL).read_text()
+    assert sha(baseline.encode()) == BASE and sha(candidate.encode()) == CANDIDATE
+    sys.path.insert(0, str(a.repo / 'migration'))
+    from convert_otbm_clientid import catalog
+    mapping = {int(k): int(v) for k,v in re.findall(r'\[(\d+)\]\s*=\s*(\d+)', (generated/'angelion/items.lua').read_text())}
+    with zipfile.ZipFile(a.repo/'artifacts/datapack-original.zip') as z:
+        raw = z.read('data/npc/scripts/Cael.lua')
+        assert sha(raw) == DONOR
+        donor = raw.decode('utf-8-sig').replace('\r','')
+        old_catalog = catalog(z.read('data/items/items.otb'), False)
+        new_catalog = catalog((target/'items/items.otb').read_bytes(), True)
+        stock = ET.parse(target/'items/items.xml').getroot()
+        for old, new, weight in ((11200,10289,300),(11127,10216,6500),(5911,5911,500),(11199,10288,7500)):
+            assert old_catalog[old][0] == new_catalog[new][0] == mapping[old] == new
+            node = stock.find(f"./item[@id='{new}']")
+            assert int(node.find("attribute[@key='weight']").get('value')) == weight
+        for threshold in range(1,13):
+            assert f'getPlayerStorageValue(cid, tomes) >= {threshold} then' in donor and f'getPlayerStorageValue(cid, tomes) >= {threshold} then' in candidate
+        for key in ('85300','85301','604800'):
+            assert key in donor and key in candidate
+        tree = ast.parse(a.source.read_text())
+        cls = next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Port')
+        methods = [n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name in ('npc_script','convert')]
+        stub = ast.ClassDef(name='PortProbe',bases=[],keywords=[],body=methods,decorator_list=[])
+        ns = {'re':re,'Path':Path,'LUA':a.source.parent/'lua','HEADER':HEADER}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[stub],type_ignores=[])),'probe','exec'),ns)
+        obj = ns['PortProbe']()
+        obj.source = lambda n:z.read(n).decode('utf-8-sig').replace('\r','')
+        obj.ids=mapping;obj.messages=[]
+        assert obj.npc_script('data/npc/scripts/Cael.lua').rstrip()+'\n' == candidate
+        origin = ET.fromstring(z.read('data/npc/Cael.xml'))
+        npc = ET.parse(generated/'npc/Cael.xml').getroot()
+        params = {n.get('key'):n.get('value') for n in npc.find('parameters')}
+        assert params == {n.get('key'):n.get('value') for n in origin.find('parameters')}
+    helper = (target/'npc/lib/npc.lua').read_text()
+    contains = helper[helper.index('function msgcontains('):helper.index('local npcShopExhaust =')]
+    i = helper.index('\t\tfunction NpcHandler:onCreatureSay(creature, messageType, message)')
+    j = helper.index('\n\tend\n\n\tfunction NpcHandler:onCloseChannel',i)
+    dispatch = helper[i:j]
+    vm = LuaRuntime();vm.compile(candidate)
+    sources = {f'data/npc/lib/npcsystem/{n}.lua': (target/'npc/lib/npcsystem'/f'{n}.lua').read_text() for n in ('npcsystem','keywordhandler','npchandler','modules')}
+    result = vm.execute((HERE/'check_cael_furniture.lua').read_text(),baseline,candidate,contains,vm.table_from(sources),dispatch,vm.table_from(params))
+    assert tuple(result) == (4,27), result
+    before, after = manifest(a.baseline/'data'), manifest(generated)
+    assert len(before)==len(after)==1397 and before.keys()==after.keys()
+    assert [k for k in sorted(before) if before[k]!=after[k]]==[REL]
+    assert (a.baseline/'report.json').read_bytes()==(a.generated/'report.json').read_bytes()
+    print('PASS Cael furniture:',result,'source-mock controls; only Cael generated bytes differ; no native or binding coverage credit.')
+
+if __name__=='__main__':main()

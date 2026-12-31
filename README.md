@@ -82,6 +82,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Zao: transportes de palanca | ✅ Cuatro traslados, plataforma vacía y ocupada comprobados con jugadores de QA; recorrido natural pendiente |
 | Zao: elevador de misión | ✅ Ida y vuelta reales con el mismo personaje de QA; posición guardada |
 | Zao: tomos de Cael | 🟡 Doce entregas y dos adicionales con experiencia comprobadas; cancelación segura, persistencia y comercio posterior; adquisición natural pendiente |
+| Zao: muebles de Cael | ✅ Intercambios originales de linterna roja y tela roja para estatua y trono, requisitos de 11/12 tomos, confirmación, capacidad, intervalo semanal y guardado comprobados con progreso de prueba; adquisición natural pendiente |
 | Farmine y Arkulius: comercio | 🟡 Menús y compras/ventas verificadas por muestra; 101 ofertas revisadas (99 activas, dos reservadas para el catálogo clásico) |
 | Farmine: Swolt | ✅ Intercambio de planta de arroz madura por diez bolas de arroz, requisito original de misión, confirmación, capacidad y tienda comprobados; adquisición natural pendiente |
 | Aldo | ✅ Reparación clásica de soft boots por 10.000 de oro con confirmación explícita; carga parcial, rechazo de botas llenas, tienda de seis productos y persistencia comprobadas. Adquisición y expiración completa pendientes |
@@ -109,7 +110,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Sandra: lotería de frascos | ✅ Canje de 100 frascos por boleto auténtico y sorteo original del catálogo clásico, persistencia y objetos independientes comprobados; progresión de addons pendiente |
 | Hjaern: Norse | 🟡 Ambos addons clásicos, cinco y diez fragmentos originales, comercio de fragmentos y requisito de traje base comprobados; obtención natural del traje base pendiente |
 | Dark Shield y Demon Helmet | 🟡 Apertura y cierre de mecanismos, placa y escaleras de Dark Shield comprobados; recorrido continuo pendiente |
-| Helmet of the Ancients | ✅ Ensamblaje de siete piezas, casco único y persistencia comprobados; mejora con gema pendiente |
+| Helmet of the Ancients | ✅ Ensamblaje de siete piezas y casco único; mejora con rubí, armadura, rechazo y temporizador persistente tras reconectar comprobados. Expiración completa de 30 minutos pendiente |
 | Unnatural Selection: danza y cristal | 🟡 Danza de 16 pasos, reinicio y cristal de etapa correspondiente verificados; otras etapas pendientes |
 | Bright Sword / Oil Lever / puente AB | 🟡 Ofrenda, aceite y apertura/cierre comprobados; Bright Sword cierra automáticamente después de 120 segundos reales; recorrido pendiente |
 | Fibula y Ancient Temple | ✅ Llaves obtenidas, rechazo de llave incorrecta, apertura, cierre y bloqueo comprobados por tramos |
@@ -128,6 +129,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard: Willie | ✅ Intercambio de banana por Studded Shield, capacidad, confirmación, recompensa única y comercio verificados |
 | Rookgaard: Billy | ✅ Trueque original repetible de sartén por Small Health Potion, confirmación, capacidad, cancelación y tienda clásica comprobados; adquisición natural pendiente |
 | Rookgaard: Amber | ✅ Trueque clásico repetible del cuaderno por Short Sword, confirmación, capacidad, cancelación, diálogos originales y persistencia comprobados; adquisición natural del cuaderno pendiente |
+| Rookgaard: requisitos de nivel | 🟢 Dos casillas originales comprobadas: rechazo al nivel 1, paso al nivel 2, guardado y reconexión |
 | Rookgaard: Seymour | ✅ Intercambio original de Present Box por Legion Helmet, confirmación, capacidad exacta, diálogo de academia y comercio de ratas comprobados; adquisición natural pendiente |
 | Lily, Imalas, Maria y Urkalio | ✅ Galletas clásicas correctas, precios originales y comercio de pociones y frascos conservado; adquisición natural pendiente |
 | Relojes clásicos | ✅ Diez ofertas de ocho NPC, compras y ventas a precios originales, identidad correcta y rechazo de objetos distintos comprobados en comercio real |
