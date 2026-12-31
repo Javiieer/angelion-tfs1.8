@@ -1112,6 +1112,20 @@ end
                                 native_id, label = serafin_foods[key_food]
                                 assert self.convert(cols[1]) == native_id
                                 cols[0] = label
+                        # Tokel's original donor repeats carrot for four foods.
+                        # Keep all original IDs/prices and restore catalog names.
+                        if stem == 'Tokel' and direction == 'shop_buyable':
+                            tokel_foods = {
+                                ('carrot', '2689', '3'): ('3600', 'bread'),
+                                ('carrot', '2696', '5'): ('3607', 'cheese'),
+                                ('carrot', '2671', '8'): ('3582', 'ham'),
+                                ('carrot', '2666', '5'): ('3577', 'meat'),
+                            }
+                            key_food = tuple(cols)
+                            if key_food in tokel_foods:
+                                native_id, label = tokel_foods[key_food]
+                                assert self.convert(cols[1]) == native_id
+                                cols[0] = label
                         # Chephan's XML has one positive-cost malformed fluid
                         # subtype30, and a separate zero-price duplicate. The
                         # authentic donor Lua registers pot for 30 gp/subtype3.
