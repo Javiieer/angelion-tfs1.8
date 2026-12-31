@@ -105,6 +105,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Comidas especiales: Blessed Steak | 🟢 Recuperación de 375 puntos de maná (120 a 495), consumo de una unidad y conservación al reconectar comprobados en prueba local. |
 | Removedor de óxido: heavily rusted shield | 🟢 Recuperada la categoría clásica: el escudo puede romperse o revelar uno de seis escudos originales, consumiendo un removedor. Uso inválido sin consumo, brass shield obtenido en una prueba real y guardado al reconectar comprobados; distribución estadística y obtención natural pendientes. |
 | Hucha (piggy bank) | 🟢 Si no hay capacidad para recibir la moneda, la hucha queda intacta y no deja el premio en el suelo. Con capacidad, se comprobó una moneda de oro, la rotura de la hucha y el guardado al reconectar; se mantienen los resultados clásicos de oro o platino. Distribución estadística y adquisición natural no comprobadas. |
+| Calabaza de Halloween | 🟢 El cuchillo talla una calabaza individual; el candil requiere una vela encendida y la consume. Rechazo de usos inválidos, conservación de otras calabazas y persistencia tras reconectar comprobados en QA; adquisición natural pendiente. |
 | Huellas en la nieve (Svargrond) | 🟢 Seis pasos reales, huella simple y doble, desaparición natural en aproximadamente 10.6 segundos y progreso de Snowbunny conservado tras dos reinicios; misión completa pendiente. |
 | Rainbow Shield | 🟢 Encantamiento con una gema, rechazo de gemas incorrectas y repetición, aumento de defensa, efecto de velocidad al equipar y conservación del tiempo restante tras reconectar comprobados; expiración completa pendiente. |
 | Destilería clásica de ron | ✅ Procesamiento de caña, llenado de frasco, rechazo de duplicados y guardado comprobados en la máquina original; obtención natural de materiales pendiente |
@@ -199,7 +200,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Altares elementales | 🟢 Las 48 entradas y 14 anclajes físicos de regreso probados en juego por tramos; 20 controles de acceso y rechazo en cuatro altares representativos |
 | Arkulius: esferas elementales | 🟡 Cuatro diálogos y premios por vocación, requisito de nivel, confirmación explícita de inicio, entregas seguras y persistencia comprobados por tramos; adquisición natural pendiente |
 | Ciudadanía | 🟢 14 portales, ciudades y destinos originales comprobados en juego, con guardado y reconexión después del reinicio; ocupación temporal de NPC distinguida de errores del mapa |
-| Thais: marcadores del mapa | 🟢 Nueve marcas originales enviadas una sola vez al jugador, con progreso guardado |
+| Thais: marcadores del mapa | 🟢 Nueve marcas originales enviadas una sola vez al jugador; repetición sin duplicados y progreso conservado tras reiniciar y reconectar comprobados en juego |
 | Vengoth, tortugas y Venore | 🟢 28 accesos fijos comprobados por tramos y posiciones guardadas tras apagar el servidor |
 | White Pearl | 🟢 Dos portales originales comprobados por tramo en ambos sentidos, con pasos de control, repetición, guardado y reconexión |
 | Isla de druidas y Explorer | 🟢 Acceso de druida y Elder Druid, rechazo de otras vocaciones y dos entradas originales de Explorer comprobados con persistencia |

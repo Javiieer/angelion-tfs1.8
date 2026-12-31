@@ -33,8 +33,6 @@ local transformItems = {
 	[2937] = 2936, -- wall lamp
 	[2938] = 2939,
 	[2939] = 2938, -- wall lamp
-	[2977] = 2978,
-	[2978] = 2977, -- pumpkinhead
 	[3481] = 3482, -- trap
 	[2062] = 2063,
 	[2063] = 2062, -- sacred statue
@@ -135,6 +133,23 @@ local transformTo = Action()
 
 function transformTo.onUse(player, item, fromPosition, target, toPosition,
                            isHotkey)
+	-- Classic pumpkinhead lighting consumes a lit candlestick.
+	if item:getId() == 2977 then
+		if not target or not target:isItem() or target:getId() ~= 2918
+			or item:getActionId() ~= 0 or item:hasAttribute(ITEM_ATTRIBUTE_UNIQUEID)
+			or target:getActionId() ~= 0 or target:hasAttribute(ITEM_ATTRIBUTE_UNIQUEID) then
+			return false
+		end
+		item:transform(2978)
+		if item:getId() ~= 2978 then return false end
+		if not target:remove(1) then
+			item:transform(2977)
+			return false
+		end
+		item:decay()
+		return true
+	end
+
 	local transformIds = transformItems[item:getId()]
 	if not transformIds then return false end
 
@@ -144,4 +159,5 @@ end
 
 for i, v in pairs(transformItems) do transformTo:id(i) end
 
+transformTo:id(2977)
 transformTo:register()

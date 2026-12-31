@@ -265,6 +265,15 @@ function onUseKitchenKnife(player, item, fromPosition, target, toPosition,
                            isHotkey)
 	if not table.contains({3469, 9594, 9598}, item.itemid) then return false end
 
+	-- A classic pumpkin is carved with a kitchen knife, not consumed as food.
+	if item.itemid == 3469 and target and target:isItem() and target:getId() == 3594 then
+		if target:getCount() ~= 1 or target:getActionId() ~= 0 or target:hasAttribute(ITEM_ATTRIBUTE_UNIQUEID) then
+			return false
+		end
+		target:transform(2977)
+		return target:getId() == 2977
+	end
+
 	if table.contains(fruits, target.itemid) and player:removeItem(6277, 1) then
 		target:remove(1)
 		player:addItem(6278, 1)
