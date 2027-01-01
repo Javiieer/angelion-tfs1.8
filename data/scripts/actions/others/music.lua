@@ -3,21 +3,21 @@ local action = Action()
 local instruments = {
 	[2948] = {effect = CONST_ME_SOUND_GREEN}, -- wooden flute
 	[2949] = {effect = CONST_ME_SOUND_GREEN}, -- lyre
-	[2950] = {effect = CONST_ME_SOUND_GREEN}, -- lute
+	[2950] = {effect = CONST_ME_SOUND_BLUE}, -- lute
 	[14253] = {effect = CONST_ME_SOUND_GREEN}, -- drum
-	[2953] = {effect = CONST_ME_SOUND_GREEN}, -- panpipes
+	[2953] = {effect = CONST_ME_SOUND_BLUE}, -- panpipes
 	[2954] = {effect = CONST_ME_SOUND_GREEN}, -- simple fanfare
 	[2955] = {effect = CONST_ME_SOUND_GREEN}, -- fanfare
-	[2956] = {effect = CONST_ME_SOUND_GREEN}, -- royal fanfare
+	[2956] = {effect = CONST_ME_SOUND_BLUE}, -- royal fanfare
 	[3252] = {effect = CONST_ME_SOUND_GREEN}, -- post horn
-	[2958] = {effect = CONST_ME_SOUND_GREEN}, -- war horn
+	[2958] = {effect = CONST_ME_SOUND_PURPLE}, -- war horn
 	[2959] = {effects = {failure = CONST_ME_SOUND_PURPLE, success = CONST_ME_SOUND_GREEN}, chance = 50}, -- piano
 	[2960] = {effects = {failure = CONST_ME_SOUND_PURPLE, success = CONST_ME_SOUND_GREEN}, chance = 50}, -- piano
 	[2961] = {effects = {failure = CONST_ME_SOUND_PURPLE, success = CONST_ME_SOUND_GREEN}, chance = 50}, -- piano
 	[2962] = {effects = {failure = CONST_ME_SOUND_PURPLE, success = CONST_ME_SOUND_GREEN}, chance = 50}, -- piano
 	[2963] = {effect = CONST_ME_SOUND_GREEN}, -- harp
 	[2964] = {effect = CONST_ME_SOUND_GREEN}, -- harp
-	[3219] = {effect = CONST_ME_SOUND_GREEN}, -- Waldo's post horn
+	[3219] = {effect = CONST_ME_SOUND_BLUE}, -- Waldo's post horn
 	[3255] = {effect = CONST_ME_SOUND_GREEN}, -- drum (immovable)
 	[3256] = {effect = CONST_ME_SOUND_GREEN}, -- simple fanfare (immovable)
 	[3257] = {
@@ -33,7 +33,7 @@ local instruments = {
 	[3261] = {effect = CONST_ME_SOUND_GREEN}, -- panpipes (immovable)
 	[2951] = {effect = CONST_ME_SOUND_BLUE}, -- bongo drum (actual effect is unknown)
 	[2965] = {effects = {failure = CONST_ME_POFF, success = CONST_ME_SOUND_GREEN}, chance = 20}, -- didgeridoo
-	[2966] = {effect = CONST_ME_SOUND_RED}, -- war drum
+	[2966] = {effect = CONST_ME_SOUND_BLUE}, -- war drum
 	[3103] = {
 		effect = CONST_ME_SOUND_YELLOW,
 		itemId = 3592,
