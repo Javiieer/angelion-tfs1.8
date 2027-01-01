@@ -7,6 +7,7 @@ berserk:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
 local mastermind = Condition(CONDITION_ATTRIBUTES)
 mastermind:setParameter(CONDITION_PARAM_TICKS, 10 * 60 * 1000)
 mastermind:setParameter(CONDITION_PARAM_STAT_MAGICPOINTS, 3)
+mastermind:setParameter(CONDITION_PARAM_SKILL_SHIELD, -10)
 mastermind:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
 
 local bullseye = Condition(CONDITION_ATTRIBUTES)
@@ -29,7 +30,7 @@ local potionData = {
 	},
 	[7440] = {
 		condition = mastermind,
-		--vocations = {1, 2, 5, 6},
+		vocations = {1, 2, 5, 6},
 		effect = CONST_ME_MAGIC_BLUE,
 		description = "Only sorcerers and druids may drink this potion.",
 		text = "You feel smarter."
@@ -161,7 +162,9 @@ function potionsAction.onUse(player, item, fromPosition, target, toPosition, isH
 	player:getPosition():sendSingleSoundEffect(SOUND_EFFECT_TYPE_ITEM_USE_POTION, player)
 
 	if potion.condition then
-		player:addCondition(potion.condition)
+		local applied = player:addCondition(potion.condition)
+		-- Mastermind follows the original success-only consumption rule.
+		if item:getId() == 7440 and not applied then return true end
 		player:say(potion.text, TALKTYPE_MONSTER_SAY)
 		player:getPosition():sendMagicEffect(potion.effect, player:getInstanceId())
 

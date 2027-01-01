@@ -35,13 +35,14 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 
 ## ⚔️ Estado de la migración
 
-**Última actualización: 31 de diciembre de 2026**
+**Última actualización: 1 de enero de 2027**
 
 | Área | Estado de QA |
 | :--- | :--- |
 | Arranque, login y reconexión | ✅ Verificado en entorno aislado |
 | Rookgaard → Isla del Destino → Thais | ✅ Recorrido continuo de prueba con personaje QA |
 | NPC, tiendas, banco y promoción | ✅ Casos específicos verificados |
+| Mastermind Potion | ✅ Restauradas las restricciones de vocación y los efectos clásicos de +3 magia y -10 shielding. En una comparación nativa con personajes de diagnóstico se comprobó el consumo correcto, el rechazo por vocación y la conservación del efecto e inventario tras reiniciar y reconectar. La adquisición natural y la expiración completa siguen pendientes. |
 | Depósito público de Thais | ✅ Un personaje de diagnóstico guardó una cuerda en su caja, salió, reinició y volvió para recuperarla. Se verificaron 24 movimientos normales, apertura real del depósito, restauración de la baldosa y la misma cuerda guardada sin duplicados. No certifica toda la interfaz clásica. |
 | Captain Max: pasaje a Yalahar | ✅ Confirmación explícita de las 400 monedas restaurada. Comprobaciones en los dos muelles con una cuenta premium de diagnóstico y fondos preparados: cancelación sin cobro, viaje válido, guardado del destino y reconexión. No incluye el viaje a Calassa ni certifica la misión de Explorer Society. |
 | Correo clásico de Thais | ✅ En diez pasos normales, un personaje de diagnóstico escribió y depositó una carta en el buzón público. La carta sellada llegó al destinatario desconectado; texto e inventarios se conservaron al reiniciar y reconectar. No incluye compra del material ni la misión de Postman. |
