@@ -408,7 +408,7 @@ cd angelion-tfs1.8
 python3 migration/install_world.py
 ```
 
-En Windows, puedes utilizar `py -3 migration/install_world.py` en lugar de `python3`. Por defecto se instala el [mundo actualizado](artifacts/current/) con las apariciones de Carlos y Zirella. El instalador verifica las huellas, adapta las mayúsculas de siete nombres de NPC a los archivos XML de Linux y conserva los archivos que ya existen. Usa una carpeta nueva si hay otra versión. Para reproducir el mundo donante en QA se puede usar `--original`.
+En Windows, puedes utilizar `py -3 migration/install_world.py` en lugar de `python3`. Por defecto se instala el [mundo actualizado](artifacts/current/) con las apariciones de Carlos y Zirella. El instalador verifica las huellas, adapta las mayúsculas de siete nombres de NPC a los archivos XML de Linux y conserva los archivos que ya existen. En el perfil actual omite los grupos vacíos, adapta tres nombres de monstruos y reubica siete apariciones dentro del radio de su grupo. Usa una carpeta nueva si hay otra versión. Para reproducir el mundo donante en QA se puede usar `--original`.
 
 **Perfil optativo de Yalahar:** en una instancia nueva de QA con los artefactos originales, `python3 migration/install_world.py --yalahar-spawns` genera únicamente dos apariciones adicionales (Azerus y Palimuth). Se verificaron las apariciones y los diálogos con el servidor nativo y el perfil Lua adaptado. Las coordenadas se apoyan en referencias públicas y son provisionales, no una reconstrucción histórica certificada. No se reemplaza un mundo ya creado ni se modifica el perfil predeterminado.
 

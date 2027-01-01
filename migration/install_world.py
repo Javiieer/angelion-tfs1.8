@@ -46,7 +46,55 @@ CURRENT = {
     "spawn.xml": "eb5b3d5628ceb778cae5a814cd7176b77a759f3f03932b8201aa9c549acf66fa",
     "house.xml": "8bf6b7e9542a3fd1e6b446de032d05880eaa4f98a75976e547244452730a6cd7",
 }
-CURRENT_SPAWN_OUTPUT = "20b0de38397af96f6cfb14d4ac1c36615e4d6d9c2ab7e438aee671ff1335821e"
+CURRENT_SPAWN_OUTPUT = "408891d52b071dc4b7237d2d37e4bfde6be504f302c56fdcc9e2451f0c3df002"
+
+
+# Source coordinates are absolute. Keep each replacement in its own group.
+RELOCATIONS = {
+    ("Orc Warrior", 33057, 31300, 6): (33059, 31299),
+    ("Orc Warrior", 33092, 31357, 7): (33094, 31357),
+    ("Orc", 33043, 31290, 7): (33041, 31290),
+    ("Orc", 33078, 31351, 7): (33078, 31353),
+    ("Snake", 32347, 32368, 7): (32347, 32369),
+    ("Fire Elemental", 33152, 32866, 8): (33150, 32866),
+    ("Vampire", 33152, 32868, 8): (33150, 32868),
+}
+
+
+def _current_monsters(data):
+    # Apply only to the pinned current map. Do not rewrite donor QA profiles.
+    import xml.etree.ElementTree as ET
+    groups = ET.fromstring(data)
+    used = set()
+    occupied = set()
+    for area in groups:
+        cx, cy, z, radius = (int(area.get(k)) for k in ("centerx", "centery", "centerz", "radius"))
+        for entry in area:
+            x, y = cx + int(entry.get("x")), cy + int(entry.get("y"))
+            occupied.add((x, y, z))
+            key = entry.get("name"), x, y, z
+            if key not in RELOCATIONS or entry.tag != "monster":
+                continue
+            nx, ny = RELOCATIONS[key]
+            if key in used or max(abs(nx - cx), abs(ny - cy)) > radius:
+                raise ValueError(f"Invalid relocation {key}")
+            used.add(key)
+            entry.set("x", str(nx - cx))
+            entry.set("y", str(ny - cy))
+    targets = {(*xy, key[-1]) for key, xy in RELOCATIONS.items()}
+    if used != RELOCATIONS.keys() or len(targets) != len(used) or targets & occupied:
+        raise ValueError("Missing or occupied monster position")
+    tail = groups[-1].tail
+    groups[:] = [area for area in groups if len(area)]
+    groups[-1].tail = tail
+    aliases = {"Beholder": "Bonelord", "Elder Beholder": "Elder Bonelord", "Demon (Goblin)": "Demon Goblin"}
+    for monster in groups.iter("monster"):
+        name = monster.get("name")
+        if name in aliases:
+            monster.set("name", aliases[name])
+    # Preserve the editor's declaration, indentation and line endings.
+    body = ET.tostring(groups, encoding="utf-8").replace(b"\n", b"\r\n")
+    return data[:data.index(b"<spawns>")] + body + (b"\r\n" if data.endswith(b"\n") else b"")
 
 
 def _current_spawns(source):
@@ -58,7 +106,7 @@ def _current_spawns(source):
         ("Simon The Beggar", "Simon the Beggar"), ("Ulala", "ulala"), ("Zurak", "zurak"),
     ):
         data = data.replace(f'<npc name="{editor}"'.encode(), f'<npc name="{profile}"'.encode())
-    return data
+    return _current_monsters(data)
 
 
 def materialize(root, yalahar_spawns=False, *, original=False):
