@@ -204,7 +204,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | An Old Dragonlord | ✅ Intercambio original, confirmación, repetición y capacidad comprobados en QA |
 | Chester Kahs | ✅ Intercambio repetible, forma original del anillo y capacidad comprobados |
 | Al Dee | ✅ Trueque de hacha por pico, repetición y tienda clásica comprobados |
-| Shirith | ✅ Compra original de llave, precio, cambio y repetición comprobados; recorrido de puerta pendiente |
+| Shirith | ✅ Compra original de llave, precio, cambio y repetición comprobados. Recorrido de superficie a la puerta sur y regreso probado en ambos sentidos, con rechazo de apertura directa mientras está cerrada, apertura, cierre y bloqueo restablecido; la llave se conserva al reconectar. Prueba local con fondos iniciales preparados; puerta norte pendiente. |
 | Elathriel | ✅ Compra clásica de la llave de cobre, cambio exacto, capacidad y repetición comprobados; recorrido de Hellgate pendiente |
 | Multiherramientas | ✅ Tres herramientas: rechazo durante atasco y recuperación natural comprobados |
 | Escaleras y trampillas | 🟢 Orientación al subir, retorno y rechazo correcto en tres representantes |
