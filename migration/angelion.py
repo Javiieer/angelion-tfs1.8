@@ -1187,6 +1187,24 @@ end
                                 native_id, label = serafin_foods[key_food]
                                 assert self.convert(cols[1]) == native_id
                                 cols[0] = label
+                        # Omur's original seven fruit and vegetable offers use
+                        # ham/meat aliases. Match exact donor tuples, keeping
+                        # native identities and prices unchanged.
+                        if stem == 'Omur' and direction == 'shop_buyable':
+                            omur_foods = {
+                                ('ham', '2676', '3'): ('3587', 'banana'),
+                                ('meat', '2681', '5'): ('3592', 'grapes'),
+                                ('meat', '2682', '10'): ('3593', 'melon'),
+                                ('meat', '2675', '7'): ('3586', 'orange'),
+                                ('meat', '2684', '4'): ('3595', 'carrot'),
+                                ('meat', '2683', '10'): ('3594', 'pumpkin'),
+                                ('meat', '2685', '5'): ('3596', 'tomato'),
+                            }
+                            key_food = tuple(cols)
+                            if key_food in omur_foods:
+                                cid, label = omur_foods[key_food]
+                                assert self.convert(cols[1]) == cid
+                                cols[0] = label
                         # Tokel's original donor repeats carrot for four foods.
                         # Keep all original IDs/prices and restore catalog names.
                         if stem == 'Tokel' and direction == 'shop_buyable':
