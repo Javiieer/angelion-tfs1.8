@@ -386,6 +386,22 @@ npcHandler:addModule(FocusModule:new())"""
                     line = line[:match.start(1)]+self.convert(match[1])+line[match.end(1):]
                 lines.append(line)
             code = '\n'.join(lines)
+        if name == 'data/npc/scripts/Captain Max.lua':
+            # The original paid Yalahar passage requires an explicit yes.
+            start = "local travelNode = keywordHandler:addKeyword({'yalahar'},"
+            yes = "travelNode:addChildKeyword({'yes'}, StdModule.travel, {npcHandler = npcHandler, premium = true, level = 0, cost = 400, destination = {x=32803, y=31270, z=6} })"
+            assert code.count(start) == code.count(yes) == 1, name
+            guard = """local function confirmYalahar(cid, message, keywords, parameters, node)
+    if message:lower():match("^%s*(.-)%s*$") ~= "yes" then
+        npcHandler:resetNpc(cid)
+        return true
+    end
+    return StdModule.travel(cid, message, keywords, parameters, node)
+end
+
+"""
+            code = code.replace(start, guard + start, 1)
+            code = code.replace(yes, yes.replace("StdModule.travel", "confirmYalahar"), 1)
         if name in ('data/npc/scripts/King Tibianus.lua', 'data/npc/scripts/Queen Eloise.lua'):
             # The donor's promotion offer requires explicit consent.
             start = "local node1 = keywordHandler:addKeyword({'promot'},"
