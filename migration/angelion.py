@@ -1870,6 +1870,7 @@ end"""
             code = 'local angelionUID = '+lua_table(skip)+'\n'+source.replace(
                 line, 'if not angelionUID[uniqueRange] then '+line+' end')
             self.output(rel, code)
+        self.output('scripts/movements/angelion_rook_carlos_border.lua', HEADER+(LUA/'rook_carlos_border.lua').read_text('utf8'))
         self.output('scripts/angelion/inquisition.lua', HEADER+(LUA/'inquisition.lua').read_text('utf8'))
         self.files['data/creaturescripts/scripts/Inquisition.lua'] = 'Portales'
         # TFS stores movement IDs as uint16. The native reset range wraps around.
