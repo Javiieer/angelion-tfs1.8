@@ -42,6 +42,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Arranque, login y reconexión | ✅ Verificado en entorno aislado |
 | Rookgaard → Isla del Destino → Thais | ✅ Recorrido continuo de prueba con personaje QA |
 | NPC, tiendas, banco y promoción | ✅ Casos específicos verificados |
+| Tutorial de Zirella (mundo actualizado, backend XML) | 🟡 Recorrido desde la playa de nivel 1 comprobado en el perfil previo (84 pasos). La reparación del diálogo se verificó por separado, con cinco movimientos reales de acceso, etapas 1–6, instrucciones y repetición completas, y guardado al cerrar sesión. Pendientes los árboles, el carrito y la misión completa. |
 | Blessed Stake y What a Foolish Quest | 🟡 Tramos y recompensas verificados |
 | The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
