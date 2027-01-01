@@ -1919,6 +1919,32 @@ end"""
         batch_r5=audit(self)
         from batch_r6 import audit as audit_r6
         batch_r6=audit_r6(self,batch_r5)
+        # Zirella's current-world physical objects intentionally have no new UID.
+        # Run after the existing door/tool transformations to preserve them.
+        self.output('angelion/rook_zirella_access.lua', HEADER+(LUA/'rook_zirella_access.lua').read_text('utf8'))
+        self.output('scripts/actions/angelion_rook_zirella_access.lua', HEADER+(LUA/'rook_zirella_access_actions.lua').read_text('utf8'))
+        rel='angelion/quest_doors.lua'
+        code=(self.data/rel).read_text('utf8')
+        import_line="local zirellaAccess=dofile('data/angelion/rook_zirella_access.lua')\n"
+        for marker,call in (
+            ('function M.use(player,item,p)', 'zirellaAccess.useDoor(player,item,p)'),
+            ('function M.step(creature,item,p,from)', 'zirellaAccess.stepDoor(creature,item,p,from)'),
+        ):
+            assert code.count(marker)==1
+            code=code.replace(marker, marker+'\n    local handled='+call+'\n    if handled~=nil then return handled end')
+        assert code.count('return M')==1
+        code=code.replace('return M', 'function M.close(creature,item,p) return zirellaAccess.closeDoor(creature,item,p) end\nreturn M')
+        self.output(rel,import_line+code)
+        rel='scripts/movements/others/closing_door.lua'
+        code=(self.data/rel).read_text('utf8')
+        marker='function closingDoor.onStepOut(creature, item, position, fromPosition)'
+        assert code.count(marker)==1 and code.count("local angelionDoors=dofile('data/angelion/quest_doors.lua')")==1
+        self.output(rel,code.replace(marker,marker+'\n\tlocal handled=angelionDoors.close(creature,item,position)\n\tif handled~=nil then return handled end'))
+        rel='scripts/actions/tools/tools.lua'
+        code=(self.data/rel).read_text('utf8')
+        marker='callback = onUseShovel }'
+        assert code.count(marker)==1
+        self.output(rel,import_line+code.replace(marker,'callback = zirellaAccess.shovel }'))
         write(self.destination/'report.json', json.dumps(dict(quest_routes=self.routes,batch_r6=batch_r6,batch_r5=batch_r5,batch_r4=self.batch_r4,aliases=self.aliases,native=self.native,offers=self.messages, files=self.files, events=self.events, npcs=self.npcs,
               missing=self.missing, tasks=self.quests, missions=self.journal), indent=2, ensure_ascii=False))
         print(collections.Counter(self.files.values()).most_common(14))
