@@ -47,7 +47,7 @@ local instruments = {
 		chance = 60,
 		remove = true
 	}, -- wooden whistle
-	[6572] = {effect = CONST_ME_SOUND_GREEN, text = "TOOOOOOT", transformId = 6573, decayId = 6572} -- party trumpet
+	[6572] = {effect = CONST_ME_SOUND_BLUE, text = "TOOOOOOT!", transformId = 6573, decayId = 6572} -- party trumpet
 }
 
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
