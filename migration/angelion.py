@@ -1412,6 +1412,15 @@ end
                             old_name, cid, price, name = classic_sell[legacy]
                             assert cols[0] == old_name and self.convert(legacy) == str(cid) and int(cols[2]) == price
                             cols[0] = name
+                        # Buddel and its four original counterparts explicitly
+                        # ask for compasses, but the donor sale alias is 'i'.
+                        # Preserve the exact original ID, price and direction.
+                        if (stem in {'Buddel', 'Buddel Helheim', 'Buddel Okolnir',
+                                     'Buddel Raider Camp', 'Buddel Tyrsung'}
+                                and direction == 'shop_sellable'
+                                and tuple(cols) == ('i', '11213', '45')):
+                            assert self.convert(cols[1]) == '10302'
+                            cols[0] = 'compass'
                         if stem == 'Willie':
                             cols[1] = dict(meat=2666, salmon=2668, ham=2671, cherry=2679,
                                            carrot=2684, bread=2689, egg=2695, cheese=2696)[cols[0]]
