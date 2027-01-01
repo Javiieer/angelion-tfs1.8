@@ -227,6 +227,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Marina: Silk Yarn | ✅ Panales, fabricación, cancelación e inventario lleno comprobados |
 | Demon Oak: Oldrak | 🟡 Preparación, pago, cambio y entrega del hacha comprobados; combate y recorrido pendientes |
 | Daniel Steelsoul | 🟠 Inicio y entrega segura de recompensa comprobados por tramos; acceso a capullos pendiente de revisión del mapa |
+| Chrak | ✅ Confirmación de acceso al torneo de Zao corregida. Cancelar o responder de forma ambigua ya no confirma la autorización; una nueva aceptación válida funciona y persiste tras reiniciar. Prueba nativa local por tramos, sin probar el combate ni el recorrido completo. |
 | Ulala | ✅ Inicio, entrega confirmada, materiales completos, capacidad y premio único comprobados. Se recuperó el diálogo inicial de la danza de Krunus en Unnatural Selection, sin alterar la misión independiente de productos. Prueba nativa comparativa con etapa inicial preparada en QA: cancelación, desconexión, diálogo correcto, progreso persistente al reiniciar y sin entrega de objetos. La ruta completa y la danza quedan pendientes; no incrementa contadores históricos. |
 | Storkus: Vampire Hunter | 🟡 Seis rangos, 100 fichas, experiencia y entrega final segura comprobados; cacería y recorrido al acceso pendientes |
 | Ceiron: addon Druid | ✅ Atuendo clásico, materiales, premium, cancelación y persistencia comprobados |

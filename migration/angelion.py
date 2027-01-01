@@ -954,6 +954,24 @@ end
             assert code.count(old_yes) == 1, name
             code = code.replace(old_yes, 'elseif Topic[cid] == 1 and msg:lower():match("^%s*(.-)%s*$") == "yes" then', 1)
             code = code.replace(hook, 'npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, resetSphereOffer)\nnpcHandler:setCallback(CALLBACK_CREATURE_SAY, sphereReply)\n' + hook, 1)
+        if name == 'data/npc/scripts/zaoarena.lua':
+            # Chrak: a rejected or ambiguous offer cannot authorize the arena.
+            old = '  if msgcontains(msg, "yes") and Topic[talkUser] == 1 and getPlayerStorageValue(cid, storage) < 1 then'
+            new = """  local answer = msg:lower():match("^%s*(.-)%s*$")
+  if answer == "no" and Topic[talkUser] == 1 then
+    Topic[talkUser] = 0
+    return true
+  end
+  if answer == "yes" and Topic[talkUser] == 1 and getPlayerStorageValue(cid, storage) < 1 then"""
+            assert code.count(old) == 1, name
+            code = code.replace(old, new, 1)
+            old = '  elseif msgcontains(msg, "battle")'
+            new = """  elseif (msgcontains(msg, "yes") or msgcontains(msg, "no")) and Topic[talkUser] == 1 then
+    Topic[talkUser] = 0
+    return true
+  elseif msgcontains(msg, "battle")"""
+            assert code.count(old) == 1, name
+            code = code.replace(old, new, 1)
         if name.endswith('/raymondstriker.lua'):
             code = code.replace('tasks["pirate ghost"]', '{storage = 14005, amount = 3000}')
             code = code.replace('elseif (getPlayerStorageValue(cid, pirate.storage) == pirate.amount) then',
