@@ -87,7 +87,7 @@ end'''
         return true end
       function p:sendCancelMessage(m) record('cancel:'..m) end
       function p:sendTextMessage(k,m) record('status:'..m) end
-      function p:addCondition(c) record('condition:'..c.kind) end
+      function p:addCondition(c) record('condition:'..c.kind);return true end
       function p:addHealth(n) record('health:'..n) end
       function p:addMana(n) record('mana') end
       function p:getInstanceId() return 0 end

@@ -47,6 +47,9 @@ function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		elseif target.uid == player.uid then
 			if table.contains({FLUID_BEER, FLUID_WINE, FLUID_MEAD}, item.type) then
 				player:addCondition(drunk)
+			elseif item.type == FLUID_RUM then
+				-- Classic rum intoxicates for the same duration as beer and wine.
+				if not player:addCondition(drunk) then return false end
 			elseif item.type == FLUID_SLIME then
 				player:addCondition(poison)
 			elseif item.type == FLUID_MANA then
