@@ -54,8 +54,8 @@ class MaterializerTests(unittest.TestCase):
 
     def test_default_unchanged_and_idempotent_no_generator(self):
         with patch.object(installer, "_yalahar_spawn_bytes", side_effect=AssertionError("default invokes generator")):
-            self.assertEqual(installer.materialize(self.root), 3)
-            self.assertEqual(installer.materialize(self.root), 0)
+            self.assertEqual(installer.materialize(self.root, original=True), 3)
+            self.assertEqual(installer.materialize(self.root, original=True), 0)
         self.assertEqual(self.files(), {"Angelion-ClientID.otbm": MAP, "spawn.xml": SPAWN, "house.xml": HOUSE})
         self.assert_source_intact()
 
@@ -77,7 +77,7 @@ class MaterializerTests(unittest.TestCase):
     def test_existing_overlay_cannot_be_replaced_default(self):
         (self.world / "spawn.xml").write_bytes(OVERLAY)
         with self.assertRaisesRegex(ValueError, "perfil contrario"):
-            installer.materialize(self.root)
+            installer.materialize(self.root, original=True)
         self.assertEqual(self.files(), {"spawn.xml": OVERLAY})
 
     def test_existing_corrupt_spawn_no_writes(self):

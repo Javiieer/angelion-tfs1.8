@@ -39,28 +39,60 @@ def _yalahar_spawn_bytes(source):
     return generate(source.read_bytes())
 
 
-def materialize(root, yalahar_spawns=False):
+CURRENT_ARCHIVE = "1932c3f72a3458bcd4992031761a757b7b28a9dc906690bce715dbbfa8727f85"
+CURRENT_BYTES = 95_400_529
+CURRENT = {
+    "Angelion-ClientID.otbm": "4e1ac1d926aeab37e18ecf420b7e89454844f6f33fa213e503bafe428a42745b",
+    "spawn.xml": "eb5b3d5628ceb778cae5a814cd7176b77a759f3f03932b8201aa9c549acf66fa",
+    "house.xml": "8bf6b7e9542a3fd1e6b446de032d05880eaa4f98a75976e547244452730a6cd7",
+}
+CURRENT_SPAWN_OUTPUT = "20b0de38397af96f6cfb14d4ac1c36615e4d6d9c2ab7e438aee671ff1335821e"
+
+
+def _current_spawns(source):
+    # Linux looks up the exact XML filename. Preserve the editor's formatting.
+    data = source.read_bytes()
+    for editor, profile in (
+        ("A Ghostly Sage", "a ghostly sage"), ("Bo'Ques", "Bo'ques"),
+        ("Ghost Of A Priest", "ghost of a priest"), ("Lazaran", "lazaran"),
+        ("Simon The Beggar", "Simon the Beggar"), ("Ulala", "ulala"), ("Zurak", "zurak"),
+    ):
+        data = data.replace(f'<npc name="{editor}"'.encode(), f'<npc name="{profile}"'.encode())
+    return data
+
+
+def materialize(root, yalahar_spawns=False, *, original=False):
+    use_current = not (original or yalahar_spawns)
+    inputs = CURRENT if use_current else WORLD
+    map_bytes = CURRENT_BYTES if use_current else MAP_BYTES
     root = root.resolve(strict=True)
     for sub in ("artifacts", "data", "data/items", "data/world"):
         path = root / sub
         if not physical(path) or not path.is_dir():
             raise ValueError(f"Directorio inesperado: {path}")
     verified(root / "data/items/items.otb", CATALOG)
-    archive = root / "artifacts/Angelion-ClientID.otbm.xz"
-    verified(archive, MAP_ARCHIVE)
+    artifacts = root / "artifacts"
+    if use_current:
+        artifacts /= "current"
+        if not physical(artifacts) or not artifacts.is_dir():
+            raise ValueError(f"Directorio inesperado: {artifacts}")
+    archive = artifacts / "Angelion-ClientID.otbm.xz"
+    verified(archive, CURRENT_ARCHIVE if use_current else MAP_ARCHIVE)
     for name in ("spawn.xml", "house.xml"):
-        verified(root / "artifacts" / name, WORLD[name])
+        verified(artifacts / name, inputs[name])
     output = root / "data/world"
     # Only the selected output hash changes; all upstream source hashes above
     # still require the original artifacts, never a previously generated overlay.
-    output_world = dict(WORLD)
+    output_world = dict(inputs)
+    if use_current:
+        output_world["spawn.xml"] = CURRENT_SPAWN_OUTPUT
     if yalahar_spawns:
         output_world["spawn.xml"] = YALAHAR_SPAWN_OUTPUT
     missing = []
     for name, expected in output_world.items():
         path = output / name
         if path.exists() or not physical(path):
-            if name == "spawn.xml" and physical(path) and path.is_file():
+            if name == "spawn.xml" and not use_current and physical(path) and path.is_file():
                 current = digest(path)
                 other = WORLD["spawn.xml"] if yalahar_spawns else YALAHAR_SPAWN_OUTPUT
                 if current == other and current != expected:
@@ -78,18 +110,21 @@ def materialize(root, yalahar_spawns=False):
     created = []
     try:
         for name in missing:
-            source = root / "artifacts" / name
+            source = artifacts / name
             with tempfile.TemporaryFile() as buffer:
                 if name.endswith(".otbm"):
                     total = 0
                     with lzma.open(archive, "rb") as stream:
                         while chunk := stream.read(1024 * 1024):
                             total += len(chunk)
-                            if total > MAP_BYTES:
+                            if total > map_bytes:
                                 raise ValueError("El mapa supera el tamaño esperado")
                             buffer.write(chunk)
-                    if total != MAP_BYTES:
+                    if total != map_bytes:
                         raise ValueError("Tamaño del mapa inesperado")
+                elif name == "spawn.xml" and use_current:
+                    verified(source, CURRENT[name])
+                    buffer.write(_current_spawns(source))
                 elif name == "spawn.xml" and yalahar_spawns:
                     # Recheck the pinned source even after preflight.
                     verified(source, WORLD[name])
@@ -115,13 +150,15 @@ def materialize(root, yalahar_spawns=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument(
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument("--original", action="store_true", help="Mundo donante original para QA.")
+    profile.add_argument(
         "--yalahar-spawns", action="store_true",
         help="Perfil optativo: añade únicamente Azerus y Palimuth en coordenadas de referencia provisionales; no reemplaza archivos existentes.",
     )
     args = parser.parse_args()
     try:
-        count = materialize(args.root, yalahar_spawns=args.yalahar_spawns)
+        count = materialize(args.root, yalahar_spawns=args.yalahar_spawns, original=args.original)
     except (OSError, ValueError, lzma.LZMAError) as error:
         parser.exit(1, f"Verificación fallida: {error}\n")
     if args.yalahar_spawns:
