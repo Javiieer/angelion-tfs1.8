@@ -215,7 +215,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Roasted Dragon Wings | 🟢 Consumo, bonificación de escudo +10, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
 | Filled Jalapeño Peppers | 🟢 Consumo, velocidad +40, mensaje original y efecto activo tras reiniciar comprobados; expiración completa pendiente |
 | Northern Fishburger | 🟢 Consumo, pesca +50, mensaje original y efecto activo tras reiniciar comprobados; expiración completa y adquisición pendientes |
-| Rookgaard: cofres de libro y antorcha | ✅ Tramo local de escaleras, dos premios únicos y regreso comprobados; recorrido previo pendiente |
+| Rookgaard: cofres de libro y antorcha | 🟢 Academia: recorrido completo de ida y vuelta desde el templo, con 88 movimientos normales de un personaje de nivel 1 sin combate; cofre original del libro, premio único y rechazo de una segunda entrega, con progreso y pertenencias conservados tras guardar y reconectar. Antorcha: premio único y regreso comprobados únicamente en el tramo local; recorrido previo pendiente. |
 | Tumba: tres cofres clásicos | ✅ Tramo de entrada, dos combates reales, tres premios (incluido amuleto con cinco cargas) y regreso comprobados; recorrido previo pendiente |
 | Rituales elementales | 🟡 Cuatro representantes (energía, hielo, tierra y fuego) verificados; consumo, rechazo de repetición, expiraciones naturales y reinicio comprobados; variantes restantes y jefes pendientes |
 | Troll Sabotage | ✅ Ambos saltos con Haste real y rechazo sin velocidad adicional comprobados |
