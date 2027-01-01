@@ -123,6 +123,13 @@ class Port:
         code = code.replace('getVocationInfo(v).name', 'Vocation(v):getName()')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_DEFAULT and 0 or cid', 'cid')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_PRIVATE and 0 or cid', 'cid')
+        if name == 'data/npc/scripts/Zirella.lua':
+            # The original donor is a generic greeting-only NPC, while
+            # Crystal holds the already-proven tutorial dialogue. Keep TFS
+            # XML backend and restore just the dialogue; map gates remain external.
+            assert 'NpcSystem.parseParameters' in code and 'FocusModule:new()' in code
+            assert 'setPlayerStorageValue' not in code and 'setStorageValue' not in code
+            return HEADER + (LUA/'rook_zirella.lua').read_text('utf8')
         if name in ('data/npc/scripts/Chief Grarkharok.lua','data/npc/scripts/Jerom.lua'):
             # Local native QA: stage 2/3 advanced even without inventory reward,
             # and Jerom accepted a missing family necklace. Keep other NPCs unchanged.
