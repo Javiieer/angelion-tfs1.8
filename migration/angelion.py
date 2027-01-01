@@ -386,7 +386,7 @@ npcHandler:addModule(FocusModule:new())"""
                     line = line[:match.start(1)]+self.convert(match[1])+line[match.end(1):]
                 lines.append(line)
             code = '\n'.join(lines)
-        if name == 'data/npc/scripts/King Tibianus.lua':
+        if name in ('data/npc/scripts/King Tibianus.lua', 'data/npc/scripts/Queen Eloise.lua'):
             # The donor's promotion offer requires explicit consent.
             start = "local node1 = keywordHandler:addKeyword({'promot'},"
             yes = "node1:addChildKeyword({'yes'}, StdModule.promotePlayer,"
