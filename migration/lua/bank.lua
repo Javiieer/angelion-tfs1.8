@@ -37,7 +37,8 @@ local function talk(cid, _, text)
         end
         return say(ok and 'Done.' or 'Transaction failed. Check your funds and capacity.')
     end
-    local command = msg:match('^(.-)%s+%d+$') or msg
+    local command, inlineAmount = msg:match('^(.-)%s+(%d+)$')
+    command = command or msg
     if msg == 'deposit all' then command = 'deposit' end
     if command == 'change platinum' then
         pending[cid] = {op=command}
@@ -55,8 +56,18 @@ local function talk(cid, _, text)
     end
     if state.op == 'change platinum' then return say('Please choose gold or crystal.') end
     if not state.n then
-        local n = msg == 'deposit all' and p:getMoney() or tonumber(msg:match('(%d+)$'))
-        if not n then return say('How many?') end
+        -- Accept a complete decimal amount only, either on its own or
+        -- following the recognised operation. Never reinterpret a suffix.
+        local amount = msg:match('^%d+$') or (command == state.op and inlineAmount)
+        local n = msg == 'deposit all' and p:getMoney() or tonumber(amount)
+        if not n then
+            if msg == state.op or (msg == 'gold' and state.op == 'change platinum to gold') or
+                (msg == 'crystal' and state.op == 'change platinum to crystal') then
+                return say('How many?')
+            end
+            clear(cid)
+            return say('Invalid amount.')
+        end
         if math.type(n) ~= 'integer' or n <= 0 or n > 4294967295 or
             (exchange[state.op] and n > 10000) then clear(cid) return say('Invalid amount.') end
         state.n = n
