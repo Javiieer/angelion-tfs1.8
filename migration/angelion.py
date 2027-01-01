@@ -1421,6 +1421,14 @@ end
                                 and tuple(cols) == ('i', '11213', '45')):
                             assert self.convert(cols[1]) == '10302'
                             cols[0] = 'compass'
+                        # The nine original furniture shops use '/ pillow'
+                        # for the catalog's small blue pillow. Preserve ID and price.
+                        if (stem in {'Edvard', 'Nydala', 'Janz', 'Gamon', 'Iwar',
+                                     'Feizuhl', 'Eddy', 'Dorbin', 'Yoem'}
+                                and direction == 'shop_buyable'
+                                and tuple(cols) == ('/ pillow', '1681', '25')):
+                            assert self.convert(cols[1]) == '2389'
+                            cols[0] = 'small blue pillow'
                         if stem == 'Willie':
                             cols[1] = dict(meat=2666, salmon=2668, ham=2671, cherry=2679,
                                            carrot=2684, bread=2689, egg=2695, cheese=2696)[cols[0]]
