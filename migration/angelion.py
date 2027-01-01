@@ -1541,6 +1541,14 @@ end"""
             return (LUA / 'arena_doors.lua').read_text('utf8').rstrip()
         if rel == 'pitsofinferno/blightwalkertile.lua' and kind in ('StepIn', 'StepOut'):
             return 'return Angelion18.blightwalker.'+kind.lower()
+        if rel == 'childrenrev.lua' and kind == 'StepIn':
+            # Both portals carry 3932. Only the interior one is the return path.
+            marker = 'if getPlayerStorageValue(cid, 39721) == 1 and item.actionid == 3932 then'
+            if code.count(marker) != 1 or code.count('elseif item.actionid == 3931 then') != 1:
+                raise ValueError('Unexpected childrenrev portal logic')
+            code = code.replace(marker, '''local inside = item.actionid == 3932 and pos.x == 33261 and pos.y == 31077 and pos.z == 8
+    if not inside and getPlayerStorageValue(cid, 39721) == 1 and item.actionid == 3932 then''')
+            code = code.replace('elseif item.actionid == 3931 then', 'elseif inside or item.actionid == 3931 then')
         if rel=='banutashortcut.lua' and kind=='StepIn':
             from recovered import shortcut
             return shortcut(code)
