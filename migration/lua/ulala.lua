@@ -4,6 +4,8 @@ local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
 local talkState = {}
 local storage = 72372
+local ritualStorage = 17935
+local DANCE_PROMPT, PRODUCTS_MENU = 3, 4
 local products = {Angelion18.client(11109), Angelion18.client(5876), Angelion18.client(5878)}
 local crest = Angelion18.client(11111)
 function onCreatureAppear(cid) npcHandler:onCreatureAppear(cid) end
@@ -72,9 +74,31 @@ local function creatureSayCallback(cid, type, msg)
     if not player or not player:isPlayer() then return false end
     local stage = player:getStorageValue(storage)
     local word = msg:lower():match("^%s*(.-)%s*$")
-    if word == "quest" then
+    local ritual = player:getStorageValue(ritualStorage)
+    local pending = talkState[cid]
+    if ritual == 8 and word == "mission" and pending ~= PRODUCTS_MENU then
+        clear(cid)
+        if not npcHandler:isInRange(cid) then return false end
+        npcHandler:say({
+            "The great hunt! About to begin, but gods are not in favour of us yet. We need all help we get. We please Krunus with special nature dance. ...",
+            "You seen Krunus altar south in camp, on mountain top? This is where dance is. If you do right steps Krunus will give you sign. If wrong, he not pleased. ...",
+            "Do Krunus dance for us! Step and dance and turn around! You will know when you do good. Make {Krunus} happy and support our great hunt!",
+        }, cid)
+        talkState[cid] = DANCE_PROMPT
+        return true
+    elseif ritual == 8 and word == "krunus" then
+        clear(cid)
+        if pending == DANCE_PROMPT and npcHandler:isInRange(cid) then
+            npcHandler:say("Krunus is God for plants and birth. He hidden in all that grows.", cid)
+            player:setStorageValue(ritualStorage, 9)
+        end
+        return true
+    elseif word == "quest" then
         clear(cid)
         npcHandler:say("I need to get my hands on some creature products, would you help?", cid)
+        -- During the ritual introduction only, preserve the separate product
+        -- quest explicitly via its existing quest -> mission vocabulary.
+        if ritual == 8 then talkState[cid] = PRODUCTS_MENU end
     elseif word == "mission" then
         clear(cid)
         if stage == -1 then
@@ -123,6 +147,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setCallback(CALLBACK_GREET, clear)
 npcHandler:setCallback(CALLBACK_FAREWELL, clear)
 npcHandler:setCallback(CALLBACK_CREATURE_DISAPPEAR, clear)
+npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, clear)
 npcHandler:addModule(FocusModule:new())
 _G.onCreatureAppear = onCreatureAppear
 _G.onCreatureDisappear = onCreatureDisappear
