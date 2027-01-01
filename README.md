@@ -215,6 +215,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Máquinas y carros | 🟢 Tres mecanismos y tres recorridos representativos comprobados; variantes restantes pendientes |
 | Yalahar: otra máquina de dos controles | 🟢 Alternancia de ambos controles, sincronización, retorno al estado original, ida y vuelta a pie y reconexión comprobados por tramo local. |
 | Gemas y caña | 🟢 Cuatro rituales representativos de gemas y un mecanismo de caña comprobados |
+| Pesca en hielo: preparación clásica | 🟢 Con un pico preparado, un personaje normal recorrió 12 movimientos por la vía pública hasta el hielo frágil original. Apertura del agujero, rechazo de repetir la apertura y retorno del hielo al estado original tras reiniciar comprobados. Posición, pico, mochila y estado del personaje conservados al guardar y reconectar; sin cambios al mapa. Obtención natural del pico y captura de peces pendientes; no incrementa contadores históricos. |
 | Uzgod | ✅ Intercambio original, confirmación, materiales y capacidad comprobados |
 | Lee’Delle | ✅ Intercambio repetible, capacidad y comercio original comprobados |
 | Honey Flower (Rookgaard) | ✅ Recompensa única, progreso anterior y rechazo por capacidad comprobados en QA |
