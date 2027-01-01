@@ -396,6 +396,18 @@ npcHandler:addModule(FocusModule:new())"""
         npcHandler:say("Your entry is already paid.", cid)
         return true
     end''').replace('doPlayerRemoveMoney(cid, cost)', 'if not doPlayerRemoveMoney(cid, cost) then return true end')
+        if name == 'data/npc/scripts/Halvar.lua':
+            # The original fee prompt is an explicit yes/no decision.
+            gate = '\tlocal levelneeded, cost = 0, 0'
+            assert code.count(gate) == 1, name
+            consent = """    local answer = message:lower():match("^%s*(.-)%s*$")
+    local keyword = string.lower(keywords[1])
+    if (keyword == 'yes' or keyword == 'no') and answer ~= keyword then
+        npcHandler:resetNpc(cid)
+        return true
+    end
+"""
+            code = code.replace(gate, consent + gate, 1)
         code = code.replace('npcHandler:resetNpc()', 'npcHandler:resetNpc(cid)')
         if name.endswith('/bank.lua'):
             return HEADER + (LUA/'bank.lua').read_text('utf8')
