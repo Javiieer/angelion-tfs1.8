@@ -23,6 +23,6 @@ def main():
   for name,script in zip(names,scripts):assert (args.generated/'data/npc/scripts/angelion'/f'{name}.lua').read_text(encoding='utf8')==script,name
  rt=LuaRuntime()
  for script in scripts:rt.compile(script)
- n=rt.execute((HERE/'check_ulala.lua').read_text(encoding='utf8'),*scripts);assert n==18,n
- print('PASS',n,'portable Ulala acceptance, delivery, exact rollback, capacity, XP, repeat, cancellation/focus')
+ n=rt.execute((HERE/'check_ulala.lua').read_text(encoding='utf8'),*scripts);assert n==36,n
+ print('PASS',n,'portable Ulala delivery, exact rollback, capacity, XP, cancellation/focus and ritual introduction')
 if __name__=='__main__':main()

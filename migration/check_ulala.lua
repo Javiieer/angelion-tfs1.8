@@ -2,11 +2,12 @@ local script=...
 local callbacks,players,focus,dialog
 local env=setmetatable({}, {__index=_G})
 Angelion18={environment=function()return env end,client=function(id)return assert(({[11109]=10196,[5876]=5876,[5878]=5878,[11111]=10198})[id])end}
-CALLBACK_MESSAGE_DEFAULT=1;CALLBACK_GREET=2;CALLBACK_FAREWELL=3;CALLBACK_CREATURE_DISAPPEAR=4;RETURNVALUE_NOERROR=0
+CALLBACK_MESSAGE_DEFAULT=1;CALLBACK_GREET=2;CALLBACK_FAREWELL=3;CALLBACK_CREATURE_DISAPPEAR=4;CALLBACK_ONRELEASEFOCUS=5;RETURNVALUE_NOERROR=0
 KeywordHandler={new=function()return{}end};NpcSystem={parseParameters=function()end};FocusModule={new=function()return{}end}
 NpcHandler={new=function()
  local n={}
  function n:isFocused(id)return focus[id] end
+ function n:isInRange(id)return not players[id].outOfRange end
  function n:say(msg,id)dialog[#dialog+1]={msg,id}end
  function n:setCallback(k,f)callbacks[k]=f end
  function n:addModule()end
@@ -27,8 +28,8 @@ end}
 local function actor(id,stage,a,b,c,existing)
  local p={stage=stage,items={[10196]=a,[5876]=b,[5878]=c,[10198]=existing or 0},xp=0,room=true,reserved=0,real=true,removeCalls=0}
  function p:isPlayer()return self.real end
- function p:getStorageValue(k)assert(k==72372);return self.stage end
- function p:setStorageValue(k,v)assert(k==72372);if not self.failStage then self.stage=v end end
+ function p:getStorageValue(k)if k==17935 then return self.ritual or -1 end;assert(k==72372);return self.stage end
+ function p:setStorageValue(k,v)if k==17935 then self.ritual=v;return true end;assert(k==72372);if not self.failStage then self.stage=v end end
  function p:getItemCount(id)return self.items[id] or 0 end
  function p:addItemEx(item,drop)assert(drop==false and item.id==10198);if not self.room then return 1 end;item.owner=self;self.items[10198]=self.items[10198]+1;self.reserved=self.reserved+1;return 0 end
  function p:removeItem(id,n)
@@ -68,4 +69,15 @@ for _,event in ipairs({2,3,4}) do local p=fresh(1,5,5,5);say(1,"products");asser
 do local p=fresh(1,5,5,5);local other=actor(2,1,5,5,5);say(1,"products");say(2,"yes");expect(other,1,5,5,5,0,0);say(1,"yes");expect(p,2,0,0,0,1,10000);claim(2);expect(other,2,0,0,0,1,10000);n=n+1 end
 do local p=fresh(1,5,5,5);focus[1]=false;assert(callbacks[1](1,4,"products")==false);expect(p,1,5,5,5,0,0);n=n+1 end
 do local p=fresh(1,5,5,5);p.real=false;assert(callbacks[1](1,4,"products")==false);expect(p,1,5,5,5,0,0);n=n+1 end
+local function expectR(p,stage)assert(p.ritual==stage)end
+local function start(p) p.ritual=8; say(1,"mission") end
+do local p=fresh(-1,5,5,5);start(p);assert(type(dialog[#dialog][1])=="table" and type(dialog[#dialog][1][3])=="string" and dialog[#dialog][1][3]:find("Krunus"),"original ritual prompt missing");expectR(p,8);say(1,"krunus");expectR(p,9);expect(p,-1,5,5,5,0,0);say(1,"krunus");expectR(p,9);n=n+1 end
+do local p=fresh(-1,5,5,5);p.ritual=8;say(1,"krunus");expectR(p,8);start(p);say(1,"no");say(1,"krunus");expectR(p,8);start(p);say(1,"yes");say(1,"krunus");expectR(p,8);n=n+1 end
+do local p=fresh(-1,5,5,5);start(p);say(1,"not krunus");say(1,"krunus");expectR(p,8);n=n+1 end
+for _,event in ipairs({2,3,4,5}) do local p=fresh(-1,5,5,5);start(p);assert(callbacks[event](1));say(1,"krunus");expectR(p,8);n=n+1 end
+do local p=fresh(-1,5,5,5);start(p);local q=actor(2,-1,5,5,5);q.ritual=8;say(2,"krunus");expectR(q,8);say(1,"krunus");expectR(p,9);expect(p,-1,5,5,5,0,0);n=n+1 end
+do local p=fresh(-1,5,5,5);start(p);p.outOfRange=true;say(1,"krunus");p.outOfRange=false;say(1,"krunus");expectR(p,8);n=n+1 end
+do local p=fresh(-1,5,5,5);p.ritual=8;say(1,"quest");say(1,"mission");say(1,"yes");expect(p,1,5,5,5,0,0);claim(1);expect(p,2,0,0,0,1,10000);expectR(p,8);start(p);say(1,"krunus");expectR(p,9);n=n+1 end
+do local p=fresh(1,5,5,5);p.ritual=8;say(1,"products");say(1,"yes");expect(p,2,0,0,0,1,10000);expectR(p,8);n=n+1 end
+for _,r in ipairs({7,9,10,11,14,15,17}) do local p=fresh(-1,5,5,5);p.ritual=r;say(1,"krunus");expectR(p,r);n=n+1 end
 return n
