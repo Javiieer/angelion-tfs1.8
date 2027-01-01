@@ -130,6 +130,12 @@ class Port:
             assert 'NpcSystem.parseParameters' in code and 'FocusModule:new()' in code
             assert 'setPlayerStorageValue' not in code and 'setStorageValue' not in code
             return HEADER + (LUA/'rook_zirella.lua').read_text('utf8')
+        if name == 'data/npc/scripts/Carlos.lua':
+            # Restore the original tutorial dialogue and shop only in this
+            # donor's greeting-only XML NPC. Native sale is the only path to stage 7.
+            assert 'NpcSystem.parseParameters' in code and 'FocusModule:new()' in code
+            assert 'setPlayerStorageValue' not in code and 'setStorageValue' not in code
+            return HEADER + (LUA/'rook_carlos.lua').read_text('utf8')
         if name in ('data/npc/scripts/Chief Grarkharok.lua','data/npc/scripts/Jerom.lua'):
             # Local native QA: stage 2/3 advanced even without inventory reward,
             # and Jerom accepted a missing family necklace. Keep other NPCs unchanged.

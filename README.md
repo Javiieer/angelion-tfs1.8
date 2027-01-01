@@ -43,6 +43,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Rookgaard → Isla del Destino → Thais | ✅ Recorrido continuo de prueba con personaje QA |
 | NPC, tiendas, banco y promoción | ✅ Casos específicos verificados |
 | Tutorial de Zirella (mundo actualizado, backend XML) | 🟡 Recorrido desde la playa de nivel 1 comprobado en el perfil previo (84 pasos). La reparación del diálogo se verificó por separado, con cinco movimientos reales de acceso, etapas 1–6, instrucciones y repetición completas, y guardado al cerrar sesión. Pendientes los árboles, el carrito y la misión completa. |
+| Tutorial de Carlos (mundo actualizado, backend XML) | 🟡 Tramo local comprobado con personaje nuevo de nivel 1: diálogo, vestidor y cambio de apariencia, rechazo sin comida, cacería real, recogida de carne, venta por dos monedas e instrucciones finales. El progreso, la apariencia y las monedas se conservaron tras reiniciar y reconectar; se rechazó repetir la venta. Pendientes la ruta desde la playa, el cruce a Rookgaard y el tutorial completo. |
 | Blessed Stake y What a Foolish Quest | 🟡 Tramos y recompensas verificados |
 | The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
