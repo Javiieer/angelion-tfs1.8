@@ -386,6 +386,22 @@ npcHandler:addModule(FocusModule:new())"""
                     line = line[:match.start(1)]+self.convert(match[1])+line[match.end(1):]
                 lines.append(line)
             code = '\n'.join(lines)
+        if name == 'data/npc/scripts/King Tibianus.lua':
+            # The donor's promotion offer requires explicit consent.
+            start = "local node1 = keywordHandler:addKeyword({'promot'},"
+            yes = "node1:addChildKeyword({'yes'}, StdModule.promotePlayer,"
+            assert code.count(start) == code.count(yes) == 1, name
+            guard = """local function confirmPromotion(cid, message, keywords, parameters, node)
+    if message:lower():match("^%s*(.-)%s*$") ~= "yes" then
+        npcHandler:resetNpc(cid)
+        return true
+    end
+    return StdModule.promotePlayer(cid, message, keywords, parameters, node)
+end
+
+"""
+            code = code.replace(start, guard + start, 1)
+            code = code.replace(yes, "node1:addChildKeyword({'yes'}, confirmPromotion,", 1)
         if name.endswith('/Halvar.lua'):
             code = code.replace('local cost = 0', '''local levelneeded, cost = 0, 0
     if getPlayerStorageValue(cid, 42355) >= 3 then
