@@ -39,10 +39,10 @@ def _yalahar_spawn_bytes(source):
     return generate(source.read_bytes())
 
 
-CURRENT_ARCHIVE = "1932c3f72a3458bcd4992031761a757b7b28a9dc906690bce715dbbfa8727f85"
-CURRENT_BYTES = 95_400_529
+CURRENT_ARCHIVE = "1ca66e37dca5f73f288943d79702716be254d275955cb7a46a6d61586fda8b8b"
+CURRENT_BYTES = 95_400_548
 CURRENT = {
-    "Angelion-ClientID.otbm": "4e1ac1d926aeab37e18ecf420b7e89454844f6f33fa213e503bafe428a42745b",
+    "Angelion-ClientID.otbm": "5543c5d8a8e656726bfbe6226f74dc7b8c1041d4ec3063248a524ec9199e71cc",
     "spawn.xml": "eb5b3d5628ceb778cae5a814cd7176b77a759f3f03932b8201aa9c549acf66fa",
     "house.xml": "8bf6b7e9542a3fd1e6b446de032d05880eaa4f98a75976e547244452730a6cd7",
 }
