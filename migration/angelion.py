@@ -1417,6 +1417,11 @@ end
                             # Match the donor's ordinary inkwell, not magical quest ink.
                             # Preserve the direction, original price and every other mapping.
                             cols[1] = '3509'
+                        elif cookie_offer == ('Donald McRonald', 'shop_buyable', 'cucumber', '7245', '3'):
+                            # Donor misassigns the cucumber to a piece of cactus.
+                            # Preserve the one named offer/price and every other mapping.
+                            assert self.convert(7245) == '7245' and self.convert(8842) == '8014'
+                            cols[1] = '8014'
                         elif cookie_offer == ('Thomas', 'shop_buyable', 'spellbook', '2175', '150'):
                             # The classic vendor sells the defensive spellbook, not nature lore.
                             cols[1] = '3059'
