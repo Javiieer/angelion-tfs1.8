@@ -5,7 +5,7 @@ NpcSystem.parseParameters(npcHandler)
 local talkState = {}
 local storage = 72372
 local ritualStorage = 17935
-local DANCE_PROMPT, PRODUCTS_MENU = 3, 4
+local DANCE_PROMPT, PRODUCTS_MENU, SACRIFICE_PROMPT = 3, 4, 5
 local products = {Angelion18.client(11109), Angelion18.client(5876), Angelion18.client(5878)}
 local crest = Angelion18.client(11111)
 function onCreatureAppear(cid) npcHandler:onCreatureAppear(cid) end
@@ -68,6 +68,38 @@ local function deliver(player)
     return true
 end
 
+-- Legacy ritual sacrifice is independent of the standalone products quest.
+-- No crest or XP here. Preflight all three exact counts and restore any
+-- partial debit on failure; no other quest storage may change.
+local function sacrifice(player)
+    local before = {}
+    for _, id in ipairs(products) do
+        before[id] = player:getItemCount(id)
+        if before[id] < 5 then return false end
+    end
+    local function rollback()
+        local restored = true
+        for _, id in ipairs(products) do
+            local missing = before[id] - player:getItemCount(id)
+            if missing > 0 then player:addItemExact(id, missing) end
+            restored = restored and player:getItemCount(id) == before[id]
+        end
+        assert(restored and player:getStorageValue(ritualStorage) == 11, "Ulala ritual: exact rollback failed")
+    end
+    for _, id in ipairs(products) do
+        if not player:removeItem(id, 5) or player:getItemCount(id) ~= before[id] - 5 then
+            rollback()
+            return false
+        end
+    end
+    player:setStorageValue(ritualStorage, 12)
+    if player:getStorageValue(ritualStorage) ~= 12 then
+        rollback()
+        return false
+    end
+    return true
+end
+
 local function creatureSayCallback(cid, type, msg)
     if not npcHandler:isFocused(cid) then return false end
     local player = Player(cid)
@@ -93,12 +125,59 @@ local function creatureSayCallback(cid, type, msg)
             player:setStorageValue(ritualStorage, 9)
         end
         return true
+    elseif ritual >= 9 and ritual <= 16 and word == "mission" and pending ~= PRODUCTS_MENU then
+        clear(cid)
+        if not npcHandler:isInRange(cid) then return false end
+        if ritual == 9 then
+            npcHandler:say("Come back if you finished the dance.", cid)
+        elseif ritual == 10 then
+            npcHandler:say({
+                "You born dancer! Krunus is pleased and support the great hunt. But he easy to please! Pandor much harder. We weak, so he sad about us. ...",
+                "Maybe we can please with sacrifice of body parts of our enemies. But you need help us get it! We much too weak. ...",
+                "If you bring us 5 teeth of green men, 5 skin of horned ones and 5 skin of snakemen that already be good. Please help tribe make Pandor happy!",
+            }, cid)
+            player:setStorageValue(ritualStorage, 11)
+        elseif ritual == 11 then
+            npcHandler:say("Please help tribe make Pandor happy! Did you bring us what I asked?", cid)
+            talkState[cid] = SACRIFICE_PROMPT
+        elseif ritual == 12 then
+            npcHandler:say({
+                "We need make sure Fasuon is on our side. There is laaaaaaaarge crystal on top of mountain. Don't know where come from, was there before us. Problem is - way is infested with creatures! ...",
+                "Creatures from the other side of mountain. Bony! Scary! We too weak to go through there, can just run and hope to survive.. but you do better! ...",
+                "Please find great crystal of Fasuon and pray there for his support!",
+            }, cid)
+            -- The legacy crystal consumes stage 14; stage 13 has no donor
+            -- writer or documented semantics. Never synthesize that stage.
+            player:setStorageValue(ritualStorage, 14)
+        elseif ritual == 14 then
+            npcHandler:say("Please find great crystal of Fasuon and pray there for his support!", cid)
+        elseif ritual == 15 then
+            npcHandler:say("You prayed to Fasuon! Me saw ray of lights on mountain top! Beautiful it was. Me thank you for your help. Great hunt almost can't go wrong now!", cid)
+            player:setStorageValue(ritualStorage, 16)
+        elseif ritual == 16 then
+            npcHandler:say({
+                "Uzroth very easy to anger. You been great help so far but me think that need to pray to Uzroth meself. Only me understand what he wants at time and he is veeeeeery moody. Cannot risk to make angry! ...",
+                "So me will do when you gone. But me thank you very much. Go speak Lazaran and tell the gods are pleased now.",
+            }, cid)
+            player:setStorageValue(ritualStorage, 17)
+        end
+        return true
+    elseif pending == SACRIFICE_PROMPT and word == "yes" then
+        clear(cid)
+        if ritual == 11 and npcHandler:isInRange(cid) then
+            if sacrifice(player) then
+                npcHandler:say("Me thank you! Me will bring sacrifice for Pandor. He surely be pleased with our work. Well your work, but me won't tell him. Teehee.", cid)
+            else
+                npcHandler:say("You do not have these things!", cid)
+            end
+        end
+        return true
     elseif word == "quest" then
         clear(cid)
         npcHandler:say("I need to get my hands on some creature products, would you help?", cid)
-        -- During the ritual introduction only, preserve the separate product
-        -- quest explicitly via its existing quest -> mission vocabulary.
-        if ritual == 8 then talkState[cid] = PRODUCTS_MENU end
+        -- Preserve the independent products quest through its explicit
+        -- quest -> mission vocabulary, at every ritual stage.
+        if ritual >= 8 and ritual <= 16 then talkState[cid] = PRODUCTS_MENU end
     elseif word == "mission" then
         clear(cid)
         if stage == -1 then
