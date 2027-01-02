@@ -13,6 +13,7 @@ function onThink()						npcHandler:onThink()						end
 local questline, mission01 = 1279985507, 1492493518
 local mission02, mission03, mission04 = 1492493519, 1492493520, 1492493521
 local mission06, fish = 1492493523, 7936
+local mission07 = 1492493524
 local invitation = 7933
 local tusk, vase = 3044, 227
 local pending = {}
@@ -136,6 +137,7 @@ local function callback(cid, type, msg)
     local m2, m3 = player:getStorageValue(mission02), player:getStorageValue(mission03)
     local m4 = player:getStorageValue(mission04)
     local m6 = player:getStorageValue(mission06)
+    local m7 = player:getStorageValue(mission07)
     local topic = pending[cid]
     clear(cid)
     if word == "join" or word == "thieves" then
@@ -196,6 +198,14 @@ local function callback(cid, type, msg)
         elseif q == 6 and m6 == 3 then
             npcHandler:say("Have you finished your mission?", cid)
             pending[cid] = {kind = 5, q = q, m1 = m1, m6 = m6}
+        elseif q == 7 and m7 < 1 and not player:isPersistenceQuarantined() then
+            player:setStorageValue(mission07, 1)
+            if player:getStorageValue(mission07) == 1 then
+                npcHandler:say({
+                    "We'd like to ease our lives somewhat. Therefore, we would appreciate the cooperation with one of the Venore city guards. ...",
+                    "Find some dirt about one of them. It's unimportant what it is. As soon as we have a foothold, we'll convince him to cooperate. Bring me whatever you may find.",
+                }, cid)
+            end
         end
     elseif word == "lock pick" then
         npcHandler:say("Yes, I sell lock picks. Ask me for a trade.", cid)
