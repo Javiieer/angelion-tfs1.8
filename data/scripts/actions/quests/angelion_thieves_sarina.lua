@@ -3,8 +3,8 @@
 -- data-otservbr-global/scripts/quests/the_thieves_guild_quest/actions_climbing_vine.lua
 -- data-otservbr-global/scripts/actions/tools/lock_pick.lua
 -- The converted 8.60 map has these exact objects but not the donor action IDs.
-local quest = Storage and Storage.Quest and Storage.Quest.U8_2 and Storage.Quest.U8_2.TheThievesGuildQuest
-if not quest then return end
+-- Match the historic Crystal keys directly in either NPC backend.
+local quest = {Questline = 1279985507, Mission02 = 1492493519}
 
 local function at(position, x, y, z)
     return position.x == x and position.y == y and position.z == z
@@ -45,9 +45,14 @@ function lockPick.onUse(player, item, fromPosition, target, toPosition, isHotkey
     -- Source rule: on a 30% successful attempt the tool survives;
     -- on failure one lock pick breaks. Do not grant progress without the vase.
     if math.random(100) <= 30 then
-        if player:addItem(227, 1, false) then
+        local vase = player:addItem(227, 1, false)
+        if vase then
             player:setStorageValue(quest.Mission02, 2)
-            player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your lock pick opens this chest!")
+            if player:getStorageValue(quest.Mission02) == 2 then
+                player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Your lock pick opens this chest!")
+            else
+                assert(vase:remove(), "Sarina: vase rollback failed")
+            end
         else
             player:sendCancelMessage("You do not have enough room for the vase.")
         end

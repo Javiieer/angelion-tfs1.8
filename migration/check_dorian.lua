@@ -15,6 +15,9 @@ end}
 NpcSystem={parseParameters=function() end}
 FocusModule={new=function() return {} end}
 for i,n in ipairs({"CALLBACK_MESSAGE_DEFAULT","CALLBACK_GREET","CALLBACK_FAREWELL","CALLBACK_CREATURE_DISAPPEAR","CALLBACK_ONRELEASEFOCUS","MESSAGE_GREET","MESSAGE_FAREWELL","MESSAGE_WALKAWAY"}) do _G[n]=i end
+for i,n in ipairs({"CALLBACK_CREATURE_SAY","CALLBACK_ONTRADEREQUEST","CALLBACK_ONBUY","CALLBACK_PLAYER_CLOSECHANNEL"}) do _G[n]=100+i end
+local offer
+ShopModule={new=function() return {addBuyableItem=function(self,names,id,price,sub,name) offer={names=names,id=id,price=price,sub=sub,name=name} end} end}
 local q,m=1279985507,1492493518
 local players={}
 Player=function(cid) return players[cid] end
@@ -33,7 +36,10 @@ local function init(id,a,b,n)
     players[id]=p h.focused[id]=true h.range[id]=true h.callbacks[CALLBACK_GREET](id)
     return p
 end
-local function say(id,msg) return h.callbacks[CALLBACK_MESSAGE_DEFAULT](id,1,msg) end
+local function say(id,msg)
+    h.callbacks[CALLBACK_CREATURE_SAY](id,1,msg)
+    return h.callbacks[CALLBACK_MESSAGE_DEFAULT](id,1,msg)
+end
 local function state(p,a,b,n,label) ck(p.s[q]==a and p.s[m]==b and p.n==n and p.s[1492493519]==77,label) end
 local p=init(1,-1,-1,12)
 say(1,"yes");state(p,-1,-1,12,"bare yes")
@@ -55,4 +61,35 @@ for _,cb in ipairs({CALLBACK_GREET,CALLBACK_FAREWELL,CALLBACK_CREATURE_DISAPPEAR
 for _,attr in ipairs({"focused","range"}) do p=init(1,1,1,12);say(1,"mission");h[attr][1]=false;say(1,"yes");h[attr][1]=true;say(1,"yes");state(p,1,1,12,"focus/range clear") end
 p=init(1,1,1,12);local p2=init(2,1,1,10);say(1,"mission");say(2,"yes");state(p2,1,1,10,"another player no prompt");say(1,"yes");state(p,2,2,2,"first player own prompt")
 for _,pair in ipairs({{-1,1},{3,1},{1,2}}) do p=init(1,pair[1],pair[2],12);say(1,"join");say(1,"yes");say(1,"mission");say(1,"yes");state(p,pair[1],pair[2],12,"inconsistent/other stage") end
-print("PASS", checks, "Dorian guild and first-mission state assertions")
+print("PASS", checks, "prior M1 checks")
+local prior=checks
+ck(offer.names==nil and offer.id==7889 and offer.price==50 and offer.sub==1 and offer.name=="lock pick","shop exact trade-only offer")
+local m2=1492493519
+local function init2(id,quest,stage,count)
+  local pp=init(id,quest,2,12)
+  pp.s[m2]=stage
+  pp.v=count
+  pp.getItemCount=function(s,id) if id==227 then return s.v end assert(id==3044);return s.n end
+  pp.removeItem=function(s,id,n) assert(id==227 and n==1); if s.failRemove then return false end s.v=s.v-1 return true end
+  pp.addItemExact=function(s,id,n) assert(id==227);s.v=s.v+n return true end
+  pp.setStorageValue=function(s,k,v) if s.failKey==k and v==3 then return false end s.s[k]=v return true end
+  return pp
+end
+local function state2(pp,a,b,n,label) ck(pp.s[q]==a and pp.s[m]==2 and pp.s[m2]==b and pp.v==n and pp.n==12,label) end
+p=init2(1,2,-1,1);say(1,"mission");state2(p,2,1,1,"M2 assigned");ck(type(h.says[#h.says][1])=="table" and #h.says[#h.says][1]==5,"five-part source speech")
+say(1,"mission");say(1,"yes");state2(p,2,1,1,"no vase acquired stage")
+p.s[m2]=2;say(1,"yes");state2(p,2,2,1,"bare confirmation")
+say(1,"mission");say(1,"yes please");say(1,"yes");state2(p,2,2,1,"malformed consent")
+say(1,"mission");say(1,"no");say(1,"yes");state2(p,2,2,1,"cancel")
+say(1,"mission");say(1,"yes");state2(p,3,3,0,"turn in");say(1,"yes");say(1,"mission");say(1,"yes");state2(p,3,3,0,"repeat blocked")
+p=init2(1,2,2,0);say(1,"mission");say(1,"yes");state2(p,2,2,0,"missing vase")
+p=init2(1,2,2,1);p.failRemove=true;say(1,"mission");say(1,"yes");state2(p,2,2,1,"failed debit")
+for _,key in ipairs({q,m2}) do p=init2(1,2,2,1);p.failKey=key;say(1,"mission");say(1,"yes");state2(p,2,2,1,"failed stage write") end
+for _,cb in ipairs({CALLBACK_GREET,CALLBACK_FAREWELL,CALLBACK_CREATURE_DISAPPEAR,CALLBACK_ONRELEASEFOCUS,CALLBACK_ONTRADEREQUEST,CALLBACK_ONBUY,CALLBACK_PLAYER_CLOSECHANNEL}) do p=init2(1,2,2,1);say(1,"mission");h.callbacks[cb](1);say(1,"yes");state2(p,2,2,1,"prompt clear "..cb) end
+p=init2(1,2,2,1);say(1,"mission");p.s[m2]=1;say(1,"yes");state2(p,2,1,1,"stale stage")
+p=init2(1,2,2,1);say(1,"mission");p.s[q]=3;say(1,"yes");state2(p,3,2,1,"stale quest")
+p=init2(1,2,2,1);say(1,"mission");h.callbacks[CALLBACK_CREATURE_SAY](1,1,"trade");say(1,"yes");state2(p,2,2,1,"intervening trade")
+p=init2(1,2,2,1);local pp=init2(2,2,2,1);say(1,"mission");say(2,"yes");state2(pp,2,2,1,"isolated prompt");say(1,"yes");state2(p,3,3,0,"owner delivery")
+p=init2(1,3,2,1);say(1,"mission");say(1,"yes");state2(p,3,2,1,"wrong quest")
+p=init2(1,2,0,1);say(1,"lock pick");ck(h.says[#h.says][1]=="Yes, I sell lock picks. Ask me for a trade.","original shop dialog")
+print("PASS", checks-prior, "new M2 checks")
