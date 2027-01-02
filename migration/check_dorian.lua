@@ -93,3 +93,30 @@ p=init2(1,2,2,1);local pp=init2(2,2,2,1);say(1,"mission");say(2,"yes");state2(pp
 p=init2(1,3,2,1);say(1,"mission");say(1,"yes");state2(p,3,2,1,"wrong quest")
 p=init2(1,2,0,1);say(1,"lock pick");ck(h.says[#h.says][1]=="Yes, I sell lock picks. Ask me for a trade.","original shop dialog")
 print("PASS", checks-prior, "new M2 checks")
+
+local oldChecks=checks
+local m3=1492493520
+local function init3(id,qv,stage,count)
+ local pp=init2(id,qv,3,0)
+ pp.s[m3]=stage;pp.i=count
+ pp.getItemCount=function(s,id) if id==7933 then return s.i elseif id==227 then return s.v else assert(id==3044);return s.n end end
+ pp.removeItem=function(s,id,n)assert(id==7933 and n==1);if s.failRemove then return false end;s.i=s.i-n;return true end
+ pp.addItemExact=function(s,id,n)assert(id==7933);s.i=s.i+n;return true end
+ pp.setStorageValue=function(s,k,v)if s.failKey==k and v>2 then return false end;s.s[k]=v;return true end
+ return pp
+end
+local function state3(p,a,b,n,label)ck(p.s[q]==a and p.s[m]==2 and p.s[m2]==3 and p.s[m3]==b and p.i==n and p.n==12 and p.v==0,label)end
+p=init3(1,3,-1,1);say(1,"mission");state3(p,3,1,1,"M3 assignment");ck(type(h.says[#h.says][1])=="table" and #h.says[#h.says][1]==3,"three messages")
+say(1,"mission");say(1,"yes");state3(p,3,1,1,"not acquired")
+p.s[m3]=2;say(1,"yes");state3(p,3,2,1,"bare yes")
+say(1,"mission");say(1,"yes please");say(1,"yes");state3(p,3,2,1,"malformed")
+say(1,"mission");say(1,"no");say(1,"yes");state3(p,3,2,1,"cancel")
+say(1,"mission");say(1,"yes");state3(p,4,3,0,"turnin");ck(type(h.says[#h.says][1])=="table" and #h.says[#h.says][1]==2,"two report messages")
+say(1,"mission");say(1,"yes");state3(p,4,3,0,"duplicate")
+p=init3(1,3,2,0);say(1,"mission");say(1,"yes");state3(p,3,2,0,"no invitation")
+p=init3(1,3,2,1);p.failRemove=true;say(1,"mission");say(1,"yes");state3(p,3,2,1,"remove failure")
+for _,key in ipairs({q,m3})do p=init3(1,3,2,1);p.failKey=key;say(1,"mission");say(1,"yes");state3(p,3,2,1,"storage failure") end
+for _,cb in ipairs({CALLBACK_GREET,CALLBACK_FAREWELL,CALLBACK_CREATURE_DISAPPEAR,CALLBACK_ONRELEASEFOCUS,CALLBACK_ONTRADEREQUEST,CALLBACK_ONBUY,CALLBACK_PLAYER_CLOSECHANNEL})do p=init3(1,3,2,1);say(1,"mission");h.callbacks[cb](1);say(1,"yes");state3(p,3,2,1,"clear "..cb)end
+p=init3(1,3,2,1);say(1,"mission");p.s[m3]=1;say(1,"yes");state3(p,3,1,1,"stale")
+p=init3(1,3,2,1);local pp=init3(2,3,2,1);say(1,"mission");say(2,"yes");state3(pp,3,2,1,"isolated");say(1,"yes");state3(p,4,3,0,"owner")
+print("PASS",checks-oldChecks,"new Dorian M3 checks")

@@ -123,6 +123,10 @@ class Port:
         code = code.replace('getVocationInfo(v).name', 'Vocation(v):getName()')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_DEFAULT and 0 or cid', 'cid')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_PRIVATE and 0 or cid', 'cid')
+        if name == 'data/npc/scripts/Oswald.lua':
+            assert 'NpcSystem.parseParameters' in code and 'FocusModule:new()' in code
+            assert 'setPlayerStorageValue' not in code and 'setStorageValue' not in code
+            return HEADER + (LUA/'oswald.lua').read_text('utf8')
         if name == 'data/npc/scripts/Dorian.lua':
             # The default TFS NPC is greeting-only. Restore the first guild
             # mission without enabling the separate Crystal NPC profile.
