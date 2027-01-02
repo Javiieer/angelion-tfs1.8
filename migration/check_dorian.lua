@@ -120,3 +120,16 @@ for _,cb in ipairs({CALLBACK_GREET,CALLBACK_FAREWELL,CALLBACK_CREATURE_DISAPPEAR
 p=init3(1,3,2,1);say(1,"mission");p.s[m3]=1;say(1,"yes");state3(p,3,1,1,"stale")
 p=init3(1,3,2,1);local pp=init3(2,3,2,1);say(1,"mission");say(2,"yes");state3(pp,3,2,1,"isolated");say(1,"yes");state3(p,4,3,0,"owner")
 print("PASS",checks-oldChecks,"new Dorian M3 checks")
+local last=checks
+local m4=1492493521
+p=init3(1,4,3,0);p.s[m4]=-1
+say(1,"yes");ck(p.s[m4]==-1,"bare yes")
+say(1,"mission");ck(p.s[m4]==1 and p.s[q]==4 and p.s[m3]==3,"M4 assigned")
+ck(type(h.says[#h.says][1])=="table" and #h.says[#h.says][1]==6,"six source chunks")
+say(1,"mission");say(1,"yes");ck(p.s[m4]==1,"not duplicate")
+for _,stage in ipairs({2,3,4,5,6,7,8})do p.s[m4]=stage;say(1,"mission");say(1,"yes");ck(p.s[m4]==stage and p.s[q]==4,"no later progression")end
+p=init3(1,3,3,0);p.s[m4]=-1;say(1,"mission");ck(p.s[m4]==-1,"wrong quest")
+p=init3(1,4,3,0);p.s[m4]=-1;h.focused[1]=false;say(1,"mission");ck(p.s[m4]==-1,"unfocused")
+p=init3(1,4,3,0);p.s[m4]=-1;h.range[1]=false;say(1,"mission");ck(p.s[m4]==-1,"out of range")
+p=init3(1,4,3,0);p.s[m4]=-1;p.setStorageValue=function()return false end;say(1,"mission");ck(p.s[m4]==-1,"failed write")
+print("PASS",checks-last,"Dorian M4 assignment checks")
