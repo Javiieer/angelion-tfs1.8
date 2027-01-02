@@ -2235,7 +2235,7 @@ void ConditionOutfit::addCondition(Creature* creature, const Condition* conditio
 
 bool ConditionLight::startCondition(Creature* creature)
 {
-	if (!Condition::startCondition(creature)) {
+	if (lightInfo.level == 0 || !Condition::startCondition(creature)) {
 		return false;
 	}
 
@@ -2273,9 +2273,12 @@ void ConditionLight::endCondition(Creature* creature)
 void ConditionLight::addCondition(Creature* creature, const Condition* condition)
 {
 	if (updateCondition(condition)) {
+		const ConditionLight& conditionLight = static_cast<const ConditionLight&>(*condition);
+		if (conditionLight.lightInfo.level == 0) {
+			return;
+		}
 		setTicks(condition->getTicks());
 
-		const ConditionLight& conditionLight = static_cast<const ConditionLight&>(*condition);
 		lightInfo.level = conditionLight.lightInfo.level;
 		lightInfo.color = conditionLight.lightInfo.color;
 		lightChangeInterval = ticks / lightInfo.level;
@@ -2323,20 +2326,20 @@ int32_t ConditionLight::getParam(ConditionParam_t param) const
 bool ConditionLight::unserializeProp(ConditionAttr_t attr, PropStream& propStream)
 {
 	if (attr == CONDITIONATTR_LIGHTCOLOR) {
-		uint8_t value;
-		if (!propStream.read<uint8_t>(value)) {
+		uint32_t value;
+		if (!propStream.read<uint32_t>(value) || value > std::numeric_limits<uint8_t>::max()) {
 			return false;
 		}
 
-		lightInfo.color = value;
+		lightInfo.color = static_cast<uint8_t>(value);
 		return true;
 	} else if (attr == CONDITIONATTR_LIGHTLEVEL) {
-		uint8_t value;
-		if (!propStream.read<uint8_t>(value)) {
+		uint32_t value;
+		if (!propStream.read<uint32_t>(value) || value == 0 || value > std::numeric_limits<uint8_t>::max()) {
 			return false;
 		}
 
-		lightInfo.level = value;
+		lightInfo.level = static_cast<uint8_t>(value);
 		return true;
 	} else if (attr == CONDITIONATTR_LIGHTTICKS) {
 		return propStream.read<uint32_t>(internalLightTicks);
