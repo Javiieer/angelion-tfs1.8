@@ -58,7 +58,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Blessed Stake y What a Foolish Quest | 🟡 Tramos y recompensas verificados |
 | The Postman Missions | 🟡 Misiones 1–10 verificadas por tramos; recorrido único y validación completa de beneficios pendientes |
 | Beneficios de The Postman Missions | ✅ Precios clásicos y casos específicos de acceso comprobados |
-| The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos; recorrido completo y variantes secundarias pendientes |
+| The Thieves Guild | 🟡 Misiones 1–8, recompensa final y acceso a Black Bert verificados por tramos en el perfil opcional Crystal. En el perfil TFS predeterminado se restauraron el ingreso con Dorian y la primera misión: diálogo original, confirmaciones, diez colmillos entregados de una sola vez, rechazo de repetición y progreso persistente tras reiniciar y reconectar. Prueba local con colmillos preparados, sin cacería ni acceso continuo; misiones 2–8 en TFS pendientes. Sin incremento de contadores históricos. |
 | Paw and Fur (tareas originales de Angelion) | 🟡 Ingreso, recompensas de las 30 tareas y acceso/combate/salida de 12 salas de jefe comprobados por tramos; rutas completas de cacería, botín y variantes pendientes |
 | Grizzly Adams: recompensas | ✅ Pago clásico y cambio de denominaciones, conservación de la tarea si falta capacidad y rechazo de reporte prematuro comprobados en QA; cacerías naturales pendientes |
 | Demodras y Tiquandas Revenge | 🟡 Acceso, rechazo sin permiso, aparición, salida y rechazo de reutilización comprobados con progreso de prueba; desbloqueo natural y combate pendientes |
