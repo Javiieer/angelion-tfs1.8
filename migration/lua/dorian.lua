@@ -8,10 +8,11 @@ function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
 function onCreatureSay(cid, type, msg)	npcHandler:onCreatureSay(cid, type, msg)	end
 function onThink()						npcHandler:onThink()						end
 
--- Guild start and first mission only. Crystal-compatible numeric storages;
+-- Guild start and missions 1-2 only. Crystal-compatible numeric storages;
 -- no dependency on Crystal's backend or dynamic Storage table.
 local questline, mission01 = 1279985507, 1492493518
-local tusk = 3044
+local mission02 = 1492493519
+local tusk, vase = 3044, 227
 local pending = {}
 
 local function clear(cid)
@@ -47,6 +48,30 @@ local function deliver(player)
     return true
 end
 
+-- M2 uses a single ordinary quest vase, keyed to its acquired stage.
+local function deliverVase(player)
+    local before = player:getItemCount(vase)
+    if before < 1 then return false end
+    local function rollback()
+        player:setStorageValue(questline, 2)
+        player:setStorageValue(mission02, 2)
+        local missing = before - player:getItemCount(vase)
+        if missing > 0 then player:addItemExact(vase, missing) end
+        assert(player:getStorageValue(questline) == 2 and player:getStorageValue(mission02) == 2
+            and player:getItemCount(vase) == before, "Dorian M2: exact rollback failed")
+    end
+    -- Reserve state first so a failed stage write does not consume the vase.
+    player:setStorageValue(mission02, 3)
+    if player:getStorageValue(mission02) ~= 3 then rollback() return false end
+    player:setStorageValue(questline, 3)
+    if player:getStorageValue(questline) ~= 3 then rollback() return false end
+    if not player:removeItem(vase, 1) or player:getItemCount(vase) ~= before - 1 then
+        rollback()
+        return false
+    end
+    return true
+end
+
 local function callback(cid, type, msg)
     if not npcHandler:isFocused(cid) or not npcHandler:isInRange(cid) then
         clear(cid)
@@ -56,6 +81,7 @@ local function callback(cid, type, msg)
     if not player then clear(cid) return false end
     local word = string.lower(msg):match("^%s*(.-)%s*$")
     local q, m1 = player:getStorageValue(questline), player:getStorageValue(mission01)
+    local m2 = player:getStorageValue(mission02)
     local topic = pending[cid]
     clear(cid)
     if word == "join" or word == "thieves" then
@@ -75,7 +101,23 @@ local function callback(cid, type, msg)
         elseif q == 1 and m1 == 1 then
             npcHandler:say("Have you finished your mission?", cid)
             pending[cid] = {kind = 2, q = q, m1 = m1}
+        elseif q == 2 and m2 < 1 then
+            player:setStorageValue(mission02, 1)
+            if player:getStorageValue(mission02) == 1 then
+                npcHandler:say({
+                    "A client of our guild would like to get a certain vase. Unfortunately, it's not for sale. Well, by the original owner, that is. ...",
+                    "We, on the other hand, would gladly sell him the vase. Therefore, it would come in handy if we get this vase in our hands. ...",
+                    "Luckily, the walls of the owner's house are covered with vines, that will make a burglary quite easy. ...",
+                    "You'll still need some lock picks to get the chest open in which the vase is stored. Must be your lucky day, as I'm selling lock picks for a fair price. ...",
+                    "You might need some of them to get that chest open. The soon to be ex-owner of that vase is Sarina, the proprietor of Carlin's general store.",
+                }, cid)
+            end
+        elseif q == 2 and m2 == 2 then
+            npcHandler:say("Have you finished your mission?", cid)
+            pending[cid] = {kind = 3, q = q, m1 = m1, m2 = m2}
         end
+    elseif word == "lock pick" then
+        npcHandler:say("Yes, I sell lock picks. Ask me for a trade.", cid)
     elseif word == "yes" and topic and topic.q == q and topic.m1 == m1 then
         if topic.kind == 1 and q < 1 and m1 < 1 then
             player:setStorageValue(questline, 1)
@@ -87,6 +129,8 @@ local function callback(cid, type, msg)
             end
         elseif topic.kind == 2 and q == 1 and m1 == 1 and deliver(player) then
             npcHandler:say("What a fine material. That will be worth a coin or two. So far, so good. Ask me for another mission if you're ready for it.", cid)
+        elseif topic.kind == 3 and q == 2 and m2 == 2 and topic.m2 == m2 and deliverVase(player) then
+            npcHandler:say("What an ugly vase. But who am I to question the taste of our customers? Anyway, I might have another mission in store for you.", cid)
         end
     end
     return true
@@ -100,6 +144,19 @@ npcHandler:setCallback(CALLBACK_GREET, clear)
 npcHandler:setCallback(CALLBACK_FAREWELL, clear)
 npcHandler:setCallback(CALLBACK_CREATURE_DISAPPEAR, clear)
 npcHandler:setCallback(CALLBACK_ONRELEASEFOCUS, clear)
+
+-- Trade-window only like the Crystal shop. No speech-market alias that
+-- could consume a quest confirmation. Intervening trade cancels pending.
+npcHandler:setCallback(CALLBACK_CREATURE_SAY, function(cid, type, msg)
+    if string.lower(msg):match("^%s*(.-)%s*$") ~= "yes" then clear(cid) end
+    return true
+end)
+npcHandler:setCallback(CALLBACK_ONTRADEREQUEST, clear)
+npcHandler:setCallback(CALLBACK_ONBUY, clear)
+npcHandler:setCallback(CALLBACK_PLAYER_CLOSECHANNEL, clear)
+local shop = ShopModule:new()
+npcHandler:addModule(shop)
+shop:addBuyableItem(nil, 7889, 50, 1, "lock pick")
 
 npcHandler:addModule(FocusModule:new())
 _G.onCreatureAppear = onCreatureAppear
