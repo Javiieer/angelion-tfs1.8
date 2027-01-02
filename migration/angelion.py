@@ -1209,6 +1209,11 @@ end
                                 native_id, label = serafin_foods[key_food]
                                 assert self.convert(cols[1]) == native_id
                                 cols[0] = label
+                        # Bashira's second crowbar alias masks the mechanical fishing rod.
+                        # The two catalogs agree on both IDs; retain all prices and order.
+                        if stem == 'Bashira' and direction == 'shop_buyable' and tuple(cols) == ('crowbar', '10223', '1000'):
+                            assert self.convert(cols[1]) == '9306'
+                            cols[0] = 'mechanical fishing rod'
                         # Cornelia's original armor shop uses copied mail aliases.
                         # Match exact direction/donor tuples and preserve IDs/prices/order.
                         if stem == 'Cornelia':
