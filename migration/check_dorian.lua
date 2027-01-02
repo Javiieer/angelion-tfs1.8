@@ -164,3 +164,29 @@ for _,cb in ipairs({CALLBACK_GREET,CALLBACK_FAREWELL,CALLBACK_CREATURE_DISAPPEAR
 for _,attr in ipairs({"focused","range"}) do p=init6(1,6,3,1);say(1,"mission");h[attr][1]=false;say(1,"yes");h[attr][1]=true;say(1,"yes");state6(p,6,3,1,"focus/range") end
 p=init6(1,6,3,1);local pp=init6(2,6,3,1);say(1,"mission");say(2,"yes");state6(pp,6,3,1,"another player");say(1,"yes");state6(p,7,4,0,"original player")
 print("PASS", checks-oldChecks, "M6 report checks")
+
+local m7=1492493524
+local startChecks=checks
+local function init7(id,qv,stage)
+ local pp=init6(id,qv,4,0);pp.s[m7]=stage
+ pp.setStorageValue=function(s,k,v)
+  if s.failKey==k and v==1 then return false end
+  s.s[k]=v;return true
+ end
+ return pp
+end
+local function state7(p,a,b,state,label) ck(p.s[q]==a and p.s[m6]==b and p.s[m7]==state and p.f==0,label) end
+p=init7(1,7,-1);say(1,"yes");state7(p,7,4,-1,"bare yes")
+say(1,"mission please");state7(p,7,4,-1,"exact keyword")
+say(1,"mission");state7(p,7,4,1,"M7 assigned")
+local words=h.says[#h.says][1]
+ck(type(words)=="table" and #words==2 and words[1]=="We'd like to ease our lives somewhat. Therefore, we would appreciate the cooperation with one of the Venore city guards. ..." and words[2]=="Find some dirt about one of them. It's unimportant what it is. As soon as we have a foothold, we'll convince him to cooperate. Bring me whatever you may find.","exact two donor lines")
+local n=#h.says;say(1,"mission");say(1,"yes");ck(#h.says==n,"no duplicate assignment or invented turnin")
+state7(p,7,4,1,"repeat")
+for _,v in ipairs({{6,-1},{8,-1},{7,2},{7,1}}) do p=init7(1,v[1],v[2]);say(1,"mission");state7(p,v[1],4,v[2],"wrong state") end
+p=init7(1,7,0);say(1,"MiSSion");state7(p,7,4,1,"zero stage, case insensitive")
+p=init7(1,7,-1);p.failKey=m7;n=#h.says;say(1,"mission");state7(p,7,4,-1,"failed write");ck(#h.says==n,"no success if write failed")
+p=init7(1,7,-1);p.quarantined=true;say(1,"mission");state7(p,7,4,-1,"quarantine guard")
+for _,attr in ipairs({"focused","range"}) do p=init7(1,7,-1);h[attr][1]=false;say(1,"mission");state7(p,7,4,-1,"focus/range") end
+p=init7(1,7,-1);local other=init7(2,7,-1);say(1,"mission");state7(p,7,4,1,"actor assigned");state7(other,7,4,-1,"other player untouched")
+print("PASS",checks-startChecks,"M7 assignment checks")
