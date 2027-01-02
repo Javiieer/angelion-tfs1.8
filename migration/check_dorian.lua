@@ -133,3 +133,34 @@ p=init3(1,4,3,0);p.s[m4]=-1;h.focused[1]=false;say(1,"mission");ck(p.s[m4]==-1,"
 p=init3(1,4,3,0);p.s[m4]=-1;h.range[1]=false;say(1,"mission");ck(p.s[m4]==-1,"out of range")
 p=init3(1,4,3,0);p.s[m4]=-1;p.setStorageValue=function()return false end;say(1,"mission");ck(p.s[m4]==-1,"failed write")
 print("PASS",checks-last,"Dorian M4 assignment checks")
+
+local m6=1492493523
+local oldChecks=checks
+local function init6(id,qv,stage,count)
+ local pp=init3(id,qv,3,0)
+ pp.s[m6]=stage;pp.f=count;pp.quarantined=false
+ pp.isPersistenceQuarantined=function(s) return s.quarantined end
+ pp.quarantinePersistence=function(s,reason) s.quarantined=true;s.reason=reason end
+ pp.getItemCount=function(s,id) assert(id==7936);return s.f end
+ pp.removeItem=function(s,id,n) assert(id==7936 and n==1); if s.failRemove then s.f=s.f-1;return false end;s.f=s.f-1;return true end
+ pp.addItemExact=function(s,id,n) assert(id==7936);if not s.failRestore then s.f=s.f+n end end
+ pp.setStorageValue=function(s,k,v) if s.failKey==k and (v==4 or v==7) then return false end;s.s[k]=v;return true end
+ return pp
+end
+local function state6(p,a,b,f,label) ck(p.s[q]==a and p.s[m6]==b and p.f==f,label) end
+p=init6(1,6,3,2);say(1,"yes");state6(p,6,3,2,"bare yes")
+say(1,"mission");ck(h.says[#h.says][1]=="Have you finished your mission?","exact prompt");say(1,"no");say(1,"yes");state6(p,6,3,2,"cancel")
+say(1,"mission");say(1,"yes please");say(1,"yes");state6(p,6,3,2,"malformed")
+say(1,"mission");say(1,"yes");state6(p,7,4,1,"consume only one and advance");ck(h.says[#h.says][1]=="This little goldfish will bring us a hefty ransom! Just ask me if you're ready for another mission.","original success")
+say(1,"yes");say(1,"mission");say(1,"yes");state6(p,7,4,1,"repeat")
+for _,t in ipairs({{6,2,1},{5,3,1},{6,3,0}}) do p=init6(1,t[1],t[2],t[3]);say(1,"mission");say(1,"yes");state6(p,t[1],t[2],t[3],"wrong or missing") end
+for _,k in ipairs({q,m6}) do p=init6(1,6,3,1);p.failKey=k;say(1,"mission");say(1,"yes");state6(p,6,3,1,"storage fail");ck(not p.quarantined,"exact rollback") end
+p=init6(1,6,3,1);p.failRemove=true;say(1,"mission");say(1,"yes");state6(p,6,3,1,"partial debit rollback");ck(not p.quarantined,"exact rollback")
+p=init6(1,6,3,1);p.failRemove=true;p.failRestore=true;say(1,"mission");say(1,"yes");ck(p.quarantined and p.reason=="thieves-m6-report-rollback","quarantine on impossible rollback")
+p=init6(1,6,3,1);p.quarantined=true;say(1,"mission");say(1,"yes");state6(p,6,3,1,"quarantine guard")
+p=init6(1,6,3,1);say(1,"mission");p.s[m6]=2;say(1,"yes");state6(p,6,2,1,"stale stage")
+p=init6(1,6,3,1);say(1,"mission");p.s[q]=7;say(1,"yes");state6(p,7,3,1,"stale quest")
+for _,cb in ipairs({CALLBACK_GREET,CALLBACK_FAREWELL,CALLBACK_CREATURE_DISAPPEAR,CALLBACK_ONRELEASEFOCUS,CALLBACK_ONTRADEREQUEST,CALLBACK_ONBUY,CALLBACK_PLAYER_CLOSECHANNEL}) do p=init6(1,6,3,1);say(1,"mission");h.callbacks[cb](1);say(1,"yes");state6(p,6,3,1,"clear "..cb) end
+for _,attr in ipairs({"focused","range"}) do p=init6(1,6,3,1);say(1,"mission");h[attr][1]=false;say(1,"yes");h[attr][1]=true;say(1,"yes");state6(p,6,3,1,"focus/range") end
+p=init6(1,6,3,1);local pp=init6(2,6,3,1);say(1,"mission");say(2,"yes");state6(pp,6,3,1,"another player");say(1,"yes");state6(p,7,4,0,"original player")
+print("PASS", checks-oldChecks, "M6 report checks")
