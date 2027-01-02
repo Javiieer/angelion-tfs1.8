@@ -482,6 +482,8 @@ python migration/prepare.py --output out/qa-nueva --angelion-scripts
 
 El perfil utiliza el sistema NPC correspondiente a su configuración; no mezcles NPC XML y Crystal sin validar la compatibilidad.
 
+El verificador del montaje optativo comprueba las 38 referencias NPC compartidas restantes, la implementación propia de Chantalle y el cierre de puertas con el hook de Zirella. La comprobación completa en un perfil generado desde las fuentes pasó (493 registros generados, además de los lotes previos). Esta prueba es de construcción y comprobación Lua, no una certificación de recorridos completos en juego.
+
 ## 📁 Organización del proyecto
 
 | Directorio | Propósito |

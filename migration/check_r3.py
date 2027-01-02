@@ -32,7 +32,62 @@ def check(out, report):
         xml = ET.parse(out/'data/npc'/f'{npc}.xml').getroot()
         assert xml.get('script') == f'angelion/{npc}.lua'
         assert xml.find("./parameters/parameter[@key='module_shop']") is not None, npc
-    assert len(report['aliases'])==39
+    # Chantalle stopped sharing the default greeting-only handler when PR206
+    # restored the original Thieves Guild mission 6 dialogue. Preserve the
+    # exact remaining alias set and require her explicit active XML/script.
+    expected_alias_names = {
+        'Alesar',
+        'Blind Orc',
+        'Briasol',
+        'Cipfried',
+        'Dallheim',
+        'Dixi',
+        'Ebenizer',
+        'Eva',
+        'Ferks',
+        'Finarfin',
+        'Gail',
+        'Hyacinth',
+        'Iwan',
+        'Jefrey',
+        'Jessica',
+        'Kulag, The Guard',
+        'Lily',
+        'Lokur',
+        'Loui',
+        'Miles, The Guard',
+        'Muzir',
+        "Nah'Bob",
+        'Naji',
+        'Obi',
+        'Oiriz',
+        'Paulie',
+        'Perod',
+        'Raymond Striker',
+        'Rokyn',
+        'Santiago',
+        'Stutch',
+        'Suzy',
+        'Tesha',
+        'Tim, The Guard',
+        'Walter, The Guard',
+        'Yaman',
+        'Zerbrus',
+        'Znozel',
+    }
+    expected_aliases = {
+        f'data/npc/scripts/{name}.lua': 'data/npc/scripts/default.lua'
+        for name in expected_alias_names
+    }
+    assert report['aliases'] == expected_aliases
+    chantalle = 'data/npc/scripts/Chantalle.lua'
+    assert report['files'][chantalle] == 'NPC XML'
+    assert report['npcs']['Chantalle'] == chantalle
+    assert ET.parse(out/'data/npc/Chantalle.xml').getroot().get('script') == 'angelion/Chantalle.lua'
+    from angelion import HEADER, LUA
+    assert (out/'data/npc/scripts/angelion/Chantalle.lua').read_text('utf8') == \
+        (HEADER + (LUA/'thieves_fishnapping_npc.lua').read_text('utf8')).rstrip() + '\n'
+    assert not (out/'reserve'/chantalle).exists()
     for src, default in report['aliases'].items():
         assert report['files'][default]=='NPC XML'
         assert not (out/'reserve'/src).exists()
@@ -57,7 +112,13 @@ def check(out, report):
     assert original.count('keyDoor:register()')==1
     keys=original.replace('keyDoor:register()', 'keyDoor:id(9113, 9172)\nkeyDoor:register()')
     assert extended.strip()==extend(keys,USE).strip()
-    assert (out/'data'/STEP).read_text('utf8').strip()==extend((ROOT/'data'/STEP).read_text('utf8'),STEP).strip()
+    # PR164 adds only the scoped Zirella StepOut hook after R6.
+    expected_step = extend((ROOT/'data'/STEP).read_text('utf8'),STEP)
+    marker = 'function closingDoor.onStepOut(creature, item, position, fromPosition)'
+    assert expected_step.count(marker) == 1
+    assert expected_step.count("local angelionDoors=dofile('data/angelion/quest_doors.lua')") == 1
+    expected_step = expected_step.replace(marker, marker+'\n\tlocal handled=angelionDoors.close(creature,item,position)\n\tif handled~=nil then return handled end')
+    assert (out/'data'/STEP).read_text('utf8').strip() == expected_step.strip()
     for action in ('foolish_contract','waldo_corpse','santa_letterbag','postman_present'):
         assert not (out/f'data/scripts/actions/quests/angelion_{action}.lua').exists()
     assert not any(e.get('installed') and e.get('client') in (127,3217) and e['kind']=='Use'
