@@ -1077,6 +1077,17 @@ end
                 raise ValueError('tienda dinámica')
         code = re.sub(r'(:addBuyableItem\(\s*\{[^}]*\}\s*,\s*\d+\s*,\s*\d+\s*,\s*)([\'"])',
                       r'\g<1>1, \2', code)
+        # Arito's original mug of water has the same speech alias as fish.
+        # Preserve exactly its converted container ID, one-gold price and water subtype.
+        if name == 'data/npc/scripts/Arito.lua':
+            old = "shopModule:addBuyableItem({'fish'}, 2012, 1, 1,'mug of water')"
+            assert self.source(name).count(old) == 1, name
+            assert self.source(name).count("shopModule:addBuyableItem({'fish'}, 2667, 6, 1,'fish')") == 1, name
+            assert self.convert('2012') == '2880' and self.convert('2667') == '3578', name
+            old = "shopModule:addBuyableItem({'fish'}, 2880, 1, 1,'mug of water')"
+            new = old.replace("{'fish'}", "{'mug of water'}")
+            assert code.count(old) == 1 and new not in code, name
+            code = code.replace(old, new, 1)
         # These three named Lua offers are exact donor ordinary items, not the
         # quest items selected by the global legacy mapping. Restrict the fix
         # to the original row; preserve every other Lua/XML offer and mapping.
