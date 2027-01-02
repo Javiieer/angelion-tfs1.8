@@ -8,10 +8,11 @@ function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
 function onCreatureSay(cid, type, msg)	npcHandler:onCreatureSay(cid, type, msg)	end
 function onThink()						npcHandler:onThink()						end
 
--- Guild start, missions 1-3, and M4 assignment only. Crystal-compatible numeric storages;
+-- Guild start, missions 1-3, M4 assignment, and independent M6 report. Crystal-compatible numeric storages;
 -- no dependency on Crystal's backend or dynamic Storage table.
 local questline, mission01 = 1279985507, 1492493518
 local mission02, mission03, mission04 = 1492493519, 1492493520, 1492493521
+local mission06, fish = 1492493523, 7936
 local invitation = 7933
 local tusk, vase = 3044, 227
 local pending = {}
@@ -96,6 +97,33 @@ local function deliverInvitation(player)
     return true
 end
 
+-- The original goldfish report consumes one fish, then M6=4 and Q=7.
+-- Reserve storage before removal; rollback inventory and state on failure.
+local function deliverFish(player)
+    if player:isPersistenceQuarantined() then return false end
+    local before = player:getItemCount(fish)
+    if before < 1 then return false end
+    local function rollback()
+        player:setStorageValue(questline, 6)
+        player:setStorageValue(mission06, 3)
+        local missing = before - player:getItemCount(fish)
+        if missing > 0 then player:addItemExact(fish, missing) end
+        if player:getStorageValue(questline) ~= 6 or player:getStorageValue(mission06) ~= 3
+            or player:getItemCount(fish) ~= before then
+            player:quarantinePersistence("thieves-m6-report-rollback")
+        end
+    end
+    player:setStorageValue(mission06, 4)
+    if player:getStorageValue(mission06) ~= 4 then rollback() return false end
+    player:setStorageValue(questline, 7)
+    if player:getStorageValue(questline) ~= 7 then rollback() return false end
+    if not player:removeItem(fish, 1) or player:getItemCount(fish) ~= before - 1 then
+        rollback()
+        return false
+    end
+    return true
+end
+
 local function callback(cid, type, msg)
     if not npcHandler:isFocused(cid) or not npcHandler:isInRange(cid) then
         clear(cid)
@@ -107,6 +135,7 @@ local function callback(cid, type, msg)
     local q, m1 = player:getStorageValue(questline), player:getStorageValue(mission01)
     local m2, m3 = player:getStorageValue(mission02), player:getStorageValue(mission03)
     local m4 = player:getStorageValue(mission04)
+    local m6 = player:getStorageValue(mission06)
     local topic = pending[cid]
     clear(cid)
     if word == "join" or word == "thieves" then
@@ -164,6 +193,9 @@ local function callback(cid, type, msg)
                     "As soon as you got both things, travel to Venore and find the merchant Nurik. Trade the false documents for the famous painting of Mina Losa and bring it to me.",
                 }, cid)
             end
+        elseif q == 6 and m6 == 3 then
+            npcHandler:say("Have you finished your mission?", cid)
+            pending[cid] = {kind = 5, q = q, m1 = m1, m6 = m6}
         end
     elseif word == "lock pick" then
         npcHandler:say("Yes, I sell lock picks. Ask me for a trade.", cid)
@@ -185,6 +217,8 @@ local function callback(cid, type, msg)
                     "Ah, the key to untold riches. Don't worry, we'll make sure that no one will connect you to the disappearance of certain royal possessions. ...",
                     "You're too valuable to us. Speaking about your value, I might have some other mission for you.",
             }, cid)
+        elseif topic.kind == 5 and q == 6 and m6 == 3 and topic.m6 == m6 and deliverFish(player) then
+            npcHandler:say("This little goldfish will bring us a hefty ransom! Just ask me if you're ready for another mission.", cid)
         end
     end
     return true
