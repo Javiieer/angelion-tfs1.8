@@ -8,10 +8,10 @@ function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
 function onCreatureSay(cid, type, msg)	npcHandler:onCreatureSay(cid, type, msg)	end
 function onThink()						npcHandler:onThink()						end
 
--- Guild start and missions 1-3 only. Crystal-compatible numeric storages;
+-- Guild start, missions 1-3, and M4 assignment only. Crystal-compatible numeric storages;
 -- no dependency on Crystal's backend or dynamic Storage table.
 local questline, mission01 = 1279985507, 1492493518
-local mission02, mission03 = 1492493519, 1492493520
+local mission02, mission03, mission04 = 1492493519, 1492493520, 1492493521
 local invitation = 7933
 local tusk, vase = 3044, 227
 local pending = {}
@@ -106,6 +106,7 @@ local function callback(cid, type, msg)
     local word = string.lower(msg):match("^%s*(.-)%s*$")
     local q, m1 = player:getStorageValue(questline), player:getStorageValue(mission01)
     local m2, m3 = player:getStorageValue(mission02), player:getStorageValue(mission03)
+    local m4 = player:getStorageValue(mission04)
     local topic = pending[cid]
     clear(cid)
     if word == "join" or word == "thieves" then
@@ -151,6 +152,18 @@ local function callback(cid, type, msg)
         elseif q == 3 and m3 == 2 then
             npcHandler:say("Have you finished your mission?", cid)
             pending[cid] = {kind = 4, q = q, m1 = m1, m2 = m2, m3 = m3}
+        elseif q == 4 and m4 < 1 then
+            player:setStorageValue(mission04, 1)
+            if player:getStorageValue(mission04) == 1 then
+                npcHandler:say({
+                    "Your next mission is somewhat bigger and I'm sure much fun for you. Some new-rich merchant is being a bit more greedy than it's good for him. ...",
+                    "The good thing is he's as stupid as greedy, so we have a little but cunning plan. We arranged the boring correspondence in advance, so you'll come in when the fun starts. ...",
+                    "You'll disguise yourself as the dwarven ambassador and sell that fool the old dwarven bridge, south of Kazordoon. ...",
+                    "Well, actually it is a bit more complicated than that. Firstly, you'll have to get forged documents. Ask around in the criminal camp to find a forger. ...",
+                    "Secondly, you'll need a disguise. Percybald in Carlin is an eccentric actor that might help you with that. ...",
+                    "As soon as you got both things, travel to Venore and find the merchant Nurik. Trade the false documents for the famous painting of Mina Losa and bring it to me.",
+                }, cid)
+            end
         end
     elseif word == "lock pick" then
         npcHandler:say("Yes, I sell lock picks. Ask me for a trade.", cid)

@@ -1105,6 +1105,13 @@ end
             code, count = re.subn(marker, lambda _: (LUA/'starter_magic_claim.lua').read_text('utf8'),
                                   code, flags=re.S)
             assert count == expected, name
+        # Inject only the two M4 referral callbacks after legacy catalog conversion;
+        # keep the NPC XML, original shop and prices, and all other generated code.
+        if name in ('data/npc/scripts/Snake Eye.lua', 'data/npc/scripts/Ahmet.lua'):
+            marker = 'npcHandler:addModule(FocusModule:new())'
+            assert code.count(marker) == 1 and 'CALLBACK_MESSAGE_DEFAULT' not in code, name
+            referral = 'snake_eye_referral.lua' if name.endswith('/Snake Eye.lua') else 'ahmet_referral.lua'
+            code = code.replace(marker, (LUA/referral).read_text('utf8') + marker)
         export = '\n'.join(f'_G.{fn} = {fn}' for fn in
                            ('onCreatureAppear', 'onCreatureDisappear', 'onCreatureSay', 'onThink',
                             'onCreatureMove', 'onPlayerCloseChannel', 'onPlayerEndTrade')
