@@ -1209,6 +1209,43 @@ end
                                 native_id, label = serafin_foods[key_food]
                                 assert self.convert(cols[1]) == native_id
                                 cols[0] = label
+                        # Cornelia's original armor shop uses copied mail aliases.
+                        # Match exact direction/donor tuples and preserve IDs/prices/order.
+                        if stem == 'Cornelia':
+                            cornelia_offers = {
+                                ('shop_buyable', 'label', '2467', '35'): ('3361', 'leather armor'),
+                                ('shop_buyable', 'parcel', '2464', '200'): ('3358', 'chain armor'),
+                                ('shop_buyable', 'letter', '2465', '450'): ('3359', 'brass armor'),
+                                ('shop_buyable', 'letter', '2461', '12'): ('3355', 'leather helmet'),
+                                ('shop_buyable', 'letter', '2458', '52'): ('3352', 'chain helmet'),
+                                ('shop_buyable', 'letter', '2460', '120'): ('3354', 'brass helmet'),
+                                ('shop_buyable', 'letter', '2473', '265'): ('3367', 'viking helmet'),
+                                ('shop_buyable', 'letter', '2478', '195'): ('3372', 'brass legs'),
+                                ('shop_buyable', 'letter', '2648', '80'): ('3558', 'chain legs'),
+                                ('shop_buyable', 'letter', '2511', '65'): ('3411', 'brass shield'),
+                                ('shop_buyable', 'letter', '2510', '125'): ('3410', 'plate shield'),
+                                ('shop_buyable', 'letter', '2512', '15'): ('3412', 'wooden shield'),
+                                ('shop_sellable', 'label', '2465', '112'): ('3359', 'brass armor'),
+                                ('shop_sellable', 'parcel', '2464', '40'): ('3358', 'chain armor'),
+                                ('shop_sellable', 'letter', '2467', '5'): ('3361', 'leather armor'),
+                                ('shop_sellable', 'letter', '2463', '240'): ('3357', 'plate armor'),
+                                ('shop_sellable', 'letter', '2460', '30'): ('3354', 'brass helmet'),
+                                ('shop_sellable', 'letter', '2458', '12'): ('3352', 'chain helmet'),
+                                ('shop_sellable', 'letter', '2461', '3'): ('3355', 'leather helmet'),
+                                ('shop_sellable', 'letter', '2457', '293'): ('3351', 'steel helmet'),
+                                ('shop_sellable', 'letter', '2473', '66'): ('3367', 'viking helmet'),
+                                ('shop_sellable', 'letter', '2478', '49'): ('3372', 'brass legs'),
+                                ('shop_sellable', 'letter', '2648', '20'): ('3558', 'chain legs'),
+                                ('shop_sellable', 'letter', '2513', '60'): ('3413', 'battle shield'),
+                                ('shop_sellable', 'letter', '2511', '16'): ('3411', 'brass shield'),
+                                ('shop_sellable', 'letter', '2510', '45'): ('3410', 'plate shield'),
+                                ('shop_sellable', 'letter', '2512', '3'): ('3412', 'wooden shield'),
+                            }
+                            cornelia_key = (direction, *cols)
+                            if cornelia_key in cornelia_offers:
+                                native_id, label = cornelia_offers[cornelia_key]
+                                assert self.convert(cols[1]) == native_id
+                                cols[0] = label
                         # Omur's original seven fruit and vegetable offers use
                         # ham/meat aliases. Match exact donor tuples, keeping
                         # native identities and prices unchanged.
