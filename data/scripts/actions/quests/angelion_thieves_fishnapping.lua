@@ -2,8 +2,8 @@
 -- Reference: zimbadev/crystalserver bf510561e00eb0fe6a511e67e8c58ea46dd90bdc,
 -- actions_fish_napping_key.lua, actions_fish_napping_door.lua, quest_system2.lua.
 -- The native Angelion map uses AID 1001 on door 7941 and goldfish bowl 7938.
-local quest = Storage and Storage.Quest and Storage.Quest.U8_2 and Storage.Quest.U8_2.TheThievesGuildQuest
-if not quest then return end
+-- Same keys in Crystal and in the default XML profile.
+local quest = { Questline = 1279985507, Mission06 = 1492493523 }
 local doorway = Position(32359, 32787, 6)
 local inside = Position(32359, 32788, 6)
 local outside = Position(32359, 32786, 6)
@@ -25,12 +25,14 @@ local key = Action()
 function key.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local origin = player:getPosition()
     if item:getId() ~= 7934 or item:getTopParent() ~= player or not isDoor(target) then return false end
-    if not active(player, 2) or not inRange(origin, doorway) or origin.y >= doorway.y then return true end
+    if player:isPersistenceQuarantined() or not active(player, 2) or not inRange(origin, doorway) or origin.y >= doorway.y then return true end
     if player:teleportTo(inside) then
-        if item:remove(1) then
+        if exact(player:getPosition(), inside) and item:remove(1) then
             player:say("In your haste you break the key while slipping in.", TALKTYPE_MONSTER_SAY)
         else
-            player:teleportTo(origin)
+            if not player:teleportTo(origin) or not exact(player:getPosition(), origin) then
+                player:quarantinePersistence("thieves-key-position-rollback")
+            end
         end
     end
     return true
@@ -41,15 +43,22 @@ key:register()
 local bowl = Action()
 function bowl.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if item:getId() ~= 7938 or not exact(item:getPosition(), fishPosition) then return false end
-    if not active(player, 2) then return true end
+    if player:isPersistenceQuarantined() or not active(player, 2) then return true end
     -- A player carrying the fish after an interrupted older quest can recover
     -- the stage at the real bowl without receiving a duplicate reward.
     if player:getItemCount(7936) > 0 then
         player:setStorageValue(quest.Mission06, 3)
         return true
     end
-    if player:addItem(7936, 1, false) then
+    local fish = player:addItem(7936, 1, false)
+    if fish then
         player:setStorageValue(quest.Mission06, 3)
+        if player:getStorageValue(quest.Mission06) ~= 3 then
+            if not fish:remove() or player:getItemCount(7936) ~= 0 then
+                player:quarantinePersistence("thieves-fish-rollback")
+            end
+            return true
+        end
         player:say("To buy some time you replace the fish with a piece of carrot.", TALKTYPE_MONSTER_SAY)
     else
         player:sendCancelMessage("You don't have enough room to carry the goldfish.")
