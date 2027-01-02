@@ -224,6 +224,7 @@ Cifras de la [auditoría de conversión inicial](docs/ESTADO.md). El mapa conver
 | Yalahar: otra máquina de dos controles | 🟢 Alternancia de ambos controles, sincronización, retorno al estado original, ida y vuelta a pie y reconexión comprobados por tramo local. |
 | Gemas y caña | 🟢 Cuatro rituales representativos de gemas y un mecanismo de caña comprobados |
 | Pesca en hielo: preparación clásica | 🟢 Con un pico preparado, un personaje normal recorrió 12 movimientos por la vía pública hasta el hielo frágil original. Apertura del agujero, rechazo de repetir la apertura y retorno del hielo al estado original tras reiniciar comprobados. Posición, pico, mochila y estado del personaje conservados al guardar y reconectar; sin cambios al mapa. Obtención natural del pico y captura de peces pendientes; no incrementa contadores históricos. |
+| Pesca ordinaria clásica | 🟢 Dos pruebas independientes con caña preparada y habilidad inicial 10. Un lanzamiento sin gusano no dio pez; con un gusano preparado, dos intentos fallidos conservaron el cebo y el tercero obtuvo un solo pez, consumiendo el gusano. Progreso de habilidad, inventario y posición se conservaron tras guardar, reiniciar y reconectar; sin modificar el azar ni los scripts. Adquisición natural de equipo y cebo pendiente. |
 | Uzgod | ✅ Intercambio original, confirmación, materiales y capacidad comprobados |
 | Lee’Delle | ✅ Intercambio repetible, capacidad y comercio original comprobados |
 | Honey Flower (Rookgaard) | ✅ Recompensa única, progreso anterior y rechazo por capacidad comprobados en QA |
