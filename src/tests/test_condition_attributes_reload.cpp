@@ -223,4 +223,35 @@ TEST_CASE(condition_list_is_atomic_and_requires_exact_boundaries)
 	CHECK(Condition::readPersistentList({}, staged) && staged.empty());
 }
 
+
+TEST_CASE(light_condition_round_trip_with_existing_saved_format)
+{
+	constexpr int32_t remainingLight = 368000;
+	auto original = Condition::createCondition(CONDITIONID_COMBAT, CONDITION_LIGHT, remainingLight);
+	CHECK(original);
+	CHECK(original->setParam(CONDITION_PARAM_LIGHT_LEVEL, 6));
+	CHECK(original->setParam(CONDITION_PARAM_LIGHT_COLOR, 215));
+	const auto written = encode(*original);
+	// Existing persistent writer uses 32-bit light fields; keep that format.
+	const auto restored = decode(written);
+	CHECK(restored && restored->getType() == CONDITION_LIGHT);
+	CHECK(restored->getTicks() == remainingLight);
+	CHECK(restored->getParam(CONDITION_PARAM_LIGHT_LEVEL) == 6);
+	CHECK(restored->getParam(CONDITION_PARAM_LIGHT_COLOR) == 215);
+	CHECK(encode(*restored) == written);
+	ConditionGeneric other(CONDITIONID_COMBAT, CONDITION_DRUNK, 1234);
+	const auto adjacent = encode(other);
+	std::forward_list<Condition_ptr> staged;
+	CHECK(Condition::readPersistentList(written + adjacent, staged));
+	CHECK(std::distance(staged.begin(), staged.end()) == 2);
+}
+
+TEST_CASE(empty_light_condition_is_ignored)
+{
+	auto empty = Condition::createCondition(CONDITIONID_COMBAT, CONDITION_LIGHT, 1000);
+	CHECK(empty);
+	Player player(nullptr);
+	CHECK(!empty->startCondition(&player));
+}
+
 TFS_TEST_MAIN()
