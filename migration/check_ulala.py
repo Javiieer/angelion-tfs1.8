@@ -25,4 +25,6 @@ def main():
  for script in scripts:rt.compile(script)
  n=rt.execute((HERE/'check_ulala.lua').read_text(encoding='utf8'),*scripts);assert n==36,n
  print('PASS',n,'portable Ulala delivery, exact rollback, capacity, XP, cancellation/focus and ritual introduction')
+ extended=LuaRuntime();n2=extended.execute((HERE/'check_ulala_ritual.lua').read_text(encoding='utf8'),*scripts);assert n2==50,n2
+ print('PASS',n2,'Ulala ritual continuation, rollback, and independent product quest')
 if __name__=='__main__':main()
