@@ -123,6 +123,11 @@ class Port:
         code = code.replace('getVocationInfo(v).name', 'Vocation(v):getName()')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_DEFAULT and 0 or cid', 'cid')
         code = code.replace('NPCHANDLER_CONVBEHAVIOR == CONVERSATION_PRIVATE and 0 or cid', 'cid')
+        if name in ('data/npc/scripts/Herbert.lua', 'data/npc/scripts/Carina.lua',
+                    'data/npc/scripts/Chantalle.lua'):
+            assert 'NpcSystem.parseParameters' in code and 'FocusModule:new()' in code
+            assert 'setPlayerStorageValue' not in code and 'setStorageValue' not in code
+            return HEADER + (LUA/'thieves_fishnapping_npc.lua').read_text('utf8')
         if name == 'data/npc/scripts/Oswald.lua':
             assert 'NpcSystem.parseParameters' in code and 'FocusModule:new()' in code
             assert 'setPlayerStorageValue' not in code and 'setStorageValue' not in code
@@ -1141,7 +1146,7 @@ end
             try:
                 doc = ET.fromstring(self.source(path))
                 rel = re.sub('^data/npc/scripts/', '', doc.get('script', '').replace('\\','/'), flags=re.I)
-                if stem in ('Sam','Rose') and rel.lower()=='default.lua':
+                if stem in ('Sam','Rose','Chantalle') and rel.lower()=='default.lua':
                     rel = stem+'.lua'
                 key = self.names.get('data/npc/scripts/'+rel.lower())
                 if key not in scripts:
