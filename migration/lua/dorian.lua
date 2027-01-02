@@ -8,10 +8,11 @@ function onCreatureDisappear(cid)		npcHandler:onCreatureDisappear(cid)			end
 function onCreatureSay(cid, type, msg)	npcHandler:onCreatureSay(cid, type, msg)	end
 function onThink()						npcHandler:onThink()						end
 
--- Guild start and missions 1-2 only. Crystal-compatible numeric storages;
+-- Guild start and missions 1-3 only. Crystal-compatible numeric storages;
 -- no dependency on Crystal's backend or dynamic Storage table.
 local questline, mission01 = 1279985507, 1492493518
-local mission02 = 1492493519
+local mission02, mission03 = 1492493519, 1492493520
+local invitation = 7933
 local tusk, vase = 3044, 227
 local pending = {}
 
@@ -72,6 +73,29 @@ local function deliverVase(player)
     return true
 end
 
+local function deliverInvitation(player)
+    local before = player:getItemCount(invitation)
+    if before < 1 then return false end
+    local function rollback()
+        player:setStorageValue(questline, 3)
+        player:setStorageValue(mission03, 2)
+        local missing = before - player:getItemCount(invitation)
+        if missing > 0 then player:addItemExact(invitation, missing) end
+        assert(player:getStorageValue(questline) == 3 and player:getStorageValue(mission03) == 2
+            and player:getItemCount(invitation) == before, "Dorian M3: exact rollback failed")
+    end
+    -- Reserve state first so a failed stage write does not consume the invitation.
+    player:setStorageValue(mission03, 3)
+    if player:getStorageValue(mission03) ~= 3 then rollback() return false end
+    player:setStorageValue(questline, 4)
+    if player:getStorageValue(questline) ~= 4 then rollback() return false end
+    if not player:removeItem(invitation, 1) or player:getItemCount(invitation) ~= before - 1 then
+        rollback()
+        return false
+    end
+    return true
+end
+
 local function callback(cid, type, msg)
     if not npcHandler:isFocused(cid) or not npcHandler:isInRange(cid) then
         clear(cid)
@@ -81,7 +105,7 @@ local function callback(cid, type, msg)
     if not player then clear(cid) return false end
     local word = string.lower(msg):match("^%s*(.-)%s*$")
     local q, m1 = player:getStorageValue(questline), player:getStorageValue(mission01)
-    local m2 = player:getStorageValue(mission02)
+    local m2, m3 = player:getStorageValue(mission02), player:getStorageValue(mission03)
     local topic = pending[cid]
     clear(cid)
     if word == "join" or word == "thieves" then
@@ -115,6 +139,18 @@ local function callback(cid, type, msg)
         elseif q == 2 and m2 == 2 then
             npcHandler:say("Have you finished your mission?", cid)
             pending[cid] = {kind = 3, q = q, m1 = m1, m2 = m2}
+        elseif q == 3 and m3 < 1 then
+            player:setStorageValue(mission03, 1)
+            if player:getStorageValue(mission03) == 1 then
+                npcHandler:say({
+                    "Our beloved king will hold a great festivity at the end of the month. Unfortunately he forgot to invite one of our guild's representatives. ...",
+                    "Of course it would be rude to point out this mistake to the king. It will be your job to get us an invitation to the ball. ...",
+                    "Moreover, It will be a great chance to check the castle for, well, opportunities. I'm sure you understand. However, it's up to that pest Oswald to give out invitations, so he's the man you're looking for.",
+                }, cid)
+            end
+        elseif q == 3 and m3 == 2 then
+            npcHandler:say("Have you finished your mission?", cid)
+            pending[cid] = {kind = 4, q = q, m1 = m1, m2 = m2, m3 = m3}
         end
     elseif word == "lock pick" then
         npcHandler:say("Yes, I sell lock picks. Ask me for a trade.", cid)
@@ -131,6 +167,11 @@ local function callback(cid, type, msg)
             npcHandler:say("What a fine material. That will be worth a coin or two. So far, so good. Ask me for another mission if you're ready for it.", cid)
         elseif topic.kind == 3 and q == 2 and m2 == 2 and topic.m2 == m2 and deliverVase(player) then
             npcHandler:say("What an ugly vase. But who am I to question the taste of our customers? Anyway, I might have another mission in store for you.", cid)
+        elseif topic.kind == 4 and q == 3 and m3 == 2 and topic.m2 == m2 and topic.m3 == m3 and deliverInvitation(player) then
+            npcHandler:say({
+                    "Ah, the key to untold riches. Don't worry, we'll make sure that no one will connect you to the disappearance of certain royal possessions. ...",
+                    "You're too valuable to us. Speaking about your value, I might have some other mission for you.",
+            }, cid)
         end
     end
     return true
